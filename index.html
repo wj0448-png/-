@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#16262b">
 <title>몬스터 어드벤처 - 별빛 섬의 수호자</title>
 <style>
 :root{
+  color-scheme: light only;
   --ink:#22322c;
   --ink2:#3d554b;
   --cream:#f7efd9;
@@ -186,15 +188,15 @@ body{
 .hpTop .sex.f{color:#d2568b;}
 .hpBarOuter{
   position:relative;
-  height:.72em;background:linear-gradient(180deg,#cdc5ad,#e3dbc4);border:1.5px solid var(--ink);border-radius:.45em;
+  height:.72em;background:linear-gradient(180deg,#3a4339 0%,#2d332c 55%,#1e251f 100%);border:1.5px solid #141c16;border-radius:.45em;
   margin-top:.18em;overflow:hidden;
-  box-shadow:inset 0 1px 2px rgba(0,0,0,.3);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.55);
 }
 .hpBarInner{
   position:relative;height:100%;width:100%;border-radius:.3em;
-  background:linear-gradient(180deg,#8fe39d 0%,#4fb765 45%,#2f8f4c 100%);
+  background:linear-gradient(180deg,#86efac 0%,#4ade80 45%,#22c55e 100%);
   transition:width .55s cubic-bezier(.22,.9,.25,1), background .4s linear, filter .3s;
-  box-shadow:inset 0 -1px 0 rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.45);
+  box-shadow:inset 0 -1px 0 rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.55), 0 0 .3em rgba(74,222,128,.6);
 }
 .hpBarInner::after{
   content:'';position:absolute;inset:0;border-radius:.3em;
@@ -932,7 +934,7 @@ body{
         <div id="enemyPanel" class="hpPanel">
           <div class="hpTop"><span class="nm">???</span><span class="lv"><span class="sex">♂</span><span class="lvTxt">Lv.5</span></span></div>
           <div class="hpBarOuter"><div class="hpBarInner" id="enemyHp"></div></div>
-          <div class="hpNum hide" id="enemyHpNum"></div>
+          <div class="hpNum" id="enemyHpNum"></div>
           <div class="statTags" id="enemyTags"></div>
         </div>
         <div id="playerPanel" class="hpPanel">
@@ -9891,7 +9893,7 @@ body{
       $('enemyPanel').querySelector('.lv').innerHTML = sexSpan(e) + '<span class="lvTxt">Lv.' + e.level + '</span>';
       setHpBar('enemyHp', e);
       const eNum = $('enemyHpNum');
-      eNum.classList.toggle('hide', !Battle.friend);
+      eNum.classList.remove('hide');
       eNum.textContent = Math.max(0, Math.ceil(e.hp)) + '/' + e.maxhp;
       $('enemyTags').innerHTML = tagsHtml(e);
     } else {
