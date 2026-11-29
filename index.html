@@ -7353,7 +7353,23 @@ body.mode-stick #stickBase{display:block;}
     const finalReach = reachSet();
     const reachable = (x, y) => finalReach.has(y * w + x);
     const reachAdj = (x, y) => DIRS4.some(([dx, dy]) => walkNow(x + dx, y + dy) && reachable(x + dx, y + dy));
-    m.items = m.items.filter(it => walkNow(it.x, it.y) && reachable(it.x, it.y));
+    /* 접근할 수 없는 자리에 놓인 아이템은 가까운 걸을 수 있는 칸으로 옮긴다 */
+    const relocate = (it) => {
+      if (walkNow(it.x, it.y) && reachable(it.x, it.y)) return true;
+      for (let r = 1; r <= 9; r++) {
+        for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+          const x = it.x + dx, y = it.y + dy;
+          if (!inside(x, y) || g[y][x] !== '.') continue;
+          if (occupied(x, y) || buildingAtPt(x, y)) continue;
+          if (!walkable(x, y) || !reachable(x, y)) continue;
+          it.x = x; it.y = y;
+          return true;
+        }
+      }
+      return false;
+    };
+    m.items = m.items.filter(it => relocate(it));
     m.signs = m.signs.filter(s => reachAdj(s.x, s.y));
     m.npcs = m.npcs.filter(n => walkNow(n.x, n.y) && reachAdj(n.x, n.y));
 
@@ -18524,7 +18540,7 @@ body.mode-stick #stickBase{display:block;}
     return false;
   }
   function sideQuestGoal(q) {
-    if (q.kind === 'mon') return (SPECIES[q.species] ? SPECIES[q.species].name : q.species) + '을(를) 데려와 보여주기';
+    if (q.kind === 'mon') return J(SPECIES[q.species] ? SPECIES[q.species].name : q.species, '을', '를') + ' 데려와 보여주기';
     if (q.kind === 'item') return (ITEMS[q.item] ? ITEMS[q.item].name : q.item) + ' ×' + q.count + ' 구해오기';
     if (q.kind === 'visit') return (AREA_BY_ID[q.area2] ? AREA_BY_ID[q.area2].name : q.area2) + '에 다녀와서 소식 전하기';
     return '의뢰 달성';
@@ -18580,7 +18596,7 @@ body.mode-stick #stickBase{display:block;}
       onClose: () => {
         sideQuestClaim(q);
         const rew = sideQuestRewardText(q);
-        say(npc.name, ['보상으로 ' + rew + '을(를) 받았어요.'], null, { plain: true });
+        say(npc.name, ['보상으로 ' + rew + '을 받았어요.'], null, { plain: true });
       }
     });
   }
