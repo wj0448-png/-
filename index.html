@@ -707,6 +707,31 @@ body{
 .slotCount{font-weight:800;color:#1e4a41;}
 .slotNote{font-size:.72em;color:#6b6a5c;margin-top:.2em;line-height:1.35;}
 
+/* ---------- v15.5 : 모든 시트·모달 방향키 커서 ----------
+   방향키(게임패드·키보드)로 실제 배치 그대로 커서가 움직이고,
+   A(Enter) 로 선택, B(Esc) 로 닫기/뒤로. 터치·클릭은 그대로 동작한다. */
+.navCur{
+  outline:3px solid #e0a92c !important;
+  outline-offset:1.5px !important;
+  animation:navPulse 1.15s ease-in-out infinite;
+}
+.row.navCur,.card.navCur,.gcard.navCur{
+  border-color:#c08a20;
+  background:linear-gradient(180deg,#fffbe9,#f7e9c6);
+}
+.menuBtn.navCur,.cmd.navCur,.skCard.navCur{
+  background:linear-gradient(180deg,#fffbe9,#f7e9c6);
+  border-color:#c08a20;
+}
+@keyframes navPulse{
+  0%,100%{box-shadow:0 0 0 2px rgba(240,190,70,.5), 0 0 9px rgba(240,190,70,.4);}
+  50%{box-shadow:0 0 0 4px rgba(255,228,150,.85), 0 0 17px rgba(255,205,90,.7);}
+}
+.sheetHead .navHint{
+  flex:0 0 auto;font-size:.62em;font-weight:600;color:#8b8168;
+  margin-left:.35em;white-space:nowrap;
+}
+
 /* ---------- v14 : 기술 세팅 — 방향키 커서 + 별도 '선택' 버튼 ---------- */
 .slotRow.slotCur{
   border-color:#c08a20;
@@ -6924,14 +6949,14 @@ body{
       row.appendChild(el('div', 'main', '<div class="nm">' + name + '</div><div class="sub">' + (owned ? '보유 중' : '미보유 · 상점에서 구매') + '</div>'));
       row.appendChild(el('div', 'right', label));
       if (!owned) row.style.opacity = '.55';
-      row.addEventListener('pointerdown', (ev) => { ev.preventDefault(); fn(); });
+      row.addEventListener('click', (ev) => { ev.preventDefault(); fn(); });
       body.appendChild(row);
     };
     mk('자전거', hasBike(), Game.ride === 'bike' ? '내리기 ▶' : '타기 ▶', () => { toggleBike(); openRideMenu(); });
     mk('나룻배', hasBoat(), Game.ride === 'boat' ? '내리기 ▶' : '타기 ▶', () => { toggleBoat(); openRideMenu(); });
     const back = el('button', 'menuBtn', '← 메뉴');
     back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
-    back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); openMenu(); });
+    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); openMenu(); });
     body.appendChild(back);
   }  function drawRideEx(g, x, y, dir, frame) {
     if (!Game.ride) return;
@@ -7460,19 +7485,19 @@ body{
     const heal = el('button', 'menuBtn' + (hurt ? ' hot' : ''), hurt ? '몬스터 회복하기 · HP/PP' : '회복하기 (지금은 모두 건강해요)');
     heal.type = 'button';
     heal.style.width = '100%';
-    heal.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.ok(); healPartyNow(); openNurseDialog(npc); });
+    heal.addEventListener('click', (ev) => { ev.preventDefault(); Sound.ok(); healPartyNow(); openNurseDialog(npc); });
     body.appendChild(heal);
     const boxBtn = el('button', 'menuBtn', '보관함 열기 · 파티 ' + Game.party.length + '/' + partyCap() + ' · 맡긴 ' + (Game.box || []).length);
     boxBtn.type = 'button';
     boxBtn.style.width = '100%';
     boxBtn.style.marginTop = '.25em';
-    boxBtn.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.blip(); openBox(); });
+    boxBtn.addEventListener('click', (ev) => { ev.preventDefault(); Sound.blip(); openBox(); });
     body.appendChild(boxBtn);
     const out = el('button', 'menuBtn', '← 나가기');
     out.type = 'button';
     out.style.width = '100%';
     out.style.marginTop = '.3em';
-    out.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); hideSheets(); });
+    out.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); hideSheets(); });
     body.appendChild(out);
   }
 
@@ -7494,7 +7519,7 @@ body{
         '<div class="nm">' + sp.name + ' <span style="font-weight:400;font-size:.78em;color:#6b6a5c">Lv.' + m.level + '</span></div>' +
         '<div class="sub">HP ' + Math.ceil(m.hp) + '/' + m.maxhp + ' · 기술 ' + m.moves.length + '/' + moveSlotsOf(m.id) + '</div>'));
       row.appendChild(el('div', 'right', Game.party.length <= 1 ? '최소 1마리' : '맡기기 ▶'));
-      row.addEventListener('pointerdown', (ev) => {
+      row.addEventListener('click', (ev) => {
         ev.preventDefault();
         if (Game.party.length <= 1) { toast('파티에는 최소 1마리가 있어야 해요'); Sound.cancel(); return; }
         Game.party.splice(i, 1);
@@ -7515,7 +7540,7 @@ body{
         '<div class="nm">' + sp.name + ' <span style="font-weight:400;font-size:.78em;color:#6b6a5c">Lv.' + m.level + '</span></div>' +
         '<div class="sub">' + (Game.party.length < cap ? '파티로 데려오기' : '파티가 가득 — 교체할 몬스터를 고르세요') + '</div>'));
       row.appendChild(el('div', 'right', Game.party.length < cap ? '데려오기 ▶' : '교체 ▶'));
-      row.addEventListener('pointerdown', (ev) => {
+      row.addEventListener('click', (ev) => {
         ev.preventDefault();
         if (Game.party.length < cap) {
           box.splice(i, 1);
@@ -7533,7 +7558,7 @@ body{
     back.type = 'button';
     back.style.width = '100%';
     back.style.marginTop = '.3em';
-    back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); openNurseDialog(null); });
+    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); openNurseDialog(null); });
     body.appendChild(back);
   }
 
@@ -7553,7 +7578,7 @@ body{
         '<div class="nm">' + psp.name + ' <span style="font-weight:400;font-size:.78em;color:#6b6a5c">Lv.' + pm.level + '</span></div>' +
         '<div class="sub">→ 보관함으로</div>'));
       row.appendChild(el('div', 'right', '교체 ▶'));
-      row.addEventListener('pointerdown', (ev) => {
+      row.addEventListener('click', (ev) => {
         ev.preventDefault();
         if (Game.party.length <= 1) { toast('파티에는 최소 1마리가 있어야 해요'); Sound.cancel(); return; }
         Game.party.splice(i, 1);
@@ -7568,7 +7593,7 @@ body{
     });
     const back = el('button', 'menuBtn', '← 보관함');
     back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
-    back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); openBox(); });
+    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); openBox(); });
     body.appendChild(back);
   }
 
@@ -9948,7 +9973,7 @@ body{
       b.type = 'button';
       b.className = 'cmd ' + (it.cls || '');
       b.innerHTML = it.label + (it.sub ? '<span class="pp">' + it.sub + '</span>' : '');
-      b.addEventListener('pointerdown', (ev) => { ev.preventDefault(); ev.stopPropagation(); Sound.blip(); it.onClick(); });
+      b.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); Sound.blip(); it.onClick(); });
       el.appendChild(b);
     });
     battleMsgEl.style.display = 'none';
@@ -10000,7 +10025,7 @@ body{
         b.type = 'button';
         b.className = 'cmd ' + base.type;
         b.innerHTML = base.name + '<span class="pp"> PP ' + mv.pp + '/' + mv.maxpp + '</span>';
-        b.addEventListener('pointerdown', ev => {
+        b.addEventListener('click', ev => {
           ev.preventDefault();
           ev.stopPropagation();
           if (mv.pp <= 0) { Sound.cancel(); return; }
@@ -14912,7 +14937,7 @@ body{
           (isNew ? ' <span style="font-size:.72em;color:#a8791a">NEW</span>' : '') + '</div>' +
           '<div class="skDsc">' + b.desc + '</div></div>' +
           '<div class="skPw">' + (right || movePowerText(b)) + '<span class="skPick">선택</span></div>';
-        btn.addEventListener('pointerdown', (ev) => {
+        btn.addEventListener('click', (ev) => {
           ev.preventDefault();
           Sound.blip();
           sel = id;
@@ -14942,7 +14967,7 @@ body{
         const go = el('button', 'skBtn go', goLabel);
         go.type = 'button';
         go.disabled = true;
-        go.addEventListener('pointerdown', (ev) => {
+        go.addEventListener('click', (ev) => {
           ev.preventDefault();
           if (!sel) return;
           Sound.ok();
@@ -14958,7 +14983,7 @@ body{
       function skipBtn() {
         const b = el('button', 'skBtn skip', '배우지 않기');
         b.type = 'button';
-        b.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); finish({ skipped: true }); });
+        b.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); finish({ skipped: true }); });
         return b;
       }
 
@@ -14985,7 +15010,7 @@ body{
       function backBtn() {
         const b = el('button', 'skBtn skip', '← 다시 고르기');
         b.type = 'button';
-        b.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.blip(); stepChoose(); });
+        b.addEventListener('click', (ev) => { ev.preventDefault(); Sound.blip(); stepChoose(); });
         return b;
       }
 
@@ -15791,10 +15816,13 @@ body{
   }
 
   /* ---------------- 공용 DOM ---------------- */
+  /* v15.5 : 목록 행·카드로 만든 선택 항목은 방향키 커서의 대상이 된다 */
+  const NAV_CLASS = /(^|\s)(row|card|gcard)(\s|$)/;
   function el(tag, cls, html) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
     if (html !== undefined) e.innerHTML = html;
+    if (cls && NAV_CLASS.test(cls)) e.setAttribute('data-nav', '');
     return e;
   }
   function thumbCanvas(id, size, unseen) {
@@ -15827,6 +15855,7 @@ body{
     if (typeof WorldMap !== 'undefined' && WorldMap.stop) WorldMap.stop();
     UI.sheetType = null;
     UI.sheetNav = null;
+    if (typeof Nav !== 'undefined') { try { Nav.reset(); } catch (e) {} }
     const s = $('sheet');
     s.classList.remove('show');
     s.innerHTML = '';
@@ -15839,15 +15868,205 @@ body{
     s.classList.add('show');
     const head = el('div', 'sheetHead');
     head.appendChild(el('span', '', title));
+    const hint = el('span', 'navHint', '▲▼◀▶ · A');
+    head.appendChild(hint);
     const close = el('button', 'close', '닫기');
     close.type = 'button';
-    close.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); hideSheets(); });
+    close.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); hideSheets(); });
     head.appendChild(close);
     s.appendChild(head);
     const body = el('div', 'sheetBody');
     s.appendChild(body);
+    Nav.refreshSoon();
     return { root: s, body, head, onClose };
   }
+
+  /* ============================================================
+     v15.5 : 방향키 커서 내비게이션
+     - 열려 있는 시트·모달 중 가장 위 레이어의 항목을 DOM 위치대로 잡고
+       ▲▼◀▶ 로 실제 배치(격자·목록)를 따라 이동한다.
+     - A(Enter/Z, 게임패드 A) = 커서 항목 클릭, B(Esc/X) = 모달 취소/뒤로.
+     - 터치·클릭은 그대로 가능 (항목 핸들러가 click 기반).
+     - v14 기술 세팅 시트는 기존 방식(UI.sheetNav + 선택 버튼)을 그대로 쓴다.
+     ============================================================ */
+  const Nav = {
+    el: null,
+    items: [],
+    idx: 0,
+    layerEl: null,
+    back: null,
+    timer: 0,
+    SEL: '[data-nav]:not([disabled]), button:not([disabled]):not([data-nonav])',
+
+    /* 지금 조작할 레이어(가장 위) */
+    layer() {
+      if (UI.sheetNav) return null;              /* v14 기술 세팅은 기존 키 처리 */
+      const pop = $('livePop');
+      if (pop && pop.classList.contains('show')) {
+        return { root: pop, back: () => { const c = pop.querySelector('.liveClose'); if (c) c.click(); } };
+      }
+      const cf = $('shopConfirm');
+      if (cf && cf.parentNode) {
+        return { root: cf, back: () => { const c = $('shopConfirmCancel'); if (c) c.click(); } };
+      }
+      const sl = $('skillLearn');
+      if (sl && sl.classList.contains('show')) {
+        return { root: sl, back: () => { if (SkillLearn.skipFn) SkillLearn.skipFn(); } };
+      }
+      const bc = $('battleCmds');
+      if (bc && bc.classList.contains('show') && Game.mode === 'battle') return { root: bc, back: null };
+      const sheet = $('sheet');
+      if (sheet && sheet.classList.contains('show')) return { root: sheet, back: null };
+      const starter = $('starter');
+      if (starter && starter.classList.contains('show')) return { root: starter, back: null };
+      const friend = $('friend');
+      if (friend && friend.classList.contains('show')) return { root: friend, back: null };
+      const gender = $('gender');
+      if (gender && gender.classList.contains('show')) return { root: gender, back: null };
+      const title = $('title');
+      if (title && !title.classList.contains('hide')) return { root: title, back: null };
+      return null;
+    },
+
+    collect(root) {
+      const all = Array.prototype.slice.call(root.querySelectorAll(this.SEL));
+      const vis = all.filter(e => {
+        if (e.closest('[data-nonav]')) return false;
+        if (e.closest('.hidden')) return false;
+        if (e.classList.contains('close')) return false;   /* 시트 헤더 '닫기' — B 가 한다 */
+        const r = e.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) return false;
+        const cs = window.getComputedStyle(e);
+        return cs.visibility !== 'hidden' && cs.display !== 'none';
+      });
+      /* 부모·자식이 같이 잡히면 안쪽만 남긴다 */
+      return vis.filter(e => !vis.some(o => o !== e && e.contains(o)));
+    },
+
+    sync(opts) {
+      opts = opts || {};
+      const L = this.layer();
+      if (!L) { this.clear(); return null; }
+      const layerChanged = this.layerEl !== L.root;
+      if (layerChanged) { this.layerEl = L.root; this.el = null; this.idx = 0; }
+      this.back = L.back;
+      this.items = this.collect(L.root);
+      if (!this.items.length) { this.el = null; this.paint(false); return L; }
+      const before = this.el;
+      let i = this.el ? this.items.indexOf(this.el) : -1;
+      if (i < 0) i = Math.max(0, Math.min(this.idx, this.items.length - 1));
+      this.idx = i;
+      this.el = this.items[i];
+      /* 커서가 바뀌였거나 새로 그린 레이어·요소일 때만 휴대스크롤을 맞춘다 */
+      this.paint(layerChanged || this.el !== before || !this.el.isConnected);
+      return L;
+    },
+
+    paint(scroll) {
+      const all = document.querySelectorAll('.navCur');
+      for (let i = 0; i < all.length; i++) if (all[i] !== this.el) all[i].classList.remove('navCur');
+      if (!this.el) return;
+      this.el.classList.add('navCur');
+      if (scroll === false) return;
+      try { this.el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+    },
+
+    reset() {
+      this.el = null; this.items = []; this.idx = 0; this.layerEl = null; this.back = null;
+      const all = document.querySelectorAll('.navCur');
+      for (let i = 0; i < all.length; i++) all[i].classList.remove('navCur');
+    },
+    clear() { this.reset(); },
+
+    /* 렌더가 끝난 뒤 커서를 다시 그린다 (시트·모달 내용이 바뀔 때) */
+    refreshSoon() {
+      if (this.timer) return;
+      this.timer = setTimeout(() => { this.timer = 0; try { this.sync({ scroll: false }); } catch (e) {} }, 40);
+    },
+
+    move(dir) {
+      if (!this.items.length) return false;
+      if (!this.el) { this.el = this.items[0]; this.idx = 0; this.paint(); return true; }
+      const i0 = this.items.indexOf(this.el);
+      const r0 = this.el.getBoundingClientRect();
+      const cx = r0.left + r0.width / 2, cy = r0.top + r0.height / 2;
+      let best = -1, bestScore = Infinity;
+      this.items.forEach((it, i) => {
+        if (i === i0) return;
+        const r = it.getBoundingClientRect();
+        const dx = (r.left + r.width / 2) - cx;
+        const dy = (r.top + r.height / 2) - cy;
+        let main, cross;
+        if (dir === 'UP') { main = -dy; cross = Math.abs(dx); }
+        else if (dir === 'DOWN') { main = dy; cross = Math.abs(dx); }
+        else if (dir === 'LEFT') { main = -dx; cross = Math.abs(dy); }
+        else { main = dx; cross = Math.abs(dy); }
+        if (main <= 4) return;                       /* 진행 방향 쪽 항목만 */
+        if (cross > 70 && main < 26) return;         /* 대각선으로 옆 칸에 튀지 않게 */
+        const score = main + cross * 2.2;
+        if (score < bestScore) { bestScore = score; best = i; }
+      });
+      if (best < 0) {
+        /* 같은 행·열에 항목이 없으면 좌우는 목록 순서로, 위아래는 그대로 둔다 */
+        if (dir === 'LEFT') best = (i0 - 1 + this.items.length) % this.items.length;
+        else if (dir === 'RIGHT') best = (i0 + 1) % this.items.length;
+        else return true;
+      }
+      if (best === i0) return true;
+      this.idx = best; this.el = this.items[best];
+      Sound.blip();
+      this.paint();
+      return true;
+    },
+
+    select() {
+      if (!this.items.length) return false;
+      if (!this.el) { this.el = this.items[0]; this.idx = 0; }
+      const el = this.el;
+      if (!el || el.disabled) return true;
+      el.click();
+      this.refreshSoon();
+      return true;
+    },
+
+    /* 키 입력 라우팅 — 처리했으면 true */
+    dispatch(action) {
+      if (action === 'MENU' || action === 'DEX') return false;
+      const L = this.layer();
+      if (!L) { this.clear(); return false; }
+      if (action === 'UP' || action === 'DOWN' || action === 'LEFT' || action === 'RIGHT') {
+        this.sync({ scroll: false });
+        return this.move(action);
+      }
+      if (action === 'A') {
+        this.sync({ scroll: false });
+        return this.select();
+      }
+      if (action === 'B') {
+        if (!L.back) return false;
+        Sound.cancel();
+        L.back();
+        this.reset();
+        this.refreshSoon();
+        return true;
+      }
+      return false;
+    }
+  };
+  /* 내용이 다시 그려져도 커서를 따라가게 한다 (커서 레이어가 되는 요소만 관찰) */
+  (function () {
+    if (!window.MutationObserver) return;
+    let pend = false;
+    const obs = new MutationObserver(() => {
+      if (pend) return;
+      pend = true;
+      setTimeout(() => { pend = false; if (!UI.sheetNav) Nav.refreshSoon(); }, 60);
+    });
+    ['sheet', 'skillLearn', 'battleCmds', 'starter', 'title', 'gender', 'friend', 'livePop'].forEach(id => {
+      const t = $(id);
+      if (t) { try { obs.observe(t, { childList: true, subtree: true }); } catch (e) {} }
+    });
+  })();
 
   function typeNameOf(sp) {
     return typesOf(sp).map(k => (TYPES[k] ? TYPES[k].name : '')).filter(Boolean).join('·');
@@ -15880,7 +16099,7 @@ body{
     const add = (label, fn, cls) => {
       const b = el('button', 'menuBtn' + (cls ? ' ' + cls : ''), label);
       b.type = 'button';
-      b.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.ok(); fn(); });
+      b.addEventListener('click', (ev) => { ev.preventDefault(); Sound.ok(); fn(); });
       grid.appendChild(b);
     };
     add('스킬 세팅', () => openSkillSetting(), 'hot');
@@ -15903,7 +16122,7 @@ body{
     back.type = 'button';
     back.style.marginTop = '.5em';
     back.style.width = '100%';
-    back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); confirmTitle(); });
+    back.addEventListener('click', (ev) => { ev.preventDefault(); confirmTitle(); });
     body.appendChild(back);
 
     const notes = el('div', 'emptyNote', 'A = 확인 / 상호작용 · B = 취소 · MENU = 메뉴');
@@ -16084,9 +16303,9 @@ body{
         '</span></div>' +
         '<div class="s">' + (known ? (a.note ? a.note : sub) : '미탐험 · 직접 걸어가 발견해 보세요') + '</div>';
       const goBtn = info.querySelector('[data-go]');
-      if (goBtn) goBtn.addEventListener('pointerdown', (ev) => { ev.preventDefault(); this.travel(id); });
+      if (goBtn) goBtn.addEventListener('click', (ev) => { ev.preventDefault(); this.travel(id); });
       const cl = info.querySelector('[data-close]');
-      if (cl) cl.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); hideSheets(); });
+      if (cl) cl.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); hideSheets(); });
     },
 
     draw: function () {
@@ -16466,7 +16685,7 @@ body{
     }
     const btn = el('button', 'menuBtn', '월드맵 보기');
     btn.type = 'button'; btn.style.width = '100%'; btn.style.marginTop = '.3em';
-    btn.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.blip(); openWorldMap(); });
+    btn.addEventListener('click', (ev) => { ev.preventDefault(); Sound.blip(); openWorldMap(); });
     body.appendChild(btn);
   }
 
@@ -16538,11 +16757,12 @@ body{
       row.appendChild(main);
       const tbtn = el('button', 'miniBtn', '기술');
       tbtn.type = 'button';
-      tbtn.addEventListener('pointerdown', (ev) => { ev.preventDefault(); ev.stopPropagation(); Sound.blip(); openMoveSetup(i); });
+      tbtn.setAttribute('data-nonav', '');   /* v15.5 : 행 커서와 겹치지 않게 (행 A = 상세) */
+      tbtn.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); Sound.blip(); openMoveSetup(i); });
       row.appendChild(tbtn);
       const right = el('div', 'right', '상세 ▶');
       row.appendChild(right);
-      row.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.blip(); openMonsterDetail(i); });
+      row.addEventListener('click', (ev) => { ev.preventDefault(); Sound.blip(); openMonsterDetail(i); });
       body.appendChild(row);
     });
   }
@@ -16606,7 +16826,7 @@ body{
       sb.style.width = '100%';
       sb.style.marginTop = '.25em';
       if (!(ready && have)) sb.style.opacity = '.6';
-      sb.addEventListener('pointerdown', (ev) => {
+      sb.addEventListener('click', (ev) => {
         ev.preventDefault();
         if (!ready) { toast('Lv.' + step.level + ' 을 달성해야 해요'); Sound.cancel(); return; }
         if (!have) { toast(ITEMS[stId].name + '이(가) 필요해요 · 상점/체육관 보상'); Sound.cancel(); return; }
@@ -16620,7 +16840,7 @@ body{
     setup.type = 'button';
     setup.style.width = '100%';
     setup.style.marginTop = '.25em';
-    setup.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.blip(); openMoveSetup(i); });
+    setup.addEventListener('click', (ev) => { ev.preventDefault(); Sound.blip(); openMoveSetup(i); });
     body.appendChild(setup);
     body.appendChild(el('div', 'sub', sp.desc)).style.fontSize = '.82em';
 
@@ -16628,7 +16848,7 @@ body{
     back.type = 'button';
     back.style.width = '100%';
     back.style.marginTop = '.3em';
-    back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); openParty(); });
+    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); openParty(); });
     body.appendChild(back);
   }
 
@@ -16770,7 +16990,7 @@ body{
     back.type = 'button';
     back.style.width = '100%';
     back.style.marginTop = '.3em';
-    back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); openMenu(); });
+    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); openMenu(); });
     body.appendChild(back);
   }
 
@@ -16832,14 +17052,14 @@ body{
         '<div class="sub">' + m.moves.map(mv => MOVES[mv.id].name).join(' · ') + '</div>' +
         '<div class="sub" style="color:#2f6b5e">사용 가능 ' + learnedList(m).length + '개</div>'));
       row.appendChild(el('div', 'right', '기술 ▶'));
-      row.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.blip(); openMoveSetup(i); });
+      row.addEventListener('click', (ev) => { ev.preventDefault(); Sound.blip(); openMoveSetup(i); });
       body.appendChild(row);
     });
     const back = el('button', 'menuBtn', '← 메뉴');
     back.type = 'button';
     back.style.width = '100%';
     back.style.marginTop = '.3em';
-    back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); openMenu(); });
+    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); openMenu(); });
     body.appendChild(back);
   }
 
@@ -16867,10 +17087,10 @@ body{
     row.appendChild(back);
     wrap.appendChild(row);
     root.appendChild(wrap);
-    up.addEventListener('pointerdown', (ev) => { ev.preventDefault(); cfg.onMove(-1); });
-    dn.addEventListener('pointerdown', (ev) => { ev.preventDefault(); cfg.onMove(1); });
-    sel.addEventListener('pointerdown', (ev) => { ev.preventDefault(); cfg.onSelect(); });
-    back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); cfg.onBack(); });
+    up.addEventListener('click', (ev) => { ev.preventDefault(); cfg.onMove(-1); });
+    dn.addEventListener('click', (ev) => { ev.preventDefault(); cfg.onMove(1); });
+    sel.addEventListener('click', (ev) => { ev.preventDefault(); cfg.onSelect(); });
+    back.addEventListener('click', (ev) => { ev.preventDefault(); cfg.onBack(); });
     /* 키보드 ↑/↓·Enter·Esc 와 게임패드 A/B 도 같은 동작 */
     UI.sheetNav = { onMove: cfg.onMove, onSelect: cfg.onSelect, onBack: cfg.onBack };
     return { refresh() { now.textContent = cfg.hint(); } };
@@ -16895,7 +17115,7 @@ body{
     const head = el('div', 'infoCard');
     head.innerHTML = '<div class="slotHead"><b>장착 기술</b> <span class="slotCount">' + m.moves.length + ' / ' + cap + '</span> ' +
       rarityBadge(m.id, 'sm') + ' <span style="font-size:.78em;color:#6b6a5c">' + RARITY[rarityKeyOf(m.id)].name + ' 등급 슬롯</span></div>' +
-      '<div class="slotNote">▲▼로 칸을 옮기고 <b>선택</b>으로 확정 · 칸을 눌러도 기술은 안 바뀜 (키보드 ↑↓·Enter)</div>';
+      '<div class="slotNote">▲▼◀▶로 칸을 옮기고 <b>선택</b>으로 확정 · 칸을 눌러도 기술은 안 바뀜 (키보드 방향키·Enter)</div>';
     body.appendChild(head);
 
     const rows = [];
@@ -16966,7 +17186,7 @@ body{
     let cur = Math.max(0, lr.indexOf(nowId));
     const lead = el('div', 'infoCard',
       '<b>' + (slotIdx + 1) + '번 칸</b>' + (nowMv ? ' · 지금 ' + MOVES[nowMv.id].name : ' · 비어 있음') +
-      '<div class="slotNote">▲▼로 기술을 옮기고 <b>선택</b>으로 확정 · 눌러도 안 바뀜</div>');
+      '<div class="slotNote">▲▼◀▶로 기술을 옮기고 <b>선택</b>으로 확정 · 눌러도 안 바뀜</div>');
     body.appendChild(lead);
 
     const rows = [];
@@ -17044,7 +17264,7 @@ body{
         '<div class="sub">' + it.desc + '</div>'
       ));
       row.appendChild(el('div', 'right', it.heal ? '사용 ▶' : ''));
-      row.addEventListener('pointerdown', (ev) => {
+      row.addEventListener('click', (ev) => {
         ev.preventDefault(); Sound.blip();
         if (it.ball) { toast('몬스터볼은 야생 몬스터와의 전투에서만 쓸 수 있어요'); return; }
         if (it.stone) { openStoneUse(id); return; }
@@ -17087,7 +17307,7 @@ body{
         '<div class="sub">' + (usable ? '→ ' + SPECIES[step.to].name + ' 으로 최종 진화' : why) + '</div>'));
       row.appendChild(el('div', 'right', usable ? '사용 ▶' : '—'));
       if (!usable) row.style.opacity = '.55';
-      row.addEventListener('pointerdown', (ev) => {
+      row.addEventListener('click', (ev) => {
         ev.preventDefault();
         if (!usable) { toast(why); Sound.cancel(); return; }
         Sound.blip();
@@ -17100,7 +17320,7 @@ body{
     back.type = 'button';
     back.style.width = '100%';
     back.style.marginTop = '.3em';
-    back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); openBag(); });
+    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); openBag(); });
     body.appendChild(back);
   }
 
@@ -17119,7 +17339,7 @@ body{
         '<div class="sub">HP ' + Math.ceil(m.hp) + ' / ' + m.maxhp + '</div>' +
         '<div class="miniBar"><i style="width:' + pct + '%"></i></div>'
       ));
-      row.addEventListener('pointerdown', (ev) => {
+      row.addEventListener('click', (ev) => {
         ev.preventDefault();
         if (m.hp >= m.maxhp) { toast('HP가 이미 가득해요'); return; }
         if ((Game.bag[itemId] || 0) <= 0) { toast('도구가 없어요'); return; }
@@ -17137,7 +17357,7 @@ body{
     const back = el('button', 'menuBtn', '← 가방으로');
     back.type = 'button';
     back.style.width = '100%';
-    back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); openBag(); });
+    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); openBag(); });
     body.appendChild(back);
   }
 
@@ -17163,7 +17383,7 @@ body{
       '</div>'
     );
     counts.querySelectorAll('[data-rk]').forEach(btn => {
-      btn.addEventListener('pointerdown', (ev) => {
+      btn.addEventListener('click', (ev) => {
         ev.preventDefault(); ev.stopPropagation();
         DexFilter = btn.getAttribute('data-rk');
         Sound.blip();
@@ -17194,7 +17414,7 @@ body{
       ));
       row.appendChild(el('div', 'right', seen ? '자세히 ▶' : '—'));
       if (seen) {
-        row.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.blip(); openDexDetail(id); });
+        row.addEventListener('click', (ev) => { ev.preventDefault(); Sound.blip(); openDexDetail(id); });
       }
       body.appendChild(row);
     });
@@ -17259,7 +17479,7 @@ body{
     body.appendChild(moves);
     const back = el('button', 'menuBtn', '← 도감으로');
     back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
-    back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); openDex(); });
+    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); openDex(); });
     body.appendChild(back);
   }
 
@@ -17282,7 +17502,7 @@ body{
         '<div class="sub">' + it.desc + '</div>'
       ));
       row.appendChild(el('div', 'right', it.price + ' C'));
-      row.addEventListener('pointerdown', (ev) => {
+      row.addEventListener('click', (ev) => {
         ev.preventDefault();
         /* v10 : 한 번 누르면 바로 사지 않고, 확인 창에서 '구매'를 눌러야 결제된다 */
         if (Game.coins < it.price) { toast('코인이 부족해요'); Sound.cancel(); return; }
@@ -17293,7 +17513,7 @@ body{
     });
     const back = el('button', 'menuBtn', '← 나가기');
     back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
-    back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); hideSheets(); });
+    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); hideSheets(); });
     body.appendChild(back);
   }
 
@@ -17324,7 +17544,7 @@ body{
     const cancel = el('button', 'menuBtn', '취소');
     cancel.type = 'button';
     cancel.id = 'shopConfirmCancel';
-    cancel.addEventListener('pointerdown', (ev) => {
+    cancel.addEventListener('click', (ev) => {
       ev.preventDefault(); ev.stopPropagation();
       wrap.remove();
       Sound.cancel();
@@ -17333,7 +17553,7 @@ body{
     okBtn.type = 'button';
     okBtn.id = 'shopConfirmOk';
     okBtn.disabled = !canBuy;
-    okBtn.addEventListener('pointerdown', (ev) => {
+    okBtn.addEventListener('click', (ev) => {
       ev.preventDefault(); ev.stopPropagation();
       wrap.remove();
       buyItem(itemId);
@@ -17470,7 +17690,7 @@ body{
     head.appendChild(el('div', 't', '친구 대전<small>LOCAL 2P · PARTY CODE BATTLE</small>'));
     const closeBtn = el('button', 'fbtn ghost', '닫기');
     closeBtn.type = 'button';
-    closeBtn.addEventListener('pointerdown', ev => { ev.preventDefault(); Sound.cancel(); hideFriend(); });
+    closeBtn.addEventListener('click', ev => { ev.preventDefault(); Sound.cancel(); hideFriend(); });
     head.appendChild(closeBtn);
     wrap.appendChild(head);
 
@@ -17491,7 +17711,7 @@ body{
     row1.style.marginTop = '.32em';
     const copyBtn = el('button', 'fbtn pri', '코드 복사');
     copyBtn.type = 'button';
-    copyBtn.addEventListener('pointerdown', ev => {
+    copyBtn.addEventListener('click', ev => {
       ev.preventDefault();
       Sound.ok();
       copyText(myCode);
@@ -17514,7 +17734,7 @@ body{
     row2.style.marginTop = '.3em';
     const loadBtn = el('button', 'fbtn pri', '불러오기');
     loadBtn.type = 'button';
-    loadBtn.addEventListener('pointerdown', ev => {
+    loadBtn.addEventListener('click', ev => {
       ev.preventDefault();
       const res = decodeParty(FriendUI.paste || ta.value);
       if (!res.ok) {
@@ -17534,7 +17754,7 @@ body{
     row2.appendChild(loadBtn);
     const clearBtn = el('button', 'fbtn', '지우기');
     clearBtn.type = 'button';
-    clearBtn.addEventListener('pointerdown', ev => {
+    clearBtn.addEventListener('click', ev => {
       ev.preventDefault();
       FriendUI.paste = '';
       if (ta) ta.value = '';
@@ -17556,7 +17776,7 @@ body{
     const mkTeamBtn = (label, fn) => {
       const b = el('button', 'fbtn', label);
       b.type = 'button';
-      b.addEventListener('pointerdown', ev => { ev.preventDefault(); Sound.blip(); fn(); renderFriend(); });
+      b.addEventListener('click', ev => { ev.preventDefault(); Sound.blip(); fn(); renderFriend(); });
       row3.appendChild(b);
     };
     mkTeamBtn('랜덤 3마리', () => {
@@ -17575,7 +17795,7 @@ body{
       if (FriendUI.p2team.length) {
         const keep = el('button', 'fbtn', 'P2 팀 비우기');
         keep.type = 'button';
-        keep.addEventListener('pointerdown', ev => {
+        keep.addEventListener('click', ev => {
           ev.preventDefault();
           FriendUI.p2team = null;
           FriendUI.p2label = '';
@@ -17595,7 +17815,7 @@ body{
     startBtn.type = 'button';
     if (!FriendUI.p2team || !FriendUI.p2team.length) startBtn.disabled = true;
     startBtn.style.opacity = (FriendUI.p2team && FriendUI.p2team.length) ? '1' : '.55';
-    startBtn.addEventListener('pointerdown', ev => {
+    startBtn.addEventListener('click', ev => {
       ev.preventDefault();
       if (!FriendUI.p2team || !FriendUI.p2team.length) { Sound.cancel(); return; }
       Sound.ok();
@@ -17676,7 +17896,7 @@ body{
       '<button class="tbtn" id="btnContinue"' + (save ? '' : ' disabled') + '>' + (save ? '이어하기' : '저장된 기록 없음') + '<small>' + (save ? '저장된 모험 불러오기' : '새 모험을 시작하세요') + '</small></button>' +
       '<button class="tbtn" id="btnFriend">친구 대전<small>같은 기기 2P · 파티 코드로 겨루기</small></button>' +
       '</div>' +
-      '<div class="ver">PROTOTYPE v15.4 · 실시간 접속자 · 39개 지역(새벽 지방) · 몬스터 72종 6등급 · 진화의 돌 · 탈것</div>' +
+      '<div class="ver">PROTOTYPE v15.5 · 실시간 접속자 · 39개 지역(새벽 지방) · 몬스터 72종 6등급 · 진화의 돌 · 탈것</div>' +
       '<div class="hintline">소리를 켜면 더 즐거워요 · 카드 우측 상단 SOUND</div>';
     let armed = false;
     $('btnNew').addEventListener('click', () => {
@@ -17745,7 +17965,7 @@ body{
       card.appendChild(cv);
       card.appendChild(el('div', 'gnm', c.name));
       card.appendChild(el('div', 'gsub', c.sub));
-      card.addEventListener('pointerdown', (ev) => {
+      card.addEventListener('click', (ev) => {
         ev.preventDefault();
         pick = c.key;
         Sound.blip();
@@ -17806,7 +18026,7 @@ body{
       chipWrap.innerHTML = typeChip(id);
       card.appendChild(chipWrap);
       card.appendChild(el('div', 'cdesc', sp.kind));
-      card.addEventListener('pointerdown', (ev) => {
+      card.addEventListener('click', (ev) => {
         ev.preventDefault();
         selected = id;
         Sound.blip();
@@ -18026,7 +18246,7 @@ body{
     body.appendChild(note);
     const btn = el('button', 'menuBtn', '계속 모험하기');
     btn.type = 'button'; btn.style.width = '100%'; btn.style.flex = '0 0 auto'; btn.style.marginTop = '.25em';
-    btn.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.ok(); hideSheets(); });
+    btn.addEventListener('click', (ev) => { ev.preventDefault(); Sound.ok(); hideSheets(); });
     root.appendChild(btn);
     Sound.catchOk();
     saveGame(true);
@@ -18065,7 +18285,7 @@ body{
     body.appendChild(note);
     const btn = el('button', 'menuBtn', '계속 모험하기');
     btn.type = 'button'; btn.style.width = '100%'; btn.style.flex = '0 0 auto'; btn.style.marginTop = '.25em';
-    btn.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.ok(); hideSheets(); });
+    btn.addEventListener('click', (ev) => { ev.preventDefault(); Sound.ok(); hideSheets(); });
     root.appendChild(btn);
     Sound.catchOk();
     saveGame(true);
@@ -18083,20 +18303,22 @@ body{
   function isTitleOpen() { return !$('title').classList.contains('hide'); }
 
   function press(action) {
-    // v6 : 스킬 선택 모달이 떠 있으면 버튼으로만 조작
+    // v6 : 스킬 선택 모달이 떠 있으면 버튼으로만 조작 — v15.5 : 방향키+A 로도 조작
     if (SkillLearn.open) {
+      if (Nav.dispatch(action)) return;
       if (action === 'B' && SkillLearn.skipFn) { Sound.cancel(); SkillLearn.skipFn(); }
       return;
     }
     // 친구 대전 화면 (타이틀 위에 뜰 수 있다)
     if (isFriendOpen()) {
+      if (Nav.dispatch(action)) return;
       if (action === 'B' || action === 'MENU') { Sound.cancel(); hideFriend(); }
       return;
     }
     // 타이틀
-    if (isTitleOpen()) return;
-    // 스타터 선택 중에는 카드/버튼만
-    if (isStarterOpen()) return;
+    if (isTitleOpen()) { Nav.dispatch(action); return; }
+    // 스타터 선택 중 — v15.5 : 방향키+A 로 카드/시작 버튼 선택
+    if (isStarterOpen()) { Nav.dispatch(action); return; }
     // 대화
     if (isDialogOpen()) {
       if (action === 'A' || action === 'B') advanceDialog();
@@ -18106,16 +18328,20 @@ body{
     if (sheetOpen()) {
       /* v14 : 기술 세팅 시트는 ▲▼/A(Enter)/B로 커서를 조작한다 */
       if (UI.sheetNav) {
-        if (action === 'UP') { UI.sheetNav.onMove(-1); return; }
-        if (action === 'DOWN') { UI.sheetNav.onMove(1); return; }
+        if (action === 'UP' || action === 'LEFT') { UI.sheetNav.onMove(-1); return; }
+        if (action === 'DOWN' || action === 'RIGHT') { UI.sheetNav.onMove(1); return; }
         if (action === 'A') { UI.sheetNav.onSelect(); return; }
         if (action === 'B') { UI.sheetNav.onBack(); return; }
       }
+      /* v15.5 : 모든 시트·모달 — ▲▼◀▶ 커서 · A 선택 · B 모달 닫기 */
+      if (Nav.dispatch(action)) return;
       if (action === 'B' || action === 'MENU') { Sound.cancel(); hideSheets(); }
       return;
     }
     // 전투
     if (Game.mode === 'battle') {
+      /* v15.5 : 배틀 메뉴가 떠 있으면 방향키+A 로 고른다 */
+      if (Nav.dispatch(action)) return;
       if (action === 'A') { advanceBattleMsg(); return; }
       if (action === 'B') {
         if (Battle.over) return;
@@ -18307,8 +18533,8 @@ body{
     QUESTS, questStage, questDone, setQuest, questProgressText, talkQuest, openQuests, areaNeedBlocked, RAREHUNT_IDS, doAreaWarp,
     drawPlayerP, PLAYER_LOOK, showGenderSelect, chooseGender, hideGender, isGenderOpen, humanSprite, playerPreview,
     wildScaleOf, EXP_BOOST, TRAINER_EXP_MULT, drawLandmark, awardExp, winBattle, beginBattle,
-    playSkillFx, MOVE_FX, FX_LIB, fxHome, HEAVY_FX, wildHpScaleOf,
-    version: '15.4'
+    playSkillFx, MOVE_FX, FX_LIB, fxHome, HEAVY_FX, wildHpScaleOf, Nav,
+    version: '15.5'
   };
 
   init();
@@ -18661,7 +18887,7 @@ body{
         b.type = 'button';
         b.className = 'menuBtn menuLiveBtn';
         b.innerHTML = '실시간 접속자';
-        b.addEventListener('pointerdown', function (ev) { ev.preventDefault(); openPop(); });
+        b.addEventListener('click', function (ev) { ev.preventDefault(); openPop(); });
         grid.appendChild(b);
       } catch (e) {}
     }
