@@ -206,8 +206,47 @@ body{
 .hpBarInner.mid{background:linear-gradient(180deg,#ffe58a 0%,#e0bb3c 45%,#b8941f 100%);}
 .hpBarInner.low{background:linear-gradient(180deg,#ffb3a0 0%,#e2684f 45%,#a83422 100%);animation:hpLowPulse .85s ease-in-out infinite;}
 @keyframes hpLowPulse{0%,100%{filter:brightness(1);}50%{filter:brightness(1.32);}}
-.hpNum{font-size:.78em;text-align:right;color:var(--ink2);margin-top:.06em;font-weight:700;letter-spacing:.02em;}
+/* v16 : 강제 다크 모드(Force Dark)에서도 게이지가 뭉개지지 않도록 canvas 로 그린다 */
+.hpCvWrap{background:#0b110d;border:1.5px solid #050806;border-radius:.45em;overflow:hidden;padding:0;
+  height:.9em;box-shadow:inset 0 1px 3px rgba(0,0,0,.6);}
+.hpCv{display:block;width:100%;height:100%;}
+.hpNum{font-size:.78em;text-align:right;margin-top:.16em;font-weight:800;letter-spacing:.02em;
+  color:#10322a !important;-webkit-text-fill-color:#10322a;
+  background:#fffdf3;border:1px solid #2a3d35;border-radius:.4em;
+  padding:0 .34em;display:block;width:max-content;margin-left:auto;line-height:1.35;
+  forced-color-adjust:none;-webkit-force-color-adjust:none;-webkit-forced-color-adjust:none;
+  text-shadow:0 1px 0 rgba(255,255,255,.8);}
 .hpNum.hide{display:none;}
+/* ---------- v16 : 진화 단계 표시 ---------- */
+.evoHead{display:flex;align-items:center;justify-content:space-between;gap:.4em;flex-wrap:wrap;}
+.evoStage{font-weight:800;font-size:.9em;border-radius:.45em;padding:.08em .45em;border:2px solid #2f6b5e;background:#e8fff4;color:#124a36;}
+.evoStage.final{background:#fff3cf;border-color:#a8801f;color:#5a4004;}
+.evoStage.solo{background:#eef2ee;border-color:#7c8c84;color:#3a4a42;}
+.evoStage.more{background:#e6f6ff;border-color:#2f7a9a;color:#0c455c;}
+.evoSteps{display:flex;flex-wrap:wrap;align-items:center;gap:.22em;margin-top:.34em;}
+.evoStep{font-size:.7em;font-weight:700;border-radius:.4em;padding:.08em .34em;background:#f1ece0;border:1px solid #b8ab8e;color:#4a4436;white-space:nowrap;}
+.evoStep.now{background:#e9b949;border-color:#8a6a12;color:#3a2a04;box-shadow:0 0 0 1.5px #fff6d8 inset;}
+.evoStep.done{background:#d8efe2;border-color:#5faa8a;color:#1c5340;}
+.evoStep.todo{opacity:.62;}
+.evoArrow{font-size:.66em;color:#8a7a5a;}
+.evoDots{letter-spacing:.12em;font-size:.8em;color:#2f6b5e;margin-top:.1em;}
+/* ---------- v16 : 세이브 코드 ---------- */
+.modeList{display:flex;flex-direction:column;gap:.34em;margin-top:.3em;}
+.modeList .menuBtn{width:100%;flex-direction:column;align-items:flex-start;gap:.12em;padding:.5em .7em;text-align:left;}
+.modeList .menuBtn .mt{font-size:1.02em;font-weight:800;}
+.modeList .menuBtn small{font-size:.72em;font-weight:500;opacity:.72;line-height:1.3;}
+.modeList .menuBtn.hot{background:linear-gradient(180deg,#fff6d6,#f6e2a6);border-color:#8a6a12;}
+textarea.saveCode{
+  width:100%;min-height:5.4em;max-height:9em;resize:vertical;
+  font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;
+  font-size:.66em;line-height:1.35;letter-spacing:0;
+  color:#12352f;background:#fffdf3;border:2px solid #22322c;border-radius:.5em;
+  padding:.4em .45em;word-break:break-all;user-select:text;-webkit-user-select:text;
+  forced-color-adjust:none;
+}
+textarea.saveCode:focus{outline:3px solid rgba(233,185,73,.65);}
+.saveHint{font-size:.68em;color:#6b6a5c;margin-top:.2em;line-height:1.4;}
+#battleUI .hpPanel{forced-color-adjust:none;}
 .expRow{display:flex;align-items:center;gap:.35em;margin-top:.1em;}
 .expLabel{font-size:.6em;font-weight:700;letter-spacing:.1em;color:#9a7b22;flex:0 0 auto;}
 .expBarOuter{
@@ -353,6 +392,33 @@ body{
 .badgeCell .bs{font-size:.58em;color:#6b6a5c;display:block;}
 .badgeCell.got{background:linear-gradient(180deg,#fffdf4,#f7e9bd);box-shadow:0 0 0 2px #e9cf8a,0 .1em 0 rgba(34,50,44,.18);}
 #hud .chip.badge{background:rgba(255,244,206,.94);color:#8a6a12;border-color:#a8853a;}
+/* ---------- v16 : GPS 길안내 바 ---------- */
+#navBar{
+  position:absolute;z-index:4;left:.45em;right:.45em;top:2.35em;
+  display:none;align-items:center;gap:.34em;
+  font-size:.8em;font-weight:700;color:#062b1e;
+  background:rgba(226,255,240,.93);
+  border:2px solid #123d2c;border-radius:.6em;
+  padding:.18em .4em;
+  box-shadow:0 .16em 0 rgba(10,40,30,.3), inset 0 1px 0 #fff;
+  pointer-events:auto;forced-color-adjust:none;
+}
+#navBar.show{display:flex;}
+#navBar .ic{flex:0 0 auto;font-size:1.02em;color:#0a8a5a;font-weight:900;}
+#navBar .tx{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em;}
+#navBar .tx b{color:#0a5c3c;}
+#navBar .rem{font-weight:600;color:#3c6b58;}
+#navBar .x{
+  flex:0 0 auto;font:inherit;font-size:.9em;line-height:1;
+  border:1.5px solid #123d2c;background:#fffdf3;color:#123d2c;
+  border-radius:.4em;padding:.06em .3em;cursor:pointer;
+}
+#navBar.done{background:rgba(255,246,206,.95);border-color:#8a6a12;color:#4a3608;}
+/* 길안내가 떠 있으면 실시간 접속자 배지를 아래로 비켜 준다 */
+body.nav-on #liveBadge{top:5.75em;}
+body.nav-on #toast{top:4.2em;}
+.wbtn.navi{background:linear-gradient(180deg,#b9ffe0,#4fe0a0);border-color:#123d2c;color:#06301f;}
+.wbtn.navi.on{background:linear-gradient(180deg,#ffe9a8,#f0c447);border-color:#7a5c10;color:#3a2a04;}
 .typeRow{background:var(--paper);border:2px solid #22322c;border-radius:.5em;padding:.24em .4em .3em;margin-bottom:.24em;}
 .typeHead{display:flex;align-items:center;gap:.3em;margin-bottom:.12em;}
 .typeLine{font-size:.7em;line-height:1.5;color:#3d554b;}
@@ -559,6 +625,35 @@ body{
   gap:8px;margin-top:11px;padding:0 6px;
 }
 #dpad{display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(3,34px);gap:2px;}
+#padWrap{position:relative;width:104px;height:104px;display:flex;align-items:center;justify-content:center;}
+/* ---------- v16 : 원형 조이스틱 ---------- */
+#stickBase{
+  display:none;position:relative;width:100px;height:100px;border-radius:50%;
+  touch-action:none;cursor:grab;user-select:none;
+  background:radial-gradient(circle at 50% 38%, #fdf5e0 0%, #e8d5ad 62%, #cdb489 100%);
+  border:2.5px solid #4a3a2a;
+  box-shadow:0 4px 0 #a98f66, inset 0 3px 8px rgba(90,70,40,.22), inset 0 -2px 4px rgba(255,255,255,.5);
+}
+#stickBase.on{cursor:grabbing;box-shadow:0 4px 0 #a98f66, inset 0 3px 10px rgba(90,70,40,.32);}
+#stickBase::before{
+  content:'';position:absolute;inset:20%;border-radius:50%;
+  border:2px dashed rgba(74,58,42,.28);
+}
+#stickThumb{
+  position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;
+  background:radial-gradient(circle at 36% 30%, #fffdf4 0%, #e3cfa4 55%, #b89b68 100%);
+  border:2px solid #4a3a2a;pointer-events:none;
+  box-shadow:0 3px 0 rgba(120,98,64,.75), inset 0 2px 3px rgba(255,255,255,.85), inset 0 -2px 4px rgba(120,98,64,.35);
+  transition:transform .1s ease-out;
+}
+#stickBase.on #stickThumb{transition:none;}
+.stickTick{position:absolute;width:0;height:0;border:4px solid transparent;opacity:.45;}
+.stickTick.t{left:50%;top:4px;margin-left:-4px;border-bottom-color:#5b452c;}
+.stickTick.b{left:50%;bottom:4px;margin-left:-4px;border-top-color:#5b452c;}
+.stickTick.l{top:50%;left:4px;margin-top:-4px;border-right-color:#5b452c;}
+.stickTick.r{top:50%;right:4px;margin-top:-4px;border-left-color:#5b452c;}
+body.mode-stick #dpad{display:none;}
+body.mode-stick #stickBase{display:block;}
 .dp{
   font:inherit;border:2px solid #4a3a2a;border-radius:8px;
   background:linear-gradient(180deg,#fdf5e0,#e6d3ac);
@@ -601,6 +696,9 @@ body{
 }
 @media (max-width:420px){
   #dpad{grid-template-columns:repeat(3,30px);grid-template-rows:repeat(3,30px);}
+  #padWrap{width:92px;height:92px;}
+  #stickBase{width:88px;height:88px;}
+  #stickThumb{width:40px;height:40px;margin:-20px 0 0 -20px;}
   .round{width:48px;height:48px;font-size:14px;}
   #controls{gap:4px;padding:0 2px;}
   #hint{display:none;}
@@ -613,6 +711,9 @@ body{
   #topbar{padding-bottom:4px;font-size:8px;}
   #controls{margin-top:6px;}
   #dpad{grid-template-columns:repeat(3,26px);grid-template-rows:repeat(3,26px);}
+  #padWrap{width:80px;height:80px;}
+  #stickBase{width:76px;height:76px;}
+  #stickThumb{width:34px;height:34px;margin:-17px 0 0 -17px;}
   .round{width:42px;height:42px;font-size:13px;}
   .pill{font-size:8px;padding:3px 8px;}
   #hint{display:none;}
@@ -883,7 +984,21 @@ body{
   font-size:.66em;font-weight:700;color:#1e4a41;background:#eef7ee;
   border:2px solid #7fae8c;border-radius:.45em;padding:.05em .45em;
 }
-/* ---------- v15 : 실시간 접속자 (Firebase Realtime Database) ---------- */
+/* ---------- v15 : 실시간 접속자 (Firebase Realtime Database) ---------- *//* ---------- v16 : 새 버전 알림 배너 ---------- */
+#updBanner{
+  position:fixed;z-index:9999;left:50%;top:6px;transform:translateX(-50%) translateY(-260%);
+  display:none;align-items:center;gap:.3em;white-space:nowrap;
+  font-size:.74em;font-weight:700;letter-spacing:.01em;
+  color:#3a2a04;background:linear-gradient(180deg,#fff6d6,#f4dfa2);
+  border:2px solid #8a6a12;border-radius:999px;padding:.16em .6em;
+  box-shadow:0 .18em 0 rgba(90,66,10,.35), 0 .4em 1em rgba(0,0,0,.25);
+  cursor:pointer;pointer-events:auto;forced-color-adjust:none;
+  transition:transform .35s cubic-bezier(.2,.9,.3,1), opacity .35s;
+  opacity:0;
+}
+#updBanner.show{display:flex;transform:translateX(-50%) translateY(0);opacity:1;}
+#updBanner b{color:#8a3a0c;}
+#updBanner:active{transform:translateX(-50%) translateY(.1em);}
 #liveBadge{
   position:absolute;left:.45em;top:2.4em;z-index:3;
   display:none;align-items:center;gap:.3em;
@@ -948,6 +1063,7 @@ body{
     <canvas id="screen" width="480" height="320"></canvas>
     <div id="ui">
       <div id="hud" class="layer"></div>
+      <div id="navBar" role="status" aria-live="polite"></div>
       <div id="toast" class="layer"></div>
       <div id="skillLearn"></div>
       <div id="dialog" class="layer">
@@ -958,13 +1074,13 @@ body{
       <div id="battleUI" class="layer">
         <div id="enemyPanel" class="hpPanel">
           <div class="hpTop"><span class="nm">???</span><span class="lv"><span class="sex">♂</span><span class="lvTxt">Lv.5</span></span></div>
-          <div class="hpBarOuter"><div class="hpBarInner" id="enemyHp"></div></div>
+          <div class="hpBarOuter hpCvWrap"><canvas class="hpCv" id="enemyHpCv" aria-label="상대 HP 게이지"></canvas></div>
           <div class="hpNum" id="enemyHpNum"></div>
           <div class="statTags" id="enemyTags"></div>
         </div>
         <div id="playerPanel" class="hpPanel">
           <div class="hpTop"><span class="nm">???</span><span class="lv"><span class="sex">♂</span><span class="lvTxt">Lv.5</span></span></div>
-          <div class="hpBarOuter"><div class="hpBarInner" id="playerHp"></div></div>
+          <div class="hpBarOuter hpCvWrap"><canvas class="hpCv" id="playerHpCv" aria-label="내 HP 게이지"></canvas></div>
           <div class="hpNum" id="playerHpNum">20/20</div>
           <div class="expRow"><span class="expLabel">EXP</span><div class="expBarOuter"><div class="expBarInner" id="playerExp"></div></div></div>
           <div class="statTags" id="playerTags"></div>
@@ -982,17 +1098,25 @@ body{
         <div class="foot">카드를 누르면 자세히 볼 수 있어요</div>
       </div>
       <div id="title" class="layer"></div>
+      <div id="updBanner" role="button" tabindex="0" aria-label="새 업데이트 적용">✨ 새 업데이트가 있어요! <b>눌러서 적용</b></div>
       <div id="liveBadge" role="button" tabindex="0" aria-label="실시간 접속자 보기">🟢 현재 <b>0</b>명 접속 중</div>
       <div id="livePop" role="dialog" aria-label="실시간 접속자"></div>
     </div>
   </div>
   <div id="controls">
-    <div id="dpad">
-      <button class="dp up" data-key="UP" aria-label="위">▲</button>
-      <button class="dp left" data-key="LEFT" aria-label="왼쪽">◀</button>
-      <button class="dp center" disabled aria-hidden="true"></button>
-      <button class="dp right" data-key="RIGHT" aria-label="오른쪽">▶</button>
-      <button class="dp down" data-key="DOWN" aria-label="아래">▼</button>
+    <div id="padWrap">
+      <div id="dpad">
+        <button class="dp up" data-key="UP" aria-label="위">▲</button>
+        <button class="dp left" data-key="LEFT" aria-label="왼쪽">◀</button>
+        <button class="dp center" disabled aria-hidden="true"></button>
+        <button class="dp right" data-key="RIGHT" aria-label="오른쪽">▶</button>
+        <button class="dp down" data-key="DOWN" aria-label="아래">▼</button>
+      </div>
+      <div id="stickBase" role="application" aria-label="원형 조이스틱 · 드래그해서 이동">
+        <span class="stickTick t"></span><span class="stickTick r"></span>
+        <span class="stickTick b"></span><span class="stickTick l"></span>
+        <div id="stickThumb"></div>
+      </div>
     </div>
     <div id="midBtns">
       <button class="pill" data-key="MENU">MENU</button>
@@ -6119,181 +6243,816 @@ body{
     return g[y][x];
   }
 
+  /* ---------------- v16 : 테마별 소문·힌트 대사 ---------------- */
+  const RUMOR_NAMES = ['떠돌이 상인', '지도쟁이 노을', '이야기꾼 담', '수집가 조수 별', '길 잃은 여행자'];
+  const THEME_TALK = {
+    night: {
+      who: '밤길지기 노을', elderName: '마을 어르신 늘봄',
+      line: ['밤길은 반딧불이 길을 알려 준다만, 갈림길은 셋이야.', '왼쪽 샛길 끝엔 볼이 떨어져 있고, 오른쪽 길은 강을 크게 돌아가게 되어 있지.'],
+      rumor: ['별빛이 흐려지는 밤엔 전설의 기운이 짙어진다고 해.', '비경은 지도에 안 나와. 마을의 노인에게 소문을 들어 봐.', '풀숲에서 모모토키를 만나면 꼬리를 잘 봐 둬. 퀘스트에 쓰인다더라.'],
+      town: ['별빛마을 샘에서 별을 세면 잃어버린 길이 보인다지.', '상점은 볼과 상처약을 늘 채워 두니, 떠나기 전에 들르게.']
+    },
+    spring: {
+      who: '풀꽃지기 보라', elderName: '원예 노인 꽃님',
+      line: ['새싹 들길은 꽃밭 사이로 길이 여럿 갈라져.', '울타리를 넘는 길은 없으니, 문이 난 곳을 찾아가게.'],
+      rumor: ['풀과 바람을 함께 쓰는 몬스터는 물에 약하지.', '체육관 관장은 상성으로 승부를 내니 교체를 준비하게.', '이 근처 풀숲에는 다르곰도 나온다네.']
+    },
+    water: {
+      who: '물안개지기 하나', elderName: '부두 노인 정만',
+      line: ['호숫가 길은 물을 피해 크게 돌아가고, 잔교 끝엔 볼이 놓여 있지.', '물 위는 나룻배가 있어야 건넌다네.'],
+      rumor: ['호수 한가운데 별이 내려앉았다는 소문, 들어 봤나?', '물결마을 등대에 불이 켜지면 호수가 별처럼 빛나지.', '물 몬스터는 불과 바위를 끄고, 풀과 전기에 약하다네.']
+    },
+    sunset: {
+      who: '언덕지기 태양', elderName: '노을 마을 어른 설악',
+      line: ['노을이 붉으면 내일 바람이 분다네.', '이 언덕은 오르는 길이 둘, 내려가는 길이 하나야.'],
+      rumor: ['전승의 언덕 비석에 새벽의 전설이 새겨져 있지.', '번개는 물과 바람을 타니 전기가 오면 교체를 고민하게.', '다르곰 한 마리를 데려오면 내 부탁을 들어줄 수 있겠군.']
+    },
+    storm: {
+      who: '비석지기 은호', elderName: '전승 노인 뇌운',
+      line: ['번개가 치는 날엔 비석이 노래한단다.', '광장을 돌아 세 갈래 길이 있으니, 지름길과 우회로를 골라 가게.'],
+      rumor: ['강철 몬스터는 번개를 흘려보내지. 상성표를 펼쳐 보게.', '체육관 관장은 자기 속성의 진화의 돌을 준다더군.', '숨은 길은 늘 낡은 돌벽 뒤에 있다더라.']
+    },
+    fire: {
+      who: '화로지기 보미', elderName: '온천 노인 화산',
+      line: ['화로의 불은 백 년째 꺼지지 않았어.', '돌담을 넘는 길은 없으니, 고갯길을 따라 돌아가야 해.'],
+      rumor: ['화산자락 남쪽 바위 틈에 시계 문양이 숨었다는 소문이 있어.', '화산지기 무열을 이기면 뜨거운 길의 비밀을 알려 준다더라.', '불은 풀과 아이스와 강철을 태운다. 마그마는 그보다 더 뜨겁지.']
+    },
+    magma: {
+      who: '용광로지기 쇠돌', elderName: '대장장이 노인 무쇠',
+      line: ['용암 골짜기는 바위가 길을 막고, 틈으로만 지나갈 수 있지.', '대나무 다리를 건너면 마을이 나온다네.'],
+      rumor: ['화산자락의 시계 문양을 조사하면 고대 유적이 열린다더군.', '진화의 돌은 체육관 관장이 준다. 최종 진화에 꼭 필요하지.', '마그마 속성은 물에 약하다. 나룻배를 준비하게.']
+    },
+    rock: {
+      who: '바위지기 돌쇠', elderName: '돌담 노인 암벽',
+      line: ['돌담 고개는 바위를 크게 돌아가는 길이 있고, 좁은 지름길도 있지.', '발밑이 미끄러우니 한 칸씩 천천히 가게.'],
+      rumor: ['바위는 불과 전기와 아이스를 막는다. 풀에는 약하지.', '숨은 길 중 하나는 바위 틈을 조사하면 열린다더라.', '강철 몬스터는 바위에 강하니 상성표를 봐 두게.']
+    },
+    wind: {
+      who: '바람지기 세나', elderName: '풍차 노인 하람',
+      line: ['바람이 강한 날엔 길이 모래에 묻혀. 지도를 자주 펼쳐 보게.', '이 고개는 오르는 길이 셋, 내려가는 길이 하나야.'],
+      rumor: ['바람 정령은 고개 꼭대기에 산다더라.', '풍차 마을 특산은 바람개비 부침개. 상점에서 볼도 산다네.', '구름 위 길은 발을 헛디디면 끝이야. 천천히 가게.']
+    },
+    ice: {
+      who: '눈길지기 유리', elderName: '설송 노인 백설',
+      line: ['눈이 길을 지워도, 돌계단은 남아 있지.', '얼음골짜기 동쪽 벽은 눈보라가 그친 뒤에 살펴보게.'],
+      rumor: ['얼음 틈을 조사하면 비밀 동굴이 열린다더군.', '서리마을 특산은 서리엿. 먹으면 몸이 따뜻해진다네.', '아이스는 풀과 바람과 드래곤을 얼린다.']
+    },
+    crystal: {
+      who: '수정지기 은하', elderName: '수정 노인 달빛',
+      line: ['수정 기둥 사이로 길이 갈라져. 빛나는 쪽은 대개 우회로지.', '호수 남쪽 수정 그늘을 살펴보면 뭔가 있을 거야.'],
+      rumor: ['수정마을 호숫가 제단에 전설의 용이 잠들었다고 해.', '수정 그늘을 조사하면 제단으로 가는 길이 열린다더라.', '에스파다는 어둠과 바위를 부순다. 상성표를 봐 둬.']
+    },
+    mist: {
+      who: '안개지기 무영', elderName: '나루 노인 안개',
+      line: ['안개가 짙은 날엔 목소리를 따라가게. 길보다 사람이 먼저 보이지.', '이 마을은 길이 미로처럼 얽혀 있어.'],
+      rumor: ['안개 너머에 전설의 숲이 있다는 이야기, 들어 봤나.', '어둠 속성은 빛에 약하다. 빛의 돌을 준비하게.', '나룻배가 있는 곳은 물가야. 지도에서 부두를 찾아보게.']
+    },
+    sky: {
+      who: '구름지기 하늘', elderName: '천문 노인 별재',
+      line: ['구름 위 고갯길은 계단으로만 오르내릴 수 있어.', '바람이 세면 한 칸 쉬어 가게.'],
+      rumor: ['별재 천문대에서는 섬 전체가 보인다더군.', '구름다리 아래는 아득한 바다야. 볼을 떨어뜨리지 말게.', '바람 몬스터는 전기에 약하고, 바위에 강하지.']
+    },
+    dusk: {
+      who: '어스름지기 청람', elderName: '황혼 노인 석양',
+      line: ['해가 지지 않는 마을이라, 길도 밤낮이 없지.', '고대 석조 아치 아래로 세 갈래 길이 나 있어.'],
+      rumor: ['마지막 체육관은 빛과 어둠을 함께 쓴다더라.', '챔피언로드는 배지 여덟 개가 있어야 열린다네.', '새벽 지방으로 가는 배는 항구마을에서 탄다. 사천왕을 이겨야 하지.']
+    },
+    dark: {
+      who: '검은길지기 카이', elderName: '어둠 노인 그림자',
+      line: ['빛이 닿지 않는 고갯길은 그림자가 먼저 걸어가.', '세 갈래 길 중 가운데는 막다른 길이야.'],
+      rumor: ['어둠 속성은 빛에 약하다. 상성표를 외워 두게.', '전설의 몬스터는 제단에서만 모습을 드러낸다더군.', '마스터볼은 어떤 몬스터든 담아낸다. 의뢰로만 얻을 수 있지.']
+    },
+    light: {
+      who: '빛길지기 늘봄', elderName: '성광 노인 햇살',
+      line: ['햇빛이 부서지는 평원은 길이 넓고 갈래가 많아.', '들판 가장자리 풀숲은 조우가 잦으니 조심하게.'],
+      rumor: ['전설의 제단은 별빛이 닿을 때만 길이 열린다더라.', '빛은 어둠을 태우고, 어둠은 빛을 삼킨다. 서로 상극이지.', '진화의 돌은 상점과 체육관에서 얻을 수 있다네.']
+    },
+    ruin: {
+      who: '유적지기 이안', elderName: '유적 노인 시계',
+      line: ['유적은 부서진 벽 사이로 길이 이어져. 벽을 잘 살펴보게.', '시계 문이 아직 돌아간다는 소문이 있지.'],
+      rumor: ['화산자락 남쪽 바위 틈에 시계 문양이 숨었다더군.', '고대 유적에는 전설의 몬스터가 잠들어 있다네.', '유적의 제단은 하루에 한 번만 응답한다지.']
+    },
+    cave: {
+      who: '동굴지기 카이', elderName: '동굴 노인 어둠',
+      line: ['동굴은 어두워도 길은 하나로 이어져 있지.', '벽의 갈라진 틈을 잘 살펴보게.'],
+      rumor: ['비밀동굴 아래 제단에는 전설의 새가 잠들었다더라.', '동굴에서는 야생 몬스터가 강하다. 회복을 잊지 말게.', '얼음골짜기 동쪽 벽의 얼음 틈이 입구라는 소문이 있어.']
+    },
+    hall: {
+      who: '전당지기 하람', elderName: '전당 노인 명예',
+      line: ['이곳은 배지 여덟 개를 가진 자만 들어올 수 있지.', '금빛 깃발 아래에서 사천왕이 기다린다네.'],
+      rumor: ['사천왕은 속성이 모두 다르다. 파티를 고르게.', '챔피언은 마지막에 기다린다. 회복은 전당 회복소에서.', '명예의 전당에 오르면 새벽 지방으로 가는 배가 열린다네.']
+    }
+  };
+
+  /* ---------------- v16 : 서브 퀘스트 정의 ---------------- */
+  const SIDE_QUEST_LIST = [
+    { id: 'sq_momo', area: 'byeolbitgil', at: 'east', giver: '탐구자 민트', who: 'kid', kind: 'mon', species: 'momotoki',
+      title: '꼬리 하나만 보여 줘',
+      offer: ['별빛길 풀숲에 사는 모모토키를 관찰하고 있어요.', '한 마리만 잡아서 데려와 주시면, 제 기록을 완성할 수 있어요!',
+              '풀숲을 걸으면 만날 수 있어요. 볼을 잊지 마세요.'],
+      hint: ['아직 모모토키를 못 만났나요? 별빛길과 바람숲길 풀숲을 걸어 보세요.'],
+      done: ['이 꼬리 곡선… 역시 모모토키예요!', '기록이 완성됐어요. 이건 제 감사의 표시예요.'],
+      reward: { coins: 600, items: { superpotion: 1 } } },
+    { id: 'sq_news', area: 'saesakgil', at: 'center', giver: '소식꾼 노을', who: 'seer', kind: 'visit', area2: 'mulgyeolhosu',
+      title: '물결호숫가 소식',
+      offer: ['물결호숫가에 별이 내려앉았다는 소문이 돌고 있어요.', '직접 가서 호수 색을 보고 와 주시면, 마을 사람들에게 전할 수 있어요.',
+              '서쪽으로 쭉 가면 물결호숫가예요.'],
+      hint: ['아직 물결호숫가에 다녀오지 않으셨네요. 새싹들길 서쪽으로 가 보세요.'],
+      done: ['호수가 정말 별빛처럼 빛났다고요?', '이야기가 퍼지면 마을이 들썩일 거예요. 고마워요!'],
+      reward: { coins: 700, items: { monsterball: 3 } } },
+    { id: 'sq_item', area: 'mulgyeolhosu', at: 'west', giver: '낚시꾼 정만', who: 'hiker', kind: 'item', item: 'potion', count: 2,
+      title: '상처약 두 병',
+      offer: ['물안개에 몬스터가 자꾸 다쳐서 말이야.', '상처약 두 병만 구해다 주면, 내 보답을 하지.',
+              '상점에서 팔고 있으니 마을에 들르면 돼.'],
+      hint: ['상처약 두 병이 필요하네. 물결마을 상점에 가 보게.'],
+      done: ['이거면 한동안은 넉넉하겠군.', '물길은 늘 위험하니, 자네도 상처약은 넉넉히 챙기게.'],
+      reward: { coins: 900, items: { superball: 1 } } },
+    { id: 'sq_dalgom', area: 'noeuneoldok', at: 'east', giver: '언덕 목동 태양', who: 'hiker', kind: 'mon', species: 'dalgom',
+      title: '언덕의 곰',
+      offer: ['이 언덕의 달곰은 노을을 등지고 걷는대.', '한 마리만 보여 준다면 내 양떼가 안심할 거야.',
+              '풀숲을 걷다 보면 만날 수 있어.'],
+      hint: ['달곰은 노을언덕과 성광평원 풀숲에 자주 나와.'],
+      done: ['정말 달곰이군! 이제 양떼도 안심이야.', '이건 내 성의야. 받아 둬.'],
+      reward: { coins: 1100, items: { superpotion: 2 } } },
+    { id: 'sq_stone', area: 'doldamgogae', at: 'center', giver: '돌조각가 루카', who: 'granny', kind: 'item', item: 'stone_rock', count: 1,
+      title: '바위의 돌 한 조각',
+      offer: ['바위의 돌 하나면 내 조각을 완성할 수 있단다.', '체육관 관장이 주거나 상점에서 살 수 있지.',
+              '한 개만 구해다 주게.'],
+      hint: ['바위의 돌은 상점에서 팔고 있네. 체육관 관장도 하나씩 준다더군.'],
+      done: ['이 돌이면 충분해. 고맙네!', '바위는 불도 전기도 막지. 자네 여정에 도움이 되길.'],
+      reward: { coins: 2000, items: { stone_fire: 1 } } },
+    { id: 'sq_snow', area: 'nunbaramgil', at: 'north', giver: '설원 구조대 유리', who: 'granny', kind: 'item', item: 'superpotion', count: 3,
+      title: '눈길의 상처약',
+      offer: ['눈바람길에서 다친 여행자들이 자주 쓰러져요.', '고급 상처약 세 병만 있으면 응급 처치를 할 수 있는데.',
+              '상점에서 구할 수 있어요.'],
+      hint: ['고급 상처약 세 병이 필요해요. 상점을 들러 보세요.'],
+      done: ['이제 눈보라 속에서도 사람을 살릴 수 있겠어요.', '정말 고마워요. 이건 구조대의 보답이에요.'],
+      reward: { coins: 1600, items: { hyperball: 1 } } },
+    { id: 'sq_visit', area: 'gureumdari', at: 'center', giver: '구름 사냥꾼 하늘', who: 'seer', kind: 'visit', area2: 'byeoljae',
+      title: '별재의 천문대',
+      offer: ['구름다리 아래는 바다지만, 별재 천문대에서는 섬 전체가 보여요.', '별재에 다녀와서 어떤 별이 보였는지 알려 주세요.'],
+      hint: ['별재는 이 길 서쪽이에요. 천문대에 올라가 보세요.'],
+      done: ['북쪽 별이 유난히 밝았다고요? 역시 좋은 밤이었군요.', '이건 천문대에서 받은 거예요. 챙기세요.'],
+      reward: { coins: 2400, items: { hyperball: 2 } } },
+    { id: 'sq_marine', area: 'saebyeokhang', at: 'east', giver: '새벽항 연구원 소은', who: 'seer', kind: 'mon', species: 'marinecon',
+      title: '새벽 바다의 파도',
+      offer: ['새벽 지방의 바다 몬스터를 연구하고 있어요.', '마린콘 한 마리만 보여 주시면 논문을 마무리할 수 있어요.',
+              '새벽숲 물가에서 만날 수 있어요.'],
+      hint: ['마린콘은 물가에 잘 나와요. 새벽숲 물가를 살펴보세요.'],
+      done: ['와, 이 파도 무늬… 연구가 완성됐어요!', '약속대로 이걸 드릴게요.'],
+      reward: { coins: 3000, items: { stone_water: 1 } } }
+  ];
+  const SIDE_QUEST_MAP = {};
+  SIDE_QUEST_LIST.forEach(q => { SIDE_QUEST_MAP[q.id] = q; });
+
+  /* ============================================================
+     v16 : 지역별 지형 · 갈림길 생성
+     - 마을·길마다 넓이가 다르고, 강·호수·숲미로·산길·바위우회로·꽃밭·부두 같은
+       서로 다른 지형을 깐다. 길은 여러 갈래(본길 + 우회로 + 숨은 샛길)로 나뉜다.
+     ============================================================ */
+  const AREA_SHAPE = {
+    /* --- 마을 : 아담한 광장 ~ 큰 항구 --- */
+    starlight:       { w: 26, h: 20, layout: 'square' },
+    saessakmaeul:    { w: 28, h: 21, layout: 'garden' },
+    mulgyeolmauel:   { w: 30, h: 22, layout: 'lake' },
+    jeonseung:       { w: 25, h: 25, layout: 'circle' },
+    bulkkotmaeul:    { w: 30, h: 21, layout: 'brazier' },
+    yongammaeul:     { w: 24, h: 27, layout: 'gorge' },
+    dolbarammaeul:   { w: 33, h: 20, layout: 'windmill' },
+    seorimauel:      { w: 27, h: 22, layout: 'snow' },
+    sujeongmaeul:    { w: 29, h: 24, layout: 'crystal' },
+    angaemaeul:      { w: 31, h: 20, layout: 'mist' },
+    byeoljae:        { w: 23, h: 23, layout: 'terrace' },
+    hwanghonmaeul:   { w: 33, h: 24, layout: 'arc' },
+    hangguma:        { w: 33, h: 22, layout: 'harbor' },
+    saebyeokhang:    { w: 31, h: 22, layout: 'harbor' },
+    championhall:    { w: 35, h: 23, layout: 'hall' },
+    /* --- 길 : 긴 강길 · 미로 · 고개 · 절벽 · 호수 --- */
+    byeolbitgil:     { w: 41, h: 18, layout: 'river' },
+    saesakgil:       { w: 34, h: 27, layout: 'field' },
+    mulgyeolhosu:    { w: 37, h: 22, layout: 'lake' },
+    mulbitgil:       { w: 30, h: 29, layout: 'reed' },
+    noeuneoldok:     { w: 28, h: 31, layout: 'climb' },
+    jaesbitgogae:    { w: 35, h: 24, layout: 'pass' },
+    doldamgogae:     { w: 39, h: 22, layout: 'pass' },
+    hwasanjarye:     { w: 26, h: 31, layout: 'magma' },
+    nunbaramgil:     { w: 31, h: 27, layout: 'cliff' },
+    baramgogae:      { w: 24, h: 31, layout: 'cliff' },
+    eoreumgol:       { w: 29, h: 28, layout: 'ice' },
+    gureumdari:      { w: 39, h: 18, layout: 'ridge' },
+    noeulgureum:     { w: 26, h: 27, layout: 'ridge' },
+    cheongnyeong:    { w: 37, h: 24, layout: 'ruin' },
+    baramsupgil:     { w: 33, h: 20, layout: 'maze' },
+    jaeaesup:        { w: 31, h: 24, layout: 'grove' },
+    seonggwangpyeong:{ w: 35, h: 26, layout: 'plain' },
+    eodumgogae:      { w: 29, h: 26, layout: 'maze' },
+    saebyeoksup:     { w: 33, h: 24, layout: 'marsh' },
+    jeonseolsup:     { w: 31, h: 23, layout: 'grove' },
+    /* --- 비경 --- */
+    gogohak:         { w: 25, h: 21, layout: 'ruin' },
+    bibidangul:      { w: 23, h: 23, layout: 'cave' },
+    jeonseoljedan:   { w: 27, h: 21, layout: 'sanctum' },
+    jeonseolsinjeon: { w: 25, h: 23, layout: 'cave' }
+  };
+
   /* ---------------- 야외 지역 생성 ---------------- */
   function buildOutdoor(def) {
+    const shape = AREA_SHAPE[def.id] || {};
     const village = def.kind === 'village';
     const hall = def.kind === 'hall';
     const sanctum = def.kind === 'sanctum';
-    const w = def.w || (village ? 34 : hall ? 26 : sanctum ? 21 : 30);
-    const h = def.h || (village ? 26 : hall ? 22 : sanctum ? 19 : 22);
+    const layout = shape.layout || (village ? 'square' : sanctum ? 'sanctum' : 'plain');
+    const w = shape.w || (village ? 28 : 30);
+    const h = shape.h || (village ? 21 : 22);
     const g = blankGrid(w, h, '.');
-    const R = seeded(hashStr(def.id));
+    const R = seeded(hashStr(def.id + ':' + layout));
     const cx = Math.floor(w / 2), cy = Math.floor(h / 2);
     const conn = def.conn || {};
     const m = {
       id: def.id, name: def.name, w, h, kind: def.kind, theme: def.theme,
       buildings: [], warps: [], signs: [], npcs: [], items: [], secrets: [], props: [], landmarks: [],
-      conn, indoor: false, floor: 'grass', note: def.note || '',
+      conn, indoor: false, floor: 'grass', note: def.note || '', layout,
       night: !!(AREA_THEMES[def.theme] && AREA_THEMES[def.theme].night)
     };
+    const rr = (a, b) => a + Math.floor(R() * Math.max(1, b - a + 1));
+    const inside = (x, y) => x > 0 && y > 0 && x < w - 1 && y < h - 1;
+    const set = (x, y, ch) => { if (y >= 0 && y < h && x >= 0 && x < w) g[y][x] = ch; };
+    const soft = (t) => t === '.' || t === 'g' || t === 'f';
+    const setPath = (x, y) => { if (inside(x, y) && soft(g[y][x])) g[y][x] = ','; };
+    const fillCh = (x0, y0, ww, hh, ch) => {
+      for (let y = y0; y < y0 + hh; y++) for (let x = x0; x < x0 + ww; x++) {
+        if (!inside(x, y)) continue;
+        if (m.buildings.some(b => x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h)) continue;
+        g[y][x] = ch;
+      }
+    };
+    const blob = (bx, by, rx, ry, ch, onlySoft) => {
+      for (let y = Math.floor(by - ry); y <= Math.ceil(by + ry); y++) {
+        for (let x = Math.floor(bx - rx); x <= Math.ceil(bx + rx); x++) {
+          if (!inside(x, y)) continue;
+          const dx = (x - bx) / rx, dy = (y - by) / ry;
+          if (dx * dx + dy * dy > 1) continue;
+          if (onlySoft && !soft(g[y][x])) continue;
+          g[y][x] = ch;
+        }
+      }
+    };
+    const buildingAtPt = (x, y) => m.buildings.some(b => x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h);
+    const doorFront = {};   /* 문 앞 한 칸 : 석축/장식이 덮지 않게 보호 */
 
-    // 외곽 숲
+    /* ---- 1. 테두리 숲 ---- */
     for (let x = 0; x < w; x++) { g[0][x] = 'T'; g[h - 1][x] = 'T'; }
     for (let y = 0; y < h; y++) { g[y][0] = 'T'; g[y][w - 1] = 'T'; }
 
-    const setPath = (x, y) => { if (g[y] && g[y][x] !== undefined && g[y][x] !== 'T') g[y][x] = ','; };
-    const rdH = (y, x0, x1) => { for (let x = x0; x <= x1; x++) { setPath(x, y); setPath(x, y + 1); } };
-    const rdV = (x, y0, y1) => { for (let y = y0; y <= y1; y++) { setPath(x, y); setPath(x + 1, y); } };
-    const isFree = (x, y, ww, hh) => {
-      for (let y2 = y; y2 < y + hh; y2++) for (let x2 = x; x2 < x + ww; x2++) {
-        if (x2 < 1 || y2 < 1 || x2 >= w - 1 || y2 >= h - 1) return false;
-        if (g[y2][x2] !== '.') return false;
+    /* ---- 2. 출입구 : 연결 방향마다 가장자리 어딘가에 개구부 ---- */
+    const gateMap = {};
+    ['west', 'east', 'north', 'south'].forEach(dir => {
+      if (!conn[dir]) return;
+      let gx, gy;
+      if (dir === 'west' || dir === 'east') {
+        gy = clamp(4 + Math.floor(R() * Math.max(1, h - 8)), 3, h - 4);
+        gx = dir === 'west' ? 0 : w - 1;
+      } else {
+        gx = clamp(4 + Math.floor(R() * Math.max(1, w - 8)), 3, w - 4);
+        gy = dir === 'north' ? 0 : h - 1;
+      }
+      gateMap[dir] = { x: gx, y: gy, dir };
+      if (dir === 'west' || dir === 'east') {
+        for (let dy = 0; dy <= 1; dy++) {
+          const yy = clamp(gy + dy, 1, h - 2);
+          for (let k = 0; k < 3; k++) set(dir === 'west' ? k : w - 1 - k, yy, ',');
+        }
+      } else {
+        for (let dx = 0; dx <= 1; dx++) {
+          const xx = clamp(gx + dx, 1, w - 2);
+          for (let k = 0; k < 3; k++) set(xx, dir === 'north' ? k : h - 1 - k, ',');
+        }
+      }
+    });
+
+    /* ---- 3. 지형 컨셉 ---- */
+    const piers = [];
+    const pockets = [];
+    const isWaterLayout = /river|lake|reed|ice|marsh|harbor|gorge/.test(layout);
+    const isRockLayout = /pass|magma|cliff|ruin|cave|ridge|terrace/.test(layout);
+
+    if (layout === 'river') {
+      /* 세로/가로로 흐르는 강 + 다리 2곳 */
+      const vertical = w >= h;
+      if (vertical) {
+        const rx = clamp(cx + rr(-4, 4), 6, w - 7), rw = rr(2, 3);
+        for (let y = 1; y < h - 1; y++) for (let x = rx; x < rx + rw; x++) if (inside(x, y)) g[y][x] = '~';
+        const b1 = clamp(3 + Math.floor(R() * (h - 8)), 3, h - 6);
+        const b2 = clamp(b1 + rr(5, 8), 3, h - 5);
+        [b1, b2].forEach(by => { for (let x = rx; x < rx + rw; x++) { set(x, by, ','); set(x, by + 1, ','); } });
+      } else {
+        const ry = clamp(cy + rr(-4, 4), 6, h - 7), rh = rr(2, 3);
+        for (let x = 1; x < w - 1; x++) for (let y = ry; y < ry + rh; y++) if (inside(x, y)) g[y][x] = '~';
+        const b1 = clamp(3 + Math.floor(R() * (w - 8)), 3, w - 6);
+        [b1, b1 + rr(6, 10)].forEach(bx => { for (let y = ry; y < ry + rh; y++) { set(bx, y, ','); set(bx + 1, y, ','); } });
+      }
+      blob(rr(3, w - 4), rr(3, h - 4), 3, 2, '~', true);
+    } else if (layout === 'lake') {
+      /* 큰 호수를 피해 도는 길 + 호숫가 잔교 */
+      blob(cx - Math.round(w * 0.18), cy + Math.round(h * 0.16), rr(5, 7), rr(3, 5), '~', true);
+      if (w > 30) blob(cx + Math.round(w * 0.24), cy - Math.round(h * 0.2), rr(3, 5), rr(2, 4), '~', true);
+      for (let i = 0; i < 4; i++) blob(rr(3, w - 4), rr(3, h - 4), 2, 1, '~', true);
+    } else if (layout === 'reed' || layout === 'marsh') {
+      /* 갈대밭 · 습지 : 물웅덩이가 흩어진 길 */
+      const n = layout === 'marsh' ? 14 : 8;
+      for (let i = 0; i < n; i++) {
+        const px = rr(2, w - 3), py = rr(2, h - 3);
+        blob(px, py, 1 + Math.floor(R() * 2), 1, '~', true);
+      }
+    } else if (layout === 'harbor') {
+      /* 바다 : 한쪽 가장자리에 바다 + 부두 잔교 */
+      const seaH = 5;
+      for (let y = h - seaH; y < h - 1; y++) for (let x = 1; x < w - 1; x++) g[y][x] = '~';
+      for (let y = h - seaH; y < h - 1; y++) { g[y][0] = 'T'; g[y][w - 1] = 'T'; }
+      for (let i = 0; i < 2; i++) {
+        const px = clamp(rr(4, w - 5), 3, w - 4);
+        for (let y = h - seaH - 1; y < h - 2; y++) { set(px, y, ','); set(px + 1, y, ','); }
+        piers.push({ x: px, y: h - 3 });
+      }
+    } else if (layout === 'ice') {
+      /* 얼어붙은 호수 + 얼음 기둥 */
+      blob(cx + Math.round(w * 0.2), cy - Math.round(h * 0.2), rr(4, 6), rr(3, 4), '~', true);
+      blob(cx - Math.round(w * 0.24), cy + Math.round(h * 0.2), rr(3, 4), rr(2, 3), '~', true);
+      for (let i = 0; i < 4; i++) { const sx = rr(3, w - 4), sy = rr(3, h - 4); if (soft(g[sy][sx])) g[sy][sx] = 'o'; }
+    } else if (layout === 'pass' || layout === 'ridge') {
+      /* 산길 : 바위 능선을 두 줄로 가로지르고 사이에 고갯길 구멍 */
+      const rows = [Math.max(4, Math.round(h * 0.33)), Math.min(h - 5, Math.round(h * 0.67))];
+      rows.forEach((ry, idx) => {
+        const gap0 = rr(3, Math.max(4, w - 9));
+        for (let x = 1; x < w - 1; x++) {
+          if (x >= gap0 && x <= gap0 + 2) continue;
+          if (R() > 0.16) for (let dy = 0; dy < (layout === 'ridge' ? 1 : 2); dy++) {
+            const yy = ry + dy;
+            if (inside(x, yy) && soft(g[yy][x])) g[yy][x] = 'o';
+          }
+        }
+      });
+    } else if (layout === 'cliff') {
+      /* 절벽 석축 : 계단으로만 오르내리는 층 */
+      [Math.max(4, Math.round(h * 0.3)), Math.min(h - 5, Math.round(h * 0.68))].forEach(ry => {
+        const stair = rr(3, Math.max(4, w - 8));
+        for (let x = 1; x < w - 1; x++) {
+          if (!inside(x, ry)) continue;
+          if (x >= stair && x <= stair + 1) { if (soft(g[ry][x])) g[ry][x] = 'G'; continue; }
+          if (R() > 0.12 && soft(g[ry][x])) g[ry][x] = 'C';
+        }
+      });
+    } else if (layout === 'magma') {
+      /* 용암 골짜기 : 바위 벽 + 식지 않은 틈 */
+      for (let i = 0; i < 6; i++) {
+        const px = rr(2, w - 3), py = rr(2, h - 3), len = rr(2, 5), vert = R() > 0.5;
+        for (let k = 0; k < len; k++) {
+          const x = px + (vert ? 0 : k), y = py + (vert ? k : 0);
+          if (inside(x, y) && soft(g[y][x])) g[y][x] = 'o';
+        }
+      }
+    } else if (layout === 'ruin' || layout === 'cave' || layout === 'sanctum' || layout === 'hall') {
+      /* 유적·동굴 : 부서진 석벽 방들 */
+      const rooms = layout === 'hall' ? 2 : 4;
+      for (let i = 0; i < rooms; i++) {
+        const px = rr(3, Math.max(3, w - 9)), py = rr(3, Math.max(3, h - 7));
+        const rw = rr(3, 6), rh = rr(2, 3);
+        for (let x = px; x < px + rw; x++) {
+          if (inside(x, py) && soft(g[py][x]) && R() > 0.2) g[py][x] = 'C';
+          if (inside(x, py + rh) && soft(g[py + rh][x]) && R() > 0.3) g[py + rh][x] = 'C';
+        }
+        for (let y = py; y <= py + rh; y++) {
+          if (inside(px, y) && soft(g[y][px]) && R() > 0.25) g[y][px] = 'C';
+          if (inside(px + rw, y) && soft(g[y][px + rw]) && R() > 0.35) g[y][px + rw] = 'C';
+        }
+      }
+    } else if (layout === 'maze' || layout === 'grove') {
+      /* 숲 미로 : 나무 덩어리 사이로 난 길 */
+      const clumps = layout === 'maze' ? 26 : 16;
+      for (let i = 0; i < clumps; i++) {
+        const px = rr(2, w - 4), py = rr(2, h - 4);
+        const size = rr(1, 2);
+        for (let y = py; y <= py + size; y++) for (let x = px; x <= px + size; x++) {
+          if (inside(x, y) && soft(g[y][x]) && R() > 0.18) g[y][x] = 'T';
+        }
+      }
+    } else if (layout === 'field' || layout === 'plain') {
+      /* 꽃밭·들판 : 큰 풀숲과 꽃, 낮은 울타리 */
+      const patches = layout === 'plain' ? 5 : 7;
+      for (let i = 0; i < patches; i++) {
+        const px = rr(2, Math.max(2, w - 9)), py = rr(2, Math.max(2, h - 7));
+        const pw = rr(3, 6), ph = rr(2, 4);
+        for (let y = py; y < py + ph; y++) for (let x = px; x < px + pw; x++) {
+          if (inside(x, y) && soft(g[y][x])) g[y][x] = 'g';
+        }
+      }
+      for (let i = 0; i < 2; i++) {
+        const fy = rr(4, h - 5), gx0 = rr(3, Math.max(3, w - 12)), len = rr(3, 6);
+        for (let x = gx0; x < gx0 + len; x++) if (inside(x, fy) && soft(g[fy][x])) g[fy][x] = 'F';
+        if (inside(gx0, fy)) g[fy][gx0 + Math.floor(len / 2)] = '.';
+      }
+    } else if (layout === 'garden' || layout === 'circle' || layout === 'square') {
+      /* 마을 광장 : 꽃밭과 작은 연못 */
+      for (let i = 0; i < 5; i++) {
+        const px = rr(2, Math.max(2, w - 6)), py = rr(2, Math.max(2, h - 6));
+        const pw = rr(2, 4), ph = rr(1, 2);
+        for (let y = py; y < py + ph; y++) for (let x = px; x < px + pw; x++) {
+          if (inside(x, y) && soft(g[y][x])) g[y][x] = 'f';
+        }
+      }
+      blob(cx + rr(-6, 6), cy + rr(3, 6), 2, 1, '~', true);
+    } else if (layout === 'snow' || layout === 'crystal' || layout === 'mist' ||
+               layout === 'brazier' || layout === 'windmill' || layout === 'terrace' || layout === 'arc' || layout === 'climb') {
+      /* 테마 마을·언덕 : 지형지물 몇 개만 표시 */
+      if (layout === 'climb' || layout === 'terrace') {
+        for (let i = 0; i < 2; i++) {
+          const ry = i ? Math.min(h - 5, Math.round(h * 0.66)) : Math.max(4, Math.round(h * 0.3));
+          const stair = rr(3, Math.max(4, w - 8));
+          for (let x = 1; x < w - 1; x++) {
+            if (!inside(x, ry)) continue;
+            if (x >= stair && x <= stair + 1) { if (soft(g[ry][x])) g[ry][x] = 'G'; continue; }
+            if (R() > 0.14 && soft(g[ry][x])) g[ry][x] = 'C';
+          }
+        }
+      } else {
+        for (let i = 0; i < 4; i++) {
+          const px = rr(3, w - 4), py = rr(3, h - 4);
+          if (soft(g[py][px])) g[py][px] = R() > 0.5 ? 'o' : 'f';
+        }
+        if (layout === 'crystal') blob(rr(3, w - 4), rr(3, h - 4), 2, 2, '~', true);
+      }
+    }
+
+    /* ---- 4. 마을·전당 건물 ---- */
+    const bFree = (x, y, bw, bh) => {
+      if (x < 2 || y < 2 || x + bw > w - 2 || y + bh + 1 > h - 2) return false;
+      for (let y2 = y; y2 < y + bh; y2++) for (let x2 = x; x2 < x + bw; x2++) if (g[y2][x2] !== '.') return false;
+      for (let x2 = x; x2 < x + bw; x2++) {
+        const ft = g[y + bh][x2];
+        if (ft === '~' || ft === 'T' || ft === 'o' || ft === 'C') return false;
+      }
+      /* 다른 건물(과 그 앞뒤 한 칸)과 겹치지 않게 */
+      for (let y2 = y - 1; y2 <= y + bh; y2++) for (let x2 = x - 1; x2 <= x + bw; x2++) {
+        if (x2 < 1 || y2 < 1 || x2 >= w - 1 || y2 >= h - 1) continue;
+        if (buildingAtPt(x2, y2)) return false;
+        if (doorFront[x2 + ',' + y2]) return false;
       }
       return true;
     };
-
-    // 주 도로
-    if (conn.west || conn.east) rdH(cy, 0, w - 1);
-    if (conn.north || conn.south) rdV(cx, 0, h - 1);
-    for (let y = cy - 1; y <= cy + 2; y++) for (let x = cx - 2; x <= cx + 3; x++) setPath(x, y);
-    // 출입구 개구부
-    if (conn.west) { g[cy][0] = ','; g[cy + 1][0] = ','; }
-    if (conn.east) { g[cy][w - 1] = ','; g[cy + 1][w - 1] = ','; }
-    if (conn.north) { g[0][cx] = ','; g[0][cx + 1] = ','; }
-    if (conn.south) { g[h - 1][cx] = ','; g[h - 1][cx + 1] = ','; }
-
-    // 건물 배치
-    const connectBuilding = (b) => {
-      const dx = b.doorX, fy = b.y + b.h;
-      if (fy >= h - 1) return;
-      if (fy < cy) {                       // 위쪽 건물 : 아래로 광장까지
-        rdV(dx, fy, cy);
-      } else {                             // 아래쪽 건물 : 아래로 내려가 가로길로
-        rdV(dx, fy, h - 3);
-        rdH(h - 3, Math.min(dx, cx), Math.max(dx, cx));
-      }
-    };
-    const addBuilding = (x, y, bw, bh, style, label, toMap, tx, ty, doorX) => {
-      const dx = doorX === undefined ? x + Math.floor(bw / 2) : doorX;
+    const addBuilding = (x, y, bw, bh, style, label, toMap, doorOff) => {
+      const dx = x + (doorOff === undefined ? Math.floor(bw / 2) : doorOff);
       const b = { x, y, w: bw, h: bh, style, doorX: dx, label };
       m.buildings.push(b);
-      m.warps.push({ x: dx, y: y + bh - 1, to: toMap, tx, ty, dir: 'up' });
+      m.warps.push({ x: dx, y: y + bh - 1, to: toMap, tx: 0, ty: 0, dir: 'up' });
+      set(dx, y + bh, '.');
+      doorFront[dx + ',' + (y + bh)] = 1;
       return b;
     };
+    const findFreeRect = (bw, bh, prefY, spanY) => {
+      const ys = [];
+      for (let d = 0; d <= (spanY || 3); d++) { ys.push(prefY - d); if (d) ys.push(prefY + d); }
+      for (const y of ys) {
+        for (let x = 2; x + bw <= w - 2; x++) if (bFree(x, y, bw, bh)) return { x, y };
+      }
+      return null;
+    };
+    /* 자리가 없으면 지형지물을 정리해 터를 만든다 (마을 필수 건물 누락 방지) */
+    const clearRect = (x, y, bw, bh) => {
+      for (let yy = y; yy <= y + bh; yy++) for (let xx = x; xx < x + bw; xx++) {
+        if (!inside(xx, yy)) continue;
+        if (g[yy][xx] !== ',') g[yy][xx] = '.';
+      }
+    };
+    const rectClear = (x, y, bw, bh) => {
+      for (const b of m.buildings) {
+        if (x < b.x + b.w + 1 && b.x < x + bw + 1 && y < b.y + b.h + 1 && b.y < y + bh + 1) return false;
+      }
+      for (let yy = y; yy <= y + bh; yy++) for (let xx = x; xx < x + bw; xx++) {
+        if (xx < 2 || yy < 2 || xx > w - 3 || yy > h - 3) return false;
+        if (doorFront[xx + ',' + yy]) return false;
+        if (m.warps.some(wp => wp.x === xx && wp.y === yy)) return false;
+      }
+      return true;
+    };
+    const forceRect = (bw, bh, prefY) => {
+      const cands = [];
+      for (let y = 2; y + bh <= h - 3; y++) {
+        for (let x = 2; x + bw <= w - 3; x++) {
+          if (!rectClear(x, y, bw, bh)) continue;
+          cands.push({ x, y, d: Math.abs(y - (prefY || cy)) * 2 + Math.abs((x + bw / 2) - cx) });
+        }
+      }
+      if (!cands.length) return null;
+      cands.sort((a, b) => a.d - b.d);
+      const pnt = cands[0];
+      clearRect(pnt.x, pnt.y, bw, bh);
+      return pnt;
+    };
     if (village) {
-      if (def.lab) connectBuilding(addBuilding(2, 2, 7, 5, 'lab', '몬스터 연구소', 'lab', 0, 0, 5));
-      if (def.heal) connectBuilding(addBuilding(10, 2, 6, 5, 'heal', def.name + ' 회복소', 'heal_' + def.id, 0, 0, 12));
-      if (def.shop) connectBuilding(addBuilding(19, 2, 6, 5, 'shop', def.name + ' 상점', 'shop_' + def.id, 0, 0, 21));
-      if (def.home) connectBuilding(addBuilding(25, h - 9, 5, 4, 'house', '우진이네 집', 'home', 0, 0, 27));
+      const blds = [];
+      if (def.lab) blds.push({ w: Math.min(7, w - 8), h: 5, style: 'lab', label: '몬스터 연구소', to: 'lab' });
+      if (def.heal) blds.push({ w: 6, h: 5, style: 'heal', label: def.name + ' 회복소', to: 'heal_' + def.id });
+      if (def.shop) blds.push({ w: 6, h: 5, style: 'shop', label: def.name + ' 상점', to: 'shop_' + def.id });
+      const topY = Math.max(2, cy - 7);
+      let bx = 2;
+      blds.forEach(b => {
+        let spot = null;
+        for (let x = bx; x + b.w <= w - 2; x++) { if (bFree(x, topY, b.w, b.h)) { spot = { x, y: topY }; break; } }
+        if (!spot) spot = findFreeRect(b.w, b.h, topY, 5);
+        if (!spot) spot = forceRect(b.w, b.h, topY);
+        if (spot) addBuilding(spot.x, spot.y, b.w, b.h, b.style, b.label, b.to);
+        if (spot) bx = spot.x + b.w + 1;
+      });
       if (def.gym) {
-        const gy = GYMS.filter(g => g.id === def.gym)[0];
-        connectBuilding(addBuilding(3, h - 10, 9, 7, 'gym_' + gy.badge.id, gy.name, 'gym_' + gy.id, 0, 0, 7));
-        for (let x = 7; x <= cx; x++) setPath(x, h - 3);
-        rdV(cx, cy, h - 3);
+        const gy = GYMS.filter(q => q.id === def.gym)[0];
+        const gw = Math.min(w - 8, 9), gh = 5;
+        const pref = Math.min(h - 3 - gh, cy + 5);
+        const spot = findFreeRect(gw, gh, pref, 4) || findFreeRect(gw, gh, cy + 3, 6) || forceRect(gw, gh, pref);
+        if (spot) {
+          const nb = addBuilding(spot.x, spot.y, gw, gh, 'gym_' + gy.badge.id, gy.name, 'gym_' + gy.id);
+          for (let x = nb.x; x < nb.x + nb.w; x++) set(x, nb.y + nb.h, '.');
+        }
+      }
+      if (def.home) {
+        const spot = findFreeRect(5, 4, cy + 3, 5) || findFreeRect(5, 4, cy - 5, 5) || forceRect(5, 4, cy + 3);
+        if (spot) addBuilding(spot.x, spot.y, 5, 4, 'house', '우진이네 집', 'home');
       }
     }
     if (hall) {
-      connectBuilding(addBuilding(cx - 5, 3, 11, 7, 'hall', '명예의 전당', 'hall_in', 0, 0, cx));
-      connectBuilding(addBuilding(2, 2, 6, 5, 'heal', '전당 회복소', 'heal_championhall', 0, 0, 5));
-    }
-    if (sanctum) {
-      // 제단 광장 + 중앙 길
-      for (let y = 3; y <= 7; y++) for (let x = cx - 4; x <= cx + 4; x++) setPath(x, y);
-      rdV(cx - 1, 8, h - 4);
+      let spot = findFreeRect(Math.min(11, w - 6), 7, 3, 2) || forceRect(Math.min(11, w - 6), 7, 3);
+      if (spot) addBuilding(spot.x, spot.y, Math.min(11, w - 6), 7, 'hall', '명예의 전당', 'hall_in');
+      spot = findFreeRect(6, 5, 3, 3) || forceRect(6, 5, 3);
+      if (spot) addBuilding(spot.x, spot.y, 6, 5, 'heal', '전당 회복소', 'heal_championhall');
     }
 
-    // 잔디(풀숲) 패치
-    if (!sanctum) {
-      const patches = def.water ? 2 : (village ? 1 : 3);
-      for (let i = 0; i < patches; i++) {
-        for (let t = 0; t < 60; t++) {
-          const pw = 4 + Math.floor(R() * 4), ph = 3 + Math.floor(R() * 3);
-          const px = 2 + Math.floor(R() * (w - pw - 4));
-          const py = 3 + Math.floor(R() * (h - ph - 5));
-          if (!isFree(px, py, pw, ph)) continue;
-          let near = false;
-          for (let y2 = py - 1; y2 <= py + ph; y2++) for (let x2 = px - 1; x2 <= px + pw; x2++) {
-            if (gridAt(g, x2, y2) === ',') near = true;
+    /* ---- 5. 길 : 본길 + 우회로 + 숨은 샛길 ---- */
+    const DIRS4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    const roadCost = (x, y) => {
+      if (!inside(x, y)) return -1;
+      const t = g[y][x];
+      if (t === '~') return -1;
+      if (t === 'T' || t === 'o' || t === 'C' || t === 'F' || t === 'S' || t === 'X') return -1;
+      if (t === 'w' || t === 'W' || t === 'V' || t === 't' || t === 'b' || t === 'B' ||
+          t === 'v' || t === 'k' || t === 'p' || t === 'l' || t === 'L') return -1;
+      if (buildingAtPt(x, y)) return -1;
+      let c = 1;
+      if (t === 'g' || t === 'f') c += 0.6;
+      for (const [dx, dy] of DIRS4) {
+        const n = gridAt(g, x + dx, y + dy);
+        if (n === '~') c += 1.6;
+        if (n === 'T' || n === 'o' || n === 'C') c += 0.35;
+      }
+      return c;
+    };
+    function findRoad(sx, sy, tx, ty) {
+      if (!inside(sx, sy) || !inside(tx, ty)) return null;
+      const key = (x, y) => y * w + x;
+      const open = [{ x: sx, y: sy, g: 0, f: Math.abs(sx - tx) + Math.abs(sy - ty) }];
+      const gs = new Map([[key(sx, sy), 0]]);
+      const from = new Map();
+      const closed = new Set();
+      let guard = 0;
+      while (open.length && guard++ < 12000) {
+        let bi = 0;
+        for (let i = 1; i < open.length; i++) if (open[i].f < open[bi].f) bi = i;
+        const cur = open.splice(bi, 1)[0];
+        const ck = key(cur.x, cur.y);
+        if (closed.has(ck)) continue;
+        closed.add(ck);
+        if (cur.x === tx && cur.y === ty) {
+          const path = [[tx, ty]];
+          let k = ck;
+          while (from.has(k)) { const p = from.get(k); path.push([p[0], p[1]]); k = key(p[0], p[1]); }
+          return path.reverse();
+        }
+        for (const [dx, dy] of DIRS4) {
+          const nx = cur.x + dx, ny = cur.y + dy;
+          if (!inside(nx, ny)) continue;
+          let cost = roadCost(nx, ny);
+          if (cost < 0) {
+            if (nx === tx && ny === ty) cost = 1; else continue;
           }
-          if (!near) continue;
-          fillRectG(g, px, py, pw, ph, 'g');
-          break;
+          const nk = key(nx, ny);
+          if (closed.has(nk)) continue;
+          const ng = cur.g + cost;
+          if (gs.has(nk) && gs.get(nk) <= ng) continue;
+          gs.set(nk, ng);
+          from.set(nk, [cur.x, cur.y]);
+          open.push({ x: nx, y: ny, g: ng, f: ng + Math.abs(nx - tx) + Math.abs(ny - ty) });
         }
       }
-    } else {
-      fillRectG(g, 3, h - 9, 5, 3, 'g');
-      fillRectG(g, w - 8, h - 9, 5, 3, 'g');
+      return null;
     }
-
-    // 물가
-    if (def.water || def.theme === 'water' || def.theme === 'crystal') {
-      for (let t = 0; t < 40; t++) {
-        const pw = 4 + Math.floor(R() * 3), ph = 3 + Math.floor(R() * 2);
-        const px = 2 + Math.floor(R() * (w - pw - 4));
-        const py = 3 + Math.floor(R() * (h - ph - 5));
-        if (!isFree(px, py, pw, ph)) continue;
-        fillRectG(g, px, py, pw, ph, '~');
-        break;
+    function carve(path) {
+      if (!path || !path.length) return;
+      for (let i = 0; i < path.length; i++) {
+        const x = path[i][0], y = path[i][1];
+        setPath(x, y);
+        const nx = path[i + 1], pv = path[i - 1];
+        const horiz = (nx && nx[0] !== x) || (pv && pv[0] !== x);
+        if (horiz) setPath(x, y + 1); else setPath(x + 1, y);
       }
     }
-
-    // 장식 흩뿌리기
-    const scatter = (ch, n) => {
-      let placed = 0, tries = 0;
-      while (placed < n && tries++ < 500) {
-        const x = 1 + Math.floor(R() * (w - 2)), y = 1 + Math.floor(R() * (h - 2));
-        if (g[y][x] !== '.') continue;
-        let ok = true;
-        const nb = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-        for (const [dx, dy] of nb) { const t = gridAt(g, x + dx, y + dy); if (t === ',' || t === 'g' || t === '~') ok = false; }
-        if (!ok) continue;
-        g[y][x] = ch; placed++;
-      }
+    const link = (a, b) => {
+      const p = findRoad(a.x, a.y, b.x, b.y);
+      if (p) { carve(p); return true; }
+      /* 최후 수단 : 직선으로 뚫는다 */
+      let x = a.x, y = a.y, guard = 0;
+      while (x !== b.x && guard++ < 200) { x += Math.sign(b.x - x); if (soft(g[y][x]) || g[y][x] === 'C') g[y][x] = ','; }
+      while (y !== b.y && guard++ < 400) { y += Math.sign(b.y - y); if (soft(g[y][x]) || g[y][x] === 'C') g[y][x] = ','; }
+      return false;
     };
-    scatter('f', village ? 18 : 14);
-    scatter('o', sanctum ? 14 : (def.theme === 'rock' || def.theme === 'magma' ? 16 : 10));
-    scatter('T', village ? 10 : 12);
-    if (village) scatter('F', 4);
-    // 테두리 안쪽 나무 띠 : 모든 지역이 숲에 둘러싸인 느낌
-    const nearAltar = (x, y) => sanctum && Math.abs(x - cx) <= 5 && y >= 2 && y <= 8;
-    const treeOk = (x, y) => g[y] && g[y][x] === '.' && !nearAltar(x, y);
-    for (let x = 3; x < w - 3; x++) {
-      if (treeOk(x, 2) && R() > 0.42) g[2][x] = 'T';
-      if (treeOk(x, h - 3) && R() > 0.55) g[h - 3][x] = 'T';
+    fillCh(cx - 2, cy - 1, 5, 3, ',');
+    const inner = { x: cx, y: cy };
+    const W = gateMap.west, E = gateMap.east, N = gateMap.north, S = gateMap.south;
+    const gateIn = (gt) => ({ x: gt.dir === 'west' ? 2 : gt.dir === 'east' ? w - 3 : gt.x, y: gt.dir === 'north' ? 2 : gt.dir === 'south' ? h - 2 : gt.y });
+    if (W && E) {
+      const a = { x: clamp(cx - Math.round(w * 0.22), 2, w - 3), y: clamp(cy + rr(-3, 3), 3, h - 4) };
+      const b = { x: clamp(cx + Math.round(w * 0.22), 2, w - 3), y: clamp(cy + rr(-3, 3), 3, h - 4) };
+      link(gateIn(W), a); link(a, inner); link(inner, b); link(b, gateIn(E));
+      /* 위쪽 큰 우회로 */
+      const t1 = { x: clamp(cx - Math.round(w * 0.2), 2, w - 3), y: clamp(cy - Math.round(h * 0.3), 2, h - 4) };
+      const t2 = { x: clamp(cx + Math.round(w * 0.22), 2, w - 3), y: clamp(cy - Math.round(h * 0.32), 2, h - 4) };
+      link(gateIn(W), t1); link(t1, t2); link(t2, gateIn(E));
+      if (h >= 22) {
+        const d1 = { x: clamp(cx - Math.round(w * 0.17), 2, w - 3), y: clamp(cy + Math.round(h * 0.3), 3, h - 3) };
+        const d2 = { x: clamp(cx + Math.round(w * 0.18), 2, w - 3), y: clamp(cy + Math.round(h * 0.28), 3, h - 3) };
+        link(a, d1); link(d1, d2); link(d2, b);
+      }
+    } else if (W || E) {
+      const G = W || E;
+      const gi = gateIn(G);
+      const loop = { x: clamp(gi.x + (W ? Math.round(w * 0.3) : -Math.round(w * 0.3)), 2, w - 3), y: clamp(cy + Math.round(h * 0.28), 3, h - 3) };
+      link(gi, inner);
+      link(gi, loop); link(loop, inner);
     }
-    for (let y = 3; y < h - 3; y++) {
-      if (treeOk(2, y) && R() > 0.5) g[y][2] = 'T';
-      if (treeOk(w - 3, y) && R() > 0.5) g[y][w - 3] = 'T';
+    if (N) { link(gateIn(N), inner); }
+    if (S) { link(gateIn(S), inner); }
+    if (N && (W || E)) {
+      const n1 = { x: clamp(cx + Math.round(w * 0.25), 2, w - 3), y: clamp(cy - Math.round(h * 0.25), 2, h - 4) };
+      link(gateIn(N), n1); link(n1, gateIn(W || E));
+    }
+    if (S && (W || E)) {
+      const s1 = { x: clamp(cx - Math.round(w * 0.25), 2, w - 3), y: clamp(cy + Math.round(h * 0.25), 3, h - 3) };
+      link(gateIn(S), s1); link(s1, gateIn(W || E));
+    }
+    /* 연결성 판정 : 광장에서 걸어갈 수 있는 칸 */
+    const walkable = (x, y) => {
+      if (!inside(x, y)) return false;
+      const t = g[y][x];
+      if (t === '~' || t === 'T' || t === 'o' || t === 'C' || t === 'F' || t === 'S' || t === 'X') return false;
+      if (buildingAtPt(x, y)) return false;
+      return true;
+    };
+    const reachSet = () => {
+      const seen = new Set();
+      const q = [[cx, cy]];
+      if (!walkable(cx, cy)) return seen;
+      seen.add(cy * w + cx);
+      while (q.length) {
+        const [x, y] = q.pop();
+        for (const [dx, dy] of DIRS4) {
+          const nx = x + dx, ny = y + dy;
+          if (!inside(nx, ny)) continue;
+          const k = ny * w + nx;
+          if (seen.has(k) || !walkable(nx, ny)) continue;
+          seen.add(k); q.push([nx, ny]);
+        }
+      }
+      return seen;
+    };
+    let roadReach = reachSet();
+    const nearReachRoad = (x, y, maxR) => {
+      for (let r = 1; r <= (maxR || 16); r++) {
+        for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+          const xx = x + dx, yy = y + dy;
+          if (!inside(xx, yy)) continue;
+          if (g[yy][xx] === ',' && roadReach.has(yy * w + xx)) return { x: xx, y: yy };
+        }
+      }
+      return null;
+    };
+    /* 숨은 샛길 : 걸어갈 수 있는 길에서 갈라져 보물로 이어지는 막다른 길 */
+    const pocketCount = sanctum ? 1 : (w * h > 700 ? 3 : 2);
+    for (let i = 0; i < pocketCount; i++) {
+      let px = clamp(i % 2 === 0 ? rr(3, Math.round(w * 0.35)) : rr(Math.round(w * 0.65), w - 4), 3, w - 4);
+      let py = clamp(i % 2 === 0 ? rr(Math.round(h * 0.6), h - 4) : rr(3, Math.round(h * 0.4)), 3, h - 4);
+      if (!walkable(px, py) || g[py][px] === ',') continue;
+      const anchor = nearReachRoad(px, py, 14);
+      if (!anchor) continue;
+      const p = findRoad(anchor.x, anchor.y, px, py);
+      if (!p || p.length < 3) continue;
+      carve(p);
+      pockets.push({ x: px, y: py });
+      /* 도착 지점을 작은 공터로 */
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!inside(px + dx, py + dy) || buildingAtPt(px + dx, py + dy)) continue;
+        if (g[py + dy][px + dx] === '~' || g[py + dy][px + dx] === 'T' || g[py + dy][px + dx] === 'o' || g[py + dy][px + dx] === 'C') continue;
+        g[py + dy][px + dx] = (dx || dy) ? 'g' : '.', doorFront[(px + dx) + ',' + (py + dy)] = 1;
+      }
+      setPath(px, py);
+      roadReach = reachSet();
+    }
+    /* 건물 문 ↔ 길 연결 (반드시 걸어갈 수 있는 길로) */
+    m.buildings.forEach(b => {
+      const dy0 = b.y + b.h;
+      if (!inside(b.doorX, dy0)) return;
+      const road = nearReachRoad(b.doorX, dy0, 16);
+      if (road) link({ x: b.doorX, y: dy0 }, road);
+      else setPath(b.doorX, dy0);
+      doorFront[b.doorX + ',' + dy0] = 1;
+    });
+
+    /* ---- 6. 연결성 보정 : 입구·광장이 모두 걸어서 닿는지 확인 ---- */
+    const reach = reachSet();
+    Object.keys(gateMap).forEach(dir => {
+      const gt = gateMap[dir];
+      const gi = gateIn(gt);
+      let ok = false;
+      for (let dy = -1; dy <= 1 && !ok; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (reach.has((gi.y + dy) * w + (gi.x + dx))) { ok = true; break; }
+      }
+      if (!ok) {
+        /* 입구에서 광장까지 강제로 길을 낸다 */
+        const a = gi, b = inner;
+        let x = a.x, y = a.y, guard = 0;
+        while (x !== b.x && guard++ < 300) { x += Math.sign(b.x - x); if (inside(x, y)) { const t = g[y][x]; if (t !== '~' && !buildingAtPt(x, y)) g[y][x] = ','; } }
+        while (y !== b.y && guard++ < 600) { y += Math.sign(b.y - y); if (inside(x, y)) { const t = g[y][x]; if (t !== '~' && !buildingAtPt(x, y)) g[y][x] = ','; } }
+      }
+    });
+    /* 건물 문 앞이 막혔으면 뚫는다 */
+    m.buildings.forEach(b => {
+      const dy0 = b.y + b.h;
+      if (!inside(b.doorX, dy0)) return;
+      if (g[dy0][b.doorX] === '~' || g[dy0][b.doorX] === 'T' || g[dy0][b.doorX] === 'o' || g[dy0][b.doorX] === 'C' || g[dy0][b.doorX] === 'F') {
+        g[dy0][b.doorX] = ',';
+      }
+    });
+
+    /* ---- 7. 장식 : 풀숲·꽃·나무·바위 ---- */
+    // 풀숲(조우) : 길에 접한 빈 땅을 넉넉히 메운다
+    let grassN = 0;
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) if (g[y][x] === 'g') grassN++;
+    const wantGrass = Math.round(w * h * (sanctum ? 0.01 : 0.055));
+    let tries = 0;
+    while (grassN < wantGrass && tries++ < 2000) {
+      const x = 1 + Math.floor(R() * (w - 2)), y = 1 + Math.floor(R() * (h - 2));
+      if (g[y][x] !== '.') continue;
+      if (buildingAtPt(x, y)) continue;
+      let nearPath = false;
+      for (const [dx, dy] of DIRS4) if (gridAt(g, x + dx, y + dy) === ',') nearPath = true;
+      if (!nearPath && R() > 0.35) continue;
+      g[y][x] = 'g'; grassN++;
+    }
+    // 꽃 · 바위 · 나무
+    let deco = 0;
+    tries = 0;
+    while (deco < Math.round(w * h * 0.06) && tries++ < 1500) {
+      const x = 1 + Math.floor(R() * (w - 2)), y = 1 + Math.floor(R() * (h - 2));
+      if (g[y][x] !== '.' || buildingAtPt(x, y)) continue;
+      let nearPath = false;
+      for (const [dx, dy] of DIRS4) if (gridAt(g, x + dx, y + dy) === ',') nearPath = true;
+      if (nearPath) continue;
+      const pick = R();
+      if (pick < 0.42) g[y][x] = 'f';
+      else if (pick < 0.62) g[y][x] = 'o';
+      else if (pick < 0.94) g[y][x] = 'T';
+      else g[y][x] = 'F';
+      deco++;
     }
     // 나무 숲 덩어리
-    for (let c = 0; c < 3; c++) {
-      const bx = 4 + Math.floor(R() * (w - 10)), by = 4 + Math.floor(R() * (h - 10));
+    const clumpN = isRockLayout ? 1 : 3;
+    for (let c = 0; c < clumpN; c++) {
+      const bx = 3 + Math.floor(R() * (w - 8)), by = 3 + Math.floor(R() * (h - 8));
       for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) {
         const x = bx + dx, y = by + dy;
-        if (g[y] && g[y][x] === '.') {
-          let nearPath = false;
-          for (const [ax, ay] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (gridAt(g, x + ax, y + ay) === ',') nearPath = true;
-          if (!nearPath && !nearAltar(x, y)) g[y][x] = 'T';
-        }
+        if (!inside(x, y) || buildingAtPt(x, y)) continue;
+        if (g[y][x] !== '.') continue;
+        let nearPath = false;
+        for (const [ax, ay] of DIRS4) if (gridAt(g, x + ax, y + ay) === ',' || gridAt(g, x + ax, y + ay) === 'g') nearPath = true;
+        if (!nearPath) g[y][x] = 'T';
       }
     }
 
-    // NPC 배치 도우미
+    /* ---- 8. NPC · 표지판 · 아이템 배치 도우미 ---- */
     const occupied = (x, y) =>
       m.items.some(it => it.x === x && it.y === y) ||
       m.npcs.some(n2 => n2.x === x && n2.y === y) ||
       m.secrets.some(s2 => s2.x === x && s2.y === y) ||
-      m.props.some(p2 => p2.x === x && p2.y === y);
+      m.props.some(p2 => p2.x === x && p2.y === y) ||
+      m.landmarks.some(lm => x >= lm.x && x < lm.x + lm.w && y >= lm.y && y < lm.y + lm.h);
     const spotNear = (tx, ty, radius) => {
       const rad = radius || 10;
       for (let r = 0; r <= rad; r++) {
         for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
           const x = tx + dx, y = ty + dy;
-          if (x < 1 || y < 1 || x >= w - 1 || y >= h - 1) continue;
+          if (x < 2 || y < 2 || x > w - 3 || y > h - 3) continue;
           if (g[y][x] !== '.') continue;
           if (occupied(x, y)) continue;
+          if (buildingAtPt(x, y)) continue;
           let near = false;
-          for (const [ax, ay] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (gridAt(g, x + ax, y + ay) === ',') near = true;
+          for (const [ax, ay] of DIRS4) if (gridAt(g, x + ax, y + ay) === ',' || gridAt(g, x + ax, y + ay) === 'g') near = true;
           if (near) return { x, y };
         }
       }
@@ -6306,39 +7065,19 @@ body{
       m.signs.push({ x: sp.x, y: sp.y, text });
     };
     const addItem = (tx, ty, item, count) => {
-      const sp = spotNear(tx, ty, 8);
-      if (!sp) return;
-      m.items.push({ id: def.id + '_' + item + '_' + m.items.length, x: sp.x, y: sp.y, item, count: count || 1 });
+      const sp = spotNear(tx, ty, 9);
+      if (!sp) return null;
+      const it = { id: def.id + '_' + item + '_' + m.items.length, x: sp.x, y: sp.y, item, count: count || 1 };
+      m.items.push(it);
+      return it;
     };
 
-    // 표지판
-    addSign(2, cy - 2, [m.name, m.note]);
-    if (def.gym) {
-      const gy = GYMS.filter(g => g.id === def.gym)[0];
-      addSign(cx + 2, cy + 3, [gy.name, '관장 ' + gy.leader + ' — ' + TYPES[gy.type].name + ' 속성의 힘을 다룬다.']);
-    }
-    if (conn.east && AREA_BY_ID[conn.east]) addSign(w - 5, cy + 3, ['→ ' + AREA_BY_ID[conn.east].name]);
-    if (conn.west && AREA_BY_ID[conn.west]) addSign(3, cy + 3, ['← ' + AREA_BY_ID[conn.west].name]);
-    if (conn.north && AREA_BY_ID[conn.north]) addSign(cx + 3, 4, ['↑ ' + AREA_BY_ID[conn.north].name]);
-    if (conn.south && AREA_BY_ID[conn.south]) addSign(cx - 5, h - 5, ['↓ ' + AREA_BY_ID[conn.south].name]);
-
-    // 아이템
-    if (!sanctum && !hall) {
-      addItem(cx + 6, cy - 5, 'monsterball', 2);
-      if (def.questItem) addItem(cx + 5, cy + 6, def.questItem, 1);
-      if (def.kind === 'route') addItem(cx - 8, cy + 5, 'potion', 1);
-      if (def.lv && def.lv[0] > 30) addItem(cx + 8, cy + 6, 'hyperball', 1);
-    }
-
-    // NPC : 길 안내 & 트레이너
-    const tname = TRAINER_NAMES[Math.floor(R() * TRAINER_NAMES.length)];
-
-    /* v7 : 랜드마크용 빈 터 찾기 (마을 콘셉트 오브젝트) */
+    /* ---- 9. 마을 랜드마크 ---- */
     const areaFree = (x0, y0, aw, ah) => {
       for (let y = y0; y < y0 + ah; y++) for (let x = x0; x < x0 + aw; x++) {
-        if (x < 2 || y < 2 || x >= w - 2 || y >= h - 2) return false;
+        if (!inside(x, y)) return false;
         if (g[y][x] !== '.') return false;
-        if (occupied(x, y)) return false;
+        if (occupied(x, y) || buildingAtPt(x, y)) return false;
       }
       return true;
     };
@@ -6356,47 +7095,69 @@ body{
         cands.push({ x, y, d: Math.abs(x - cx) + Math.abs(y - cy), path, trees });
       }
       if (!cands.length) return null;
-      // 중심에 가깝고, 나무가 가리지 않으며, 길에 접한 터를 고른다
       cands.sort((a, b) => ((a.d + a.trees * 3) - (b.d + b.trees * 3)) || (b.path - a.path));
       return cands[Math.min(cands.length - 1, 1)];
     };
-
-    /* v7 : 마을 랜드마크 — 13곳 각각 다른 오브젝트 */
     const concept = VILLAGE_CONCEPT[def.id];
     if (concept && (village || hall)) {
       const sz = LANDMARK_SIZE[concept.land] || { w: 2, h: 2 };
       const ls = findLandSpot(sz.w, sz.h);
       if (ls) {
         for (let y = ls.y; y < ls.y + sz.h; y++) for (let x = ls.x; x < ls.x + sz.w; x++) g[y][x] = 'L';
-        m.landmarks.push({
-          x: ls.x, y: ls.y, w: sz.w, h: sz.h, kind: concept.land,
-          label: concept.label, text: concept.text, specialty: concept.specialty
-        });
+        m.landmarks.push({ x: ls.x, y: ls.y, w: sz.w, h: sz.h, kind: concept.land,
+                           label: concept.label, text: concept.text, specialty: concept.specialty });
       }
-      // 마을 콘셉트 NPC
       if (concept.npc) {
-        const np = spotNear(cx - 4, cy + 3, 8);
+        const np = spotNear(cx - 4, cy + 3, 9);
         if (np) {
-          m.npcs.push({
-            id: def.id + '_concept', x: np.x, y: np.y, dir: 'down', who: concept.npc.who, name: concept.npc.name,
-            kind: 'talk', lines: concept.npc.lines
-          });
+          m.npcs.push({ id: def.id + '_concept', x: np.x, y: np.y, dir: 'down', who: concept.npc.who,
+                        name: concept.npc.name, kind: 'talk', lines: concept.npc.lines });
         }
       }
     }
 
-    /* v7 : 큐레이션 필드 트레이너 배치 */
+    /* ---- 10. 표지판 ---- */
+    addSign(2, cy - 2, [m.name, m.note]);
+    if (def.gym) {
+      const gy = GYMS.filter(q => q.id === def.gym)[0];
+      addSign(cx + 2, cy + 3, [gy.name, '관장 ' + gy.leader + ' — ' + TYPES[gy.type].name + ' 속성의 힘을 다룬다.']);
+    }
+    if (conn.east && AREA_BY_ID[conn.east]) addSign(w - 5, cy + 3, ['→ ' + AREA_BY_ID[conn.east].name]);
+    if (conn.west && AREA_BY_ID[conn.west]) addSign(3, cy + 3, ['← ' + AREA_BY_ID[conn.west].name]);
+    if (conn.north && AREA_BY_ID[conn.north]) addSign(cx + 3, 4, ['↑ ' + AREA_BY_ID[conn.north].name]);
+    if (conn.south && AREA_BY_ID[conn.south]) addSign(cx - 5, h - 5, ['↓ ' + AREA_BY_ID[conn.south].name]);
+
+    /* ---- 11. 아이템 (숨은 샛길 보물 포함) ---- */
+    if (!sanctum && !hall) {
+      addItem(cx + 4, cy - 4, 'monsterball', 2);
+      if (def.questItem) addItem(cx + 3, cy + 5, def.questItem, 1);
+      if (def.kind === 'route') addItem(cx - 6, cy + 4, 'potion', 1);
+      if (def.lv && def.lv[0] > 30) addItem(cx + 6, cy + 5, 'hyperball', 1);
+      const lv0 = def.lv ? def.lv[0] : 10;
+      pockets.forEach((pk, i) => {
+        if (m.items.some(x => x.x === pk.x && x.y === pk.y)) return;
+        const it = lv0 >= 34 ? 'hyperball' : lv0 >= 18 ? 'superpotion' : lv0 >= 12 ? 'superball' : 'potion';
+        m.items.push({ id: def.id + '_pocket' + i, x: pk.x, y: pk.y, item: it, count: 1 });
+      });
+      piers.forEach((pr, i) => {
+        const sp = spotNear(pr.x, pr.y, 3);
+        if (sp) m.items.push({ id: def.id + '_pier' + i, x: sp.x, y: sp.y, item: 'monsterball', count: 2 });
+      });
+    }
+
+    /* ---- 12. NPC : 트레이너 · 길잡이 · 소문꾼 ---- */
+    const tname = TRAINER_NAMES[Math.floor(R() * TRAINER_NAMES.length)];
     const myTrainers = FIELD_TRAINERS.filter(t => t.area === def.id);
     const anchorPos = (a) => {
-      if (a === 'west') return [5, cy];
-      if (a === 'east') return [w - 6, cy];
-      if (a === 'north') return [cx, 5];
-      if (a === 'south') return [cx, h - 6];
-      return [cx + 6, cy + 5];
+      if (a === 'west') return [4, cy];
+      if (a === 'east') return [w - 5, cy];
+      if (a === 'north') return [cx, 4];
+      if (a === 'south') return [cx, h - 5];
+      return [cx + 5, cy + 4];
     };
     myTrainers.forEach(ft => {
       const ap = anchorPos(ft.anchor);
-      const sp = spotNear(ap[0], ap[1], 10);
+      const sp = spotNear(ap[0], ap[1], 12);
       if (!sp) return;
       m.npcs.push({
         id: ft.id, x: sp.x, y: sp.y, dir: R() > 0.5 ? 'left' : 'right',
@@ -6405,7 +7166,6 @@ body{
         lines: ft.lines, after: ft.after
       });
     });
-
     if (def.kind === 'route') {
       const pool = ENC[def.theme] || ENC.night;
       const lv0 = def.lv ? def.lv[1] : 10;
@@ -6419,7 +7179,7 @@ body{
       };
       const nTrain = myTrainers.length ? 0 : (def.lv && def.lv[0] >= 39 ? 2 : 1);
       for (let i = 0; i < nTrain; i++) {
-        const sp = spotNear(cx + (i ? -8 : 8), cy + (i ? 6 : -6), 9);
+        const sp = spotNear(cx + (i ? -7 : 7), cy + (i ? 5 : -5), 11);
         if (!sp) continue;
         const who = TRAINER_WHO[Math.floor(R() * TRAINER_WHO.length)];
         m.npcs.push({
@@ -6431,29 +7191,49 @@ body{
           after: ['강하구나! 이 길은 네 몫이야.', m.note]
         });
       }
-      const hint = spotNear(cx + 2, cy + 4, 8);
+      const hint = spotNear(cx + 2, cy + 4, 9);
       if (hint) {
+        const tk = THEME_TALK[def.theme] || THEME_TALK.night;
         m.npcs.push({
-          id: def.id + '_hint', x: hint.x, y: hint.y, dir: 'down', who: 'granny', name: '길잡이 할머니',
-          kind: 'hint', hintText: [m.name + '에 온 걸 환영한다.', m.note]
+          id: def.id + '_hint', x: hint.x, y: hint.y, dir: 'down', who: 'granny', name: tk.who || '길잡이 할머니',
+          kind: 'hint', hintText: [m.name + '에 온 걸 환영한다.', m.note].concat(tk.line || [])
+        });
+      }
+      const rumor = spotNear(cx - 4, cy - 3, 10);
+      if (rumor) {
+        const tk = THEME_TALK[def.theme] || THEME_TALK.night;
+        m.npcs.push({
+          id: def.id + '_rumor', x: rumor.x, y: rumor.y, dir: 'right', who: R() > 0.5 ? 'seer' : 'kid',
+          name: RUMOR_NAMES[Math.floor(R() * RUMOR_NAMES.length)], kind: 'hint',
+          hintText: tk.rumor || tk.line || ['길이 여럿이야. 샛길을 살펴보면 뭔가 나온다더라.']
         });
       }
     }
     if (village) {
-      const kid = spotNear(cx + 4, cy + 2, 6);
+      const kid = spotNear(cx + 4, cy + 2, 7);
       if (kid) {
         m.npcs.push({
           id: def.id + '_kid', x: kid.x, y: kid.y, dir: 'left', who: 'kid', name: '마을 아이', kind: 'talk',
-          lines: [m.note, '풀숲을 걸으면 야생 몬스터가 나타나! 볼을 던져 봐.']
+          lines: [m.note, '풀숲을 걸으면 야생 몬스터가 나타나! 볼을 던져 봐.',
+                  '마을마다 길이 다 달라서, 처음 오면 지도부터 펼쳐 보는 게 좋아.']
+        });
+      }
+      const elder = spotNear(cx - 5, cy + 4, 8);
+      if (elder) {
+        const tk = THEME_TALK[def.theme] || THEME_TALK.night;
+        m.npcs.push({
+          id: def.id + '_elder', x: elder.x, y: elder.y, dir: 'down', who: 'granny', name: tk.elderName || '마을 어른',
+          kind: 'hint', hintText: (tk.town || tk.line || [m.note]).concat(['MENU › 월드맵에서 길안내를 켜면 다음 마을까지 길을 그려 준단다.'])
         });
       }
       if (def.secOf) {
-        const sp = spotNear(cx - 6, cy + 4, 9);
+        const sp = spotNear(cx - 6, cy + 4, 10);
         if (sp) {
           m.npcs.push({
             id: def.id + '_seer', x: sp.x, y: sp.y, dir: 'down', who: 'seer', name: '비경을 아는 자',
             kind: 'secret', secretOf: def.secOf,
-            lines: ['...이 마을 근처에 숨겨진 길이 하나 있지.', SECRETS[def.secOf] ? SECRETS[def.secOf].hint : '', '바위나 얼음, 수정처럼 수상한 곳을 잘 살펴보게.']
+            lines: ['...이 마을 근처에 숨겨진 길이 하나 있지.', SECRETS[def.secOf] ? SECRETS[def.secOf].hint : '',
+                    '바위나 얼음, 수정처럼 수상한 곳을 잘 살펴보게.', '지도에도 표시되지 않는 길이라, 소문을 모으는 수밖에 없지.']
           });
         }
       }
@@ -6468,9 +7248,9 @@ body{
       }
     }
 
-    /* v11 : 지역 정의에 직접 적은 NPC (의뢰원 · 뱃사공 · 수호자) */
+    /* ---- 13. 지역 정의에 직접 적은 NPC ---- */
     (def.extraNpcs || []).forEach(n => {
-      const sp = spotNear(cx + (n.dx || 0), cy + (n.dy || 0), 10);
+      const sp = spotNear(cx + (n.dx || 0), cy + (n.dy || 0), 11);
       if (!sp) return;
       const npc = Object.assign({ dir: 'down' }, n);
       delete npc.dx; delete npc.dy;
@@ -6478,25 +7258,39 @@ body{
       m.npcs.push(npc);
     });
 
-    // 숨겨진 비경 입구
+    /* ---- 14. 서브 퀘스트 NPC (v16) ---- */
+    SIDE_QUEST_LIST.filter(q => q.area === def.id).forEach(q => {
+      const sp = q.at === 'west' ? spotNear(4, cy + 3, 9)
+              : q.at === 'east' ? spotNear(w - 5, cy - 3, 9)
+              : q.at === 'north' ? spotNear(cx + 4, 4, 9)
+              : spotNear(cx - 3, cy + 5, 10);
+      if (!sp) return;
+      m.npcs.push({
+        id: 'side_' + q.id, x: sp.x, y: sp.y, dir: 'down', who: q.who || 'granny',
+        name: q.giver, kind: 'side', qid: q.id
+      });
+    });
+
+    /* ---- 15. 숨겨진 비경 입구 : 막다른 길 끝 ---- */
     if (def.secret) {
-      let sp = spotNear(6, h - 6, 10);
-      if (sp && (sp.x < 4 || sp.y > h - 5)) sp = null;
-      if (!sp) sp = spotNear(cx - 8, cy + 5, 10);
-      if (!sp) sp = spotNear(w - 7, h - 6, 10);
-      if (sp) {
-        g[sp.y][sp.x] = 'o';
-        if (gridAt(g, sp.x, sp.y + 1) !== 'T') g[sp.y + 1][sp.x] = '.';
-        m.secrets.push({ x: sp.x, y: sp.y, to: null, label: SECRETS[def.id] ? SECRETS[def.id].label : '비경' });
+      const free = pockets.filter(p => !m.items.some(it => it.x === p.x && it.y === p.y));
+      const spot = free[free.length - 1] || spotNear(4, h - 5, 10) || spotNear(cx - 7, cy + 5, 10);
+      if (spot) {
+        g[spot.y][spot.x] = 'o';
+        m.secrets.push({ x: spot.x, y: spot.y, to: null, label: SECRETS[def.id] ? SECRETS[def.id].label : '비경' });
       }
     }
 
-    // 제단 & 수정 프롭
+    /* ---- 16. 제단 · 수정 프롭 ---- */
     if (sanctum) {
-      for (let x = cx - 3; x <= cx + 3; x++) { if (x !== cx) g[3][x] = 'o'; }
+      for (let x = cx - 3; x <= cx + 3; x++) { if (x !== cx && inside(x, 3)) g[3][x] = 'o'; }
+      for (let y = 3; y <= 5; y++) for (let x = cx - 4; x <= cx + 4; x++) if (inside(x, y)) setPath(x, y);
       m.props.push({ x: cx, y: 3, kind: 'altar', legend: def.legend || null, legend2: def.legend2 || null, mythic: def.mythic || null });
+      /* 입구(아래)에서 제단(위 중앙)까지 성스러운 길 */
+      for (let y = 5; y <= h - 3; y++) { setPath(cx - 1, y); setPath(cx, y); }
       m.warps.push({ x: cx, y: h - 4, to: null, tx: 0, ty: 0, dir: 'down', exit: true });
-      addSign(cx + 5, h - 5, [m.name, m.note]);
+      for (let y = h - 5; y <= h - 3; y++) for (let x = cx - 1; x <= cx + 1; x++) if (inside(x, y)) setPath(x, y);
+      addSign(cx + 4, h - 5, [m.name, m.note]);
     }
     if (def.theme === 'crystal' || def.theme === 'ice') {
       for (let i = 0; i < 3; i++) {
@@ -6505,16 +7299,17 @@ body{
       }
     }
 
-    // NPC와 겹친 아이템은 근처 빈 칸으로 옮긴다
+    /* ---- 17. 아이템·NPC 겹침 정리 ---- */
     m.items.forEach(it => {
       let guard = 0;
-      while (m.npcs.some(n => n.x === it.x && n.y === it.y) && guard++ < 12) {
+      while ((m.npcs.some(n => n.x === it.x && n.y === it.y) || buildingAtPt(it.x, it.y)) && guard++ < 12) {
         const sp = spotNear(it.x + 2, it.y + 2, 10);
         if (!sp || (sp.x === it.x && sp.y === it.y)) break;
         it.x = sp.x; it.y = sp.y;
       }
     });
-    /* v8 : 숲 가장자리를 석축(테라스)으로 세우고 길목에 돌계단을 놓는다 */
+
+    /* ---- 18. 숲 가장자리 석축 테라스 ---- */
     if (!sanctum && !hall) {
       const busy = (x, y) => {
         if (occupied(x, y)) return true;
@@ -6528,8 +7323,9 @@ body{
       const ring = [];
       for (let x = 1; x < w - 1; x++) { ring.push([x, 1]); ring.push([x, h - 2]); }
       for (let y = 2; y < h - 2; y++) { ring.push([1, y]); ring.push([w - 2, y]); }
-      ring.forEach(function (p) {
+      ring.forEach(p => {
         const x = p[0], y = p[1];
+        if (doorFront[x + ',' + y]) return;
         const tt = g[y][x];
         if (tt !== '.' && tt !== 'f' && tt !== 'o' && tt !== 'g') return;
         if (busy(x, y)) return;
@@ -6544,6 +7340,23 @@ body{
         }
       }
     }
+
+    /* ---- 19. 마지막 안전 점검 : 막힌 곳에 놓인 것 정리 ---- */
+    const walkNow = (x, y) => {
+      if (!inside(x, y)) return false;
+      const t = g[y][x];
+      if (t === '~' || t === 'T' || t === 'o' || t === 'C' || t === 'F' || t === 'S' || t === 'X') return false;
+      if (buildingAtPt(x, y)) return false;
+      return true;
+    };
+    const walkAdj = (x, y) => DIRS4.some(([dx, dy]) => walkNow(x + dx, y + dy));
+    const finalReach = reachSet();
+    const reachable = (x, y) => finalReach.has(y * w + x);
+    const reachAdj = (x, y) => DIRS4.some(([dx, dy]) => walkNow(x + dx, y + dy) && reachable(x + dx, y + dy));
+    m.items = m.items.filter(it => walkNow(it.x, it.y) && reachable(it.x, it.y));
+    m.signs = m.signs.filter(s => reachAdj(s.x, s.y));
+    m.npcs = m.npcs.filter(n => walkNow(n.x, n.y) && reachAdj(n.x, n.y));
+
     m.tiles = g.map(r => r.join(''));
     m.enc = areaEncPool(def);
     m.legend = def.legend || null;
@@ -6815,7 +7628,8 @@ body{
     steps: 0,
     playtime: 0,
     started: false,
-    eliteBest: 0
+    eliteBest: 0,
+    nav: null             /* v16 : GPS 길안내 목적지 { to: areaId } */
   };
   function hasBadge(id) { return Game.badges.indexOf(id) >= 0; }
   function addBadge(id) { if (!hasBadge(id)) Game.badges.push(id); }
@@ -6853,6 +7667,25 @@ body{
   const FIELD_ZOOM = 2;   // 야외·실내 공통 확대 배율 (캐릭터가 크고 또렷하게)
   let fade = { alpha: 0, dir: 0, after: null };
   let viewW = W, viewH = H;
+
+  /* v16 : 지도 크기·지형이 바뀌어도 세이브 좌표가 벽에 끼지 않게 안전한 칸을 찾는다 */
+  function safeSpawn(m, x, y) {
+    if (!m) return { x: 7, y: 9 };
+    const ok = (nx, ny) => nx >= 1 && ny >= 1 && nx < m.w - 1 && ny < m.h - 1 &&
+      isWalkable(m, nx, ny) && !warpAt(m, nx, ny);
+    const fx = Math.floor(x), fy = Math.floor(y);
+    if (ok(fx, fy)) return { x: fx, y: fy };
+    const cx = clamp(isFinite(fx) ? fx : Math.floor(m.w / 2), 1, m.w - 2);
+    const cy = clamp(isFinite(fy) ? fy : Math.floor(m.h / 2), 1, m.h - 2);
+    for (let r = 1; r <= Math.max(m.w, m.h); r++) {
+      for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+        if (ok(cx + dx, cy + dy)) return { x: cx + dx, y: cy + dy };
+      }
+    }
+    for (let ny = 1; ny < m.h - 1; ny++) for (let nx = 1; nx < m.w - 1; nx++) if (ok(nx, ny)) return { x: nx, y: ny };
+    return { x: Math.floor(m.w / 2), y: Math.floor(m.h / 2) };
+  }
 
   function placePlayer(mapId, x, y, dir) {
     if (!MAPS[mapId]) mapId = 'starlight';
@@ -7012,6 +7845,7 @@ body{
         map: Game.map, x: player.x, y: player.y, dir: player.dir,
         coins: Game.coins, badges: Game.badges.slice(), flags: Game.flags,
         quests: Game.quests,
+        nav: Game.nav ? { to: Game.nav.to } : null,
         defeatedTrainers: Game.defeatedTrainers,
         visited: Game.visited, eliteBest: Game.eliteBest,
         dex: Game.dex, bag: Game.bag, party: Game.party.map(serMon),
@@ -7047,6 +7881,10 @@ body{
       if (k.indexOf('beat_') === 0 && Game.flags[k]) Game.defeatedTrainers[k.slice(5)] = true;
     });
     Game.visited = Object.assign({ starlight: true }, d.visited || {});
+    /* v16 : 예전 세이브도 현재 위치·획득한 배지의 마을은 방문으로 기록 */
+    const curMapId = MAP_ALIAS[d.map] || d.map;
+    if (curMapId && MAPS[curMapId]) Game.visited[curMapId] = true;
+    GYMS.forEach(gy => { if (Game.badges.indexOf(gy.id) >= 0) Game.visited[gy.area] = true; });
     Game.quests = Object.assign({}, d.quests || {});
     Game.eliteBest = d.eliteBest || 0;
     Game.dex = d.dex || { seen: {}, caught: {} };
@@ -7090,7 +7928,11 @@ body{
     hideTitle();
     $('hud').style.display = '';
     const mapId = MAP_ALIAS[d.map] || d.map || 'starlight';
-    placePlayer(MAPS[mapId] ? mapId : 'starlight', d.x || 7, d.y || 9, d.dir || 'down');
+    const backMap = MAPS[mapId] ? MAPS[mapId] : MAPS.starlight;
+    const sp0 = safeSpawn(backMap, d.x === undefined ? 7 : d.x, d.y === undefined ? 9 : d.y);
+    placePlayer(backMap.id, sp0.x, sp0.y, d.dir || 'down');
+    /* v16 : 이전 세이브의 길안내 목적지 복원 */
+    Game.nav = (d.nav && d.nav.to && AREA_BY_ID[d.nav.to]) ? { to: d.nav.to } : null;
     Game.mode = 'field';
     Game.introLock = false;
     updateHud();
@@ -7236,9 +8078,22 @@ body{
     if (dir === 'west') { tx = tm.w - 2; ty = tcy; face = 'left'; }
     else if (dir === 'north') { tx = tcx; ty = tm.h - 2; face = 'up'; }
     else if (dir === 'south') { tx = tcx; ty = 1; face = 'down'; }
+    /* v16 : 상대 지역의 실제 출입구 타일에 도착하게 한다 */
+    const opp = { east: 'west', west: 'east', north: 'south', south: 'north' }[dir];
+    const gtw = opp ? navGateTile(tm, opp) : null;
+    if (gtw) {
+      tx = gtw.x; ty = gtw.y;
+      face = dir === 'east' ? 'right' : dir === 'west' ? 'left' : dir === 'south' ? 'down' : 'up';
+      /* 출입구에서 한 칸 안쪽으로 */
+      if (opp === 'west') tx = Math.min(tm.w - 2, gtw.x + 1);
+      if (opp === 'east') tx = Math.max(1, gtw.x - 1);
+      if (opp === 'north') ty = Math.min(tm.h - 2, gtw.y + 1);
+      if (opp === 'south') ty = Math.max(1, gtw.y - 1);
+    }
+    const spw = safeSpawn(tm, tx, ty);
     fade.dir = 1; fade.alpha = 0;
     fade.after = () => {
-      placePlayer(toId, tx, ty, face);
+      placePlayer(toId, spw.x, spw.y, face);
       const first = !Game.visited['seen_' + toId];
       Game.visited['seen_' + toId] = true;
       updateHud();
@@ -7386,7 +8241,8 @@ body{
       say(npc.name, npc.lines, () => {
         say(npc.name, ['돛을 올렸다.', (npc.label || '건너편') + ' 쪽으로 향한다...'], null, {
           plain: true, onClose: () => {
-            placePlayer(npc.to, Math.floor(dest.w / 2), Math.floor(dest.h / 2) + 3, 'down');
+            const spb = safeSpawn(dest, Math.floor(dest.w / 2), Math.floor(dest.h / 2) + 3);
+            placePlayer(npc.to, spb.x, spb.y, 'down');
             Game.visited[npc.to] = true;
             Sound.ok();
             updateHud();
@@ -7397,6 +8253,17 @@ body{
       return;
     }
     if (npc.kind === 'quest') { talkQuest(npc); return; }
+    /* v16 : 느낌표 없는 안내꾼 — 지역 이야기·힌트 대사 */
+    if (npc.kind === 'hint') {
+      const mm = mapOf(Game.map);
+      const lines = (npc.hintText && npc.hintText.length) ? npc.hintText
+        : (npc.lines && npc.lines.length) ? npc.lines
+        : [(mm && mm.note) || '길은 여럿이야. 샛길도 한 번쯤 걸어 보게.'];
+      say(npc.name, lines, null);
+      return;
+    }
+    /* v16 : 서브 퀘스트 의뢰인 */
+    if (npc.kind === 'side') { talkSideQuest(npc); return; }
     if (npc.kind === 'secret') {
       const s = SECRETS[npc.secretOf];
       const already = Game.flags['secret_' + npc.secretOf];
@@ -7423,7 +8290,8 @@ body{
     const tg = MAPS[sec.to];
     fade.dir = 1; fade.alpha = 0;
     fade.after = () => {
-      placePlayer(sec.to, Math.floor(tg.w / 2), tg.h - 6, 'up');
+      const sps = safeSpawn(tg, Math.floor(tg.w / 2), tg.h - 6);
+      placePlayer(sec.to, sps.x, sps.y, 'up');
       say('', [J(sec.label, '에', '에') + ' 들어섰다.', '공기가 다르다. 아주 오래 잠들었던 무언가가 불어오른다.'], null, { plain: true });
     };
   }
@@ -9135,6 +10003,9 @@ body{
             g.fillRect(bx + 4, by + 8, 1, 2);
             g.fillStyle = '#e9b949'; g.fillRect(bx + 7, by + 1, 1, 1);
           }
+          // v16 : 의뢰 마커
+          const qm = questMarkOf(n);
+          if (qm) drawQuestMark(g, dx, dy, qm === 'ready');
           // v7 : 도전 ! 말풍선 연출
           if (n.alertUntil && tNow < n.alertUntil) {
             const k = clamp(1 - (n.alertUntil - tNow) / 1200, 0, 1);
@@ -9171,6 +10042,42 @@ body{
     });
     list.sort((a, b) => a.y - b.y);
     for (const it of list) it.draw();
+  }
+
+  /* v16 : 의뢰 표시 (수락 전 !, 보고 가능 ?) */
+  function drawQuestMark(g, dx, dy, ready) {
+    const bob = Math.round(Math.sin(tNow / 320) * 1.4);
+    const bx = dx + 3, by = dy - 19 + bob;
+    g.fillStyle = 'rgba(18,24,30,.35)'; g.fillRect(bx + 1, by + 2, 11, 13);
+    g.fillStyle = '#fffbe8'; g.fillRect(bx, by, 11, 13);
+    g.fillStyle = ready ? '#2fa877' : '#e9b949';
+    g.fillRect(bx, by, 11, 2); g.fillRect(bx, by + 11, 11, 2);
+    g.fillStyle = ready ? '#12603f' : '#6b4a04';
+    g.font = 'bold 9px "Galmuri11","DungGeunMo","Apple SD Gothic Neo",sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(ready ? '?' : '!', bx + 5.5, by + 7);
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  }
+  function questMarkOf(n) {
+    if (n.kind === 'side') {
+      const q = SIDE_QUEST_MAP[n.qid];
+      if (!q) return null;
+      const qid = sideQuestQid(q);
+      if (questDone(qid)) return null;
+      if (questStage(qid) === 0) return 'offer';
+      return sideQuestReady(q) ? 'ready' : null;
+    }
+    if (n.kind === 'quest') {
+      const id = n.questId;
+      if (!id || questDone(id)) return null;
+      if (questStage(id) === 0) return 'offer';
+      let ready = false;
+      if (id === 'masterball') ready = (Game.bag.crystalpiece || 0) >= 3;
+      else if (id === 'rarehunt') ready = RAREHUNT_IDS.filter(t => Game.defeatedTrainers[t]).length >= 3;
+      else if (id === 'legend') ready = !!Game.flags.legend_caught_noeunryong;
+      return ready ? 'ready' : null;
+    }
+    return null;
   }
 
   /* ---------------- 입구 표시 (문 앞 매트 + 화살표) ---------------- */
@@ -9311,6 +10218,7 @@ body{
         ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
       }
     }
+    if (!m.indoor) drawNavOverlay();
     if (fade.alpha > 0) {
       ctx.fillStyle = 'rgba(8,14,16,' + fade.alpha.toFixed(2) + ')';
       ctx.fillRect(0, 0, W, H);
@@ -9680,6 +10588,10 @@ body{
     ball: null,
     runTries: 0,
     lastExp: 0,
+    /* v16 : 먹통 방지 — 마지막 진행 신호 · 잠금 경과 시간 · 명령 버튼 중복 터치 가드 */
+    lastPulse: 0,
+    lockT: 0,
+    cmdLockUntil: 0,
     // 진화 연출
     evo: null,
     // 친구 대전 (같은 기기 2P / 코드 대전)
@@ -9699,16 +10611,27 @@ body{
 
   /* ---------------- 메시지 ---------------- */
   const battleMsgEl = $('battleMsg');
+  function battlePulse() { Battle.lastPulse = tNow; Battle.lockT = 0; }
   function sayBattle(text) {
     battleMsgEl.textContent = text;
     battleMsgEl.style.display = 'block';
+    battlePulse();
     if (Battle.msgResolve) { const r = Battle.msgResolve; Battle.msgResolve = null; clearTimeout(Battle.msgTimer); r(); }
     return new Promise((resolve) => {
-      Battle.msgResolve = resolve;
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        if (Battle.msgResolve === finish) Battle.msgResolve = null;
+        clearTimeout(Battle.msgTimer);
+        clearTimeout(guard);
+        resolve();
+      };
+      Battle.msgResolve = finish;
       const dur = clamp(460 + text.length * 30, 620, 1900);
-      Battle.msgTimer = setTimeout(() => {
-        if (Battle.msgResolve === resolve) { Battle.msgResolve = null; resolve(); }
-      }, dur);
+      Battle.msgTimer = setTimeout(finish, dur);
+      /* v16 : 타이머가 어떤 이유로든 죽어도 메시지는 반드시 풀린다 */
+      const guard = setTimeout(finish, dur + 2500);
     });
   }
   function advanceBattleMsg() {
@@ -9721,11 +10644,23 @@ body{
   }
   function tween(ms, fn) {
     return new Promise((resolve) => {
+      let done = false;
+      let guard = null;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        if (guard) clearTimeout(guard);
+        resolve();
+      };
+      battlePulse();
+      /* v16 : 탭이 백그라운드로 가 rAF 가 멈춰도 연출이 영원히 잠기지 않도록 안전 해제 */
+      guard = setTimeout(finish, Math.max(60, ms) + 1800);
       const t0 = performance.now();
       function step(now) {
+        if (done) return;
         const p = ms <= 0 ? 1 : clamp((now - t0) / ms, 0, 1);
-        fn(p);
-        if (p < 1) requestAnimationFrame(step); else resolve();
+        try { fn(p); } catch (e) { console.error(e); finish(); return; }
+        if (p < 1) requestAnimationFrame(step); else finish();
       }
       requestAnimationFrame(step);
     });
@@ -9894,13 +10829,88 @@ body{
     showCommandMenu();
   }
 
-  function setHpBar(elId, mon) {
-    const bar = $(elId);
-    if (!bar || !mon) return;
-    const pct = clamp(mon.hp / mon.maxhp * 100, 0, 100);
-    bar.style.width = pct + '%';
-    bar.classList.toggle('mid', pct <= 50 && pct > 20);
-    bar.classList.toggle('low', pct <= 20);
+  /* v16 : HP 게이지를 canvas 에 직접 그린다.
+     - display:linear-gradient 로 만든 div 게이지는 삼성 인터넷·다크 크롬의 강제 다크 모드가
+       어둡게 뭉개 버린다. canvas 픽셀은 강제 변환이 적용되지 않아 어떤 모드에서도 같은 색으로 보인다.
+     - 초록/노랑/빨강 고대비 + 흰 하이라이트 + 검은 트랙/테두리. */
+  function rrPath(g, x, y, w, h, r) {
+    const rad = Math.max(0, Math.min(r, w / 2, h / 2));
+    g.beginPath();
+    g.moveTo(x + rad, y);
+    g.lineTo(x + w - rad, y);
+    g.quadraticCurveTo(x + w, y, x + w, y + rad);
+    g.lineTo(x + w, y + h - rad);
+    g.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    g.lineTo(x + rad, y + h);
+    g.quadraticCurveTo(x, y + h, x, y + h - rad);
+    g.lineTo(x, y + rad);
+    g.quadraticCurveTo(x, y, x + rad, y);
+    g.closePath();
+  }
+  function drawHpCanvas(cv, mon) {
+    if (!cv || !mon) return;
+    const box = cv.parentNode;
+    const cw = Math.max(48, Math.round((box && box.clientWidth) || cv.clientWidth || 130));
+    const ch = Math.max(9, Math.round((box && box.clientHeight) || cv.clientHeight || 12));
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== Math.round(cw * dpr) || cv.height !== Math.round(ch * dpr)) {
+      cv.width = Math.round(cw * dpr);
+      cv.height = Math.round(ch * dpr);
+    }
+    const g = cv.getContext('2d');
+    if (!g) return;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, cw, ch);
+    const pct = clamp((mon.hp || 0) / Math.max(1, mon.maxhp || 1), 0, 1);
+    const pad = 1;
+    const bw = cw - pad * 2, bh = ch - pad * 2;
+    /* 트랙 */
+    g.fillStyle = '#04090a';
+    rrPath(g, pad, pad, bw, bh, bh / 2); g.fill();
+    g.fillStyle = '#243028';
+    rrPath(g, pad + 1.6, pad + 1.6, Math.max(0, bw - 3.2), Math.max(0, bh - 3.2), (bh - 3.2) / 2); g.fill();
+    const cols = pct > 0.5 ? ['#b8ffcc', '#3ee06f', '#0d7a35']
+               : pct > 0.2 ? ['#fff2a8', '#f5c93a', '#8a6a10']
+                           : ['#ffc0ae', '#f2553a', '#7d1f10'];
+    const ix = pad + 2.4, iy = pad + 2.4, iw = Math.max(0, bw - 4.8), ih = Math.max(0, bh - 4.8);
+    const fw = iw * pct;
+    if (fw > 0.6) {
+      g.fillStyle = cols[1];
+      rrPath(g, ix, iy, fw, ih, ih / 2); g.fill();
+      /* 위쪽 밝은 띠 + 흰 하이라이트 */
+      g.fillStyle = cols[0];
+      rrPath(g, ix, iy, fw, Math.max(1.5, ih * 0.46), Math.min(ih / 2, Math.max(1.5, ih * 0.46) / 2)); g.fill();
+      g.fillStyle = 'rgba(255,255,255,.92)';
+      g.fillRect(ix + Math.min(3, fw * 0.2), iy + 0.8, Math.max(0, fw - Math.min(6, fw * 0.4)), 1.1);
+      /* 아래쪽 어두운 밑단 */
+      g.fillStyle = cols[2];
+      g.fillRect(ix + 1, iy + ih - 1.8, Math.max(0, fw - 2), 1.6);
+    }
+    /* 25% 눈금 */
+    g.fillStyle = 'rgba(0,0,0,.45)';
+    for (let i = 1; i < 4; i++) {
+      const tx = ix + iw * (i / 4);
+      if (tx > ix + fw) g.fillRect(Math.round(tx), iy, 1, ih);
+    }
+    /* 테두리 · 바닥 그림자 */
+    g.strokeStyle = '#0a120d';
+    g.lineWidth = 1;
+    rrPath(g, pad + 0.5, pad + 0.5, bw - 1, bh - 1, (bh - 1) / 2); g.stroke();
+    g.fillStyle = 'rgba(0,0,0,.35)';
+    g.fillRect(ix, iy + ih - 0.6, iw, 0.6);
+  }
+  function setHpBar(cvId, mon) {
+    const cv = $(cvId);
+    if (!cv || !mon) return;
+    drawHpCanvas(cv, mon);
+    /* 낮은 HP 일 때 숫자 강조 */
+    const num = $(cvId === 'enemyHpCv' ? 'enemyHpNum' : 'playerHpNum');
+    if (num) {
+      const pct = mon.hp / Math.max(1, mon.maxhp);
+      num.style.color = pct <= 0.2 ? '#8f1a0c !important' : '#10322a !important';
+      num.style.color = pct <= 0.2 ? '#8f1a0c' : '#10322a';
+      num.style.background = pct <= 0.2 ? '#ffe0d8' : '#fffdf3';
+    }
   }
   function sexSpan(mon) {
     const cls = mon.sex === 'f' ? 'f' : 'm';
@@ -9930,7 +10940,7 @@ body{
       $('enemyPanel').style.display = 'block';
       $('enemyPanel').querySelector('.nm').textContent = (Battle.kind === 'wild' ? '야생 ' : '') + monName(e) + (e.form ? ' · ' + e.form.name : '');
       $('enemyPanel').querySelector('.lv').innerHTML = sexSpan(e) + '<span class="lvTxt">Lv.' + e.level + '</span>';
-      setHpBar('enemyHp', e);
+      setHpBar('enemyHpCv', e);
       const eNum = $('enemyHpNum');
       eNum.classList.remove('hide');
       eNum.textContent = Math.max(0, Math.ceil(e.hp)) + '/' + e.maxhp;
@@ -9942,7 +10952,7 @@ body{
       $('playerPanel').style.display = 'block';
       $('playerPanel').querySelector('.nm').textContent = monName(p) + (p.form ? ' · ' + p.form.name : '');
       $('playerPanel').querySelector('.lv').innerHTML = sexSpan(p) + '<span class="lvTxt">Lv.' + p.level + '</span>';
-      setHpBar('playerHp', p);
+      setHpBar('playerHpCv', p);
       $('playerHpNum').textContent = Math.max(0, Math.ceil(p.hp)) + '/' + p.maxhp;
       const need = Math.max(1, expNeeded(p.level));
       const expPct = p.level >= 50 ? 100 : clamp(p.exp / need * 100, 0, 100);
@@ -9973,15 +10983,67 @@ body{
       b.type = 'button';
       b.className = 'cmd ' + (it.cls || '');
       b.innerHTML = it.label + (it.sub ? '<span class="pp">' + it.sub + '</span>' : '');
-      b.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); Sound.blip(); it.onClick(); });
+      b.addEventListener('click', (ev) => {
+        ev.preventDefault(); ev.stopPropagation();
+        /* v16 : 두 번 눌러 같은 동작이 겹쳐 턴이 꼬이지 않게 */
+        const now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+        if (Battle.cmdLockUntil && now < Battle.cmdLockUntil) return;
+        Battle.cmdLockUntil = now + 200;
+        battlePulse();
+        Sound.blip();
+        try { it.onClick(); } catch (err) { console.error(err); battleRecover('command'); }
+      });
       el.appendChild(b);
     });
     battleMsgEl.style.display = 'none';
   }
 
+  /* v16 : 배틀이 어떤 이유로 잠겨도 풀어 주는 복구 장치 */
+  function battleRecover(reason) {
+    try {
+      if (Battle.msgResolve) {
+        const r = Battle.msgResolve; Battle.msgResolve = null;
+        clearTimeout(Battle.msgTimer); r();
+      }
+    } catch (e) {}
+    if (!Battle.active || Battle.over) return;
+    battlePulse();
+    if (!$('battleUI').classList.contains('show')) $('battleUI').classList.add('show');
+    const p = activePlayer();
+    if (!p || p.hp <= 0) {
+      try { showPartyMenu(true); return; } catch (e) {}
+    }
+    try { showCommandMenu(); } catch (e) { console.error(e); }
+    if (reason) console.warn('[battle] 자동 복구 : ' + reason);
+  }
+  function battleWatchdog(dt) {
+    if (!Battle.active || Battle.over) { Battle.lockT = 0; return; }
+    if (Game.mode !== 'battle') return;
+    if (Battle.phase === 'busy') {
+      const idle = (tNow - (Battle.lastPulse || 0)) / 1000;
+      Battle.lockT = idle;
+      if (idle > 4) battleRecover('4초 잠금');
+      return;
+    }
+    Battle.lockT = 0;
+    /* 명령 대기인데 버튼이 사라졌으면 다시 그린다 */
+    const cmds = $('battleCmds');
+    const hasBtn = cmds && cmds.querySelector('button');
+    if (Battle.phase === 'command' && !hasBtn) {
+      Battle.emptyT = (Battle.emptyT || 0) + dt;
+      if (Battle.emptyT > 0.5) { Battle.emptyT = 0; showCommandMenu(); }
+    } else if (Battle.phase === 'moves' && !hasBtn) {
+      Battle.emptyT = (Battle.emptyT || 0) + dt;
+      if (Battle.emptyT > 0.5) { Battle.emptyT = 0; showMoveMenu(); }
+    } else {
+      Battle.emptyT = 0;
+    }
+  }
+
   function showCommandMenu() {
     if (Battle.over) return;
     Battle.phase = 'command';
+    battlePulse();
     battleMsgEl.classList.remove('p2');
     battleMsgEl.style.display = 'block';
     if (Battle.friend) {
@@ -15813,6 +16875,7 @@ body{
     bchip.title = '배지 케이스';
     stats.appendChild(bchip);
     hud.appendChild(stats);
+    updateNavBar();
   }
 
   /* ---------------- 공용 DOM ---------------- */
@@ -16116,6 +17179,8 @@ body{
     add('가방', () => openBag());
     add('도감', () => openDex());
     add('월드맵', () => openWorldMap());
+    add('빠른 이동', () => openWarpList());
+    add('설정', () => openSettings());
     add('배지 케이스', () => openBadges());
     add('의뢰', () => openQuests());
     add('상성표', () => openTypeChart());
@@ -16135,6 +17200,184 @@ body{
 
     const notes = el('div', 'emptyNote', 'A = 확인 / 상호작용 · B = 취소 · MENU = 메뉴');
     body.appendChild(notes);
+  }
+
+  /* ============================================================
+     v16 : GPS 길안내 (내비게이션)
+     지역 연결 그래프를 BFS 로 최단 경로로 잇고, 지도 위에 형광 경로선과
+     필드 HUD 안내 바·화면 가장자리 화살표로 다음 출구를 알려 준다.
+     ============================================================ */
+  const DIR_KO = { east: '동쪽', west: '서쪽', north: '북쪽', south: '남쪽', secret: '비경', boat: '뱃길' };
+  const DIR_ARROW = { east: '→', west: '←', north: '↑', south: '↓', secret: '✦', boat: '⛵' };
+  const NAV_BOAT_LINKS = [['hangguma', 'saebyeokhang'], ['saebyeoksup', 'jeonseolsup']];
+
+  let NAV_ADJ = null;
+  function navAdjacency() {
+    if (NAV_ADJ) return NAV_ADJ;
+    const adj = {};
+    AREA_DEFS.forEach(a => { adj[a.id] = {}; });
+    const add = (a, b, dir, back) => {
+      if (!adj[a] || !adj[b] || a === b) return;
+      if (!adj[a][b]) adj[a][b] = dir;
+      if (!adj[b][a]) adj[b][a] = back;
+    };
+    const OPP = { east: 'west', west: 'east', north: 'south', south: 'north' };
+    AREA_DEFS.forEach(a => {
+      Object.keys(a.conn || {}).forEach(d => add(a.id, a.conn[d], d, OPP[d]));
+    });
+    Object.keys(SECRETS).forEach(pid => add(pid, SECRETS[pid].to, 'secret', 'secret'));
+    NAV_BOAT_LINKS.forEach(p => add(p[0], p[1], 'boat', 'boat'));
+    NAV_ADJ = adj;
+    return adj;
+  }
+  function navRoute(from, to) {
+    if (!from || !to) return null;
+    if (from === to) return [from];
+    const adj = navAdjacency();
+    const prev = {}, seen = {};
+    seen[from] = true;
+    const q = [from];
+    while (q.length) {
+      const cur = q.shift();
+      const nb = adj[cur] || {};
+      for (const nx in nb) {
+        if (seen[nx]) continue;
+        seen[nx] = true; prev[nx] = cur; q.push(nx);
+        if (nx === to) {
+          const path = [to];
+          let c = to;
+          while (prev[c]) { c = prev[c]; path.unshift(c); }
+          return path;
+        }
+      }
+    }
+    return null;
+  }
+  function navStatus() {
+    if (!Game.nav || !Game.nav.to) return null;
+    const a = AREA_BY_ID[Game.nav.to];
+    if (!a) return null;
+    if (Game.map === a.id) return { to: a.id, name: a.name, done: true };
+    const route = navRoute(Game.map, a.id);
+    if (!route || route.length < 2) return { to: a.id, name: a.name, unreachable: true };
+    const adj = navAdjacency();
+    const dir = (adj[Game.map] || {})[route[1]] || null;
+    return { to: a.id, name: a.name, route, dir, next: route[1], remaining: Math.max(0, route.length - 2) };
+  }
+  function startNav(to) {
+    if (!AREA_BY_ID[to]) return false;
+    Game.nav = { to: to };
+    updateNavBar();
+    saveGame(true);
+    const a = AREA_BY_ID[to];
+    toast('길안내 시작 · ' + a.name);
+    Sound.ok();
+    return true;
+  }
+  function stopNav(silent) {
+    if (!Game.nav) return;
+    Game.nav = null;
+    updateNavBar();
+    saveGame(true);
+    if (!silent) toast('길안내를 껐어요');
+  }
+  function escHud(v) {
+    return String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  }
+  function updateNavBar() {
+    const bar = $('navBar');
+    if (!bar) return;
+    const st = (Game.mode === 'field') ? navStatus() : null;
+    document.body.classList.toggle('nav-on', !!st);
+    if (!st) { bar.classList.remove('show', 'done'); bar.innerHTML = ''; return; }
+    let html = '';
+    if (st.done) {
+      bar.classList.add('done');
+      html = '<span class="ic">★</span><span class="tx"><b>' + escHud(st.name) + '</b> 도착! · 안내 완료</span>';
+    } else if (st.unreachable) {
+      bar.classList.remove('done');
+      html = '<span class="ic">★</span><span class="tx">목표 <b>' + escHud(st.name) + '</b> · 지금은 이어지는 길이 없어요</span>';
+    } else {
+      bar.classList.remove('done');
+      const dirTxt = st.dir ? (DIR_ARROW[st.dir] || '') + ' ' + (DIR_KO[st.dir] || '') : '이어지는 길';
+      html = '<span class="ic">▶</span><span class="tx">목표 <b>' + escHud(st.name) + '</b> · 다음 출구 <b>' + dirTxt + '</b>' +
+        (st.remaining > 0 ? ' <span class="rem">(' + st.remaining + '지역 남음)</span>' : ' <span class="rem">(이 지역 다음)</span>') +
+        '</span>';
+    }
+    html += '<button class="x" data-navoff="1" aria-label="길안내 끄기">X</button>';
+    bar.innerHTML = html;
+    bar.classList.add('show');
+    const x = bar.querySelector('[data-navoff]');
+    if (x) x.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); stopNav(); });
+  }
+  function navGateTile(m, dir) {
+    if (!m || !dir) return null;
+    if (!m._gateCache) {
+      const out = {};
+      const good = (t) => t === ',' || t === 'G' || t === '.';
+      Object.keys(m.conn || {}).forEach(d => {
+        if (d === 'west' || d === 'east') {
+          const x = d === 'west' ? 1 : m.w - 2;
+          for (let y = 1; y < m.h - 1; y++) if (good(m.tiles[y][x])) { out[d] = { x: x, y: y }; break; }
+        } else {
+          const y = d === 'north' ? 1 : m.h - 2;
+          for (let x = 1; x < m.w - 1; x++) if (good(m.tiles[y][x])) { out[d] = { x: x, y: y }; break; }
+        }
+      });
+      m._gateCache = out;
+    }
+    return m._gateCache[dir] || null;
+  }
+  function navTargetTile(m, dir, nextId) {
+    if (!m || !dir) return null;
+    if (dir === 'boat') {
+      const n = (m.npcs || []).filter(n => n.kind === 'boat' && (!nextId || n.to === nextId))[0];
+      return n ? { x: n.x, y: n.y } : null;
+    }
+    if (dir === 'secret') {
+      const s = (m.secrets || [])[0];
+      return s ? { x: s.x, y: s.y } : null;
+    }
+    return navGateTile(m, dir);
+  }
+
+  /* 필드 위 길안내 표시 : 목표 지점 링 또는 화면 가장자리 화살표 */
+  function drawNavOverlay() {
+    if (!Game.nav || !Game.nav.to) return;
+    const m = mapOf(Game.map);
+    if (!m || m.indoor) return;
+    const st = navStatus();
+    if (!st || st.done || st.unreachable) return;
+    const tp = navTargetTile(m, st.dir, st.next);
+    if (!tp) return;
+    const sc = FIELD_ZOOM;
+    const sx = (tp.x * TS + TS / 2 - cam.x) * sc;
+    const sy = (tp.y * TS + TS / 2 - cam.y) * sc;
+    const pulse = 0.5 + 0.5 * Math.sin(tNow / 260);
+    ctx.save();
+    if (sx > 14 && sx < W - 14 && sy > 14 && sy < H - 14) {
+      ctx.globalAlpha = 0.32 + 0.42 * pulse;
+      ctx.strokeStyle = '#3ef0a8';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(sx, sy - 6, 11 + pulse * 6, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = 0.95;
+      ctx.fillStyle = '#06281c';
+      ctx.beginPath(); ctx.arc(sx, sy - 6, 7.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#3ef0a8';
+      ctx.beginPath(); ctx.moveTo(sx, sy - 1); ctx.lineTo(sx - 4.5, sy - 9); ctx.lineTo(sx + 4.5, sy - 9); ctx.closePath(); ctx.fill();
+      ctx.restore();
+      return;
+    }
+    const ang = Math.atan2(sy - H / 2, sx - W / 2);
+    const ax = W / 2 + Math.cos(ang) * (W / 2 - 24);
+    const ay = H / 2 + Math.sin(ang) * (H / 2 - 24);
+    ctx.translate(ax, ay);
+    ctx.rotate(ang);
+    ctx.globalAlpha = 0.6 + 0.35 * pulse;
+    ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-8, -9); ctx.lineTo(-3, 0); ctx.lineTo(-8, 9); ctx.closePath();
+    ctx.fillStyle = '#3ef0a8'; ctx.fill();
+    ctx.lineWidth = 1.6; ctx.strokeStyle = '#06281c'; ctx.stroke();
+    ctx.restore();
   }
 
   /* ---------------- 월드맵 : 2D 그래픽 지도 (Canvas) ---------------- */
@@ -16252,6 +17495,15 @@ body{
         if (d < h.r + 8 && d < bestD) { best = h; bestD = d; }
       });
       if (!best) return;
+      const tapA = AREA_BY_ID[best.id];
+      const indoor = MAPS[Game.map] && MAPS[Game.map].indoor;
+      /* v16 : 한 번 지나온 마을은 한 번만 눌러도 그 자리에서 순간이동 */
+      if (tapA && tapA.kind === 'village' && Game.visited[best.id] && Game.map !== best.id && !indoor) {
+        this.sel = best.id;
+        this.renderInfo();
+        this.travel(best.id, true);
+        return;
+      }
       if (this.sel === best.id && Game.visited[best.id] && Game.map !== best.id) {
         this.travel(best.id);
         return;
@@ -16261,7 +17513,7 @@ body{
       this.renderInfo();
     },
 
-    travel: function (id) {
+    travel: function (id, quiet) {
       const a = AREA_BY_ID[id];
       if (!a) return;
       if (!Game.visited[id]) { toast('아직 가 보지 않은 지역이에요'); Sound.cancel(); return; }
@@ -16271,9 +17523,13 @@ body{
       if (!tm) { toast('이동할 수 없는 지역이에요'); Sound.cancel(); return; }
       Sound.ok();
       hideSheets();
-      const tx = Math.floor(tm.w / 2), ty = Math.floor(tm.h / 2) + 2;
+      const sp = safeSpawn(tm, Math.floor(tm.w / 2), Math.floor(tm.h / 2) + 2);
       fade.dir = 1; fade.alpha = 0;
-      fade.after = () => { placePlayer(id, tx, ty, 'down'); saveGame(true); };
+      fade.after = () => {
+        placePlayer(id, sp.x, sp.y, 'down');
+        saveGame(true);
+        if (quiet) toast('★ ' + a.name + ' 도착');
+      };
     },
 
     renderInfo: function () {
@@ -16306,12 +17562,22 @@ body{
         (cur ? ' <span class="chip" style="background:#e2684f;color:#fff;border-color:#a8402f">지금</span>' : '') +
         (gy && known ? ' <span class="chip" style="background:' + gy.badge.color + ';color:#fff;border-color:#22322c">' + gy.badge.name + (hasBadge(gy.id) ? ' ✓' : '') + '</span>' : '') +
         '<span class="actsRow">' +
-        '<button class="wbtn go" data-go="' + id + '"' + (known && !cur ? '' : ' disabled') + '>이동</button>' +
+        '<button class="wbtn go" data-go="' + id + '"' + (known && !cur ? '' : ' disabled') + '>' +
+          (known && a.kind === 'village' && !cur ? '순간이동' : '이동') + '</button>' +
+        '<button class="wbtn navi' + (Game.nav && Game.nav.to === id ? ' on' : '') + '" data-navgo="' + id + '">' +
+          (Game.nav && Game.nav.to === id ? '안내 종료' : '길안내') + '</button>' +
         '<button class="wbtn" data-close="1">닫기</button>' +
         '</span></div>' +
         '<div class="s">' + (known ? (a.note ? a.note : sub) : '미탐험 · 직접 걸어가 발견해 보세요') + '</div>';
       const goBtn = info.querySelector('[data-go]');
       if (goBtn) goBtn.addEventListener('click', (ev) => { ev.preventDefault(); this.travel(id); });
+      const navBtn = info.querySelector('[data-navgo]');
+      if (navBtn) navBtn.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        if (Game.nav && Game.nav.to === id) stopNav();
+        else startNav(id);
+        this.renderInfo();
+      });
       const cl = info.querySelector('[data-close]');
       if (cl) cl.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); hideSheets(); });
     },
@@ -16474,6 +17740,43 @@ body{
         g.stroke();
         g.setLineDash([]);
       });
+
+      // ---- v16 : GPS 길안내 경로선 ----
+      if (Game.nav && Game.nav.to) {
+        const route = navRoute(Game.map, Game.nav.to);
+        const pts = (route || []).map(id => WMAP_POS[id]).filter(Boolean);
+        if (pts.length >= 2) {
+          g.save();
+          g.lineJoin = 'round'; g.lineCap = 'round';
+          g.beginPath(); g.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length; i++) g.lineTo(pts[i].x, pts[i].y);
+          g.strokeStyle = 'rgba(4,34,24,0.9)'; g.lineWidth = 8; g.stroke();
+          g.strokeStyle = 'rgba(62,240,168,0.96)'; g.lineWidth = 4; g.stroke();
+          g.strokeStyle = 'rgba(255,255,255,0.95)'; g.lineWidth = 1.6;
+          g.setLineDash([6, 8]); g.lineDashOffset = -((time * 26) % 14);
+          g.stroke(); g.setLineDash([]);
+          for (let i = 1; i < pts.length; i++) {
+            const a = pts[i - 1], b2 = pts[i];
+            const mx = (a.x + b2.x) / 2, my = (a.y + b2.y) / 2;
+            const ang = Math.atan2(b2.y - a.y, b2.x - a.x);
+            g.save(); g.translate(mx, my); g.rotate(ang);
+            g.fillStyle = '#06281c';
+            g.beginPath(); g.moveTo(6, 0); g.lineTo(-3, -4.4); g.lineTo(-3, 4.4); g.closePath(); g.fill();
+            g.restore();
+          }
+          const d = pts[pts.length - 1];
+          const pulse = 0.5 + 0.5 * Math.sin(time * 4);
+          g.globalAlpha = 0.5 + 0.4 * pulse;
+          g.beginPath(); g.arc(d.x, d.y, 11 + pulse * 5, 0, TAU);
+          g.strokeStyle = '#3ef0a8'; g.lineWidth = 2; g.stroke();
+          g.globalAlpha = 1;
+          g.fillStyle = '#0a3b28';
+          g.fillRect(d.x - 0.9, d.y - 25, 1.8, 15);
+          g.fillStyle = '#3ef0a8';
+          g.beginPath(); g.moveTo(d.x + 0.9, d.y - 25); g.lineTo(d.x + 10, d.y - 21.5); g.lineTo(d.x + 0.9, d.y - 18); g.closePath(); g.fill();
+          g.restore();
+        }
+      }
 
       // ---- 지역 노드 ----
       this.hits = [];
@@ -16666,6 +17969,298 @@ body{
     WorldMap.start(cv, info, body);
   }
 
+  /* ---------------- v16 : 빠른 이동 (방문한 마을로 순간이동) ---------------- */
+  function travelToVillage(id) {
+    const a = AREA_BY_ID[id], tm = MAPS[id];
+    if (!a || !tm) return false;
+    if (!Game.visited[id]) { toast('아직 가 보지 않은 마을이에요'); Sound.cancel(); return false; }
+    if (Game.map === id) { toast('지금 이곳에 있어요'); Sound.cancel(); return false; }
+    if (MAPS[Game.map] && MAPS[Game.map].indoor) { toast('건물 안에서는 이동할 수 없어요'); Sound.cancel(); return false; }
+    const sp = safeSpawn(tm, Math.floor(tm.w / 2), Math.floor(tm.h / 2) + 2);
+    Sound.ok();
+    hideSheets();
+    fade.dir = 1; fade.alpha = 0;
+    fade.after = () => {
+      placePlayer(id, sp.x, sp.y, 'down');
+      saveGame(true);
+      toast('★ ' + a.name + ' 도착');
+    };
+    return true;
+  }
+  function openWarpList() {
+    hideSheets();
+    const { body } = openSheet('빠른 이동 · 마을');
+    const villages = AREA_DEFS.filter(a => a.kind === 'village');
+    const known = villages.filter(a => Game.visited[a.id]).length;
+    body.appendChild(el('div', 'infoCard',
+      '<b>한 번 지나온 마을로 바로 이동</b>' +
+      '<div class="slotNote">방문한 마을(' + known + ' / ' + villages.length + ')은 항목을 누르면 그 자리에서 순간이동합니다. 아직 가 보지 않은 마을은 잠겨 있어요.</div>'));
+    villages.forEach(a => {
+      const ok = !!Game.visited[a.id];
+      const cur = Game.map === a.id;
+      const row = el('div', 'row');
+      const ico = el('div', 'ico');
+      ico.innerHTML = '<span style="display:block;width:.72em;height:.72em;border-radius:50%;margin:auto;background:' +
+        (ok ? '#5faa52' : '#9a9488') + ';box-shadow:0 0 0 2px ' + (ok ? '#2f6b5e' : '#6b6a5c') + '55"></span>';
+      ico.style.cssText = 'display:flex;align-items:center;justify-content:center;';
+      row.appendChild(ico);
+      row.appendChild(el('div', 'main',
+        '<div class="nm">' + (ok ? a.name : '???') +
+          (cur ? ' <span class="tag" style="background:#e2684f;font-size:.64em">지금</span>' : '') +
+          (GYM_BY_AREA[a.id] ? ' <span class="tag" style="background:' + GYM_BY_AREA[a.id].badge.color + ';font-size:.64em">체육관</span>' : '') + '</div>' +
+        '<div class="sub">' + (ok
+          ? '마을 · Lv.' + a.lv[0] + '~' + a.lv[1] + (a.heal ? ' · 회복소' : '') + (a.shop ? ' · 상점' : '')
+          : '미방문 · 직접 걸어가 발견하세요') + '</div>'));
+      row.appendChild(el('div', 'right', cur ? '현재 위치' : (ok ? '이동 ▶' : '잠김')));
+      if (!ok) row.style.opacity = '.5';
+      row.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        if (!ok) { toast('아직 가 보지 않은 마을이에요'); Sound.cancel(); return; }
+        travelToVillage(a.id);
+      });
+      body.appendChild(row);
+    });
+    body.appendChild(el('div', 'emptyNote', '월드맵에서도 방문한 마을을 한 번 누르면 바로 이동합니다. 길안내는 MENU › 월드맵에서 목적지를 고르고 “길안내”를 누르세요.'));
+    const back = el('button', 'menuBtn', '← 메뉴');
+    back.type = 'button';
+    back.style.width = '100%';
+    back.style.marginTop = '.3em';
+    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); openMenu(); });
+    body.appendChild(back);
+  }
+
+  /* ============================================================
+     v16 : 설정 — 조작 방식 · 세이브 코드 · 길안내
+     ============================================================ */
+  function b64encUtf8(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    const CH = 0x8000;
+    for (let i = 0; i < bytes.length; i += CH) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    }
+    return btoa(bin);
+  }
+  function b64decUtf8(b64) {
+    const bin = atob(String(b64).replace(/[^A-Za-z0-9+/=]/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  const SAVE_CODE_HEAD = 'MAV16';
+  function saveCodeMake() {
+    saveGame(true);
+    let raw = '{}';
+    try { raw = localStorage.getItem(SAVE_KEY) || '{}'; } catch (e) {}
+    try {
+      return SAVE_CODE_HEAD + '.' + hashStr(raw).toString(36) + '.' + b64encUtf8(raw);
+    } catch (e) {
+      return '';
+    }
+  }
+  function saveCodeRead(code) {
+    if (!code || !String(code).trim()) return { ok: false, msg: '코드가 비어 있어요. 코드를 붙여넣어 주세요.' };
+    let s2 = String(code).replace(/\s+/g, '');
+    let hash = null;
+    if (s2.indexOf(SAVE_CODE_HEAD + '.') === 0) {
+      const parts = s2.split('.');
+      if (parts.length >= 3) { hash = parts[1]; s2 = parts.slice(2).join('.'); }
+    } else if (s2.indexOf('MAV') === 0 && s2.indexOf('.') > 0) {
+      const parts = s2.split('.');
+      if (parts.length >= 3) { hash = parts[1]; s2 = parts.slice(2).join('.'); }
+    }
+    let json;
+    try { json = b64decUtf8(s2); } catch (e) { return { ok: false, msg: '코드를 읽을 수 없어요. 일부가 잘렸는지 확인해 주세요.' }; }
+    if (!json || json.charAt(0) !== '{') return { ok: false, msg: '세이브 형식이 아니에요.' };
+    if (hash !== null && hashStr(json).toString(36) !== hash) {
+      return { ok: false, msg: '코드가 손상되었어요(검증 실패). 처음부터 다시 복사해 주세요.' };
+    }
+    let d;
+    try { d = JSON.parse(json); } catch (e) { return { ok: false, msg: '세이브 형식이 아니에요.' }; }
+    if (!d || typeof d !== 'object' || !Array.isArray(d.party)) return { ok: false, msg: '몬스터 어드벤처 세이브 코드가 아니에요.' };
+    return { ok: true, data: d };
+  }
+  function saveCodeApply(data) {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); }
+    catch (e) { toast('저장 공간이 부족해요'); Sound.cancel(); return false; }
+    hideSheets();
+    loadGame();
+    setTimeout(() => toast('세이브 코드를 불러왔어요'), 120);
+    return true;
+  }
+  function copyPlain(text) {
+    let done = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+        done = true;
+      }
+    } catch (e) {}
+    return done;
+  }
+  function openSaveImport(prefill) {
+    hideSheets();
+    const { body } = openSheet('세이브 코드 불러오기');
+    body.appendChild(el('div', 'infoCard',
+      '<b>세이브 코드를 붙여넣으세요</b>' +
+      '<div class="slotNote">예전에 받아 둔 파일이나 다른 브라우저에서 복사한 코드를 넣으면 그 세이브로 이어서 할 수 있어요. 지금 세이브는 덮어쓰기 전에 한 번 더 확인합니다.</div>'));
+    const ta = document.createElement('textarea');
+    ta.className = 'saveCode';
+    ta.value = prefill || '';
+    ta.setAttribute('spellcheck', 'false');
+    ta.setAttribute('aria-label', '세이브 코드 입력');
+    body.appendChild(ta);
+    const msg = el('div', 'emptyNote', '');
+    body.appendChild(msg);
+    const grid = el('div', 'menuGrid');
+    const check = el('button', 'menuBtn hot', '코드 확인');
+    check.type = 'button';
+    grid.appendChild(check);
+    const paste = el('button', 'menuBtn', '붙여넣기');
+    paste.type = 'button';
+    grid.appendChild(paste);
+    body.appendChild(grid);
+    const back = el('button', 'menuBtn', '← 설정');
+    back.type = 'button';
+    back.style.width = '100%';
+    back.style.marginTop = '.3em';
+    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); openSettings(); });
+    body.appendChild(back);
+    paste.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          navigator.clipboard.readText().then(t => { ta.value = t; msg.textContent = '붙여넣었어요. “코드 확인”을 눌러 주세요.'; })
+            .catch(() => { ta.focus(); msg.textContent = '붙여넣기 권한이 없어요. 입력창을 길게 눌러 직접 붙여넣어 주세요.'; });
+        } else {
+          ta.focus(); msg.textContent = '입력창을 길게 눌러 직접 붙여넣어 주세요.';
+        }
+      } catch (e) { ta.focus(); }
+    });
+    check.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      const r = saveCodeRead(ta.value);
+      if (!r.ok) { msg.textContent = '⚠ ' + r.msg; msg.style.color = '#a33219'; Sound.cancel(); return; }
+      msg.textContent = '';
+      const d = r.data;
+      const mid = MAP_ALIAS[d.map] || d.map;
+      const mn = (MAPS[mid] && MAPS[mid].name) || '알 수 없는 지역';
+      const when = d.savedAt ? new Date(d.savedAt).toLocaleString('ko-KR') : '기록 없음';
+      hideSheets();
+      const sh = openSheet('세이브 코드 확인');
+      sh.body.appendChild(el('div', 'infoCard',
+        '<b>이 세이브로 덮어쓸까요?</b>' +
+        '<div class="slotNote">위치 · ' + escHud(mn) +
+        '<br>파티 · ' + (d.party || []).length + '마리 · 코인 ' + (d.coins | 0) + ' · 배지 ' + ((d.badges || []).length) + ' / 8' +
+        '<br>플레이 시간 · ' + fmtTime(d.playtime || 0) +
+        '<br>저장 시각 · ' + escHud(when) + '</div>'));
+      const g2 = el('div', 'menuGrid');
+      const ok = el('button', 'menuBtn hot', '덮어쓰고 이어하기');
+      ok.type = 'button';
+      const no = el('button', 'menuBtn', '취소');
+      no.type = 'button';
+      g2.appendChild(ok); g2.appendChild(no);
+      sh.body.appendChild(g2);
+      ok.addEventListener('click', (ev2) => { ev2.preventDefault(); saveCodeApply(d); });
+      no.addEventListener('click', (ev2) => { ev2.preventDefault(); Sound.cancel(); openSaveImport(ta.value); });
+    });
+  }
+
+  function openSettings() {
+    hideSheets();
+    const { body } = openSheet('설정');
+    /* 조작 방식 */
+    body.appendChild(el('div', 'infoCard',
+      '<b>조작 방식</b>' +
+      '<div class="slotNote">왼쪽 아래 조작부를 원형 조이스틱(드래그) 또는 십자 방향키로 바꿀 수 있어요. 고른 방식은 이 기기에 저장되어 다음에도 그대로 적용됩니다.</div>'));
+    const grid = el('div', 'modeList');
+    const mkMode = (mode, title, sub) => {
+      const b = el('button', 'menuBtn' + (ControlPref.mode === mode ? ' hot' : ''),
+        '<span class="mt">' + (ControlPref.mode === mode ? '✓ ' : '') + title + '</span><small>' + sub + '</small>');
+      b.type = 'button';
+      b.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ControlPref.save(mode);
+        Sound.ok();
+        toast(mode === 'stick' ? '원형 조이스틱으로 바꿨어요' : '십자 방향키로 바꿨어요');
+        openSettings();
+      });
+      grid.appendChild(b);
+    };
+    mkMode('stick', '원형 조이스틱 (드래그)', '손가락으로 원을 끌어 이동');
+    mkMode('dpad', '십자 방향키', '▲▼◀▶ 버튼으로 이동');
+    body.appendChild(grid);
+
+    /* 길안내 */
+    const st = navStatus();
+    if (st) {
+      const c = el('div', 'infoCard',
+        '<b>GPS 길안내</b><div class="slotNote">' +
+        (st.done ? '목표 · ' + escHud(st.name) + ' (도착!)' : '목표 · ' + escHud(st.name) + (st.dir ? ' · 다음 출구 ' + DIR_ARROW[st.dir] + ' ' + DIR_KO[st.dir] : '')) +
+        '</div>');
+      const stop = el('button', 'menuBtn', '길안내 끄기');
+      stop.type = 'button';
+      stop.style.width = '100%';
+      stop.addEventListener('click', (ev) => { ev.preventDefault(); stopNav(); openSettings(); });
+      c.appendChild(stop);
+      body.appendChild(c);
+    }
+
+    /* 세이브 코드 */
+    body.appendChild(el('div', 'infoCard',
+      '<b>세이브 코드 내보내기 / 불러오기</b>' +
+      '<div class="slotNote">다른 브라우저나 예전에 받아 둔 파일로 이어서 하려면 코드를 복사해 옮기면 됩니다. 코드에는 현재 세이브(파티·가방·배지·의뢰·방문 기록)가 모두 담겨 있어요.</div>'));
+    const ta = document.createElement('textarea');
+    ta.className = 'saveCode';
+    ta.readOnly = true;
+    ta.placeholder = '“세이브 코드 복사”를 누르면 여기에 코드가 표시됩니다.';
+    ta.setAttribute('aria-label', '내 세이브 코드');
+    body.appendChild(ta);
+    const sg = el('div', 'menuGrid');
+    const copyBtn = el('button', 'menuBtn hot', '세이브 코드 복사');
+    copyBtn.type = 'button';
+    const impBtn = el('button', 'menuBtn', '세이브 코드 불러오기');
+    impBtn.type = 'button';
+    sg.appendChild(copyBtn); sg.appendChild(impBtn);
+    body.appendChild(sg);
+    body.appendChild(el('div', 'saveHint', '복사가 안 되면 코드를 길게 눌러 직접 선택해 복사해 주세요. 불러오기는 지금 세이브를 덮어쓰기 전에 확인합니다.'));
+    copyBtn.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      const code = saveCodeMake();
+      if (!code) { toast('세이브 코드를 만들 수 없어요'); Sound.cancel(); return; }
+      ta.value = code;
+      ta.focus();
+      try { ta.select(); } catch (e) {}
+      const copied = copyPlain(code);
+      Sound.ok();
+      toast(copied ? '세이브 코드를 복사했어요' : '코드를 길게 눌러 직접 복사해 주세요');
+    });
+    impBtn.addEventListener('click', (ev) => { ev.preventDefault(); Sound.blip(); openSaveImport(); });
+
+    /* 소리 */
+    const snd = el('div', 'infoCard', '<b>소리</b><div class="slotNote">효과음과 배경음악을 켜고 끕니다.</div>');
+    const sbtn = el('button', 'menuBtn', (Sound.isMuted() ? '소리 켜기' : '소리 끄기'));
+    sbtn.type = 'button';
+    sbtn.style.width = '100%';
+    sbtn.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      const m = !Sound.isMuted();
+      Sound.setMuted(m); Music.setMuted(m);
+      const mb = $('muteBtn');
+      if (mb) mb.textContent = m ? 'SOUND OFF' : 'SOUND ON';
+      openSettings();
+    });
+    snd.appendChild(sbtn);
+    body.appendChild(snd);
+
+    const back = el('button', 'menuBtn', '← 메뉴');
+    back.type = 'button';
+    back.style.width = '100%';
+    back.style.marginTop = '.3em';
+    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); openMenu(); });
+    body.appendChild(back);
+  }
+
   /* ---------------- 배지 케이스 ---------------- */
   function openBadges() {
     hideSheets();
@@ -16757,8 +18352,16 @@ body{
       ico.appendChild(thumbCanvas(m.id, 40));
       row.appendChild(ico);
       const pct = clamp(m.hp / m.maxhp * 100, 0, 100);
+      /* v16 : 진화 단계 요약 배지 */
+      const pLine = Math.max(1, evoLine(m.id).length);
+      const pStage = evoStage(m.id) + 1;
+      const pBadge = pLine <= 1
+        ? '<span class="tag" style="background:#7c8c84;font-size:.62em">단독</span>'
+        : (pStage >= pLine
+            ? '<span class="tag" style="background:#b98a2a;font-size:.62em">최종 진화</span>'
+            : '<span class="tag" style="background:#2f6b5e;font-size:.62em">진화 ' + pStage + '/' + pLine + '</span>');
       const main = el('div', 'main',
-        '<div class="nm">' + rarityBadge(m.id, 'sm') + (isSpecial(m.id) ? specialBadge(m.id, 'sm') : '') + ' ' + sp.name + ' <span style="font-weight:400;font-size:.78em;color:#6b6a5c">Lv.' + m.level + '</span></div>' +
+        '<div class="nm">' + rarityBadge(m.id, 'sm') + (isSpecial(m.id) ? specialBadge(m.id, 'sm') : '') + ' ' + sp.name + ' <span style="font-weight:400;font-size:.78em;color:#6b6a5c">Lv.' + m.level + '</span> ' + pBadge + '</div>' +
         '<div class="sub">' + typeNameOf(sp) + ' · HP ' + Math.ceil(m.hp) + '/' + m.maxhp + '</div>' +
         '<div class="miniBar"><i style="width:' + pct + '%;background:' + (pct > 50 ? '#57b56c' : pct > 20 ? '#e0bb3c' : '#e2684f') + '"></i></div>'
       );
@@ -16801,16 +18404,42 @@ body{
     );
     body.appendChild(stats);
 
+    /* v16 : 진화 계보 전체 길이와 현재 단계를 한눈에 */
+    const evoLineIds = evoLine(m.id);
+    const evoTotal = Math.max(1, evoLineIds.length);
+    const evoNow = evoStage(m.id) + 1;
+    const evoLeft = Math.max(0, evoTotal - evoNow);
     const em = evoMeta(m.id);
     const evoCard = el('div', 'infoCard');
+    let stageHtml;
+    if (evoTotal <= 1) stageHtml = '<span class="evoStage solo">단독 형태 · 추가 진화 없음</span>';
+    else if (evoLeft === 0) stageHtml = '<span class="evoStage final">최종 진화 형태 · ' + evoNow + ' / ' + evoTotal + '단계</span>';
+    else stageHtml = '<span class="evoStage more">진화 단계 ' + evoNow + ' / ' + evoTotal + '단계</span>';
+    const chainHtml = evoLineIds.map((sid, i) => {
+      const cls = sid === m.id ? ' now' : (i < evoNow - 1 ? ' done' : ' todo');
+      const nm = SPECIES[sid] ? SPECIES[sid].name : sid;
+      return '<span class="evoStep' + cls + '">' + (i + 1) + '단계 ' + nm + '</span>' +
+             (i < evoLineIds.length - 1 ? '<span class="evoArrow">→</span>' : '');
+    }).join('');
+    let nextHtml = '';
     if (em.kind === 'next') {
-      evoCard.innerHTML = '<b>진화</b> Lv.' + em.level + ' → ' + em.name +
-        (m.level >= em.level ? ' <span style="color:#2f6b5e;font-weight:700">(지금 진화 가능!)</span>' : ' <span style="color:#6b6a5c">(' + (em.level - m.level) + '레벨 남음)</span>');
+      nextHtml = '<div class="slotNote" style="margin-top:.3em"><b>다음 진화</b> Lv.' + em.level + ' → ' + em.name +
+        (m.level >= em.level
+          ? ' <span style="color:#2f6b5e;font-weight:800">(지금 진화 가능!)</span>'
+          : ' <span style="color:#6b6a5c">(' + (em.level - m.level) + '레벨 남음)</span>') + '</div>';
     } else if (em.kind === 'final') {
-      evoCard.innerHTML = '<b>진화</b> 최종 진화형 · ' + SPECIES[em.from].name + '에서 진화';
+      nextHtml = '<div class="slotNote" style="margin-top:.3em"><b>최종 진화형</b> · ' + SPECIES[em.from].name + '에서 진화 · 더 이상 진화하지 않아요</div>';
     } else {
-      evoCard.innerHTML = '<b>진화</b> 아직 알려진 진화가 없다';
+      nextHtml = '<div class="slotNote" style="margin-top:.3em">아직 알려진 진화가 없는 단독 형태예요.</div>';
     }
+    const dots = evoTotal <= 1 ? '' :
+      '<div class="evoDots">' + Array.from({ length: evoTotal }, (_, i) =>
+        i < evoNow ? '●' : '○').join(' ') + '</div>';
+    evoCard.innerHTML =
+      '<div class="evoHead"><b>진화</b>' + stageHtml + '</div>' +
+      dots +
+      (evoLeft > 0 ? '<div class="slotNote" style="color:#0c455c;font-weight:800">앞으로 ' + evoLeft + '단계 더 진화할 수 있어요!</div>' : '') +
+      '<div class="evoSteps">' + chainHtml + '</div>' + nextHtml;
     body.appendChild(evoCard);
 
     const moves = el('div', 'infoCard', '<b>기술</b>');
@@ -16880,6 +18509,81 @@ body{
     }
   };
   const RAREHUNT_IDS = ['sup_guard1', 'sup_guard2', 'sup_guard3'];
+
+  /* ---------------- v16 : 서브 퀘스트 (아이템·몬스터·소식) ---------------- */
+  function sideQuestQid(q) { return 'side_' + q.id; }
+  function sideQuestReady(q) {
+    if (!q) return false;
+    if (q.kind === 'mon') {
+      if (Game.party && Game.party.some(x => x.id === q.species)) return true;
+      return !!(Game.dex && Game.dex.caught && Game.dex.caught[q.species]);
+    }
+    if (q.kind === 'item') return (Game.bag[q.item] || 0) >= q.count;
+    if (q.kind === 'visit') return !!Game.visited[q.area2];
+    if (q.kind === 'trainer') return !!Game.defeatedTrainers[q.trainer];
+    return false;
+  }
+  function sideQuestGoal(q) {
+    if (q.kind === 'mon') return (SPECIES[q.species] ? SPECIES[q.species].name : q.species) + '을(를) 데려와 보여주기';
+    if (q.kind === 'item') return (ITEMS[q.item] ? ITEMS[q.item].name : q.item) + ' ×' + q.count + ' 구해오기';
+    if (q.kind === 'visit') return (AREA_BY_ID[q.area2] ? AREA_BY_ID[q.area2].name : q.area2) + '에 다녀와서 소식 전하기';
+    return '의뢰 달성';
+  }
+  function sideQuestRewardText(q) {
+    const r = q.reward || {}, parts = [];
+    if (r.coins) parts.push('코인 ' + r.coins);
+    if (r.items) Object.keys(r.items).forEach(k => parts.push((ITEMS[k] ? ITEMS[k].name : k) + ' ×' + r.items[k]));
+    return parts.join(' + ') || '보상 없음';
+  }
+  function sideQuestProgress(q) {
+    const qid = sideQuestQid(q);
+    if (questDone(qid)) return '완료';
+    if (questStage(qid) === 0) return '시작 전';
+    if (q.kind === 'item') return (ITEMS[q.item] ? ITEMS[q.item].name : q.item) + ' ' + Math.min(q.count, Game.bag[q.item] || 0) + ' / ' + q.count;
+    if (q.kind === 'mon') return sideQuestReady(q) ? '데려옴 · 보고하기' : '아직 데려오지 않음';
+    if (q.kind === 'visit') return sideQuestReady(q) ? '다녀옴 · 보고하기' : '아직 다녀오지 않음';
+    return sideQuestReady(q) ? '조건 충족' : '진행 중';
+  }
+  function sideQuestClaim(q) {
+    const r = q.reward || {};
+    if (q.kind === 'item') Game.bag[q.item] = Math.max(0, (Game.bag[q.item] || 0) - q.count);
+    if (r.items) Object.keys(r.items).forEach(k => { Game.bag[k] = (Game.bag[k] || 0) + r.items[k]; });
+    if (r.coins) Game.coins += r.coins;
+    setQuest(sideQuestQid(q), 2, true);
+    updateHud();
+    Sound.ok();
+  }
+  function talkSideQuest(npc) {
+    const q = SIDE_QUEST_MAP[npc.qid];
+    if (!q) return;
+    const qid = sideQuestQid(q);
+    if (questDone(qid)) {
+      say(npc.name, q.doneAfter || ['또 만났네. 길은 여럿이니 샛길도 구경하게.', '고마운 마음은 아직 남아 있네.'], null);
+      return;
+    }
+    if (questStage(qid) === 0) {
+      say(npc.name, q.offer, null, {
+        onClose: () => {
+          setQuest(qid, 1);
+          toast('의뢰를 수락했어요 · MENU › 의뢰');
+          say(npc.name, ['잘 부탁해요!', '진행 상황은 MENU › 의뢰에서 볼 수 있어요.'], null);
+        }
+      });
+      return;
+    }
+    if (!sideQuestReady(q)) {
+      const prog = sideQuestProgress(q);
+      say(npc.name, (q.hint || []).concat(['지금 상태 · ' + prog]), null);
+      return;
+    }
+    say(npc.name, q.done, null, {
+      onClose: () => {
+        sideQuestClaim(q);
+        const rew = sideQuestRewardText(q);
+        say(npc.name, ['보상으로 ' + rew + '을(를) 받았어요.'], null, { plain: true });
+      }
+    });
+  }
   function questStage(id) { const q = Game.quests[id]; return q ? (q.stage | 0) : 0; }
   function questDone(id) { const q = Game.quests[id]; return !!(q && q.done); }
   function setQuest(id, stage, done) {
@@ -16993,7 +18697,25 @@ body{
         '<div class="slotNote" style="color:#2f6b5e;font-weight:700">' + questProgressText(id) + '</div>';
       body.appendChild(card);
     });
+    /* v16 : 서브 퀘스트(아이템·몬스터·소식) */
+    const sideOpen = SIDE_QUEST_LIST.filter(q => questStage(sideQuestQid(q)) > 0 || questDone(sideQuestQid(q)));
+    const sideAll = SIDE_QUEST_LIST;
+    sideAll.forEach(q => {
+      const qid = sideQuestQid(q);
+      const done = questDone(qid), st = questStage(qid);
+      if (!done && st === 0) return;   /* 수락한 의뢰만 표시 */
+      const card = el('div', 'infoCard');
+      card.innerHTML = '<div class="slotHead"><b>' + q.title + '</b> ' +
+        (done ? '<span class="tag" style="background:#5faa52;font-size:.72em">완료</span>'
+              : (sideQuestReady(q) ? '<span class="tag" style="background:#3ec78a;font-size:.72em">보고 가능</span>'
+                                   : '<span class="tag" style="background:#e0a326;font-size:.72em">진행 중</span>')) + '</div>' +
+        '<div class="slotNote">의뢰인 · ' + q.giver + ' (' + ((AREA_BY_ID[q.area] || {}).name || q.area) + ')<br>' +
+        sideQuestGoal(q) + '<br><b>보상</b> ' + sideQuestRewardText(q) + '</div>' +
+        '<div class="slotNote" style="color:#2f6b5e;font-weight:700">' + sideQuestProgress(q) + '</div>';
+      body.appendChild(card);
+    });
     body.appendChild(el('div', 'emptyNote', '의뢰는 마을·숲에서 만나는 사람에게서 시작됩니다. 마스터볼과 전설은 의뢰로만 얻을 수 있어요.'));
+    if (sideOpen.length === 0) body.appendChild(el('div', 'emptyNote', '이웃의 작은 부탁(서브 의뢰)은 길목과 마을 사람에게 말을 걸면 시작됩니다.'));
     const back = el('button', 'menuBtn', '← 메뉴');
     back.type = 'button';
     back.style.width = '100%';
@@ -17904,7 +19626,7 @@ body{
       '<button class="tbtn" id="btnContinue"' + (save ? '' : ' disabled') + '>' + (save ? '이어하기' : '저장된 기록 없음') + '<small>' + (save ? '저장된 모험 불러오기' : '새 모험을 시작하세요') + '</small></button>' +
       '<button class="tbtn" id="btnFriend">친구 대전<small>같은 기기 2P · 파티 코드로 겨루기</small></button>' +
       '</div>' +
-      '<div class="ver">PROTOTYPE v15.5 · 실시간 접속자 · 39개 지역(새벽 지방) · 몬스터 72종 6등급 · 진화의 돌 · 탈것</div>' +
+      '<div class="ver">PROTOTYPE v16.0 · 지역별 지형·갈림길 · GPS 길안내 · 빠른 이동 · 서브 퀘스트 · 진화 단계 · 조이스틱/세이브 코드</div>' +
       '<div class="hintline">소리를 켜면 더 즐거워요 · 카드 우측 상단 SOUND</div>';
     let armed = false;
     $('btnNew').addEventListener('click', () => {
@@ -18304,6 +20026,93 @@ body{
 
   let tNow = 0, lastFrame = 0;
   let heldDir = null;
+
+  /* ---------- v16 : 조작 방식 (원형 조이스틱 / 십자 방향키) ---------- */
+  const CONTROL_KEY = 'monster_adventure_control_v1';
+  const ControlPref = {
+    mode: 'dpad',
+    load: function () {
+      try {
+        const v = localStorage.getItem(CONTROL_KEY);
+        if (v === 'stick' || v === 'dpad') this.mode = v;
+      } catch (e) {}
+    },
+    save: function (m) {
+      this.mode = (m === 'stick') ? 'stick' : 'dpad';
+      try { localStorage.setItem(CONTROL_KEY, this.mode); } catch (e) {}
+      this.apply();
+    },
+    apply: function () {
+      document.body.classList.toggle('mode-stick', this.mode === 'stick');
+      const h = $('hint');
+      if (h) h.textContent = this.mode === 'stick'
+        ? '조이스틱: 왼쪽 원을 드래그해 이동 · A = 확인/대화 · B = 취소 · MENU = 메뉴'
+        : '키보드: 방향키·WASD 이동 / Z·Enter = A / X·Esc = B / M = 메뉴 / C = 도감';
+    }
+  };
+
+  const Stick = {
+    active: false, id: null, dir: null, repeatAt: 0, cx: 0, cy: 0, radius: 50,
+    init: function () {
+      const base = $('stickBase');
+      if (!base) return;
+      const self = this;
+      base.addEventListener('pointerdown', function (ev) {
+        ev.preventDefault();
+        self.active = true; self.id = ev.pointerId;
+        const r = base.getBoundingClientRect();
+        self.cx = r.left + r.width / 2; self.cy = r.top + r.height / 2; self.radius = Math.max(20, r.width / 2);
+        base.classList.add('on');
+        try { base.setPointerCapture(ev.pointerId); } catch (e) {}
+        self.move(ev);
+      });
+      base.addEventListener('pointermove', function (ev) {
+        if (!self.active || (self.id !== null && ev.pointerId !== self.id)) return;
+        ev.preventDefault();
+        self.move(ev);
+      });
+      const up = function (ev) {
+        if (self.id !== null && ev.pointerId !== self.id) return;
+        self.end();
+      };
+      base.addEventListener('pointerup', up);
+      base.addEventListener('pointercancel', up);
+      base.addEventListener('lostpointercapture', up);
+      base.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    },
+    move: function (ev) {
+      const dx = ev.clientX - this.cx, dy = ev.clientY - this.cy;
+      const dist = Math.hypot(dx, dy);
+      const maxR = this.radius * 0.58;
+      const k = dist > maxR ? maxR / dist : 1;
+      const th = $('stickThumb');
+      if (th) th.style.transform = 'translate(' + (dx * k).toFixed(1) + 'px,' + (dy * k).toFixed(1) + 'px)';
+      const dead = this.radius * 0.28;
+      let dir = null;
+      if (dist >= dead) {
+        if (Math.abs(dx) >= Math.abs(dy)) dir = dx > 0 ? 'RIGHT' : 'LEFT';
+        else dir = dy > 0 ? 'DOWN' : 'UP';
+      }
+      if (dir !== this.dir) {
+        if (this.dir) release(this.dir);
+        this.dir = dir;
+        if (dir) { press(dir); this.repeatAt = tNow + 330; }
+      }
+    },
+    tick: function () {
+      if (!this.active || !this.dir) return;
+      if (tNow >= this.repeatAt) { press(this.dir); this.repeatAt = tNow + 125; }
+      if (Game.mode === 'field' && !heldDir) heldDir = this.dir;
+    },
+    end: function () {
+      if (this.dir) release(this.dir);
+      this.active = false; this.dir = null; this.id = null;
+      heldDir = null;
+      const base = $('stickBase'), th = $('stickThumb');
+      if (base) base.classList.remove('on');
+      if (th) th.style.transform = 'translate(0,0)';
+    }
+  };
   let autosaveTimer = 0;
 
   function isDialogOpen() { return UI.dialog.open; }
@@ -18351,7 +20160,20 @@ body{
     }
     // 전투
     if (Game.mode === 'battle') {
-      if (action === 'A') { advanceBattleMsg(); return; }
+      if (action === 'A') {
+        if (!advanceBattleMsg()) {
+          /* v16 : 메시지도 없고 버튼도 없는 '먹통' 상태면 명령창을 되살린다 */
+          const cmds = $('battleCmds');
+          const hasBtn = cmds && cmds.querySelector('button');
+          if (!hasBtn && !Battle.over && Battle.active) {
+            if (Battle.phase === 'moves') showMoveMenu();
+            else if (Battle.phase === 'bag') showBagMenu();
+            else if (Battle.phase === 'party') showPartyMenu(activePlayer() && activePlayer().hp <= 0);
+            else battleRecover('A 입력');
+          }
+        }
+        return;
+      }
       if (action === 'B') {
         if (Battle.over) return;
         if (Battle.phase === 'moves' || Battle.phase === 'bag' || Battle.phase === 'party') {
@@ -18364,6 +20186,9 @@ body{
     }
     if (Game.mode !== 'field') return;
     if (Game.introLock) return;
+    /* v16 : 화면에 없는 시트가 열린 것으로 남아 입력을 막는 경우 복구 */
+    if (sheetOpen() && !$('sheet').classList.contains('show')) hideSheets();
+    if (isDialogOpen() && !$('dialog').classList.contains('show')) hideDialog();
 
     if (action === 'UP' || action === 'DOWN' || action === 'LEFT' || action === 'RIGHT') {
       heldDir = action;
@@ -18441,12 +20266,18 @@ body{
     const w = wrap.clientWidth || 480;
     const fs = clamp(w / 31, 10.2, 15);
     $('ui').style.fontSize = fs.toFixed(2) + 'px';
+    /* v16 : 캔버스 HP 게이지 크기 갱신 */
+    if (Game.mode === 'battle') { try { syncBattleHud(); } catch (e) {} }
   }
 
   /* ---------------- 메인 루프 ---------------- */
   function update(dt) {
+    if (ControlPref.mode === 'stick') Stick.tick();
     if (isDialogOpen()) updateDialog(dt);
-    if (Game.mode === 'battle') updateBattle(dt);
+    if (Game.mode === 'battle') {
+      try { updateBattle(dt); } catch (e) { console.error(e); }
+      try { battleWatchdog(dt); } catch (e) { console.error(e); }
+    }
     else if (Game.mode === 'field') {
       updateWorld(dt);
       if (!isDialogOpen() && !sheetOpen() && !isStarterOpen() && !Game.introLock && heldDir && !player.moving && fade.dir === 0) {
@@ -18481,14 +20312,65 @@ body{
   }
 
   /* ---------------- 시작 ---------------- */
+  /* ---------------- v16 : 새 버전 알림 ---------------- */
+  const APP_VERSION = '16.0';
+  function verNum(v) {
+    return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
+  }
+  function verNewer(a, b) {
+    const A = verNum(a), B = verNum(b);
+    for (let i = 0; i < Math.max(A.length, B.length); i++) {
+      const x = A[i] || 0, y = B[i] || 0;
+      if (x > y) return true;
+      if (x < y) return false;
+    }
+    return false;
+  }
+  let updShown = '';
+  function showUpd(ver) {
+    if (updShown === ver) return;
+    updShown = ver;
+    const el = $('updBanner');
+    if (!el) return;
+    el.innerHTML = '✨ 새 업데이트가 있어요! <b>눌러서 적용</b>';
+    el.classList.add('show');
+  }
+  function checkVersion() {
+    if (typeof location === 'undefined' || location.protocol === 'file:') return;
+    try {
+      fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(r => (r && r.ok) ? r.json() : null)
+        .then(j => { if (j && j.version && verNewer(j.version, APP_VERSION)) showUpd(j.version); })
+        .catch(() => {});
+    } catch (e) {}
+  }
+  function applyUpdate() {
+    try {
+      const u = location.pathname + '?v=' + Date.now().toString(36);
+      location.replace(u);
+    } catch (e) { try { location.reload(); } catch (e2) {} }
+  }
+
   function init() {
     layoutUI();
     window.addEventListener('resize', layoutUI);
     window.addEventListener('orientationchange', () => setTimeout(layoutUI, 200));
     bindControls();
     bindKeyboard();
+    /* v16 : 조작 방식 복원 + 조이스틱 연결 */
+    ControlPref.load();
+    ControlPref.apply();
+    Stick.init();
     /* v10 : iOS Safari·Android Chrome 은 첫 터치/클릭 뒤에야 오디오가 열린다 */
     const unlockAudio = () => { Sound.resumeCtx(); Music.resume(); };
+    const ub = $('updBanner');
+    if (ub) {
+      ub.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); applyUpdate(); });
+      ub.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); applyUpdate(); } });
+    }
+    checkVersion();
+    setInterval(checkVersion, 5 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(); });
     window.addEventListener('pointerdown', unlockAudio, { passive: true });
     window.addEventListener('touchstart', unlockAudio, { passive: true });
     window.addEventListener('keydown', unlockAudio);
@@ -18506,6 +20388,11 @@ body{
   window.addEventListener('unhandledrejection', function (e) {
     const r = e && e.reason;
     window.__MONSTER_ADV_ERRORS.push('unhandledrejection: ' + (r && r.message ? r.message : String(r)));
+    /* v16 : 배틀 도중 예외로 턴이 멈추면 자동 복구 */
+    try {
+      if (Game.mode === 'battle' && Battle.active && !Battle.over) battleRecover('예외');
+      else if (Game.mode === 'field' && UI.dialog.open && !$('dialog').classList.contains('show')) hideDialog();
+    } catch (_) {}
   });
 
   // 개발/검증용 상태 노출 (게임 플레이에는 영향 없음)
@@ -18519,14 +20406,20 @@ body{
       if (!tm) return false;
       const blocked = areaNeedBlocked(id);
       if (blocked.length) { say('', blocked, null, { plain: true }); return false; }
-      placePlayer(id, Math.floor(tm.w / 2), Math.floor(tm.h / 2) + 2, 'down');
+      const sp = safeSpawn(tm, Math.floor(tm.w / 2), Math.floor(tm.h / 2) + 2);
+      placePlayer(id, sp.x, sp.y, 'down');
       return true;
     },
     give: (id, lv) => { const m = makeMonster(id, lv || 5); Game.party.push(m); markCaught(id); return m; },
     viewInfo: () => ({ cam: { x: cam.x, y: cam.y }, w: viewW, h: viewH, zoom: FIELD_ZOOM }),
     WorldMap, SKILL_LEVELS, skillCandidates, evoLine, evoStage, buildMonsterCanvas, monsterSprite,
     tryEvolve, offerLevelSkills, learnMove,
-    travelTo: (id) => { const tm = MAPS[id]; if (!tm) return false; placePlayer(id, Math.floor(tm.w / 2), Math.floor(tm.h / 2) + 2, 'down'); return true; },
+    travelTo: (id) => { const tm = MAPS[id]; if (!tm) return false; const sp = safeSpawn(tm, Math.floor(tm.w / 2), Math.floor(tm.h / 2) + 2); placePlayer(id, sp.x, sp.y, 'down'); return true; },
+    safeSpawn, navRoute, navStatus, navAdjacency, startNav, stopNav, navGateTile, updateNavBar,
+    travelToVillage, openWarpList, openSettings, openSaveImport,
+    talkTo, talkSideQuest, sideQuestReady, SIDE_QUEST_LIST, THEME_TALK, questMarkOf, press, release,
+    ControlPref, Stick, saveCodeMake, saveCodeRead, saveCodeApply, b64encUtf8, b64decUtf8,
+    APP_VERSION, checkVersion, verNewer, battleRecover, battleWatchdog,
     FIELD_TRAINERS, VILLAGE_CONCEPT, isTrainerDefeated, markTrainerDefeated, trainerStats, challengeTrainer,
     RARITY, RARITY_ORDER, RARITY_ALIAS, rarityOf, rarityKeyOf, rarityBadge, specialBadge, rarityCounts, isSpecial, SPECIAL_IDS,
     monTypes, effAtk, effDef, effSpd, typeNameList, bestTypeAgainst, effectiveMoveType, formSpriteFor, buildForm, doTransform, doReflect, autoAwaken, doMirrorMove, startSpecialBattle, startSpecialEncounter, specialCandidatesFor,
@@ -18543,7 +20436,7 @@ body{
     drawPlayerP, PLAYER_LOOK, showGenderSelect, chooseGender, hideGender, isGenderOpen, humanSprite, playerPreview,
     wildScaleOf, EXP_BOOST, TRAINER_EXP_MULT, drawLandmark, awardExp, winBattle, beginBattle,
     playSkillFx, MOVE_FX, FX_LIB, fxHome, HEAVY_FX, wildHpScaleOf, Nav,
-    version: '15.5'
+    version: '16.0'
   };
 
   init();
