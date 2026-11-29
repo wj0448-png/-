@@ -318,6 +318,7 @@ textarea.saveCode:focus{outline:3px solid rgba(233,185,73,.65);}
 
 #battleMsg{
   position:absolute;left:.45em;right:.45em;bottom:.4em;
+  pointer-events:none;   /* v16.1 : 메시지창이 남아 있어도 아래 명령 버튼 탭이 통과 */
   background:linear-gradient(180deg,#fffdf6,#f7ecd2);border:3px solid var(--ink);border-radius:.7em;
   padding:.5em .65em;min-height:2.9em;font-size:1em;line-height:1.4;
   box-shadow:0 .2em 0 rgba(34,50,44,.28), inset 0 0 0 2px #f5e9c9, 0 .4em .8em rgba(10,20,18,.18);
@@ -343,7 +344,7 @@ textarea.saveCode:focus{outline:3px solid rgba(233,185,73,.65);}
 .cmd{
   font:inherit;font-size:.95em;font-weight:700;color:var(--ink);
   background:var(--paper);border:2.5px solid var(--ink);border-radius:.6em;
-  padding:.42em .4em;cursor:pointer;
+  padding:.42em .4em;cursor:pointer;touch-action:manipulation;
   box-shadow:0 .16em 0 rgba(34,50,44,.3);
   display:flex;align-items:center;justify-content:center;gap:.3em;
 }
@@ -10608,6 +10609,8 @@ body.mode-stick #stickBase{display:block;}
     lastPulse: 0,
     lockT: 0,
     cmdLockUntil: 0,
+    /* v16.1 : 턴 고유 토큰 — 늦게 깨어난 구형 턴이 새 턴의 메뉴/행동을 건드리지 못하게 */
+    turnId: 0,
     // 진화 연출
     evo: null,
     // 친구 대전 (같은 기기 2P / 코드 대전)
@@ -10628,6 +10631,25 @@ body.mode-stick #stickBase{display:block;}
   /* ---------------- 메시지 ---------------- */
   const battleMsgEl = $('battleMsg');
   function battlePulse() { Battle.lastPulse = tNow; Battle.lockT = 0; }
+  /* v16.1 : 턴마다 번호를 올린다. 기절·교체·복구로 턴이 끊기면 이전 턴 코드는 토큰이 달라
+     두 번째 행동도, 메뉴 덮어쓰기도 하지 못한다. */
+  function newBattleTurn() { Battle.turnId = (Battle.turnId || 0) + 1; return Battle.turnId; }
+  function turnLive(turn) {
+    if (turn === undefined) return Battle.active && !Battle.over;
+    return turn === Battle.turnId && Battle.active && !Battle.over;
+  }
+  /* v16.1 : 사람이 골라야 끝나는 모달(기술 선택·대화·시트)이 떠 있는지 */
+  function battleBlockingModal() {
+    try {
+      if (typeof SkillLearn !== 'undefined' && SkillLearn && SkillLearn.open) return true;
+      const ids = ['skillLearn', 'dialog', 'sheet'];
+      for (let i = 0; i < ids.length; i++) {
+        const el = $(ids[i]);
+        if (el && el.classList && el.classList.contains('show')) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
   function sayBattle(text) {
     battleMsgEl.textContent = text;
     battleMsgEl.style.display = 'block';
@@ -10801,6 +10823,11 @@ body.mode-stick #stickBase{display:block;}
     Battle.ball = null;
     Battle.runTries = 0;
     Battle.msgResolve = null;
+    Battle.turnId = 0;
+    Battle.lastPulse = 0;
+    Battle.lockT = 0;
+    Battle.cmdLockUntil = 0;
+    Battle.emptyT = 0;
     clearTimeout(Battle.msgTimer);
     Game.party.forEach(m => { m.stages = { atk: 0, def: 0, spd: 0 }; m.form = null; m.shield = null; });
     Battle.enemyTeam.forEach(m => { m.stages = { atk: 0, def: 0, spd: 0 }; m.form = null; m.shield = null; });
@@ -11001,10 +11028,11 @@ body.mode-stick #stickBase{display:block;}
       b.innerHTML = it.label + (it.sub ? '<span class="pp">' + it.sub + '</span>' : '');
       b.addEventListener('click', (ev) => {
         ev.preventDefault(); ev.stopPropagation();
-        /* v16 : 두 번 눌러 같은 동작이 겹쳐 턴이 꼬이지 않게 */
-        const now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
-        if (Battle.cmdLockUntil && now < Battle.cmdLockUntil) return;
-        Battle.cmdLockUntil = now + 200;
+        /* v16.1 : 두 번 눌러 같은 동작이 겹치는 것만 막는다 — 그 버튼 자신에만 잠금을 건다.
+           (v16 의 전역 200ms 잠금은 '뒤로' → '싸운다' 처럼 빠르게 이어 누르면 삼켰다) */
+        if (b.dataset.used === '1') return;
+        b.dataset.used = '1';
+        setTimeout(() => { try { delete b.dataset.used; } catch (e) { b.dataset.used = ''; } }, 700);
         battlePulse();
         Sound.blip();
         try { it.onClick(); } catch (err) { console.error(err); battleRecover('command'); }
@@ -11023,6 +11051,10 @@ body.mode-stick #stickBase{display:block;}
       }
     } catch (e) {}
     if (!Battle.active || Battle.over) return;
+    /* v16.1 : 복구 = 구형 턴 폐기. 새 턴 번호로 갈아 끼워, 늦게 깨어난 코드가
+       명령창을 다시 덮거나 두 번째 행동을 하지 못하게 한다. */
+    newBattleTurn();
+    Battle.turnHalt = false;
     battlePulse();
     if (!$('battleUI').classList.contains('show')) $('battleUI').classList.add('show');
     const p = activePlayer();
@@ -11032,13 +11064,28 @@ body.mode-stick #stickBase{display:block;}
     try { showCommandMenu(); } catch (e) { console.error(e); }
     if (reason) console.warn('[battle] 자동 복구 : ' + reason);
   }
+  /* v16.1 : 자동 복구는 '정말 멈춘' 경우에만. 메시지·연출·모달 대기는 정상 진행으로 본다.
+     (기술 선택 모달을 오래 열어 두어도 배틀이 깨지지 않도록 4초 → 8초, 모달 중엔 복구 금지) */
+  const BATTLE_STALL_MS = 8000;
   function battleWatchdog(dt) {
     if (!Battle.active || Battle.over) { Battle.lockT = 0; return; }
     if (Game.mode !== 'battle') return;
     if (Battle.phase === 'busy') {
-      const idle = (tNow - (Battle.lastPulse || 0)) / 1000;
-      Battle.lockT = idle;
-      if (idle > 4) battleRecover('4초 잠금');
+      /* 기술 선택·대화 같은 모달은 사람이 고를 때까지 걸리는 시간이 정상이다 */
+      if (battleBlockingModal()) { battlePulse(); Battle.lockT = 0; return; }
+      /* v16.1 : 명령 버튼이 떠 있는데 phase 가 busy 로 남아 있으면(늦게 온 메시지가 덮은 경우)
+         잠깐 뒤 명령 대기로 되돌린다 — '싸운다'가 눌리지 않는 상태를 스스로 고친다 */
+      if (!Battle.msgResolve) {
+        const cmds0 = $('battleCmds');
+        if (cmds0 && cmds0.querySelector('button') && (tNow - (Battle.lastPulse || 0)) > 1200) {
+          Battle.phase = 'command';
+          battlePulse();
+          return;
+        }
+      }
+      const idle = tNow - (Battle.lastPulse || 0);
+      Battle.lockT = idle / 1000;
+      if (idle > BATTLE_STALL_MS) battleRecover('8초 잠금');
       return;
     }
     Battle.lockT = 0;
@@ -11056,8 +11103,25 @@ body.mode-stick #stickBase{display:block;}
     }
   }
 
-  function showCommandMenu() {
+  /* v16.1 : 버튼은 떠 있는데 Battle.phase 가 어긋나 명령이 먹히지 않는 상태를 바로잡는다 */
+  function commandPhaseFix() {
+    if (!Battle.active || Battle.over) return false;
+    if (Battle.phase === 'command') return true;
+    const cmds = $('battleCmds');
+    const hasBtn = !!(cmds && cmds.querySelector('button'));
+    if (!hasBtn) return false;          // 배틀이 실제로 진행 중이면 건드리지 않는다
+    Battle.phase = 'command';
+    return true;
+  }
+  /* v16.1 : '싸운다' — 명령 버튼이 떠 있으면 어떤 상태에서도 기술 메뉴로 들어간다 */
+  function cmdFight() {
+    if (!commandPhaseFix()) return;
+    showMoveMenu();
+  }
+
+  function showCommandMenu(turn) {
     if (Battle.over) return;
+    if (turn !== undefined && !turnLive(turn)) return;   // v16.1 : 끝난 턴은 새 메뉴를 덮지 않는다
     Battle.phase = 'command';
     battlePulse();
     battleMsgEl.classList.remove('p2');
@@ -11065,18 +11129,18 @@ body.mode-stick #stickBase{display:block;}
     if (Battle.friend) {
       battleMsgEl.textContent = Battle.p1Name + ' — 무엇을 할까?';
       renderCommands([
-        { label: '싸운다', onClick: showMoveMenu },
-        { label: '교체', onClick: () => showPartyMenu(false) },
+        { label: '싸운다', onClick: cmdFight },
+        { label: '교체', onClick: () => { if (commandPhaseFix()) showPartyMenu(false); } },
         { label: '기권', cls: 'back', onClick: friendForfeit }
       ]);
       return;
     }
     battleMsgEl.textContent = '무엇을 할까?';
     renderCommands([
-      { label: '싸운다', onClick: showMoveMenu },
-      { label: '가방', onClick: showBagMenu },
-      { label: '교체', onClick: () => showPartyMenu(false) },
-      { label: '도망', onClick: tryRun }
+      { label: '싸운다', onClick: cmdFight },
+      { label: '가방', onClick: () => { if (commandPhaseFix()) showBagMenu(); } },
+      { label: '교체', onClick: () => { if (commandPhaseFix()) showPartyMenu(false); } },
+      { label: '도망', onClick: () => { if (commandPhaseFix()) tryRun(); } }
     ]);
   }
 
@@ -11201,6 +11265,8 @@ body.mode-stick #stickBase{display:block;}
   }
 
   async function switchTo(idx, forced) {
+    /* v16.1 : 교체로 앞 턴은 끝난다 — 새 턴 번호를 받아 이전 턴의 잔여 행동을 무효화 */
+    const turn = newBattleTurn();
     Battle.phase = 'busy';
     clearCommands();
     battleMsgEl.style.display = 'block';
@@ -11213,17 +11279,17 @@ body.mode-stick #stickBase{display:block;}
     Battle.turnHalt = false;
     if (forced) {
       await sayBattle('가랏, ' + nm + '!');
-      if (!Battle.over) showCommandMenu();
+      if (!Battle.over) showCommandMenu(turn);
       return;
     }
     await sayBattle('돌아와, ' + monName(oldM) + '!');
     await sayBattle('가랏, ' + nm + '!');
-    if (!Battle.over && !Battle.turnHalt) {
+    if (turnLive(turn) && !Battle.turnHalt) {
       Battle.turnHalt = false;
       const act = Battle.friend ? await askFriendAction() : enemyChooseAction();
-      await performAction('enemy', act);
-      await endOfTurn();
-      if (!Battle.over && Battle.phase !== 'party') showCommandMenu();
+      await performAction('enemy', act, turn);
+      await endOfTurn(turn);
+      if (turnLive(turn) && Battle.phase === 'busy') showCommandMenu(turn);
     }
   }
 
@@ -11235,9 +11301,11 @@ body.mode-stick #stickBase{display:block;}
       showCommandMenu();
       return;
     }
+    const turn = newBattleTurn();
     Battle.phase = 'busy';
     clearCommands();
     battleMsgEl.style.display = 'block';
+    Battle.turnHalt = false;
     Game.bag[id]--;
     if (Game.bag[id] <= 0) delete Game.bag[id];
     updateHud();
@@ -11250,11 +11318,11 @@ body.mode-stick #stickBase{display:block;}
         return;
       }
       const caught = await tryCatch(id);
-      if (!caught && !Battle.over) {
-        await performAction('enemy', enemyChooseAction());
-        await endOfTurn();
+      if (!caught && turnLive(turn)) {
+        await performAction('enemy', enemyChooseAction(), turn);
+        await endOfTurn(turn);
       }
-      if (!Battle.over && Battle.phase === 'busy' && activePlayer().hp > 0) showCommandMenu();
+      if (turnLive(turn) && Battle.phase === 'busy' && activePlayer().hp > 0) showCommandMenu(turn);
       return;
     }
     if (item.heal) {
@@ -11270,9 +11338,9 @@ body.mode-stick #stickBase{display:block;}
       Sound.heal();
       syncBattleHud();
       await sayBattle(J(item.name, '을', '를') + ' 사용했다! ' + monName(p) + '의 HP가 ' + (p.hp - before) + ' 회복되었다.');
-      await performAction('enemy', enemyChooseAction());
-      await endOfTurn();
-      if (!Battle.over && Battle.phase === 'busy' && activePlayer().hp > 0) showCommandMenu();
+      await performAction('enemy', enemyChooseAction(), turn);
+      await endOfTurn(turn);
+      if (turnLive(turn) && Battle.phase === 'busy' && activePlayer().hp > 0) showCommandMenu(turn);
     }
   }
 
@@ -11418,14 +11486,15 @@ body.mode-stick #stickBase{display:block;}
     if (Battle.phase !== 'moves') return;
     const mv = activePlayer().moves[idx];
     if (!mv || mv.pp <= 0) { await sayBattle('이 기술은 더 쓸 수 없다!'); showMoveMenu(); return; }
+    const turn = newBattleTurn();
     Battle.phase = 'busy';
     clearCommands();
     battleMsgEl.style.display = 'block';
     Battle.turnHalt = false;
     mv.pp--;
     const enemyAction = Battle.friend ? await askFriendAction() : enemyChooseAction();
-    await resolveTurn({ type: 'move', move: mv }, enemyAction);
-    if (!Battle.over && Battle.phase === 'busy') showCommandMenu();
+    await resolveTurn({ type: 'move', move: mv }, enemyAction, turn);
+    if (turnLive(turn) && Battle.phase === 'busy') showCommandMenu(turn);
   }
 
   async function tryRun() {
@@ -11437,17 +11506,21 @@ body.mode-stick #stickBase{display:block;}
     }
     if (Battle.friend || Battle.kind === 'legend') {
       if (Battle.kind === 'legend') {
+        const lt = newBattleTurn();
+        Battle.turnHalt = false;
         await sayBattle('전설의 기운이 도망길을 막아선다!');
-        await performAction('enemy', enemyChooseAction());
-        if (!Battle.over) { await endOfTurn(); if (!Battle.over && Battle.phase === 'busy' && activePlayer().hp > 0) showCommandMenu(); }
+        await performAction('enemy', enemyChooseAction(), lt);
+        if (turnLive(lt)) { await endOfTurn(lt); if (turnLive(lt) && Battle.phase === 'busy' && activePlayer().hp > 0) showCommandMenu(lt); }
         return;
       }
       await sayBattle('트레이너와의 승부에서는 도망칠 수 없다!');
       showCommandMenu();
       return;
     }
+    const turn = newBattleTurn();
     Battle.phase = 'busy';
     clearCommands();
+    Battle.turnHalt = false;
     Battle.runTries++;
     const p = activePlayer(), e = activeEnemy();
     const faster = effSpd(p) >= effSpd(e);
@@ -11459,16 +11532,32 @@ body.mode-stick #stickBase{display:block;}
       return;
     }
     await sayBattle('도망칠 수 없었다!');
-    await performAction('enemy', enemyChooseAction());
-    if (!Battle.over) {
-      await endOfTurn();
-      if (!Battle.over && Battle.phase === 'busy' && activePlayer().hp > 0) showCommandMenu();
+    await performAction('enemy', enemyChooseAction(), turn);
+    if (turnLive(turn)) {
+      await endOfTurn(turn);
+      if (turnLive(turn) && Battle.phase === 'busy' && activePlayer().hp > 0) showCommandMenu(turn);
     }
   }
 
-  async function resolveTurn(pAction, eAction) {
+  /* v16.1 : 같은 턴의 두 번째 행동을 해도 되는지 — 배틀 진행 · 턴 토큰 · 참전 몬스터가
+     모두 그대로여야 한다. 기절로 교체 몬스터가 나오면(activePlayer() !== startP) 두 번째
+     행동은 나가지 않는다. */
+  function turnCanAct(turn, startP, startE) {
+    if (Battle.over || Battle.turnHalt) return false;
+    if (!turnLive(turn)) return false;
+    const pa = activePlayer(), ea = activeEnemy();
+    if (!pa || !ea) return false;
+    if (startP && pa !== startP) return false;
+    if (startE && ea !== startE) return false;
+    return pa.hp > 0 && ea.hp > 0;
+  }
+
+  async function resolveTurn(pAction, eAction, turn) {
+    if (turn === undefined) turn = Battle.turnId;
     Battle.turnHalt = false;
     const p = activePlayer(), e = activeEnemy();
+    /* v16.1 : 턴 시작 시점의 참전 몬스터를 기억 (기절 후 교체 몬스터의 추가 공격 방지) */
+    const startP = p, startE = e;
     let pPrio = pAction.type === 'move' ? movePriority(pAction.move) : 6;
     let ePrio = eAction.type === 'move' ? movePriority(eAction.move) : 6;
     let playerFirst;
@@ -11476,20 +11565,19 @@ body.mode-stick #stickBase{display:block;}
     else playerFirst = effSpd(p) * (0.9 + Math.random() * 0.2) >= effSpd(e) * (0.9 + Math.random() * 0.2);
 
     if (playerFirst) {
-      await performAction('player', pAction);
-      if (!Battle.over && !Battle.turnHalt && activePlayer().hp > 0 && activeEnemy().hp > 0) {
-        await performAction('enemy', eAction);
-      }
+      await performAction('player', pAction, turn);
+      if (turnCanAct(turn, startP, startE)) await performAction('enemy', eAction, turn);
     } else {
-      await performAction('enemy', eAction);
-      if (!Battle.over && !Battle.turnHalt && activePlayer().hp > 0 && activeEnemy().hp > 0) {
-        await performAction('player', pAction);
-      }
+      await performAction('enemy', eAction, turn);
+      if (turnCanAct(turn, startP, startE)) await performAction('player', pAction, turn);
     }
-    if (!Battle.over) await endOfTurn();
+    await endOfTurn(turn);
   }
 
-  async function endOfTurn() {
+  async function endOfTurn(turn) {
+    /* v16.1 : 이미 끊긴 턴이면 반사막 턴을 깎지 않는다 */
+    if (Battle.over) return;
+    if (turn !== undefined && !turnLive(turn)) return;
     // v9 : 반사막 지속 턴 감소 (전개한 턴은 세지 않는다)
     const ring = Game.party.concat(Battle.enemyTeam || []);
     ring.forEach(m => {
@@ -11502,8 +11590,10 @@ body.mode-stick #stickBase{display:block;}
     Battle.turnHalt = false;
   }
 
-  async function performAction(side, action) {
-    if (Battle.over) return;
+  async function performAction(side, action, turn) {
+    /* v16.1 : 쓰러진 몬스터·끝난 턴·멈춘 턴에서는 아무 행동도 하지 않는다 */
+    if (Battle.over || Battle.turnHalt) return;
+    if (turn !== undefined && !turnLive(turn)) return;
     const actor = side === 'player' ? activePlayer() : activeEnemy();
     if (!actor || actor.hp <= 0) return;
     if (!action || action.type !== 'move') return;
@@ -11806,13 +11896,14 @@ body.mode-stick #stickBase{display:block;}
     const p = activePlayer();
     const f = p.form;
     if (!f || !f.copyMove || !MOVES[f.copyMove.id]) { showMoveMenu(); return; }
+    const turn = newBattleTurn();
     Battle.phase = 'busy';
     clearCommands();
     battleMsgEl.style.display = 'block';
     Battle.turnHalt = false;
     const enemyAction = Battle.friend ? await askFriendAction() : enemyChooseAction();
-    await resolveTurn({ type: 'move', move: { id: f.copyMove.id, pp: 1, maxpp: 1 } }, enemyAction);
-    if (!Battle.over && Battle.phase === 'busy') showCommandMenu();
+    await resolveTurn({ type: 'move', move: { id: f.copyMove.id, pp: 1, maxpp: 1 } }, enemyAction, turn);
+    if (turnLive(turn) && Battle.phase === 'busy') showCommandMenu(turn);
   }
 
   /* ---------------- 타입별 스킬 이펙트 ---------------- */
@@ -19642,7 +19733,7 @@ body.mode-stick #stickBase{display:block;}
       '<button class="tbtn" id="btnContinue"' + (save ? '' : ' disabled') + '>' + (save ? '이어하기' : '저장된 기록 없음') + '<small>' + (save ? '저장된 모험 불러오기' : '새 모험을 시작하세요') + '</small></button>' +
       '<button class="tbtn" id="btnFriend">친구 대전<small>같은 기기 2P · 파티 코드로 겨루기</small></button>' +
       '</div>' +
-      '<div class="ver">PROTOTYPE v16.0 · 지역별 지형·갈림길 · GPS 길안내 · 빠른 이동 · 서브 퀘스트 · 진화 단계 · 조이스틱/세이브 코드</div>' +
+      '<div class="ver">PROTOTYPE v16.1 · 배틀 기절 후 추가 공격·먹통 수정 · 지역별 지형·갈림길 · GPS 길안내 · 빠른 이동 · 서브 퀘스트 · 진화 단계</div>' +
       '<div class="hintline">소리를 켜면 더 즐거워요 · 카드 우측 상단 SOUND</div>';
     let armed = false;
     $('btnNew').addEventListener('click', () => {
@@ -20178,10 +20269,19 @@ body.mode-stick #stickBase{display:block;}
     if (Game.mode === 'battle') {
       if (action === 'A') {
         if (!advanceBattleMsg()) {
-          /* v16 : 메시지도 없고 버튼도 없는 '먹통' 상태면 명령창을 되살린다 */
           const cmds = $('battleCmds');
           const hasBtn = cmds && cmds.querySelector('button');
-          if (!hasBtn && !Battle.over && Battle.active) {
+          if (hasBtn) {
+            /* v16.1 : 위쪽 커서 라우팅이 잡지 못했더라도, 명령창이면 곧바로 '싸운다' */
+            if (Battle.phase === 'command') { Sound.blip(); showMoveMenu(); }
+            else if (Battle.phase === 'moves') {
+              const first = cmds.querySelector('button');
+              if (first) first.click();
+            }
+            return;
+          }
+          /* v16 : 메시지도 없고 버튼도 없는 '먹통' 상태면 명령창을 되살린다 */
+          if (!Battle.over && Battle.active) {
             if (Battle.phase === 'moves') showMoveMenu();
             else if (Battle.phase === 'bag') showBagMenu();
             else if (Battle.phase === 'party') showPartyMenu(activePlayer() && activePlayer().hp <= 0);
@@ -20329,7 +20429,7 @@ body.mode-stick #stickBase{display:block;}
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '16.0';
+  const APP_VERSION = '16.1';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -20452,7 +20552,7 @@ body.mode-stick #stickBase{display:block;}
     drawPlayerP, PLAYER_LOOK, showGenderSelect, chooseGender, hideGender, isGenderOpen, humanSprite, playerPreview,
     wildScaleOf, EXP_BOOST, TRAINER_EXP_MULT, drawLandmark, awardExp, winBattle, beginBattle,
     playSkillFx, MOVE_FX, FX_LIB, fxHome, HEAVY_FX, wildHpScaleOf, Nav,
-    version: '16.0'
+    version: '16.1'
   };
 
   init();
