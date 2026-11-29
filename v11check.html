@@ -18,8 +18,8 @@ canvas{width:120px;height:120px;image-rendering:auto;display:block;margin:0 auto
 .rb-legend::before{background:#ffe6f4;box-shadow:0 0 6px #ffb0d8}
 .spB{display:inline-flex;align-items:center;font-weight:900;padding:.04em .42em .06em;border-radius:.42em;color:#33041f;background:linear-gradient(180deg,#ffe27c,#ff7ab8 52%,#b42bd0);border:1.5px solid rgba(86,8,58,.55)}
 .row2{display:flex;flex-wrap:wrap;gap:10px;padding:6px 12px}
-.pbox{background:#25423a;border-radius:10px;padding:6px;text-align:center;font-size:11px}
-.pbox canvas{width:150px;height:150px;image-rendering:pixelated;display:block}
+.pbox{background:#25423a;border-radius:10px;padding:6px;text-align:center;font-size:11px;min-width:130px}
+.pbox canvas{display:block;image-rendering:pixelated}
 </style></head>
 <body>
 <iframe id="f" style="position:fixed;left:-9999px;width:480px;height:320px;border:0"></iframe>
@@ -46,7 +46,7 @@ fr.addEventListener('load', () => {
     ['down','right','up','left'].forEach(dir => {
       [0,1].forEach(frame => {
         const sp = M.humanSprite('player', dir, frame, gr);
-        const k = 6;
+        const k = 4;
         const c = document.createElement('canvas');
         c.width = sp.src.width * k; c.height = sp.src.height * k;
         const g = c.getContext('2d');
