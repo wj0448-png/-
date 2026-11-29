@@ -468,6 +468,36 @@ body{
 #title .ver{color:#9ec6bf;font-size:.66em;margin-top:.6em;letter-spacing:.08em;}
 #title .hintline{color:#d6e9e3;font-size:.66em;margin-top:.35em;opacity:.8;}
 
+/* ---------- v10 : 남캐 / 여캐 선택 ---------- */
+#gender{
+  position:absolute;inset:0;display:none;flex-direction:column;z-index:9;
+  background:linear-gradient(180deg,#12262b 0%,#1b3330 100%);
+  padding:.5em .5em .55em;
+}
+#gender.show{display:flex;}
+#gender .head{text-align:center;color:#fff6dd;font-size:.95em;font-weight:700;padding:.15em 0 .4em;}
+#gender .head small{display:block;font-size:.72em;color:#a9d3c9;font-weight:400;margin-top:.15em;}
+#genderGrid{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:.45em;min-height:0;}
+.gcard{
+  background:linear-gradient(180deg,#fffdf4,#efe2c2);
+  border:2.5px solid #22322c;border-radius:.7em;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:.3em .2em .35em;cursor:pointer;overflow:hidden;
+  box-shadow:0 .2em 0 rgba(0,0,0,.35);
+}
+.gcard:active{transform:translateY(.1em);}
+.gcard.sel{outline:3px solid #e9b949;outline-offset:-3px;}
+.gcard canvas{height:6.4em;width:auto;image-rendering:pixelated;}
+.gcard .gnm{font-size:.86em;font-weight:800;margin-top:.25em;}
+.gcard .gsub{font-size:.6em;color:var(--ink2);margin-top:.1em;text-align:center;line-height:1.25;}
+#genderInfo{flex:0 0 auto;padding:.25em .2em .15em;font-size:.72em;line-height:1.35;text-align:center;color:#a9d3c9;}
+#genderGo{
+  flex:0 0 auto;width:100%;font:inherit;font-size:.9em;font-weight:700;color:var(--ink);
+  background:linear-gradient(#fffdf4,#f2e7cb);border:2.5px solid #22322c;border-radius:.6em;
+  padding:.42em;cursor:pointer;box-shadow:0 .18em 0 rgba(0,0,0,.35);
+}
+#genderGo:active{transform:translateY(.1em);}
+
 /* ---------- starter choice ---------- */
 #starter{
   position:absolute;inset:0;display:none;flex-direction:column;
@@ -757,6 +787,7 @@ body{
       </div>
       <div id="sheet" class="sheet layer"></div>
       <div id="friend" class="layer"></div>
+      <div id="gender" class="layer"></div>
       <div id="starter" class="layer">
         <div class="head">첫 몬스터를 골라 주세요<small>박사님이 세 마리를 준비해 두었어요</small></div>
         <div id="starterGrid"></div>
@@ -3814,6 +3845,125 @@ body{
     elite:   { cap: null, hair: '#e8e2f5', skin: '#f4cda6', skinDark: '#d9a97f', coat: '#2b2440', coatDark: '#1a1528', pants: '#241d33', shoe: '#161020', cape: '#b0403a', capeLight: '#e0705a' }
   };
 
+  /* ---------------- v10 : 주인공 남캐 / 여캐 (치비 픽셀) ----------------
+     16x16 도트. 큰 눈·볼터치·진한 외곽선(굽는 과정에서 1px 테두리)으로
+     게임 전체의 2~2.5등신 치비 비율에 맞춘 오리지널 스프라이트. */
+  const PLAYER_LOOK = {
+    m: { hair: '#3a2b22', hairHi: '#5b4437', skin: '#f6d2ac', skinSh: '#dcae83', eye: '#26384a',
+         top: '#2f6b5e', topDark: '#1e4a41', trim: '#f7efd9', pants: '#3a4460', shoe: '#33241c',
+         accent: '#e9b949', blush: '#e0907c' },
+    f: { hair: '#8a4b3f', hairHi: '#b5766a', skin: '#f8d6b2', skinSh: '#e0b189', eye: '#2f4a6a',
+         top: '#fdfaf0', topDark: '#dcd0b2', trim: '#e2684f', pants: '#f7efd9', shoe: '#7a4a3a',
+         accent: '#f3a7b4', blush: '#f3a7b4' }
+  };
+
+  function drawPlayerP(g, x, y, dir, frame, gender) {
+    const L = PLAYER_LOOK[gender === 'f' ? 'f' : 'm'];
+    const fem = gender === 'f';
+    const bob = frame ? 1 : 0;
+    const R = (bx, by, bw, bh, c) => { g.fillStyle = c; g.fillRect(x + bx, y + by - bob, bw, bh); };
+    const up = dir === 'up', side = (dir === 'left' || dir === 'right');
+
+    /* 그림자 */
+    g.fillStyle = 'rgba(18,36,26,.12)'; g.fillRect(x + 3, y + 15, 10, 1);
+    g.fillStyle = 'rgba(18,36,26,.22)'; g.fillRect(x + 4, y + 16, 8, 1);
+
+    /* ---- 다리 / 걷기 ---- */
+    if (side) {
+      const front = dir === 'left' ? 5 : 8;
+      R(6, 11, 4, 2, L.pants);
+      R(front, 12, 2, 2, L.pants);
+      R(6, 14, 4, 1, L.shoe);
+      R(front, 14, 2, 1, L.shoe);
+      R(front, 13, 2, 1, L.pants);
+    } else {
+      R(5, 11 + (frame ? 0 : 1), 2, 3, L.pants);
+      R(9, 11 + (frame ? 1 : 0), 2, 3, L.pants);
+      R(5, 14 + (frame ? 0 : 1), 2, 1, L.shoe);
+      R(9, 14 + (frame ? 1 : 0), 2, 1, L.shoe);
+    }
+
+    /* ---- 몸통 ---- */
+    if (fem) {
+      /* 원피스 : 크림 상의 + 민트 스커트 */
+      R(4, 7, 8, 3, L.top);
+      R(4, 10, 8, 2, '#2f6b5e');
+      R(3, 11, 10, 1, '#27594e');
+      /* 흰 깃 + 리본 */
+      R(6, 7, 4, 1, '#ffffff');
+      R(7, 8, 2, 1, L.trim);
+      R(6, 8, 1, 1, '#e2684f');
+      R(9, 8, 1, 1, '#e2684f');
+      /* 소맷단 */
+      R(3, 8, 1, 3, '#e9dcc0');
+      R(12, 8, 1, 3, '#e9dcc0');
+      R(3, 11, 1, 1, L.skin); R(12, 11, 1, 1, L.skin);
+    } else {
+      /* 후드 재킷 */
+      R(4, 7, 8, 4, L.top);
+      R(4, 7, 8, 1, L.topDark);
+      R(6, 8, 4, 1, L.trim);          /* 셔츠 깃 */
+      R(3, 7, 1, 4, L.topDark);       /* 소매 */
+      R(12, 7, 1, 4, L.topDark);
+      R(3, 11, 1, 1, L.skin); R(12, 11, 1, 1, L.skin);
+      R(7, 11, 2, 1, L.accent);       /* 벨트 버클 */
+      R(11, 9, 1, 2, L.topDark);      /* 가방 끈 */
+    }
+
+    if (up) {
+      /* 뒤통수 : 머리카락이 몸통 위를 덮는다 */
+      R(4, 7, 8, 2, L.hair);
+    }
+
+    /* ---- 머리 ---- */
+    R(4, 2, 8, 5, L.skin);
+    R(4, 6, 8, 1, L.skinSh);
+    if (!up) {
+      /* 큰 눈 (2x2 + 흰 점) */
+      const eyeRow = 4;
+      if (dir === 'down') {
+        R(5, eyeRow, 2, 2, L.eye); R(5, eyeRow, 1, 1, '#ffffff');
+        R(9, eyeRow, 2, 2, L.eye); R(10, eyeRow, 1, 1, '#ffffff');
+        R(7, 6, 2, 1, '#8a5a4a');            /* 입 */
+      } else if (dir === 'left') {
+        R(5, eyeRow, 2, 2, L.eye); R(5, eyeRow, 1, 1, '#ffffff');
+        R(7, 6, 2, 1, '#8a5a4a');
+      } else {
+        R(9, eyeRow, 2, 2, L.eye); R(10, eyeRow, 1, 1, '#ffffff');
+        R(7, 6, 2, 1, '#8a5a4a');
+      }
+      /* 볼터치 */
+      R(4, 6, 1, 1, L.blush);
+      R(11, 6, 1, 1, L.blush);
+    }
+
+    /* ---- 머리카락 ---- */
+    if (up) {
+      R(3, 1, 10, 7, L.hair);
+      R(3, 1, 10, 2, L.hairHi);
+      if (fem) { R(2, 3, 2, 7, L.hair); R(12, 3, 2, 7, L.hair); }
+    } else if (fem) {
+      R(3, 0, 10, 3, L.hair);
+      R(4, 3, 8, 1, L.hair);                 /* 앞머리 */
+      R(2, 2, 2, 8, L.hair);                 /* 긴 옆머리 */
+      R(12, 2, 2, 8, L.hair);
+      R(2, 9, 2, 2, L.hairHi);
+      R(12, 9, 2, 2, L.hairHi);
+      R(5, 1, 4, 1, L.hairHi);               /* 하이라이트 */
+      /* 리본 장식 */
+      R(11, 0, 2, 1, L.trim);
+      R(12, 1, 1, 1, L.trim);
+      R(10, 1, 1, 1, L.trim);
+    } else {
+      R(3, 1, 10, 3, L.hair);
+      R(4, 3, 8, 1, L.hair);
+      R(3, 3, 1, 2, L.hair);
+      R(12, 3, 1, 2, L.hair);
+      R(5, 2, 4, 1, L.hairHi);
+      R(9, 1, 3, 1, L.hairHi);
+    }
+  }
+
   function drawHuman(g, x, y, dir, frame, who) {
     const p = HUMANS[who] || HUMANS.player;
     const big = who === 'leader';
@@ -3878,13 +4028,16 @@ body{
   /* ---------------- 캐릭터 스프라이트 (외곽선 + 확대) ---------------- */
   const HUMAN_BAKE = 1.5;              // 스프라이트를 1.5배로 구워 또렷하게
   const humanSpriteCache = {};
-  function humanSprite(who, dir, frame) {
-    const key = who + '|' + dir + '|' + (frame ? 1 : 0);
+  function humanSprite(who, dir, frame, genderOverride) {
+    const isPlayer = (who === 'player');
+    const gender = isPlayer ? ((genderOverride || Game.gender) === 'f' ? 'f' : 'm') : '';
+    const key = who + '|' + dir + '|' + (frame ? 1 : 0) + '|' + gender;
     if (humanSpriteCache[key]) return humanSpriteCache[key];
     const S = 20, pad = 2;
     const art = mkCanvas(S, S), ag = art.getContext('2d');
     ag.imageSmoothingEnabled = false;
-    drawHuman(ag, pad, pad, dir, frame, who);
+    if (isPlayer) drawPlayerP(ag, pad, pad, dir, frame, gender);
+    else drawHuman(ag, pad, pad, dir, frame, who);
     // 확대 (한 번만 구워서 픽셀 흔들림 없이)
     const bw = Math.round(S * HUMAN_BAKE), bh = Math.round(S * HUMAN_BAKE);
     const baked = mkCanvas(bw, bh), bg = baked.getContext('2d');
@@ -5871,6 +6024,7 @@ body{
   /* ---------------- 게임 상태 ---------------- */
   const Game = {
     mode: 'title',        // title | field | battle
+    gender: 'm',          // v10 : 주인공 성별 ('m' 남캐 · 'f' 여캐)
     map: 'starlight',
     coins: 1000,
     badges: [],           // v5 : 픽토그램 8개
@@ -5959,6 +6113,7 @@ body{
     try {
       const data = {
         v: 3,
+        gender: Game.gender === 'f' ? 'f' : 'm',
         map: Game.map, x: player.x, y: player.y, dir: player.dir,
         coins: Game.coins, badges: Game.badges.slice(), flags: Game.flags,
         defeatedTrainers: Game.defeatedTrainers,
@@ -5982,6 +6137,7 @@ body{
   function loadGame() {
     const d = hasSave();
     if (!d) { startNewGame(); return; }
+    Game.gender = d.gender === 'f' ? 'f' : 'm';
     Game.coins = d.coins || 0;
     // v2 이전 세이브 호환 : badge(boolean) → badges[]
     if (Array.isArray(d.badges)) Game.badges = d.badges.filter(id => GYMS.some(g => g.id === id));
@@ -13244,7 +13400,7 @@ body{
         return;
       }
       Sound.ok();
-      startNewGame();
+      showGenderSelect();
     });
     const cont = $('btnContinue');
     if (save) {
@@ -13254,6 +13410,71 @@ body{
     if (fb) fb.addEventListener('click', () => { openFriend(); });
   }
   function hideTitle() { $('title').classList.add('hide'); }
+
+  /* ---------------- v10 : 남캐 / 여캐 선택 ---------------- */
+  function playerPreview(gender, dir, frame, scale) {
+    const sp = humanSprite('player', dir, 0, gender);
+    const w = sp.src.width || sp.w, h = sp.src.height || sp.w;
+    const k = scale || 3;
+    const out = mkCanvas(w * k, h * k);
+    const g = out.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.drawImage(sp.src, 0, 0, w, h, 0, 0, w * k, h * k);
+    return out;
+  }
+  function isGenderOpen() { return $('gender').classList.contains('show'); }
+  function hideGender() { $('gender').classList.remove('show'); }
+  function showGenderSelect() {
+    hideDialog();
+    $('hud').style.display = 'none';
+    const s = $('gender');
+    s.classList.add('show');
+    let pick = (Game.gender === 'f') ? 'f' : 'm';
+    s.innerHTML =
+      '<div class="head">주인공을 골라 주세요<small>별빛 섬을 걸어 다닐 나의 캐릭터</small></div>' +
+      '<div id="genderGrid"></div>' +
+      '<div id="genderInfo">카드를 눌러 남캐·여캐를 살펴보세요</div>' +
+      '<button id="genderGo" type="button">이 캐릭터로 시작하기</button>';
+    const grid = $('genderGrid');
+    const cards = [
+      { key: 'm', name: '남캐', sub: '짧은 머리 · 후드 재킷' },
+      { key: 'f', name: '여캐', sub: '긴 웨이브 · 리본 원피스' }
+    ];
+    const paint = () => {
+      Array.from(grid.children).forEach(ch => ch.classList.toggle('sel', ch.dataset.g === pick));
+      $('genderInfo').textContent = pick === 'f'
+        ? '여캐 — 긴 웨이브 머리에 리본을 단 원피스 차림'
+        : '남캐 — 짧은 머리에 후드 재킷 차림';
+      $('genderGo').textContent = (pick === 'f' ? '여캐' : '남캐') + '로 시작하기';
+    };
+    cards.forEach(c => {
+      const card = el('div', 'gcard');
+      card.dataset.g = c.key;
+      const cv = playerPreview(c.key, 'down', 0, 3);
+      cv.style.height = '6.4em';
+      cv.style.width = 'auto';
+      card.appendChild(cv);
+      card.appendChild(el('div', 'gnm', c.name));
+      card.appendChild(el('div', 'gsub', c.sub));
+      card.addEventListener('pointerdown', (ev) => {
+        ev.preventDefault();
+        pick = c.key;
+        Sound.blip();
+        paint();
+      });
+      grid.appendChild(card);
+    });
+    paint();
+    $('genderGo').addEventListener('click', () => {
+      Sound.ok();
+      chooseGender(pick);
+    });
+  }
+  function chooseGender(gender) {
+    Game.gender = gender === 'f' ? 'f' : 'm';
+    hideGender();
+    startNewGame(Game.gender);
+  }
 
   /* ---------------- 스타터 선택 ---------------- */
   function showStarter() {
@@ -13356,8 +13577,10 @@ body{
   }
 
   /* ---------------- 새 게임 / 시작 ---------------- */
-  function startNewGame() {
+  function startNewGame(gender) {
+    if (gender === 'm' || gender === 'f') Game.gender = gender;
     hideTitle();
+    hideGender();
     Game.mode = 'field';
     Game.started = true;
     Game.introLock = true;
@@ -13775,6 +13998,7 @@ body{
     MON_ART, artReady, wildEncounterRoll, startWildBattle, touchProp, catchRateOf,
     Music, Sound, ENC, START_POOL, areaEncPool, SPECIES_ALIAS, migrateSpeciesId, isStarterLine, starterBoostOf,
     openShop, shopConfirm, buyItem, STARTERS, TYPE_ORDER, CHART, typeMult, SPECIES_IDS, recalcStats,
+    drawPlayerP, PLAYER_LOOK, showGenderSelect, chooseGender, hideGender, isGenderOpen, humanSprite, playerPreview,
     wildScaleOf, EXP_BOOST, TRAINER_EXP_MULT, drawLandmark, awardExp, winBattle, beginBattle,
     version: '10.0'
   };

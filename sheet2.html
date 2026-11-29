@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>v10 sheet 2</title>
+<style>body{background:#101a1c;margin:0;font-family:sans-serif;color:#fff}
+h3{margin:10px 12px 2px;font-size:13px;color:#9fd3c9;font-weight:600}
+#out{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px}
+.box{background:#1d2b2e;border-radius:10px;padding:6px;text-align:center;font-size:11px}
+canvas{width:150px;height:150px;image-rendering:auto;display:block}
+.pbox canvas{width:110px;height:110px;image-rendering:pixelated;background:#2a3d3a;border-radius:6px}
+</style></head>
+<body>
+<iframe id="f" style="position:fixed;left:-9999px;width:480px;height:320px;border:0"></iframe>
+<div id="people"></div>
+<div id="mons"></div>
+<script>
+const mons = ['voltfox','sparkfox','thunderwolf','stormwolf','raijinwolf','bongsik','koko','mitsu','kkomuri','bidannabang','dolmengi','ambyeokguard','mountainking','igniryeong','momotoki'];
+const fr = document.getElementById('f');
+fr.addEventListener('load', () => {
+  const W = fr.contentWindow, M = W.__MONSTER_ADV;
+  if (!M) { document.title = 'not ready'; return; }
+  const p = document.getElementById('people');
+  p.innerHTML = '<h3>주인공 : 남캐 / 여캐 (아래·오른쪽·위·왼쪽, 걷기 2프레임)</h3>';
+  const prow = document.createElement('div'); prow.id = 'out'; p.appendChild(prow);
+  ['m','f'].forEach(gr => {
+    ['down','right','up','left'].forEach(dir => {
+      const box = document.createElement('div'); box.className = 'box pbox';
+      const sp = M.humanSprite('player', dir, 0, gr);
+      const c = document.createElement('canvas'); c.width = sp.src.width || 32; c.height = sp.src.height || 32;
+      c.getContext('2d').drawImage(sp.src, 0, 0);
+      box.appendChild(c);
+      const t = document.createElement('div'); t.textContent = gr + ' ' + dir; box.appendChild(t);
+      prow.appendChild(box);
+    });
+  });
+  const m = document.getElementById('mons');
+  m.innerHTML = '<h3>몬스터 스프라이트</h3>';
+  const mrow = document.createElement('div'); mrow.id = 'out2'; mrow.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px';
+  m.appendChild(mrow);
+  mons.forEach(id => {
+    const sp = M.SPECIES[id];
+    const box = document.createElement('div'); box.className = 'box';
+    const c = M.monsterSprite(id);
+    const copy = document.createElement('canvas'); copy.width = c.width; copy.height = c.height;
+    copy.getContext('2d').drawImage(c, 0, 0);
+    box.appendChild(copy);
+    const t = document.createElement('div'); t.textContent = (sp ? sp.name : id); box.appendChild(t);
+    mrow.appendChild(box);
+  });
+  document.title = 'sheet2 ready';
+});
+fr.src = 'index.html?fresh=' + Date.now();
+</script></body></html>
