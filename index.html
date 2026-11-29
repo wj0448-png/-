@@ -13489,7 +13489,8 @@ body{
     const m = Game.party[i];
     if (!m) return;
     const sp = SPECIES[m.id];
-    const cap = moveSlotsOf(m.id);
+    /* 구 세이브에서 슬롯보다 많이 장착돼 있으면 그만큼은 그대로 보여 준다 */
+    const cap = Math.max(moveSlotsOf(m.id), m.moves.length);
     hideSheets();
     const { body } = openSheet(sp.name + ' · 기술 세팅');
     const head = el('div', 'infoCard');
