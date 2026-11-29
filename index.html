@@ -1724,10 +1724,13 @@ body{
     superball:   { name: '슈퍼볼',     price: 600, ball: 1.8, desc: '성능이 좋은 볼. 잡힐 확률이 훨씬 높다.', icon: 'superball' },
     hyperball:   { name: '하이퍼볼',   price: 1200, ball: 3.0, desc: '최고급 볼. 거의 대부분의 몬스터를 담아낸다.', icon: 'hyperball' },
     potion:      { name: '상처약',     price: 300, heal: 30,  desc: '몬스터의 HP를 30 회복한다.', icon: 'potion' },
-    superpotion: { name: '큰 상처약',  price: 700, heal: 70,  desc: '몬스터의 HP를 70 회복한다.', icon: 'superpotion' }
+    superpotion: { name: '큰 상처약',  price: 700, heal: 70,  desc: '몬스터의 HP를 70 회복한다.', icon: 'superpotion' },
+    /* v11 : 상점에서 팔지 않는 볼 — 오직 어려운 의뢰의 보상으로만 얻는다 */
+    masterball:  { name: '마스터볼',   price: 0,   ball: 9, sure: true, desc: '어떤 등급의 몬스터든 반드시 담아내는 전설의 볼. 상점에서는 팔지 않는다.', icon: 'masterball' },
+    crystalpiece:{ name: '수정 파편', price: 0, quest: true, desc: '비경의 수정에서 떨어져 나온 조각. 의뢰를 완수하는 데 쓰인다.', icon: 'crystalpiece' }
   };
-  const ITEM_ORDER = ['monsterball', 'superball', 'hyperball', 'potion', 'superpotion'];
-  const BALL_ORDER = ['monsterball', 'superball', 'hyperball'];
+  const ITEM_ORDER = ['monsterball', 'superball', 'hyperball', 'potion', 'superpotion', 'masterball', 'crystalpiece'];
+  const BALL_ORDER = ['monsterball', 'superball', 'hyperball', 'masterball'];
   // 이전 세이브(캡슐) 호환
   const BAG_MIGRATE = { capsule: 'monsterball', greatcapsule: 'superball', hypercapsule: 'hyperball' };
   function migrateBag(raw) {
@@ -4357,7 +4360,8 @@ body{
   const BALL_DESIGN = {
     monsterball: { top: '#e8563c', topDark: '#b0301f', band: '#23272b', mark: '#ffd8c8', shine: 'rgba(255,255,255,.75)' },
     superball:   { top: '#3f8fd6', topDark: '#25609b', band: '#23272b', mark: '#e8563c', shine: 'rgba(255,255,255,.75)' },
-    hyperball:   { top: '#3a3348', topDark: '#211d2b', band: '#e9b949', mark: '#ffd75e', shine: 'rgba(255,246,210,.8)' }
+    hyperball:   { top: '#3a3348', topDark: '#211d2b', band: '#e9b949', mark: '#ffd75e', shine: 'rgba(255,246,210,.8)' },
+    masterball:  { top: '#8a4fd8', topDark: '#4a2a92', band: '#23272b', mark: '#ffe27a', shine: 'rgba(255,246,210,.85)' }
   };
   function ballDesign(id) { return BALL_DESIGN[id] || BALL_DESIGN.monsterball; }
 
@@ -4436,6 +4440,12 @@ body{
       const design = name === 'ball' ? 'monsterball' : (name === 'greatball' ? 'superball' : name);
       g.imageSmoothingEnabled = false;
       g.drawImage(pixelBallCanvas(design), 0, 0, 20, 20);
+    } else if (name === 'crystalpiece') {
+      g.fillStyle = '#2a6f8a';
+      g.beginPath(); g.moveTo(10, 2); g.lineTo(16, 10); g.lineTo(10, 18); g.lineTo(4, 10); g.closePath(); g.fill();
+      g.fillStyle = '#8fe8ff';
+      g.beginPath(); g.moveTo(10, 4); g.lineTo(14, 10); g.lineTo(10, 16); g.lineTo(6, 10); g.closePath(); g.fill();
+      g.fillStyle = '#e8ffff'; g.fillRect(8, 6, 2, 5); g.fillRect(11, 9, 1, 3);
     } else {
       const liquid = name === 'superpotion' ? '#e2684f' : '#7fc4e8';
       g.fillStyle = '#f7f3e3'; g.fillRect(7, 3, 6, 2);
@@ -5572,8 +5582,15 @@ body{
   /* ---------------- 30개 지역 ---------------- */
   const AREA_DEFS = [
     { id: 'starlight', name: '별빛마을', kind: 'village', theme: 'night', lv: [3, 7], encPool: 'start',
-      conn: { east: 'byeolbitgil', north: 'baramsupgil' }, home: true, lab: true, heal: true, shop: true,
-      note: '별이 가장 가까운 작은 마을. 모험은 언제나 여기서 시작된다.' },
+      conn: { east: 'byeolbitgil', north: 'baramsupgil', south: 'hangguma' }, home: true, lab: true, heal: true, shop: true,
+      note: '별이 가장 가까운 작은 마을. 모험은 언제나 여기서 시작된다.',
+      extraNpcs: [
+        { id: 'collector_dodam', who: 'shop', name: '수집가 도담', kind: 'quest', questId: 'masterball', dx: -4, dy: 2, dir: 'down',
+          offer: ['비경의 수정 파편을 모으고 있네. 세 개만 모아 주면 값으로 매길 수 없는 걸 주지.',
+                  '자애의 숲 · 성광평원 · 어둠의 고갯길 — 세 길목에 하나씩 떨어져 있네.'],
+          accepted: ['좋아! 파편은 반짝이는 돌처럼 보일 걸세.'],
+          doneLines: ['마스터볼은 잘 쓰고 있나? 어떤 몬스터든 담아내지.'] }
+      ] },
     { id: 'byeolbitgil', name: '별빛길', kind: 'route', theme: 'night', lv: [3, 7], encPool: 'start',
       conn: { west: 'starlight', east: 'saessakmaeul' },
       note: '별빛마을과 새싹마을을 잇는 밤길. 반딧불이 길을 밝힌다.' },
@@ -5643,18 +5660,17 @@ body{
     { id: 'baramsupgil', name: '바람숲길', kind: 'route', theme: 'wind', lv: [3, 7], encPool: 'start',
       conn: { south: 'starlight', east: 'jaeaesup' },
       note: '별빛마을 북쪽 숲길. 풀숲이 유난히 깊다.' },
-    { id: 'jaeaesup', name: '자애의숲', kind: 'route', theme: 'spring', lv: [16, 19], heal: false,
+    { id: 'jaeaesup', name: '자애의숲', kind: 'route', theme: 'spring', lv: [16, 19], heal: false, questItem: 'crystalpiece',
       conn: { west: 'baramsupgil', east: 'seonggwangpyeong' },
       note: '다친 몬스터가 스스로 찾아온다는 숲. 공기가 달다.' },
-    { id: 'seonggwangpyeong', name: '성광평원', kind: 'route', theme: 'light', lv: [24, 27],
+    { id: 'seonggwangpyeong', name: '성광평원', kind: 'route', theme: 'light', lv: [24, 27], questItem: 'crystalpiece',
       conn: { west: 'jaeaesup', east: 'eodumgogae' },
       note: '햇빛이 부서져 내리는 평원. 낮에도 별이 보인다.' },
-    { id: 'eodumgogae', name: '숨은어둠길', kind: 'route', theme: 'dark', lv: [36, 39],
+    { id: 'eodumgogae', name: '숨은어둠길', kind: 'route', theme: 'dark', lv: [36, 39], questItem: 'crystalpiece',
       conn: { west: 'seonggwangpyeong', south: 'hwanghonmaeul' },
       note: '빛이 닿지 않는 고갯길. 그림자가 먼저 걸어간다.' },
     { id: 'gogohak', name: '고대유적', kind: 'sanctum', theme: 'ruin', lv: [46, 49], theme2: true,
-      conn: {}, legend: { id: 'chronoesper', level: 50, rate: 0.05 },
-      legend2: { id: 'noeunryong', level: 50, rate: 0.04 }, altar: true,
+      conn: {}, legend: { id: 'chronoesper', level: 50, rate: 0.05 }, altar: true,
       note: '화산자락 아래 묻혀 있던 유적. 시계문이 아직 돌아간다.' },
     { id: 'bibidangul', name: '비밀동굴', kind: 'sanctum', theme: 'cave', lv: [47, 50],
       conn: {}, legend: { id: 'abisnight', level: 50, rate: 0.05 }, mythic: { id: 'voidphoenix', level: 54 }, altar: true,
@@ -5662,7 +5678,60 @@ body{
     { id: 'jeonseoljedan', name: '전설의제단', kind: 'sanctum', theme: 'light', lv: [48, 50],
       conn: {}, legend: { id: 'soladragon', level: 50, rate: 0.05 },
       legend2: { id: 'seolbingryong', level: 50, rate: 0.04 }, mythic: { id: 'astradragon', level: 54 }, altar: true,
-      note: '수정마을 호수 너머 숨은 제단. 별빛이 닿으면 길이 열린다.' }
+      note: '수정마을 호수 너머 숨은 제단. 별빛이 닿으면 길이 열린다.' },
+
+    /* ---------- v11 : 사천왕 이후 새벽 지방 · 배 이동 ---------- */
+    { id: 'hangguma', name: '항구마을', kind: 'village', theme: 'sky', lv: [45, 47],
+      conn: { north: 'starlight' }, need: 'champion', heal: true, shop: true,
+      note: '별빛 섬 남쪽 바닷가의 항구. 사천왕을 이긴 자만 배를 탈 수 있다.',
+      extraNpcs: [
+        { id: 'hanggu_captain', who: 'guard', name: '선장 파도', kind: 'boat', to: 'saebyeokhang', label: '새벽항', dx: 4, dy: 4,
+          lines: ['바다 건너 새벽 지방으로 가겠나?', '사천왕을 이긴 실력이라면 배에 태워 주지.'] }
+      ] },
+    { id: 'saebyeokhang', name: '새벽항', kind: 'village', theme: 'dusk', lv: [46, 48],
+      conn: { north: 'saebyeoksup' }, heal: true, shop: true,
+      note: '바다 건너 새벽 지방의 첫 마을. 밤이 짧고 새벽이 길다.',
+      extraNpcs: [
+        { id: 'saebyeok_elder', who: 'granny', name: '노인 해월', kind: 'quest', questId: 'legend', dx: -4, dy: 3, dir: 'down',
+          lines: ['이 마을에 오래 전해 내려오는 이야기가 있네.'] },
+        { id: 'saebyeok_researcher', who: 'seer', name: '연구가 소은', kind: 'quest', questId: 'rarehunt', dx: 4, dy: 2, dir: 'down',
+          offer: ['새벽숲에 사는 수호자들이 내 연구를 막고 있어요.', '셋을 모두 이겨 주시면 아끼는 몬스터를 드릴게요.'],
+          accepted: ['고마워요! 새벽숲은 이 마을 북쪽이에요.'] },
+        { id: 'saebyeok_captain', who: 'guard', name: '선장 파도', kind: 'boat', to: 'hangguma', label: '항구마을', dx: 2, dy: 4,
+          lines: ['별빛 섬으로 돌아가겠나?'] }
+      ] },
+    { id: 'saebyeoksup', name: '새벽숲', kind: 'route', theme: 'mist', lv: [48, 50],
+      conn: { south: 'saebyeokhang' },
+      note: '새벽안개가 걷히지 않는 숲. 강 건너편에 전설의 숲이 있다.',
+      extraNpcs: [
+        { id: 'sup_guard1', who: 'elite', name: '수호자 이슬', kind: 'trainer', dx: 5, dy: -3, reward: 3200,
+          team: [{ id: 'moonrabbit', level: 47 }, { id: 'lunarabbit', level: 49 }],
+          lines: ['이 숲은 아무나 지나가지 못해.', '수호자 이슬, 간다!'], after: ['강하군요. 지나가세요.'] },
+        { id: 'sup_guard2', who: 'elite', name: '수호자 안개', kind: 'trainer', dx: -5, dy: 2, reward: 3200,
+          team: [{ id: 'geurimjayo', level: 48 }, { id: 'bamgeurimja', level: 50 }],
+          lines: ['안개 속에서 나를 찾아낼 수 있겠나?'], after: ['길을 잃지 않았군요.'] },
+        { id: 'sup_guard3', who: 'elite', name: '수호자 벼락', kind: 'trainer', dx: 4, dy: 5, reward: 3400,
+          team: [{ id: 'sparkfox', level: 48 }, { id: 'thunderwolf', level: 50 }],
+          lines: ['번개를 이기는 자만 강을 건너지!'], after: ['으윽... 뇌운이 인정하겠군.'] },
+        { id: 'sup_ferry', who: 'hiker', name: '나룻배 사공', kind: 'boat', to: 'jeonseolsup', label: '전설의 숲', needQuest: 'legend', dx: -6, dy: -4,
+          lockedLine: ['전설의 숲은 아무에게나 길을 열지 않소.', '먼저 새벽항의 노인에게 옛이야기를 들어 보시오.'],
+          lines: ['전설의 숲으로 가겠소?', '수호자를 이기지 못하면 돌아올 길도 없소.'] }
+      ] },
+    { id: 'jeonseolsup', name: '전설의 숲', kind: 'route', theme: 'wind', lv: [50, 52],
+      conn: { north: 'jeonseolsinjeon' },
+      note: '나룻배로만 들어갈 수 있는 안갯속 숲. 수호자를 이겨야 신전 길이 열린다.',
+      extraNpcs: [
+        { id: 'jeonseol_guardian', who: 'elite', name: '숲의 수호자 뇌명', kind: 'trainer', dx: 0, dy: -4, reward: 3600,
+          team: [{ id: 'stormwolf', level: 51 }, { id: 'raijinwolf', level: 53 }],
+          lines: ['여기서 더 가면 뇌운룡의 잠이 깨느니라.', '나를 이겨야 신전 문이 열린다.'],
+          after: ['...신전의 문이 열렸다.', '뇌운룡은 스스로를 증명한 자만 만날 것이다.'] },
+        { id: 'jeon_ferry', who: 'hiker', name: '나룻배 사공', kind: 'boat', to: 'saebyeoksup', label: '새벽숲', dx: -6, dy: 4,
+          lines: ['새벽숲으로 돌아가겠소?'] }
+      ] },
+    { id: 'jeonseolsinjeon', name: '전설의 신전', kind: 'sanctum', theme: 'light', lv: [52, 54],
+      conn: { south: 'jeonseolsup' }, need: 'guardian', altar: true,
+      legend: { id: 'noeunryong', level: 52, rate: 0.30 },
+      note: '새벽숲 너머, 뇌운룡이 잠든 신전. 별빛이 잠시 멎는 곳.' }
   ];
   /* 오타 방지 : 잘못 적은 연결은 제거 */
   const AREA_BY_ID = {};
@@ -5896,6 +5965,7 @@ body{
     // 아이템
     if (!sanctum && !hall) {
       addItem(cx + 6, cy - 5, 'monsterball', 2);
+      if (def.questItem) addItem(cx + 5, cy + 6, def.questItem, 1);
       if (def.kind === 'route') addItem(cx - 8, cy + 5, 'potion', 1);
       if (def.lv && def.lv[0] > 30) addItem(cx + 8, cy + 6, 'hyperball', 1);
     }
@@ -6037,6 +6107,16 @@ body{
         });
       }
     }
+
+    /* v11 : 지역 정의에 직접 적은 NPC (의뢰원 · 뱃사공 · 수호자) */
+    (def.extraNpcs || []).forEach(n => {
+      const sp = spotNear(cx + (n.dx || 0), cy + (n.dy || 0), 10);
+      if (!sp) return;
+      const npc = Object.assign({ dir: 'down' }, n);
+      delete npc.dx; delete npc.dy;
+      npc.x = sp.x; npc.y = sp.y;
+      m.npcs.push(npc);
+    });
 
     // 숨겨진 비경 입구
     if (def.secret) {
@@ -6366,6 +6446,7 @@ body{
     defeatedTrainers: {},   // v7 : 길목·마을 트레이너 승리 기록
     dex: { seen: {}, caught: {} },
     bag: { monsterball: 5, superball: 0, hyperball: 0, potion: 2, superpotion: 0 },
+    quests: {},
     party: [],
     steps: 0,
     playtime: 0,
@@ -6451,6 +6532,7 @@ body{
         gender: Game.gender === 'f' ? 'f' : 'm',
         map: Game.map, x: player.x, y: player.y, dir: player.dir,
         coins: Game.coins, badges: Game.badges.slice(), flags: Game.flags,
+        quests: Game.quests,
         defeatedTrainers: Game.defeatedTrainers,
         visited: Game.visited, eliteBest: Game.eliteBest,
         dex: Game.dex, bag: Game.bag, party: Game.party.map(serMon),
@@ -6485,6 +6567,7 @@ body{
       if (k.indexOf('beat_') === 0 && Game.flags[k]) Game.defeatedTrainers[k.slice(5)] = true;
     });
     Game.visited = Object.assign({ starlight: true }, d.visited || {});
+    Game.quests = Object.assign({}, d.quests || {});
     Game.eliteBest = d.eliteBest || 0;
     Game.dex = d.dex || { seen: {}, caught: {} };
     /* v10 : 구버전 세이브(볼트봇 계보) 종족 ID 이관 */
@@ -6626,10 +6709,25 @@ body{
     }
   }
 
+  /* v11 : 지역 해금 조건 — 사천왕 클리어 / 숲의 수호자 격파 */
+  function areaNeedBlocked(id) {
+    const a = AREA_BY_ID[id];
+    if (!a || !a.need) return [];
+    if (a.need === 'champion' && !Game.flags.hallOfFame) {
+      return ['여긴 아직 갈 수 없다.', '사천왕과 챔피언을 모두 이긴 자만 이 길을 지날 수 있다.', '배지 ' + Game.badges.length + '/8 · 명예의 전당 ' + (Game.flags.hallOfFame ? '완료' : '미완료')];
+    }
+    if (a.need === 'guardian' && !Game.defeatedTrainers['jeonseol_guardian']) {
+      return ['신전의 문이 굳게 닫혀 있다.', '전설의 숲 수호자 뇌명을 먼저 이겨야 한다.'];
+    }
+    return [];
+  }
+
   function doAreaWarp(dir) {
     const m = mapOf(Game.map);
     const toId = m.conn && m.conn[dir];
     if (!toId || !MAPS[toId]) return;
+    const blocked = areaNeedBlocked(toId);
+    if (blocked.length) { say('', blocked, null, { plain: true }); return; }
     const tm = MAPS[toId];
     const tcx = Math.floor(tm.w / 2), tcy = Math.floor(tm.h / 2);
     let tx = 1, ty = tcy, face = 'right';
@@ -6776,6 +6874,27 @@ body{
       });
       return;
     }
+    if (npc.kind === 'boat') {
+      if (npc.needQuest && questStage(npc.needQuest) < 1) {
+        say(npc.name, npc.lockedLine || ['아직은 배를 띄울 수 없소.'], null);
+        return;
+      }
+      const dest = MAPS[npc.to];
+      if (!dest) { say(npc.name, ['지금은 물길이 막혀 있소.'], null); return; }
+      say(npc.name, npc.lines, () => {
+        say(npc.name, ['돛을 올렸다.', J(npc.label || '건너편', '으로', '로') + ' 향한다...'], null, {
+          plain: true, onClose: () => {
+            placePlayer(npc.to, Math.floor(dest.w / 2), Math.floor(dest.h / 2) + 3, 'down');
+            Game.visited[npc.to] = true;
+            Sound.ok();
+            updateHud();
+            saveGame(true);
+          }
+        });
+      });
+      return;
+    }
+    if (npc.kind === 'quest') { talkQuest(npc); return; }
     if (npc.kind === 'secret') {
       const s = SECRETS[npc.secretOf];
       const already = Game.flags['secret_' + npc.secretOf];
@@ -9451,7 +9570,7 @@ body{
       await sayBattle('친구 대전에서는 볼을 쓸 수 없다!');
       return false;
     }
-    const p = catchRateOf(e, ITEMS[ballId].ball);
+    const p = ITEMS[ballId].sure ? 1 : catchRateOf(e, ITEMS[ballId].ball);   // v11 : 마스터볼은 무조건 포획
     if (Game.party.length >= 6) {
       await sayBattle('파티가 가득 차서 잡을 수 없다!');
       Game.bag[ballId] = (Game.bag[ballId] || 0) + 1;
@@ -12477,6 +12596,7 @@ body{
     add('도감', () => openDex());
     add('월드맵', () => openWorldMap());
     add('배지 케이스', () => openBadges());
+    add('의뢰', () => openQuests());
     add('상성표', () => openTypeChart());
     add('친구 대전', () => openFriend());
     add('저장하기', () => {
@@ -12530,7 +12650,13 @@ body{
     eodumgogae:      { x: 152, y: 127, lx: -12, ly: 3, anchor: 'right' },
     gogohak:         { x: 338, y: 160, ly: 14 },
     bibidangul:      { x: 300, y: 90,  ly: 14 },
-    jeonseoljedan:   { x: 222, y: 108, ly: 14 }
+    jeonseoljedan:   { x: 222, y: 108, ly: 14 },
+    /* v11 : 새벽 지방 (바다 건너) */
+    hangguma:        { x: 66,  y: 246, ly: 15 },
+    saebyeokhang:    { x: 392, y: 262, ly: 15 },
+    saebyeoksup:     { x: 396, y: 226, ly: 14 },
+    jeonseolsup:     { x: 430, y: 196, lx: 12, ly: 3, anchor: 'left' },
+    jeonseolsinjeon: { x: 452, y: 166, lx: -12, ly: 3, anchor: 'right' }
   };
 
   /* 테마별 지형 색 */
@@ -13182,6 +13308,148 @@ body{
     body.appendChild(back);
   }
 
+  /* ---------------- v11 : 의뢰(퀘스트) ----------------
+     마스터볼·희귀 몬스터·전설은 상점이 아니라 의뢰로만 얻는다. */
+  const QUESTS = {
+    masterball: {
+      name: '마스터볼의 시험', giver: '수집가 도담',
+      goal: '자애의 숲 · 성광평원 · 어둠의 고갯길에 흩어진 수정 파편 3개를 모아 오기',
+      reward: '마스터볼 ×1 + 3000 C'
+    },
+    rarehunt: {
+      name: '새벽숲의 세 수호자', giver: '연구가 소은',
+      goal: '새벽숲을 지키는 수호자 트레이너 3명을 모두 이기기',
+      reward: '루멘드레이크 Lv.48 + 슈퍼볼 ×3'
+    },
+    legend: {
+      name: '새벽에 잠든 뇌운', giver: '새벽항 노인 해월',
+      goal: '전설의 숲 수호자를 이기고 전설의 신전에서 뇌운룡과 만나기',
+      reward: '전설의 몬스터 뇌운룡'
+    }
+  };
+  const RAREHUNT_IDS = ['sup_guard1', 'sup_guard2', 'sup_guard3'];
+  function questStage(id) { const q = Game.quests[id]; return q ? (q.stage | 0) : 0; }
+  function questDone(id) { const q = Game.quests[id]; return !!(q && q.done); }
+  function setQuest(id, stage, done) {
+    const q = Game.quests[id] || {};
+    q.stage = stage;
+    if (done) q.done = true;
+    Game.quests[id] = q;
+    saveGame(true);
+  }
+  function questProgressText(id) {
+    if (questDone(id)) return '완료';
+    const st = questStage(id);
+    if (st === 0) return '시작 전';
+    if (id === 'masterball') return '수정 파편 ' + Math.min(3, Game.bag.crystalpiece || 0) + ' / 3';
+    if (id === 'rarehunt') return '수호자 ' + RAREHUNT_IDS.filter(t => Game.defeatedTrainers[t]).length + ' / 3';
+    if (id === 'legend') return Game.flags.legend_caught_noeunryong ? '뇌운룡과 함께함' : '전설의 숲을 탐색 중';
+    return '진행 중';
+  }
+  function giveMasterball() {
+    Game.bag.masterball = (Game.bag.masterball || 0) + 1;
+  }
+  function talkQuest(npc) {
+    const id = npc.questId;
+    const q = QUESTS[id];
+    if (!q) return;
+    if (questDone(id)) {
+      say(npc.name, npc.doneLines || ['자네 덕분이야. 고맙네.'], null);
+      return;
+    }
+    const st = questStage(id);
+    if (st === 0) {
+      if (npc.offer) { say(npc.name, npc.offer, null, { onClose: () => { setQuest(id, 1); say(npc.name, npc.accepted || ['잘 부탁하네.'], null); } }); return; }
+      setQuest(id, 1);
+    }
+    if (id === 'masterball') {
+      const have = Game.bag.crystalpiece || 0;
+      if (have >= 3) {
+        say(npc.name, ['세 조각을 모두 모아 왔구나!', '이건 오래전 비경에서 떨어진 수정 파편일세.', '그 정성이면 이걸 받을 자격이 있지...'], null, {
+          onClose: () => {
+            Game.bag.crystalpiece = have - 3;
+            giveMasterball();
+            Game.coins += 3000;
+            setQuest('masterball', 2, true);
+            Sound.ok();
+            updateHud();
+            say(npc.name, ['받아라. 마스터볼 — 어떤 몬스터든 반드시 담아내는 볼이야.', '상점에서는 절대 살 수 없네. 값으로 매길 수 없는 물건이지.', '코인 3000개도 함께 주겠네. 다음 의뢰도 기대하겠어!'], null, { plain: true });
+          }
+        });
+        return;
+      }
+      const hints = {
+        jaeaesup: '자애의 숲', seonggwangpyeong: '성광평원', eodumgogae: '어둠의 고갯길'
+      };
+      say(npc.name, ['수정 파편은 비경으로 이어지는 길목에 떨어져 있지.', '자애의 숲 · 성광평원 · 어둠의 고갯길 — 세 곳을 모두 살펴보게.',
+        '지금은 ' + have + '개를 가지고 왔구나.'] + (npc.hintExtra || []), null);
+      return;
+    }
+    if (id === 'rarehunt') {
+      const done = RAREHUNT_IDS.filter(t => Game.defeatedTrainers[t]).length;
+      if (done >= 3) {
+        if (Game.party.length >= 6) { say(npc.name, ['파티가 가득 찼군요. 한 마리 정리하고 다시 와 주세요.'], null); return; }
+        say(npc.name, ['세 수호자를 모두 이겼다니 대단해요!', '약속대로 이 아이를 드릴게요.'], null, {
+          onClose: () => {
+            const m = makeMonster('lumendreik', 48);
+            Game.party.push(m);
+            markCaught('lumendreik');
+            Game.bag.superball = (Game.bag.superball || 0) + 3;
+            setQuest('rarehunt', 2, true);
+            Sound.ok();
+            updateHud();
+            say(npc.name, ['루멘드레이크예요. 아주 드문 아이지만, 제가 키울 수 없어서요.', '슈퍼볼 3개도 함께 드릴게요!'], null, { plain: true });
+          }
+        });
+        return;
+      }
+      say(npc.name, ['새벽숲에는 저를 괴롭히는 수호자가 셋 있어요.', '그 셋을 모두 이기면 아끼는 몬스터를 드릴게요.',
+        '지금까지 ' + done + '명을 이겼어요.'], null);
+      return;
+    }
+    if (id === 'legend') {
+      if (Game.flags.legend_caught_noeunryong) {
+        setQuest('legend', 2, true);
+        say(npc.name, ['뇌운룡과 함께 걸어 나오는 걸 봤네.', '새벽에 잠든 용이 다시 하늘을 돈다니...', '자네는 이 섬의 진짜 전설이 되었구먼.'], null);
+        return;
+      }
+      say(npc.name, ['...새벽이 오면 저 너머 숲에서 천둥이 친다네.', '옛사람들은 그 숲 깊은 신전에 뇌운룡이 잠들었다고 했지.',
+        '나룻배를 띄워 주겠네. 다만 숲의 수호자를 이기지 못하면 신전 문은 열리지 않아.',
+        '준비가 되면 다시 말을 걸게나.'], null, {
+        onClose: () => {
+          Game.flags.legend_story = true;
+          saveGame(true);
+          say(npc.name, ['전설의 숲으로 가는 나룻배는 새벽숲 동쪽 강가에 대 두었네.', '수호자를 이기고, 신전에서 뇌운룡을 만나 보게.'], null, { plain: true });
+        }
+      });
+      return;
+    }
+  }
+
+  function openQuests() {
+    hideSheets();
+    const { body } = openSheet('의뢰');
+    Object.keys(QUESTS).forEach(id => {
+      const q = QUESTS[id];
+      const done = questDone(id), st = questStage(id);
+      const card = el('div', 'infoCard');
+      card.innerHTML = '<div class="slotHead"><b>' + q.name + '</b> ' +
+        (done ? '<span class="tag" style="background:#5faa52;font-size:.72em">완료</span>'
+              : (st ? '<span class="tag" style="background:#e0a326;font-size:.72em">진행 중</span>'
+                    : '<span class="tag" style="background:#8a9a90;font-size:.72em">시작 전</span>')) + '</div>' +
+        '<div class="slotNote">의뢰인 · ' + q.giver + '<br>' + q.goal + '<br><b>보상</b> ' + q.reward + '</div>' +
+        '<div class="slotNote" style="color:#2f6b5e;font-weight:700">' + questProgressText(id) + '</div>';
+      body.appendChild(card);
+    });
+    body.appendChild(el('div', 'emptyNote', '의뢰는 마을·숲에서 만나는 사람에게서 시작됩니다. 마스터볼과 전설은 의뢰로만 얻을 수 있어요.'));
+    const back = el('button', 'menuBtn', '← 메뉴');
+    back.type = 'button';
+    back.style.width = '100%';
+    back.style.marginTop = '.3em';
+    back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); openMenu(); });
+    body.appendChild(back);
+  }
+
   /* ---------------- v11 : 기술 세팅 (장착/교체) ---------------- */
   function movePowerText(b) {
     if (b.kind === 'attack') return '위력 ' + b.power;
@@ -13483,6 +13751,7 @@ body{
     body.appendChild(el('div', 'emptyNote', '필요한 도구를 골라 주세요. 한 번 누를 때마다 1개씩 사요.'));
     ITEM_ORDER.forEach(id => {
       const it = ITEMS[id];
+      if (!it || !(it.price > 0)) return;   // v11 : 마스터볼·수정 파편은 상점에서 팔지 않는다
       const row = el('div', 'row');
       const ico = el('div', 'ico');
       const ic = itemIcon(id);
@@ -13888,7 +14157,7 @@ body{
       '<button class="tbtn" id="btnContinue"' + (save ? '' : ' disabled') + '>' + (save ? '이어하기' : '저장된 기록 없음') + '<small>' + (save ? '저장된 모험 불러오기' : '새 모험을 시작하세요') + '</small></button>' +
       '<button class="tbtn" id="btnFriend">친구 대전<small>같은 기기 2P · 파티 코드로 겨루기</small></button>' +
       '</div>' +
-      '<div class="ver">PROTOTYPE v11.0 · 30개 지역 · 몬스터 72종 6등급 · 스타터 5속성 · 8체육관 · 15속성</div>' +
+      '<div class="ver">PROTOTYPE v11.0 · 35개 지역(새벽 지방) · 몬스터 72종 6등급 · 의뢰 3종 · 15속성</div>' +
       '<div class="hintline">소리를 켜면 더 즐거워요 · 카드 우측 상단 SOUND</div>';
     let armed = false;
     $('btnNew').addEventListener('click', () => {
@@ -14088,6 +14357,8 @@ body{
     Game.coins = 1000;
     Game.bag = { monsterball: 5, superball: 0, hyperball: 0, potion: 2, superpotion: 0 };
     Game.dex = { seen: {}, caught: {} };
+    Game.quests = {};
+    Game.bag.crystalpiece = 0;
     Game.badges = [];
     Game.visited = { starlight: true };
     Game.eliteBest = 0;
@@ -14484,6 +14755,8 @@ body{
     travel: (id) => {
       const tm = MAPS[id];
       if (!tm) return false;
+      const blocked = areaNeedBlocked(id);
+      if (blocked.length) { say('', blocked, null, { plain: true }); return false; }
       placePlayer(id, Math.floor(tm.w / 2), Math.floor(tm.h / 2) + 2, 'down');
       return true;
     },
@@ -14499,6 +14772,7 @@ body{
     Music, Sound, ENC, START_POOL, areaEncPool, SPECIES_ALIAS, migrateSpeciesId, isStarterLine, starterBoostOf,
     openShop, shopConfirm, buyItem, STARTERS, TYPE_ORDER, CHART, typeMult, SPECIES_IDS, recalcStats,
     MOVE_SLOTS, moveSlotsOf, learnedList, noteLearned, mergeLearned, openMoveSetup, openMovePick, swapEquipMove, defaultMoves, serMon,
+    QUESTS, questStage, questDone, setQuest, questProgressText, talkQuest, openQuests, areaNeedBlocked, RAREHUNT_IDS, doAreaWarp,
     drawPlayerP, PLAYER_LOOK, showGenderSelect, chooseGender, hideGender, isGenderOpen, humanSprite, playerPreview,
     wildScaleOf, EXP_BOOST, TRAINER_EXP_MULT, drawLandmark, awardExp, winBattle, beginBattle,
     version: '11.0'
