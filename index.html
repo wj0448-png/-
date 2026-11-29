@@ -1245,7 +1245,7 @@ body{
       base: { hp: 58, atk: 64, def: 68, spd: 34 }, catchRate: 150, expYield: 62,
       learn: [[1, 'tackle'], [1, 'rockthrow'], [6, 'harden'], [12, 'rockwave']], evo: { level: 12, to: 'ambyeokguard' },
       desc: '돌무더기가 스스로 움직이기 시작한 몬스터. 발이 느린 대신 아주 단단하다.',
-      art: { style: 'robot', body: '#a08f78', light: '#d8cbb2', dark: '#6b5c48', belly: '#e8dfc8', accent: '#ffd24a', horn: '#c9b995', eye: '#ffd24a', antenna: false, gear: false, armor: true, blush: '#b8a88c' }
+      art: { style: 'bear', body: '#a08f78', light: '#d8cbb2', dark: '#6b5c48', belly: '#e8dfc8', accent: '#ffd24a', horn: '#c9b995', eye: '#4a3a22', ears: 'round', tail: 'puff', armor: true, blush: '#b8a88c' }
     },
     ambyeokguard: {
       no: 29, name: '암벽가드', type: 'rock', rarity: 'low', types: ['rock', 'steel'], kind: '암석',
@@ -1253,7 +1253,7 @@ body{
       learn: [[1, 'rockthrow'], [1, 'rockwave'], [1, 'rockarmor'], [16, 'landslide'], [20, 'steelbash']],
       evo: { level: 24, to: 'mountainking' },
       desc: '절벽을 통째로 갈아 만든 듯한 거인. 지나간 자리에는 돌계단이 남는다.',
-      art: { style: 'robot', body: '#9a8f7a', light: '#cfc4ad', dark: '#635a48', belly: '#ded4bc', accent: '#ffcf4a', horn: '#b8ab90', eye: '#ffcf4a', armor: true, gear: true, blush: '#ab9f86' }
+      art: { style: 'bear', body: '#9a8f7a', light: '#cfc4ad', dark: '#635a48', belly: '#ded4bc', accent: '#ffcf4a', horn: '#b8ab90', eye: '#2f3a1e', ears: 'round', tail: 'puff', armor: true, blush: '#ab9f86' }
     },
     nunsongi: {
       no: 30, name: '눈송이', type: 'ice', rarity: 'common', kind: '설정령',
@@ -1438,7 +1438,7 @@ body{
       base: { hp: 98, atk: 92, def: 108, spd: 38 }, catchRate: 35, expYield: 186,
       learn: [[1, 'rockthrow'], [1, 'rockarmor'], [1, 'landslide'], [24, 'steelbash'], [32, 'crater']],
       desc: '산맥 하나가 걸어 다니는 모습. 어깨에 봉우리가 솟아 있다.',
-      art: { style: 'robot', body: '#6a5a44', light: '#c4b493', dark: '#3a3024', belly: '#d6c8ac', accent: '#ffcf4a', eye: '#ffcf4a', armor: true, gear: true, horns: 'twin', star: false, blush: '#a8987c' }
+      art: { style: 'bear', body: '#6a5a44', light: '#c4b493', dark: '#3a3024', belly: '#d6c8ac', accent: '#ffcf4a', eye: '#2f3a1e', ears: 'round', tail: 'puff', armor: true, horns: 'twin', star: false, blush: '#a8987c' }
     },
     glacierking: {
       no: 54, name: '빙하제왕', type: 'ice', rarity: 'rare', types: ['ice', 'dragon'], kind: '빙룡',
@@ -3076,6 +3076,18 @@ body{
         ell(50 + s * 15.4, 61.4, 5.4, 7.4, body, { rot: s * 0.24, sw: 1.0 });
         for (let i = 0; i < 3; i++) claw(50 + s * 18.2, 66.4 + i * 1.7, 1.15, s * (0.5 + i * 0.34), 2.8);
       }
+      /* ---- 암석 판 (돌곰 계보) ---- */
+      if (A.armor) {
+        for (const s of [-1, 1]) {
+          for (let i = 0; i < 3; i++) {
+            poly([[50 + s * (5.6 + i * 3.6), 52.8 + i * 2.4], [50 + s * (9.6 + i * 3.6), 56.6 + i * 2.4], [50 + s * (5.2 + i * 3.6), 60.6 + i * 2.4]],
+                 null, { flat: lite(body, 0.30), sw: 0.55, sc: tone(body, 0.55) });
+          }
+        }
+        poly([[42.6, 22.0], [47.0, 18.6], [51.4, 21.4], [55.8, 18.4], [58.6, 22.4], [55.2, 25.6], [44.8, 25.8]],
+             null, { flat: lite(body, 0.24), sw: 0.6, sc: tone(body, 0.55) });
+      }
+
       // ---- 머리
       ell(50, 33.6, 16.4, 15.2, body, { sw: 1.2 });
       ell(44.2, 23.6, 8.0, 3.0, light, { flat: 'rgba(255,255,255,0.28)', sw: 0 });
@@ -3145,12 +3157,12 @@ body{
              null, { flat: lite(base, 0.42), sw: 0.5, sc: tone(base, 0.4) });
       }
 
-      /* ---- 갈기 (2단부터) ---- */
+      /* ---- 갈기 (2단부터) : 목덜미의 부드러운 털 다발 ---- */
       if (big) {
-        for (let i = 0; i < 7; i++) {
-          const ax = 30.6 + i * 6.6, ay = 49.6 + Math.abs(i - 3) * 1.4;
-          poly([[ax, ay + 3.4], [ax + 2.5, ay - 5.0 - (i % 2) * 2.4], [ax + 5.0, ay + 3.8]],
-               null, { flat: mixc(maneC, '#ffffff', 0.10), sw: 0.5, sc: tone(maneC, 0.45) });
+        for (let i = 0; i < 5; i++) {
+          const ax = 35.0 + i * 7.6, ay = 50.4 + Math.abs(i - 2) * 1.6;
+          poly([[ax, ay + 3.2], [ax + 3.0, ay - 4.2 - (i % 2) * 1.6], [ax + 6.0, ay + 3.4]],
+               null, { flat: mixc(maneC, '#ffffff', 0.22), sw: 0.45, sc: tone(maneC, 0.55) });
         }
       }
 
@@ -3161,15 +3173,11 @@ body{
         for (let i = 0; i < 2; i++) claw(50 + s * 15.9, 71.6 + i * 1.2, 1.0, s * (0.55 + i * 0.3), 2.8);
       }
 
-      /* ---- 가슴 번개 갑주 (3단부터) ---- */
+      /* ---- 가슴 번개 무늬 (3단부터) : 갑주가 아니라 빛나는 문양 ---- */
       if (A.armor) {
-        poly([[41.4, 56.6], [58.6, 56.6], [57.2, 67.4], [50, 71.2], [42.8, 67.4]], null,
-          { flat: lg(42, 56, 58, 71, [[0, lite(base, 0.55)], [0.45, mixc(base, '#ffffff', 0.22)], [1, tone(base, 0.36)]]),
-            sw: 0.9, sc: tone(base, 0.6) });
-        ln(50, 57.2, 50, 69.4, 0.7, tone(base, 0.52), 0.85);
-        dot(44.8, 60.2, 0.9, lite(sparkC, 0.25));
-        dot(55.2, 60.2, 0.9, lite(sparkC, 0.25));
-        glow(50, 62.4, 6.4, rgbaC(sparkC, 0.55), rgbaC(sparkC, 0));
+        poly([[52.6, 60.2], [48.4, 66.4], [50.8, 66.6], [47.8, 72.0], [53.6, 65.4], [51.2, 65.2], [54.2, 60.6]],
+             null, { flat: rgbaC(sparkC, 0.92), sw: 0.4, sc: tone(sparkC, 0.5) });
+        glow(50.6, 66.0, 6.8, rgbaC(sparkC, 0.55), rgbaC(sparkC, 0));
       }
 
       /* ---- 머리 ---- */
@@ -5864,7 +5872,7 @@ body{
   const Game = {
     mode: 'title',        // title | field | battle
     map: 'starlight',
-    coins: 500,
+    coins: 1000,
     badges: [],           // v5 : 픽토그램 8개
     visited: { starlight: true },
     flags: { starterChosen: false, introDone: false, hallOfFame: false },
@@ -13354,7 +13362,7 @@ body{
     Game.started = true;
     Game.introLock = true;
     Game.party = [];
-    Game.coins = 500;
+    Game.coins = 1000;
     Game.bag = { monsterball: 5, superball: 0, hyperball: 0, potion: 2, superpotion: 0 };
     Game.dex = { seen: {}, caught: {} };
     Game.badges = [];
@@ -13766,7 +13774,7 @@ body{
     monTypes, effAtk, effDef, effSpd, typeNameList, bestTypeAgainst, effectiveMoveType, formSpriteFor, buildForm, doTransform, doReflect, autoAwaken, doMirrorMove, startSpecialBattle, startSpecialEncounter, specialCandidatesFor,
     MON_ART, artReady, wildEncounterRoll, startWildBattle, touchProp, catchRateOf,
     Music, Sound, ENC, START_POOL, areaEncPool, SPECIES_ALIAS, migrateSpeciesId, isStarterLine, starterBoostOf,
-    openShop, shopConfirm, buyItem, STARTERS, TYPE_ORDER, CHART, typeMult, SPECIES_IDS, recalcStats, Game2: null,
+    openShop, shopConfirm, buyItem, STARTERS, TYPE_ORDER, CHART, typeMult, SPECIES_IDS, recalcStats,
     wildScaleOf, EXP_BOOST, TRAINER_EXP_MULT, drawLandmark, awardExp, winBattle, beginBattle,
     version: '10.0'
   };
