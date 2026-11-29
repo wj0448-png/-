@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>v10 sprite sheet</title>
+<style>body{background:#101a1c;margin:0;font-family:sans-serif;color:#fff}
+#out{display:flex;flex-wrap:wrap;gap:10px;padding:12px}
+.box{background:#1d2b2e;border-radius:10px;padding:6px;text-align:center;font-size:12px}
+canvas{width:170px;height:170px;image-rendering:auto;display:block}
+</style></head>
+<body>
+<iframe id="f" src="index.html" style="position:fixed;left:-9999px;width:480px;height:320px;border:0"></iframe>
+<div id="out"></div>
+<script>
+const ids = (location.hash||'').slice(1).split(',').filter(Boolean);
+const list = ids.length ? ids : ['voltfox','sparkfox','thunderwolf','stormwolf','raijinwolf','bongsik','koko','mitsu','kkomuri','bidannabang','dolmengi','ambyeokguard','mountainking','igniryeong','momotoki','luminavi'];
+document.getElementById('f').addEventListener('load', () => {
+  const M = document.getElementById('f').contentWindow.__MONSTER_ADV;
+  const out = document.getElementById('out');
+  list.forEach(id => {
+    const sp = M.SPECIES[id];
+    const box = document.createElement('div'); box.className = 'box';
+    const c = M.monsterSprite(id);
+    const copy = document.createElement('canvas');
+    copy.width = c.width; copy.height = c.height;
+    copy.getContext('2d').drawImage(c, 0, 0);
+    box.appendChild(copy);
+    const t = document.createElement('div');
+    t.textContent = (sp ? sp.name : id) + ' / ' + id;
+    box.appendChild(t);
+    out.appendChild(box);
+  });
+  document.title = 'sprite sheet ready';
+});
+</script></body></html>
