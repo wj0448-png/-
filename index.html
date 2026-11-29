@@ -3920,21 +3920,21 @@ body{
     R(4, 6, 8, 1, L.skinSh);
     if (!up) {
       /* 큰 눈 (2x2 + 흰 점) */
-      const eyeRow = 4;
+      const eyeRow = 3;
       if (dir === 'down') {
         R(5, eyeRow, 2, 2, L.eye); R(5, eyeRow, 1, 1, '#ffffff');
         R(9, eyeRow, 2, 2, L.eye); R(10, eyeRow, 1, 1, '#ffffff');
-        R(7, 6, 2, 1, '#8a5a4a');            /* 입 */
+        R(7, 6, 1, 1, '#b07a68');            /* 입 */
       } else if (dir === 'left') {
         R(5, eyeRow, 2, 2, L.eye); R(5, eyeRow, 1, 1, '#ffffff');
-        R(7, 6, 2, 1, '#8a5a4a');
+        R(6, 6, 1, 1, '#b07a68');
       } else {
         R(9, eyeRow, 2, 2, L.eye); R(10, eyeRow, 1, 1, '#ffffff');
-        R(7, 6, 2, 1, '#8a5a4a');
+        R(9, 6, 1, 1, '#b07a68');
       }
       /* 볼터치 */
-      R(4, 6, 1, 1, L.blush);
-      R(11, 6, 1, 1, L.blush);
+      R(4, 5, 1, 1, L.blush);
+      R(11, 5, 1, 1, L.blush);
     }
 
     /* ---- 머리카락 ---- */
