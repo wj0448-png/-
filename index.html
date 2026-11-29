@@ -18627,6 +18627,31 @@ body{
     inject();
   }
 
+  /* 메뉴(시트)가 열릴 때 '실시간 접속자' 버튼 한 칸 추가 */
+  function hookMenu() {
+    var s = document.getElementById('sheet');
+    if (!s) return;
+    function inject() {
+      try {
+        if (!s.classList.contains('show')) return;
+        var head = s.querySelector('.sheetHead > span');
+        if (!head || head.textContent.replace(/\s+/g, '') !== '메뉴') return;
+        var grid = s.querySelector('.menuGrid');
+        if (!grid || grid.querySelector('.menuLiveBtn')) return;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'menuBtn menuLiveBtn';
+        b.innerHTML = '실시간 접속자';
+        b.addEventListener('pointerdown', function (ev) { ev.preventDefault(); openPop(); });
+        grid.appendChild(b);
+      } catch (e) {}
+    }
+    if (window.MutationObserver) {
+      try { new MutationObserver(inject).observe(s, { childList: true, subtree: true }); } catch (e) {}
+    }
+    inject();
+  }
+
   function wire() {
     badgeEl = document.getElementById('liveBadge');
     popEl = document.getElementById('livePop');
@@ -18651,6 +18676,7 @@ body{
       });
     }
     hookTitle();
+    hookMenu();
   }
 
   /* 지역이 바뀌면 접속 표시의 지역도 따라 갱신 */
