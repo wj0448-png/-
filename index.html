@@ -4308,7 +4308,7 @@ body{
   const HUMAN_BAKE = 1.5;              // NPC 스프라이트를 1.5배로 구워 또렷하게
   /* v11 : 주인공은 44x44 고밀도 아트를 그대로 쓴다(확대 없이 1:1, imageSmoothing=false).
      art 중심 x=22 / 발 y=42 를 필드 타일 중심(x+8)·발끝(y+20)에 맞춘다. */
-  const PLAYER_ART = 44, PLAYER_PAD_X = 14, PLAYER_PAD_Y = 22;
+  const PLAYER_ART = 44, PLAYER_PAD_X = 14, PLAYER_PAD_Y = 22, PLAYER_FIELD_SCALE = 0.78;
   const humanSpriteCache = {};
   function humanSprite(who, dir, frame, genderOverride) {
     const isPlayer = (who === 'player');
@@ -4331,7 +4331,13 @@ body{
       og.imageSmoothingEnabled = false;
       for (const [ox, oy] of [[0, 1], [2, 1], [1, 0], [1, 2], [0, 0], [2, 0], [0, 2], [2, 2]]) og.drawImage(sil, ox, oy);
       og.drawImage(art, 1, 1);
-      const res = { src: out, padX: PLAYER_PAD_X + 1, padY: PLAYER_PAD_Y + 1, pad: PLAYER_PAD_X + 1, w: S + 2 };
+      /* 필드에서 NPC(22~24px)보다 한 뼘 큰 1.3~1.4배 크기로 내려 그린다 */
+      const k = PLAYER_FIELD_SCALE;
+      const dw = Math.round((S + 2) * k), dh = dw;
+      const fit = mkCanvas(dw, dh), fg = fit.getContext('2d');
+      fg.imageSmoothingEnabled = false;
+      fg.drawImage(out, 0, 0, S + 2, S + 2, 0, 0, dw, dh);
+      const res = { src: fit, padX: Math.round((PLAYER_PAD_X + 1) * k), padY: Math.round((PLAYER_PAD_Y + 1) * k), pad: Math.round((PLAYER_PAD_X + 1) * k), w: dw };
       humanSpriteCache[key] = res;
       return res;
     }
