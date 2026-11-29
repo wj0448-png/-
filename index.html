@@ -9509,12 +9509,24 @@ body{
 
   /* v7 : 초반 야생 몬스터 완화 — 야생으로 만난 개체만 HP·공격력에 배율을 준다.
      아군(스타터·포획 후 동료)은 배율 1 로 성장하므로 성장 체감은 그대로다. */
-  function wildScaleOf(level) {
+  function wildScaleOf(level) {      // 공격력 완화 — 야생이 아군을 너무 아프게 때리지 않도록(기존 유지)
     const L = level;
     if (L <= 6) return 0.78;      // -22%
     if (L <= 10) return 0.80;     // -20%
     if (L <= 12) return 0.83;     // -17%
     if (L <= 15) return 0.90;     // -10%
+    return 1;
+  }
+  /* v15.4 : 초반 한방컷 완화 — HP 완화는 공격력보다 약하게 준다.
+     v7~v10 에서 (야생 HP -22%) × (스타터 공격 +34%) × (아군 초반 +12%) 가 겹쳐,
+     Lv.5 스타터의 보통 상성(1.0x) 기본기가 Lv.3~4 야생을 한 방에 쓰러뜨렸다.
+     HP 완화를 -14% 수준으로 줄이고 아군 초반 +12% 를 없애, 1.0x 기본기는
+     야생 HP의 40~60%씩 2~3방, 효과가 굉장함·급소는 1~2방이 되도록 맞췄다. */
+  function wildHpScaleOf(level) {
+    const L = level;
+    if (L <= 10) return 0.86;     // -14%
+    if (L <= 12) return 0.89;     // -11%
+    if (L <= 15) return 0.94;     // -6%
     return 1;
   }
   function makeMonster(id, level, wild) {
@@ -9523,6 +9535,7 @@ body{
       id, level, exp: 0, hp: 1, maxhp: 1, atk: 1, def: 1, spd: 1,
       sex: chance(0.5) ? 'm' : 'f',
       wildScale: wild ? wildScaleOf(level) : 1,
+      wildHpScale: wild ? wildHpScaleOf(level) : 1,
       moves: [], stages: { atk: 0, def: 0, spd: 0 },
       form: null, shield: null
     };
@@ -9557,9 +9570,10 @@ body{
   function recalcStats(m) {
     const sp = SPECIES[m.id], L = m.level;
     const ws = (m.wildScale === undefined ? 1 : m.wildScale);
+    const hws = (m.wildHpScale === undefined ? ws : m.wildHpScale);   // v15.4 : 야생 HP 완화는 공격력과 따로
     const sb = starterBoostFor(m);
     const hpM = sb ? sb.hp : 1, atkM = sb ? sb.atk : 1, spdM = sb ? sb.spd : 1;
-    m.maxhp = Math.max(1, Math.floor((sp.base.hp * 2 * L / 100 + L + 10) * ws * hpM));
+    m.maxhp = Math.max(1, Math.floor((sp.base.hp * 2 * L / 100 + L + 10) * hws * hpM));
     m.atk = Math.max(1, Math.floor((sp.base.atk * 2 * L / 100 + 5) * (ws < 1 ? ws : 1) * atkM));
     m.def = Math.floor(sp.base.def * 2 * L / 100) + 5;
     m.spd = Math.floor((sp.base.spd * 2 * L / 100 + 5) * spdM);
@@ -10218,6 +10232,7 @@ body{
       if (e.wildScale && e.wildScale < 1) {
         const ratio = e.maxhp > 0 ? e.hp / e.maxhp : 1;
         e.wildScale = 1;
+        e.wildHpScale = 1;
         recalcStats(e);
         e.hp = Math.max(1, Math.round(e.maxhp * ratio));
       }
@@ -10464,7 +10479,9 @@ body{
     let dmg = Math.floor(((2 * actor.level / 5 + 2) * base.power * atkStat / defStat) / 50) + 2;
     if (crit) dmg = Math.floor(dmg * 1.5);
     dmg = Math.max(1, Math.floor(dmg * mult * (0.85 + Math.random() * 0.15)));
-    if (actor.level <= 14 && side === 'player') dmg = Math.max(1, Math.floor(dmg * 1.12));   // v7 : 초반 사냥 템포 보정 (아군만)
+    /* v15.4 : v7 의 '아군 초반 +12%' 보정은 스타터 초반 공격 보정(+34%)과 겹쳐
+       보통 상성 기본기가 야생을 한 방에 쓰러뜨리는 원인이었다. 제거하고
+       야생 HP 완화 폭도 줄여 2~3방 리듬으로 맞춘다. */
     defender.hp = Math.max(0, defender.hp - dmg);
 
     // 피격 반응 (흔들림 + 깜빡임)
@@ -17659,7 +17676,7 @@ body{
       '<button class="tbtn" id="btnContinue"' + (save ? '' : ' disabled') + '>' + (save ? '이어하기' : '저장된 기록 없음') + '<small>' + (save ? '저장된 모험 불러오기' : '새 모험을 시작하세요') + '</small></button>' +
       '<button class="tbtn" id="btnFriend">친구 대전<small>같은 기기 2P · 파티 코드로 겨루기</small></button>' +
       '</div>' +
-      '<div class="ver">PROTOTYPE v15.0 · 실시간 접속자 · 39개 지역(새벽 지방) · 몬스터 72종 6등급 · 진화의 돌 · 탈것</div>' +
+      '<div class="ver">PROTOTYPE v15.4 · 실시간 접속자 · 39개 지역(새벽 지방) · 몬스터 72종 6등급 · 진화의 돌 · 탈것</div>' +
       '<div class="hintline">소리를 켜면 더 즐거워요 · 카드 우측 상단 SOUND</div>';
     let armed = false;
     $('btnNew').addEventListener('click', () => {
@@ -18290,8 +18307,8 @@ body{
     QUESTS, questStage, questDone, setQuest, questProgressText, talkQuest, openQuests, areaNeedBlocked, RAREHUNT_IDS, doAreaWarp,
     drawPlayerP, PLAYER_LOOK, showGenderSelect, chooseGender, hideGender, isGenderOpen, humanSprite, playerPreview,
     wildScaleOf, EXP_BOOST, TRAINER_EXP_MULT, drawLandmark, awardExp, winBattle, beginBattle,
-    playSkillFx, MOVE_FX, FX_LIB, fxHome, HEAVY_FX,
-    version: '15.0'
+    playSkillFx, MOVE_FX, FX_LIB, fxHome, HEAVY_FX, wildHpScaleOf,
+    version: '15.4'
   };
 
   init();
