@@ -6,14 +6,17 @@
 canvas{width:170px;height:170px;image-rendering:auto;display:block}
 </style></head>
 <body>
-<iframe id="f" src="index.html" style="position:fixed;left:-9999px;width:480px;height:320px;border:0"></iframe>
+<iframe id="f" style="position:fixed;left:-9999px;width:480px;height:320px;border:0"></iframe>
 <div id="out"></div>
 <script>
-const ids = (location.hash||'').slice(1).split(',').filter(Boolean);
+const ids = (location.hash || '').slice(1).split(',').filter(Boolean);
 const list = ids.length ? ids : ['voltfox','sparkfox','thunderwolf','stormwolf','raijinwolf','bongsik','koko','mitsu','kkomuri','bidannabang','dolmengi','ambyeokguard','mountainking','igniryeong','momotoki','luminavi'];
-document.getElementById('f').addEventListener('load', () => {
-  const M = document.getElementById('f').contentWindow.__MONSTER_ADV;
+const fr = document.getElementById('f');
+fr.addEventListener('load', () => {
+  const M = fr.contentWindow.__MONSTER_ADV;
+  if (!M) { document.title = 'sprite sheet: game not ready'; return; }
   const out = document.getElementById('out');
+  out.innerHTML = '';
   list.forEach(id => {
     const sp = M.SPECIES[id];
     const box = document.createElement('div'); box.className = 'box';
@@ -29,4 +32,5 @@ document.getElementById('f').addEventListener('load', () => {
   });
   document.title = 'sprite sheet ready';
 });
+fr.src = 'index.html?fresh=' + Date.now();
 </script></body></html>
