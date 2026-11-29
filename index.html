@@ -15997,16 +15997,21 @@ body{
       this.items.forEach((it, i) => {
         if (i === i0) return;
         const r = it.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) return;
         const dx = (r.left + r.width / 2) - cx;
         const dy = (r.top + r.height / 2) - cy;
-        let main, cross;
-        if (dir === 'UP') { main = -dy; cross = Math.abs(dx); }
-        else if (dir === 'DOWN') { main = dy; cross = Math.abs(dx); }
-        else if (dir === 'LEFT') { main = -dx; cross = Math.abs(dy); }
-        else { main = dx; cross = Math.abs(dy); }
-        if (main <= 4) return;                       /* 진행 방향 쪽 항목만 */
-        if (cross > 70 && main < 26) return;         /* 대각선으로 옆 칸에 튀지 않게 */
-        const score = main + cross * 2.2;
+        let main, gap;
+        if (dir === 'UP' || dir === 'DOWN') {
+          main = dir === 'DOWN' ? dy : -dy;
+          if (main <= 4) return;                       /* 진행 방향 쪽 항목만 */
+          gap = Math.max(0, Math.max(r.left, r0.left) - Math.min(r.right, r0.right));
+        } else {
+          main = dir === 'RIGHT' ? dx : -dx;
+          if (main <= 4) return;
+          gap = Math.max(0, Math.max(r.top, r0.top) - Math.min(r.bottom, r0.bottom));
+        }
+        /* 같은 줄·열(투영이 겹치는) 항목을 먼저, 그다음 가까운 순서 */
+        const score = (gap > 0 ? 1000000 : 0) + gap * 10 + main;
         if (score < bestScore) { bestScore = score; best = i; }
       });
       if (best < 0) {
@@ -16015,7 +16020,7 @@ body{
         else if (dir === 'RIGHT') best = (i0 + 1) % this.items.length;
         else return true;
       }
-      if (best === i0) return true;
+      if (best === i0 || best < 0) return true;
       this.idx = best; this.el = this.items[best];
       Sound.blip();
       this.paint();
