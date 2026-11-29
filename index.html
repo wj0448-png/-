@@ -470,7 +470,7 @@ body{
 
 /* ---------- v10 : 남캐 / 여캐 선택 ---------- */
 #gender{
-  position:absolute;inset:0;display:none;flex-direction:column;z-index:9;
+  position:absolute;inset:0;display:none;flex-direction:column;z-index:12;
   background:linear-gradient(180deg,#12262b 0%,#1b3330 100%);
   padding:.5em .5em .55em;
 }
@@ -13521,6 +13521,7 @@ body{
   function hideGender() { $('gender').classList.remove('show'); }
   function showGenderSelect() {
     hideDialog();
+    $('title').classList.add('hide');
     $('hud').style.display = 'none';
     const s = $('gender');
     s.classList.add('show');
