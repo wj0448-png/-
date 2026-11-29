@@ -2019,8 +2019,8 @@ body{
       return { id: id, shift: shift, tempoMul: tempoMul, wave: wave };
     }
 
-    function playArea(mapId) {
-      if (Game.mode === 'battle') return;
+    function playArea(mapId, force) {
+      if (Game.mode === 'battle' && !force) return;
       let def = null;
       if (typeof AREA_BY_ID !== 'undefined') def = AREA_BY_ID[mapId] || null;
       let theme, seed = mapId;
@@ -2058,7 +2058,8 @@ body{
       battleKey = null;
       danger = false;
       info.battle = null;
-      playArea(Game.map);
+      /* endBattle() 은 아직 mode 가 'battle' 인 채로 부르므로 강제로 지역 BGM 으로 되돌린다 */
+      playArea(Game.map, true);
     }
 
     function setMuted(m) {
@@ -3968,10 +3969,10 @@ body{
       R(4, 10, 8, 2, '#2f6b5e');
       R(3, 11, 10, 1, '#27594e');
       /* 흰 깃 + 리본 */
-      R(6, 7, 4, 1, '#ffffff');
-      R(7, 8, 2, 1, L.trim);
-      R(6, 8, 1, 1, '#e2684f');
-      R(9, 8, 1, 1, '#e2684f');
+      R(7, 7, 2, 1, '#ffffff');
+      R(7, 8, 2, 1, '#e2684f');
+      R(6, 8, 1, 1, '#f7b8a8');
+      R(9, 8, 1, 1, '#f7b8a8');
       /* 소맷단 */
       R(3, 8, 1, 3, '#e9dcc0');
       R(12, 8, 1, 3, '#e9dcc0');
@@ -3980,7 +3981,7 @@ body{
       /* 후드 재킷 */
       R(4, 7, 8, 4, L.top);
       R(4, 7, 8, 1, L.topDark);
-      R(6, 8, 4, 1, L.trim);          /* 셔츠 깃 */
+      R(7, 8, 2, 1, L.trim);          /* 셔츠 깃 */
       R(3, 7, 1, 4, L.topDark);       /* 소매 */
       R(12, 7, 1, 4, L.topDark);
       R(3, 11, 1, 1, L.skin); R(12, 11, 1, 1, L.skin);
