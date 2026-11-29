@@ -856,6 +856,59 @@ body{
   font-size:.66em;font-weight:700;color:#1e4a41;background:#eef7ee;
   border:2px solid #7fae8c;border-radius:.45em;padding:.05em .45em;
 }
+/* ---------- v15 : 실시간 접속자 (Firebase Realtime Database) ---------- */
+#liveBadge{
+  position:absolute;left:.45em;top:2.4em;z-index:3;
+  display:none;align-items:center;gap:.3em;
+  padding:.1em .5em;border-radius:.55em;
+  background:rgba(16,38,34,.84);border:2px solid #6fe0a8;
+  color:#dcffea;font-size:.8em;font-weight:700;letter-spacing:.01em;
+  cursor:pointer;pointer-events:auto;
+  box-shadow:0 2px 0 rgba(0,0,0,.35),0 0 10px rgba(60,220,150,.25);
+  text-shadow:0 1px 2px rgba(0,0,0,.55);
+}
+#liveBadge.show{display:inline-flex;}
+#liveBadge b{color:#8dffc0;font-size:1.06em;}
+#liveBadge.off{border-color:#8ea6a0;color:#d6e4e0;box-shadow:0 2px 0 rgba(0,0,0,.3);}
+#liveBadge.off b{color:#e6f2ee;}
+#title .liverow{
+  margin:.15em 0 .75em;font-size:.78em;color:#d5f1e8;cursor:pointer;
+  background:rgba(10,34,30,.62);border:1.5px solid rgba(111,224,168,.6);
+  border-radius:.6em;padding:.28em .75em;line-height:1.45;
+  text-shadow:0 1px 2px rgba(0,0,0,.55);pointer-events:auto;
+}
+#title .liverow b{color:#8dffc0;}
+#title .liverow::after{content:" › 접속자 보기";font-size:.88em;opacity:.72;}
+#title .liverow.off{border-color:rgba(180,196,190,.5);color:#c8d8d3;}
+#livePop{
+  position:absolute;inset:0;z-index:25;display:none;
+  align-items:center;justify-content:center;
+  background:rgba(6,16,14,.62);pointer-events:auto;
+}
+#livePop.show{display:flex;}
+#livePop .liveCard{
+  width:min(88%,320px);max-height:86%;overflow:auto;
+  background:linear-gradient(180deg,#fffdf3,#f2e7cb);
+  border:2.5px solid var(--ink);border-radius:.9em;
+  box-shadow:0 .4em 0 rgba(0,0,0,.35);
+  padding:.7em .8em;font-size:.85em;color:var(--ink);
+}
+#livePop h3{margin:0 0 .3em;font-size:1.05em;letter-spacing:.02em;}
+#livePop .liveTot{font-weight:700;color:#1e6b45;}
+#livePop .liveVisits{font-size:.85em;color:var(--ink2);margin-top:.12em;}
+#livePop ul{list-style:none;margin:.55em 0 0;padding:0;display:flex;flex-direction:column;gap:.25em;}
+#livePop li{display:flex;justify-content:space-between;gap:.5em;background:#fff;border:1.5px solid #cbbd97;border-radius:.5em;padding:.22em .5em;}
+#livePop li.me{border-color:#2f9d6a;background:#eafff3;}
+#livePop li.none{justify-content:center;color:var(--ink2);border-style:dashed;}
+#livePop li .nm i{font-style:normal;font-size:.86em;color:#2f9d6a;font-weight:700;}
+#livePop li .n{font-weight:700;color:#22684a;white-space:nowrap;}
+#livePop .liveClose{
+  margin-top:.7em;width:100%;font:inherit;font-weight:700;color:var(--ink);
+  background:linear-gradient(#fffdf4,#f2e7cb);border:2px solid var(--ink);
+  border-radius:.55em;padding:.35em;cursor:pointer;box-shadow:0 .16em 0 rgba(0,0,0,.3);
+}
+#livePop .liveClose:active{transform:translateY(.1em);}
+
 </style>
 </head>
 <body>
@@ -902,6 +955,8 @@ body{
         <div class="foot">카드를 누르면 자세히 볼 수 있어요</div>
       </div>
       <div id="title" class="layer"></div>
+      <div id="liveBadge" role="button" tabindex="0" aria-label="실시간 접속자 보기">🟢 현재 <b>0</b>명 접속 중</div>
+      <div id="livePop" role="dialog" aria-label="실시간 접속자"></div>
     </div>
   </div>
   <div id="controls">
@@ -17602,7 +17657,7 @@ body{
       '<button class="tbtn" id="btnContinue"' + (save ? '' : ' disabled') + '>' + (save ? '이어하기' : '저장된 기록 없음') + '<small>' + (save ? '저장된 모험 불러오기' : '새 모험을 시작하세요') + '</small></button>' +
       '<button class="tbtn" id="btnFriend">친구 대전<small>같은 기기 2P · 파티 코드로 겨루기</small></button>' +
       '</div>' +
-      '<div class="ver">PROTOTYPE v14.0 · 39개 지역(새벽 지방) · 몬스터 72종 6등급 · 진화의 돌 · 탈것 · 기술 세팅 방향키+선택</div>' +
+      '<div class="ver">PROTOTYPE v15.0 · 실시간 접속자 · 39개 지역(새벽 지방) · 몬스터 72종 6등급 · 진화의 돌 · 탈것</div>' +
       '<div class="hintline">소리를 켜면 더 즐거워요 · 카드 우측 상단 SOUND</div>';
     let armed = false;
     $('btnNew').addEventListener('click', () => {
@@ -18234,10 +18289,394 @@ body{
     drawPlayerP, PLAYER_LOOK, showGenderSelect, chooseGender, hideGender, isGenderOpen, humanSprite, playerPreview,
     wildScaleOf, EXP_BOOST, TRAINER_EXP_MULT, drawLandmark, awardExp, winBattle, beginBattle,
     playSkillFx, MOVE_FX, FX_LIB, fxHome, HEAVY_FX,
-    version: '14.0'
+    version: '15.0'
   };
 
   init();
+})();
+
+</script>
+<script>
+/* ============================================================
+   v15 : 실시간 접속자 · 누적 방문자 (Firebase Realtime Database)
+   - 게임 본체와 분리된 별도 스크립트. SDK(CDN) 로드가 실패하거나
+     file:// 로 열어 오프라인이어도 게임은 그대로 동작한다.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var CFG = {
+    apiKey: 'AIzaSyDXlwWNF2nHI7Gpelmwlyey275RwkbLSEU',
+    authDomain: 'monster-adventure-live.firebaseapp.com',
+    databaseURL: 'https://monster-adventure-live-default-rtdb.asia-southeast1.firebasedatabase.app',
+    projectId: 'monster-adventure-live',
+    storageBucket: 'monster-adventure-live.firebasestorage.app',
+    messagingSenderId: '301133149459',
+    appId: '1:301133149459:web:dfb9040f45958c86d156e6'
+  };
+
+  var SDK_VER = '10.12.2';
+  var SRC = {
+    app: [
+      'https://www.gstatic.com/firebasejs/' + SDK_VER + '/firebase-app-compat.js',
+      'https://cdn.jsdelivr.net/npm/firebase@' + SDK_VER + '/firebase-app-compat.js'
+    ],
+    db: [
+      'https://www.gstatic.com/firebasejs/' + SDK_VER + '/firebase-database-compat.js',
+      'https://cdn.jsdelivr.net/npm/firebase@' + SDK_VER + '/firebase-database-compat.js'
+    ]
+  };
+
+  var Live = {
+    status: 'loading',   // loading | online | offline
+    sid: '',
+    joinedAt: 0,
+    db: null,
+    online: false,
+    count: 0,
+    visits: null,
+    players: {},
+    area: '',
+    starter: '',
+    error: ''
+  };
+  window.__MA_LIVE = Live;
+
+  try {
+    Live.sid = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  } catch (e) {
+    Live.sid = 'p' + new Date().getTime();
+  }
+
+  /* ---------- 게임 상태 읽기 (게임 내부에 의존하지 않도록 방어적으로) ---------- */
+  function gameState() {
+    var area = '', starter = '';
+    try {
+      var MA = window.__MONSTER_ADV;
+      if (MA && MA.Game) {
+        var m = MA.MAPS && MA.MAPS[MA.Game.map];
+        if (m && m.name) area = String(m.name);
+        var p = MA.Game.party && MA.Game.party[0];
+        if (p && p.id) starter = String(p.id);
+      }
+    } catch (e) {}
+    if (!area) {
+      var chip = document.querySelector('#hud .loc');
+      if (chip && chip.textContent) area = chip.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (area.length > 40) area = area.slice(0, 40);
+    if (!area) area = '모험 준비 중';
+    if (!starter) starter = '미선택';
+    return { area: area, starter: starter };
+  }
+  function gameMode() {
+    try {
+      var MA = window.__MONSTER_ADV;
+      if (MA && MA.Game && MA.Game.mode) return MA.Game.mode;
+    } catch (e) {}
+    return 'title';
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ---------- SDK 로더 (CDN 실패 시 대체 CDN, 그래도 실패하면 조용히 오프라인) ---------- */
+  function loadOne(url, ms) {
+    return new Promise(function (ok, bad) {
+      var s = document.createElement('script');
+      var done = false;
+      var t = setTimeout(function () {
+        if (done) return;
+        done = true;
+        bad(new Error('timeout'));
+      }, ms);
+      s.async = true;
+      s.src = url;
+      s.onload = function () { if (done) return; done = true; clearTimeout(t); ok(); };
+      s.onerror = function () { if (done) return; done = true; clearTimeout(t); bad(new Error('load')); };
+      try { (document.head || document.documentElement).appendChild(s); } catch (e) { bad(e); }
+    });
+  }
+  function loadDual(list) {
+    return loadOne(list[0], 7000).catch(function () { return loadOne(list[1], 10000); });
+  }
+
+  function giveUp(reason) {
+    Live.status = 'offline';
+    Live.online = false;
+    Live.error = String(reason || '');
+    render();
+  }
+
+  /* ---------- 접속자 추적 ---------- */
+  function pushMine(patch) {
+    if (!Live.db || !Live.online) return;
+    try {
+      Live.db.ref('presence/' + Live.sid).update(patch).then(null, function (e) {
+        Live.error = 'write:' + ((e && e.message) || '');
+      });
+    } catch (e) {}
+  }
+  function countVisit() {
+    if (!Live.db) return;
+    var key = 'ma_live_visit_v1';
+    try {
+      if (window.sessionStorage && window.sessionStorage.getItem(key)) return;
+      if (window.sessionStorage) window.sessionStorage.setItem(key, '1');
+    } catch (e) {}
+    try {
+      Live.db.ref('stats/visits').transaction(function (cur) {
+        return (typeof cur === 'number' ? cur : 0) + 1;
+      }).then(null, function () {});
+    } catch (e) {}
+  }
+
+  function attach(db) {
+    Live.db = db;
+    var me = db.ref('presence/' + Live.sid);
+
+    /* .info/connected : 연결될 때마다 접속 표시를 (다시) 남기고, 끊기면 서버가 지운다 */
+    db.ref('.info/connected').on('value', function (snap) {
+      var on = snap.val() === true;
+      Live.online = on;
+      if (!on) {
+        Live.status = 'offline';
+        render();
+        return;
+      }
+      me.onDisconnect().remove().then(function () {
+        var st = gameState();
+        Live.joinedAt = Date.now();
+        Live.area = st.area;
+        Live.starter = st.starter;
+        Live.status = 'online';
+        render();
+        countVisit();
+        return me.update({ joinedAt: Live.joinedAt, area: st.area, starter: st.starter, v: 15 });
+      }).then(null, function (e) {
+        Live.status = 'offline';
+        Live.error = 'presence:' + ((e && e.message) || '');
+        render();
+      });
+    }, function () {
+      if (Live.status !== 'online') { Live.status = 'offline'; render(); }
+    });
+
+    /* 접속자 목록 실시간 구독 */
+    db.ref('presence').on('value', function (snap) {
+      var v = snap.val() || {};
+      var n = 0;
+      for (var k in v) if (Object.prototype.hasOwnProperty.call(v, k)) n++;
+      Live.players = v;
+      Live.count = n;
+      if (Live.online) Live.status = 'online';
+      render();
+    }, function () {
+      if (Live.status !== 'online') { Live.status = 'offline'; render(); }
+    });
+
+    /* 누적 방문자 */
+    db.ref('stats/visits').on('value', function (snap) {
+      var v = snap.val();
+      Live.visits = (typeof v === 'number') ? v : null;
+      render();
+    }, function () {});
+  }
+
+  /* ---------- 화면 표시 ---------- */
+  var badgeEl = null, popEl = null;
+
+  function stateText() {
+    if (Live.status === 'online') return '🟢 현재 <b>' + Live.count + '</b>명 접속 중';
+    if (Live.status === 'loading') return '⚪ 접속자 확인 중…';
+    return '⚫ 오프라인';
+  }
+  function titleLineHtml() {
+    if (Live.status === 'online') {
+      return '🟢 현재 <b>' + Live.count + '</b>명 접속 중 · 누적 방문 <b>' +
+        (Live.visits === null ? '–' : Live.visits) + '</b>회';
+    }
+    if (Live.status === 'loading') return '⚪ 접속자 정보를 불러오는 중…';
+    return '⚫ 오프라인 모드 · 접속자 정보를 불러오지 못했어요';
+  }
+  function popHtml() {
+    var groups = {}, order = [];
+    for (var k in Live.players) {
+      if (!Object.prototype.hasOwnProperty.call(Live.players, k)) continue;
+      var p = Live.players[k] || {};
+      var a = (typeof p.area === 'string' && p.area) ? p.area : '지역 정보 없음';
+      if (a.length > 40) a = a.slice(0, 40);
+      if (!groups[a]) { groups[a] = { n: 0, me: 0 }; order.push(a); }
+      groups[a].n++;
+      if (k === Live.sid) groups[a].me = 1;
+    }
+    order.sort(function (x, y) {
+      return (groups[y].n - groups[x].n) || (groups[y].me - groups[x].me) || x.localeCompare(y);
+    });
+    var lis = order.length ? order.map(function (a) {
+      var g = groups[a];
+      return '<li' + (g.me ? ' class="me"' : '') + '><span class="nm">' + esc(a) +
+        (g.me ? ' <i>(나)</i>' : '') + '</span><span class="n">' + g.n + '명</span></li>';
+    }).join('') : '<li class="none">지금 함께 접속 중인 모험가가 없어요</li>';
+
+    var head = Live.status === 'online'
+      ? '<div class="liveTot">🟢 현재 ' + Live.count + '명 접속 중</div>'
+      : (Live.status === 'loading'
+        ? '<div class="liveTot">⚪ 접속자 확인 중…</div>'
+        : '<div class="liveTot">⚫ 오프라인 · 지금은 접속자 수를 볼 수 없어요</div>');
+
+    return '<div class="liveCard">' +
+      '<h3>실시간 접속자</h3>' +
+      head +
+      '<div class="liveVisits">누적 방문 ' + (Live.visits === null ? '–' : Live.visits) + '회</div>' +
+      '<ul>' + lis + '</ul>' +
+      '<button type="button" class="liveClose">닫기</button>' +
+      '</div>';
+  }
+
+  function render() {
+    try {
+      if (!badgeEl) badgeEl = document.getElementById('liveBadge');
+      if (badgeEl) {
+        var show = gameMode() === 'field';
+        if (show) badgeEl.classList.add('show'); else badgeEl.classList.remove('show');
+        if (Live.status === 'online') badgeEl.classList.remove('off'); else badgeEl.classList.add('off');
+        var bt = stateText();
+        if (badgeEl.getAttribute('data-t') !== bt) {
+          badgeEl.innerHTML = bt;
+          badgeEl.setAttribute('data-t', bt);
+        }
+      }
+      var row = document.querySelector('#title .liverow');
+      if (row) {
+        if (Live.status === 'online') row.classList.remove('off'); else row.classList.add('off');
+        var th = titleLineHtml();
+        if (row.getAttribute('data-t') !== th) {
+          row.innerHTML = th;
+          row.setAttribute('data-t', th);
+        }
+      }
+      if (popEl && popEl.classList.contains('show')) {
+        var ph = popHtml();
+        if (popEl.getAttribute('data-t') !== ph) {
+          popEl.innerHTML = ph;
+          popEl.setAttribute('data-t', ph);
+        }
+      }
+    } catch (e) {}
+  }
+
+  function openPop() {
+    if (!popEl) popEl = document.getElementById('livePop');
+    if (!popEl) return;
+    popEl.classList.add('show');
+    popEl.removeAttribute('data-t');
+    render();
+  }
+  function closePop() {
+    if (!popEl) popEl = document.getElementById('livePop');
+    if (popEl) popEl.classList.remove('show');
+  }
+
+  /* 타이틀 화면이 다시 그려져도 접속자 줄이 남도록 */
+  function hookTitle() {
+    var t = document.getElementById('title');
+    if (!t) return;
+    var pend = false;
+    function inject() {
+      if (pend) return;
+      pend = true;
+      setTimeout(function () {
+        pend = false;
+        try {
+          var row = t.querySelector('.liverow');
+          if (t.classList.contains('hide') || t.children.length === 0) {
+            if (row && row.parentNode) row.parentNode.removeChild(row);
+            return;
+          }
+          if (!row) {
+            row = document.createElement('div');
+            row.className = 'liverow';
+            row.setAttribute('data-t', '');
+            var ver = t.querySelector('.ver');
+            if (ver && ver.parentNode === t) t.insertBefore(row, ver);
+            else t.appendChild(row);
+          }
+          var th = titleLineHtml();
+          if (row.getAttribute('data-t') !== th) {
+            row.innerHTML = th;
+            row.setAttribute('data-t', th);
+          }
+        } catch (e) {}
+      }, 0);
+    }
+    if (window.MutationObserver) {
+      try { new MutationObserver(inject).observe(t, { childList: true, attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+    }
+    inject();
+  }
+
+  function wire() {
+    badgeEl = document.getElementById('liveBadge');
+    popEl = document.getElementById('livePop');
+    if (badgeEl) {
+      badgeEl.addEventListener('click', function (e) { if (e.preventDefault) e.preventDefault(); openPop(); });
+    }
+    var t = document.getElementById('title');
+    if (t) {
+      t.addEventListener('click', function (e) {
+        var el = e.target;
+        while (el && el !== t) {
+          if (el.className && String(el.className).indexOf('liverow') >= 0) { openPop(); return; }
+          el = el.parentNode;
+        }
+      });
+    }
+    if (popEl) {
+      popEl.addEventListener('click', function (e) {
+        var el = e.target;
+        if (el && el.className && String(el.className).indexOf('liveClose') >= 0) { closePop(); return; }
+        if (el === popEl) closePop();
+      });
+    }
+    hookTitle();
+  }
+
+  /* 지역이 바뀌면 접속 표시의 지역도 따라 갱신 */
+  function pushArea() {
+    if (!Live.db || !Live.online) return;
+    var st = gameState();
+    if (st.area === Live.area && st.starter === Live.starter) return;
+    Live.area = st.area;
+    Live.starter = st.starter;
+    pushMine({ joinedAt: Live.joinedAt || Date.now(), area: st.area, starter: st.starter, v: 15 });
+  }
+
+  function start() {
+    try { wire(); } catch (e) {}
+    setInterval(function () { render(); pushArea(); }, 1500);
+    if (!window.Promise) { giveUp('no-promise'); return; }
+    if (!window.fetch) { giveUp('no-fetch'); return; }
+    loadDual(SRC.app)
+      .then(function () {
+        if (!window.firebase) throw new Error('no-app');
+        return loadDual(SRC.db);
+      })
+      .then(function () {
+        if (!window.firebase || !window.firebase.database) throw new Error('no-database');
+        if (!(window.firebase.apps && window.firebase.apps.length)) window.firebase.initializeApp(CFG);
+        attach(window.firebase.database());
+      })
+      .catch(function (e) { giveUp((e && e.message) || 'sdk'); });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
 })();
 
 </script>
