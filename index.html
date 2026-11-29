@@ -18324,6 +18324,9 @@ body{
       if (action === 'A' || action === 'B') advanceDialog();
       return;
     }
+    /* v15.5 : 위에서 못 잡은 모든 화면(캐릭터 선택·기타 팝업 포함)의 방향키 커서.
+       레이어가 없으면 false 라서 아래 기존 처리로 그대로 내려간다. */
+    if (Nav.dispatch(action)) return;
     // 시트
     if (sheetOpen()) {
       /* v14 : 기술 세팅 시트는 ▲▼/A(Enter)/B로 커서를 조작한다 */
@@ -18340,8 +18343,6 @@ body{
     }
     // 전투
     if (Game.mode === 'battle') {
-      /* v15.5 : 배틀 메뉴가 떠 있으면 방향키+A 로 고른다 */
-      if (Nav.dispatch(action)) return;
       if (action === 'A') { advanceBattleMsg(); return; }
       if (action === 'B') {
         if (Battle.over) return;
