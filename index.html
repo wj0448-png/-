@@ -290,6 +290,15 @@ body{
 }
 #battleCmds.show{display:grid;}
 #battleCmds.one{grid-template-columns:1fr;}
+/* v11 : 전설(8)·레전드(10) 기술도 잘리지 않게 2열 스크롤 그리드 */
+#battleCmds.moves{
+  top:auto;max-height:58%;align-content:start;overflow-y:auto;
+  padding-right:.12em;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+}
+#battleCmds.moves .cmd{font-size:.76em;padding:.3em .22em;line-height:1.15;min-height:2.05em;}
+#battleCmds.moves .cmd .pp{font-size:.64em;}
+#battleCmds.moves::-webkit-scrollbar{width:.32em;}
+#battleCmds.moves::-webkit-scrollbar-thumb{background:#8a9a90;border-radius:1em;}
 .cmd{
   font:inherit;font-size:.95em;font-weight:700;color:var(--ink);
   background:var(--paper);border:2.5px solid var(--ink);border-radius:.6em;
@@ -670,6 +679,25 @@ body{
 #p2Banner.show{opacity:1;}
 #p2Banner small{display:block;font-size:.6em;font-weight:400;color:#bfe3dd;letter-spacing:.08em;margin-top:.2em;}
 
+/* ---------- v11 : 기술 세팅 (장착/교체) ---------- */
+.slotRow{
+  display:flex;align-items:center;gap:.5em;width:100%;text-align:left;
+  background:linear-gradient(180deg,#fffdf6,#f4e9cf);border:2.5px solid #22322c;
+  border-radius:.55em;padding:.32em .45em;box-shadow:0 .14em 0 rgba(34,50,44,.22);
+  font:inherit;color:var(--ink);cursor:pointer;margin-top:.28em;
+}
+.slotRow:active{transform:translateY(.1em);box-shadow:0 .04em 0 rgba(34,50,44,.3);}
+.slotRow .no{flex:0 0 auto;width:1.5em;height:1.5em;border-radius:50%;background:#2f6b5e;color:#fffdf3;
+  font-size:.72em;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.slotRow.empty{background:linear-gradient(180deg,#f4efe2,#e8dfc9);border-style:dashed;color:#7a7563;}
+.slotRow.empty .no{background:#b8b09a;}
+.slotRow .nm{flex:1 1 auto;font-weight:700;font-size:.86em;min-width:0;}
+.slotRow .sub{font-size:.66em;color:#6b6a5c;font-weight:400;margin-top:.1em;line-height:1.25;}
+.slotRow .rt{flex:0 0 auto;font-size:.68em;font-weight:700;color:#8a6a12;text-align:right;}
+.slotHead{display:flex;align-items:center;gap:.35em;flex-wrap:wrap;font-size:.82em;}
+.slotCount{font-weight:800;color:#1e4a41;}
+.slotNote{font-size:.72em;color:#6b6a5c;margin-top:.2em;line-height:1.35;}
+
 /* ---------- v6 : 스킬 습득 모달 ---------- */
 #skillLearn{
   position:absolute;inset:0;z-index:26;display:none;
@@ -914,6 +942,11 @@ body{
     (keys || SPECIES_IDS).forEach(id => { c[rarityKeyOf(id)]++; });
     return c;
   }
+  /* ---------------- v11 : 등급별 장착 기술 슬롯 ----------------
+     일반 3 · 레어 4 · 희귀 5 · 최상 6 · 전설 8 · 레전드 10
+     진화로 등급이 오르면 슬롯도 함께 늘어난다(장착된 기술은 그대로 유지). */
+  const MOVE_SLOTS = { common: 3, rare: 4, high: 5, top: 6, legendary: 8, legend: 10 };
+  function moveSlotsOf(spOrId) { return MOVE_SLOTS[rarityKeyOf(spOrId)] || 3; }
 
   /* 자연 법칙 기반 상성표 : 공격 타입 → 방어 타입 배율
      · 물은 불·마그마·바위를 끄고 적신다      · 불은 풀·아이스·바람·강철을 태운다
@@ -3952,122 +3985,250 @@ body{
     elite:   { cap: null, hair: '#e8e2f5', skin: '#f4cda6', skinDark: '#d9a97f', coat: '#2b2440', coatDark: '#1a1528', pants: '#241d33', shoe: '#161020', cape: '#b0403a', capeLight: '#e0705a' }
   };
 
-  /* ---------------- v10 : 주인공 남캐 / 여캐 (치비 픽셀) ----------------
-     16x16 도트. 큰 눈·볼터치·진한 외곽선(굽는 과정에서 1px 테두리)으로
-     게임 전체의 2~2.5등신 치비 비율에 맞춘 오리지널 스프라이트. */
+  /* ---------------- v11 : 주인공 남캐 / 여캐 (고밀도 치비 픽셀) ----------------
+     v10 의 16x16 도트를 44x44 캔버스(캐릭터 28x40)로 다시 그렸다.
+     · 2~2.2등신 치비 비율, 1px 진한 외곽선(굽는 과정에서 테두리)
+     · 큰 홍채 + 흰 하이라이트 두 점, 볼터치, 눈썹·속눈썹
+     · 앞머리·옆머리·광택 3단 헤어, 리본/머리띠 액세서리
+     · 깃·리본·포켓·벨트·부츠 장식까지 그린 오리지널 디자인
+     캐릭터 중심 art x=22, 발 art y=42 → 필드에서 타일 중심(x+8)·발(y+20)에 맞춘다. */
   const PLAYER_LOOK = {
-    m: { hair: '#3a2b22', hairHi: '#5b4437', skin: '#f6d2ac', skinSh: '#dcae83', eye: '#26384a',
-         top: '#2f6b5e', topDark: '#1e4a41', trim: '#f7efd9', pants: '#3a4460', shoe: '#33241c',
-         accent: '#e9b949', blush: '#e0907c' },
-    f: { hair: '#8a4b3f', hairHi: '#b5766a', skin: '#f8d6b2', skinSh: '#e0b189', eye: '#2f4a6a',
-         top: '#fdfaf0', topDark: '#dcd0b2', trim: '#e2684f', pants: '#f7efd9', shoe: '#7a4a3a',
-         accent: '#f3a7b4', blush: '#f3a7b4' }
+    m: { hair: '#2e2119', hairHi: '#57402f', hairSh: '#1b1310',
+         skin: '#f7d3ac', skinSh: '#e2ab80', skinHi: '#ffe6c8',
+         eye: '#213247', iris: '#4a7cb0', irisHi: '#9fd0f2', lash: '#101a26',
+         top: '#2f6b5e', topDark: '#1d473e', topHi: '#47917f', trim: '#f7efd9',
+         pants: '#38415c', pantsDark: '#262d42', shoe: '#2b1d15', shoeHi: '#4a3427',
+         accent: '#e9b949', blush: '#e58f7c', brow: '#3a2a20' },
+    f: { hair: '#7d4238', hairHi: '#b3735f', hairSh: '#4e2822',
+         skin: '#fcdcc0', skinSh: '#e9b795', skinHi: '#fff2e2',
+         eye: '#2d4457', iris: '#5d8dbe', irisHi: '#b8e0f8', lash: '#141d28',
+         top: '#fdf8ec', topDark: '#ddd0b4', topHi: '#ffffff', trim: '#ffffff',
+         pants: '#2f6b5e', pantsDark: '#1e4a41', shoe: '#5a352a', shoeHi: '#7d4b3a',
+         accent: '#e2684f', blush: '#f4a3ae', brow: '#5a3029' }
   };
 
   function drawPlayerP(g, x, y, dir, frame, gender) {
-    const L = PLAYER_LOOK[gender === 'f' ? 'f' : 'm'];
     const fem = gender === 'f';
+    const L = PLAYER_LOOK[fem ? 'f' : 'm'];
     const bob = frame ? 1 : 0;
-    const R = (bx, by, bw, bh, c) => { g.fillStyle = c; g.fillRect(x + bx, y + by - bob, bw, bh); };
     const up = dir === 'up', side = (dir === 'left' || dir === 'right');
+    const R = (bx, by, bw, bh, c) => { g.fillStyle = c; g.fillRect(x + bx, y + by - bob, bw, bh); };
+    /* 좌우 반전용 : 오른쪽 그림을 그리고 왼쪽은 x 를 뒤집는다 */
+    const M = (bx, bw) => (dir === 'left' ? 44 - bx - bw : bx);
+    const S = (bx, by, bw, bh, c) => R(M(bx, bw), by, bw, bh, c);
 
-    /* 그림자 */
-    g.fillStyle = 'rgba(18,36,26,.12)'; g.fillRect(x + 3, y + 15, 10, 1);
-    g.fillStyle = 'rgba(18,36,26,.22)'; g.fillRect(x + 4, y + 16, 8, 1);
+    /* ---------- 그림자 ---------- */
+    g.fillStyle = 'rgba(18,36,26,.10)'; g.fillRect(x + 13, y + 41, 18, 1);
+    g.fillStyle = 'rgba(18,36,26,.22)'; g.fillRect(x + 15, y + 42, 14, 2);
+    g.fillStyle = 'rgba(18,36,26,.10)'; g.fillRect(x + 18, y + 44, 8, 1);
 
-    /* ---- 다리 / 걷기 ---- */
+    /* ---------- 다리 · 부츠 ---------- */
+    const legY = 33, footY = 42;
     if (side) {
-      const front = dir === 'left' ? 5 : 8;
-      R(6, 11, 4, 2, L.pants);
-      R(front, 12, 2, 2, L.pants);
-      R(6, 14, 4, 1, L.shoe);
-      R(front, 14, 2, 1, L.shoe);
-      R(front, 13, 2, 1, L.pants);
+      /* 옆모습 : 앞다리 하나만 보이고 뒤발은 살짝 */
+      const fwd = frame ? 2 : 0;
+      S(18 - fwd, legY, 7, footY - legY - 3, L.pants);
+      S(18 - fwd, legY, 7, 2, L.pantsDark);
+      S(17 - fwd, footY - 4, 9, 4, L.shoe);                  /* 부츠 */
+      S(17 - fwd, footY - 4, 9, 1, L.shoeHi);
+      S(16 - fwd, footY - 1, 8, 1, '#1b120d');
+      S(23 - fwd, legY + 1, 2, 5, L.pantsDark);               /* 뒤다리 */
+      S(22 - fwd, footY - 3, 4, 3, L.shoe);
     } else {
-      R(5, 11 + (frame ? 0 : 1), 2, 3, L.pants);
-      R(9, 11 + (frame ? 1 : 0), 2, 3, L.pants);
-      R(5, 14 + (frame ? 0 : 1), 2, 1, L.shoe);
-      R(9, 14 + (frame ? 1 : 0), 2, 1, L.shoe);
+      const l = frame ? 1 : 0, r = frame ? -1 : 0;            /* 걷기 : 좌우 교차 */
+      /* 왼다리 */
+      R(17, legY + l, 5, footY - legY - 3 - l, L.pants);
+      R(17, legY + l, 5, 2 + l, L.pantsDark);
+      R(16, footY - 4 + l, 7, 4, L.shoe);
+      R(16, footY - 4 + l, 7, 1, L.shoeHi);
+      R(15, footY - 1 + l, 7, 1, '#1b120d');
+      /* 오른다리 */
+      R(22, legY - r, 5, footY - legY - 3 + r, L.pants);
+      R(22, legY - r, 5, 2 - r, L.pantsDark);
+      R(21, footY - 4 - r, 7, 4, L.shoe);
+      R(21, footY - 4 - r, 7, 1, L.shoeHi);
+      R(22, footY - 1 - r, 7, 1, '#1b120d');
     }
 
-    /* ---- 몸통 ---- */
+    /* ---------- 힙 / 스커트 ---------- */
     if (fem) {
-      /* 원피스 : 크림 상의 + 민트 스커트 */
-      R(4, 7, 8, 3, L.top);
-      R(4, 10, 8, 2, '#2f6b5e');
-      R(3, 11, 10, 1, '#27594e');
-      /* 흰 깃 + 리본 */
-      R(7, 7, 2, 1, '#ffffff');
-      R(7, 8, 2, 1, '#e2684f');
-      R(6, 8, 1, 1, '#f7b8a8');
-      R(9, 8, 1, 1, '#f7b8a8');
-      /* 소맷단 */
-      R(3, 8, 1, 3, '#e9dcc0');
-      R(12, 8, 1, 3, '#e9dcc0');
-      R(3, 11, 1, 1, L.skin); R(12, 11, 1, 1, L.skin);
-    } else {
-      /* 후드 재킷 */
-      R(4, 7, 8, 4, L.top);
-      R(4, 7, 8, 1, L.topDark);
-      R(7, 8, 2, 1, L.trim);          /* 셔츠 깃 */
-      R(3, 7, 1, 4, L.topDark);       /* 소매 */
-      R(12, 7, 1, 4, L.topDark);
-      R(3, 11, 1, 1, L.skin); R(12, 11, 1, 1, L.skin);
-      R(7, 11, 2, 1, L.accent);       /* 벨트 버클 */
-      R(11, 9, 1, 2, L.topDark);      /* 가방 끈 */
-    }
-
-    if (up) {
-      /* 뒤통수 : 머리카락이 몸통 위를 덮는다 */
-      R(4, 7, 8, 2, L.hair);
-    }
-
-    /* ---- 머리 ---- */
-    R(4, 2, 8, 5, L.skin);
-    R(4, 6, 8, 1, L.skinSh);
-    if (!up) {
-      /* 큰 눈 (2x2 + 흰 점) */
-      const eyeRow = 3;
-      if (dir === 'down') {
-        R(5, eyeRow, 2, 2, L.eye); R(5, eyeRow, 1, 1, '#ffffff');
-        R(9, eyeRow, 2, 2, L.eye); R(10, eyeRow, 1, 1, '#ffffff');
-        R(7, 6, 1, 1, '#b07a68');            /* 입 */
-      } else if (dir === 'left') {
-        R(5, eyeRow, 2, 2, L.eye); R(5, eyeRow, 1, 1, '#ffffff');
-        R(6, 6, 1, 1, '#b07a68');
+      if (side) {
+        S(15, 29, 14, 6, L.pants);
+        S(15, 33, 14, 2, L.pantsDark);
       } else {
-        R(9, eyeRow, 2, 2, L.eye); R(10, eyeRow, 1, 1, '#ffffff');
-        R(9, 6, 1, 1, '#b07a68');
+        R(13, 28, 18, 5, L.pants);                            /* 민트 스커트 */
+        R(13, 28, 18, 1, L.topHi ? '#4b8f7e' : L.pantsDark);
+        R(13, 32, 18, 2, L.pantsDark);
+        R(16, 29, 1, 4, L.pantsDark);                         /* 주름 */
+        R(21, 29, 1, 4, L.pantsDark);
+        R(26, 29, 1, 4, L.pantsDark);
       }
-      /* 볼터치 */
-      R(4, 5, 1, 1, L.blush);
-      R(11, 5, 1, 1, L.blush);
+    } else {
+      if (side) { S(16, 29, 13, 5, L.pants); S(16, 33, 13, 1, L.pantsDark); }
+      else { R(14, 28, 16, 6, L.pants); R(14, 28, 16, 1, L.pantsDark); R(21, 28, 1, 6, L.pantsDark); }
     }
 
-    /* ---- 머리카락 ---- */
-    if (up) {
-      R(3, 1, 10, 7, L.hair);
-      R(3, 1, 10, 2, L.hairHi);
-      if (fem) { R(2, 3, 2, 7, L.hair); R(12, 3, 2, 7, L.hair); }
-    } else if (fem) {
-      R(3, 0, 10, 3, L.hair);
-      R(4, 3, 8, 1, L.hair);                 /* 앞머리 */
-      R(2, 2, 2, 8, L.hair);                 /* 긴 옆머리 */
-      R(12, 2, 2, 8, L.hair);
-      R(2, 9, 2, 2, L.hairHi);
-      R(12, 9, 2, 2, L.hairHi);
-      R(5, 1, 4, 1, L.hairHi);               /* 하이라이트 */
-      /* 리본 장식 */
-      R(11, 0, 2, 1, L.trim);
-      R(12, 1, 1, 1, L.trim);
-      R(10, 1, 1, 1, L.trim);
+    /* ---------- 상의 ---------- */
+    if (side) {
+      S(15, 20, 15, 10, L.top);                               /* 몸통 */
+      S(15, 20, 15, 1, L.topHi);
+      S(15, 28, 15, 2, L.topDark);
+      S(19, 21, 6, 7, L.topDark);                             /* 앞섶 */
+      S(13, 21, 3, 7, L.topDark);                             /* 소매 */
+      S(13, 27, 3, 2, L.top);
+      S(14, 29, 3, 3, L.skin);                                /* 손 */
+      if (fem) { S(19, 20, 2, 2, L.accent); S(24, 24, 3, 3, '#fffdf6'); }
     } else {
-      R(3, 1, 10, 3, L.hair);
-      R(4, 3, 8, 1, L.hair);
-      R(3, 3, 1, 2, L.hair);
-      R(12, 3, 1, 2, L.hair);
-      R(5, 2, 4, 1, L.hairHi);
-      R(9, 1, 3, 1, L.hairHi);
+      /* 어깨 ~ 허리 */
+      R(13, 20, 18, 9, L.top);
+      R(12, 21, 2, 7, L.topHi ? L.top : L.topDark);           /* 옆선 */
+      R(31, 21, 2, 7, L.topDark);
+      /* 소매 */
+      R(10, 21, 4, 7, L.top);
+      R(31, 21, 4, 7, L.top);
+      R(10, 27, 4, 2, L.topDark);
+      R(31, 27, 4, 2, L.topDark);
+      R(11, 29, 3, 3, L.skin);                                /* 손 */
+      R(31, 29, 3, 3, L.skin);
+      R(1, 0, 0, 0, L.skin);
+      if (fem) {
+        /* 크림 블라우스 : 깃 · 리본 · 퍼프 소매 */
+        R(13, 20, 18, 2, L.topHi);
+        R(18, 20, 5, 3, L.trim);                              /* 깃 */
+        R(22, 21, 2, 2, L.accent);                            /* 리본 매듭 */
+        R(19, 22, 3, 2, L.accent);
+        R(24, 22, 3, 2, L.accent);
+        R(13, 27, 18, 2, L.topDark);                           /* 벨트 */
+        R(21, 27, 3, 2, L.accent);
+        R(10, 21, 4, 4, L.topHi); R(31, 21, 4, 4, L.topHi);    /* 퍼프 */
+      } else {
+        /* 후드 재킷 */
+        R(13, 19, 18, 2, L.topDark);                           /* 목 뒤 후드 */
+        R(19, 20, 6, 2, L.topDark);
+        R(17, 20, 4, 3, L.trim);                               /* 셔츠 깃 */
+        R(21, 21, 2, 8, L.topDark);                            /* 지퍼 */
+        R(21, 23, 2, 1, L.accent);
+        R(21, 26, 2, 1, L.accent);
+        R(15, 26, 5, 3, L.topDark);                            /* 포켓 */
+        R(25, 26, 5, 3, L.topDark);
+        R(13, 27, 18, 1, L.topDark);                           /* 밑단 */
+        R(33, 21, 1, 6, L.accent);                             /* 가방 끈 */
+        R(33, 24, 3, 3, L.topDark);
+      }
+    }
+
+    /* ---------- 목 ---------- */
+    if (!up) { R(20, 18, 4, 2, L.skinSh); }
+
+    /* ---------- 머리 ---------- */
+    if (up) {
+      /* 뒤통수 : 머리카락이 통째로 덮는다 */
+      R(11, 3, 22, 15, L.hair);
+      R(9, 6, 3, fem ? 18 : 10, L.hair);                      /* 옆머리 */
+      R(33, 6, 3, fem ? 18 : 10, L.hair);
+      R(13, 2, 18, 3, L.hairHi);                              /* 정수리 광택 */
+      R(16, 5, 8, 1, L.hairHi);
+      R(12, 12, 20, 1, L.hairSh);                             /* 결 */
+      if (fem) {
+        R(19, 6, 6, 2, L.accent);                             /* 뒤 리본 */
+        R(18, 8, 3, 2, L.accent); R(23, 8, 3, 2, L.accent);
+        R(11, 20, 22, 4, L.hairSh);                           /* 긴 머리 끝 */
+      } else {
+        R(18, 14, 8, 4, L.hairSh);
+      }
+      /* 목덜미 */
+      R(19, 16, 6, 2, L.skinSh);
+    } else {
+      /* 옆/앞 : 얼굴 */
+      const sx = side ? 0 : 0;
+      if (side) {
+        S(16, 7, 13, 12, L.skin);                             /* 얼굴(옆) */
+        S(27, 10, 3, 5, L.skin);                              /* 코·입 윤곽 */
+        S(16, 17, 11, 3, L.skinSh);                           /* 턱 그늘 */
+        S(15, 9, 2, 4, L.skinSh);                             /* 귀 */
+      } else {
+        R(15, 6, 14, 12, L.skin);                             /* 얼굴 */
+        R(15, 16, 14, 2, L.skinSh);                           /* 턱 */
+        R(16, 18, 12, 1, L.skinSh);
+        R(14, 10, 1, 3, L.skinSh);                            /* 귀 */
+        R(31, 10, 1, 3, L.skinSh);
+        R(17, 7, 10, 1, L.skinHi);                            /* 이마 하이라이트 */
+      }
+
+      /* ---- 눈 ---- */
+      if (side) {
+        /* 한쪽 눈만 */
+        S(23, 10, 5, 6, L.lash);
+        S(24, 11, 3, 4, L.iris);
+        S(24, 11, 1, 1, L.irisHi);
+        S(26, 14, 1, 1, L.irisHi);
+        S(23, 9, 5, 1, L.brow);
+        S(22, 15, 2, 1, L.blush);
+      } else {
+        /* 왼눈 */
+        R(16, 10, 5, 6, L.lash);
+        R(17, 11, 3, 4, L.iris);
+        R(18, 12, 2, 3, L.eye);
+        R(17, 11, 2, 2, L.irisHi);
+        R(19, 14, 1, 1, L.irisHi);
+        R(16, 9, 5, 1, L.lash);                               /* 속눈썹 */
+        R(16, 8, 4, 1, L.brow);                               /* 눈썹 */
+        /* 오른눈 */
+        R(23, 10, 5, 6, L.lash);
+        R(24, 11, 3, 4, L.iris);
+        R(24, 12, 2, 3, L.eye);
+        R(25, 11, 2, 2, L.irisHi);
+        R(24, 14, 1, 1, L.irisHi);
+        R(23, 9, 5, 1, L.lash);
+        R(24, 8, 4, 1, L.brow);
+        /* 볼터치 · 입 */
+        R(14, 14, 3, 2, L.blush);
+        R(27, 14, 3, 2, L.blush);
+        R(21, 17, 2, 1, '#b06356');
+        R(22, 18, 2, 1, L.skinSh);
+      }
+
+      /* ---- 앞머리 ---- */
+      if (side) {
+        S(13, 4, 17, 6, L.hair);                              /* 머리 */
+        S(26, 5, 5, 4, L.hair);                               /* 앞머리 끝 */
+        S(13, 9, 3, 8, L.hair);                               /* 옆머리 */
+        S(20, 3, 9, 2, L.hairHi);
+        S(14, 6, 4, 1, L.hairHi);
+        if (fem) { S(11, 10, 3, 14, L.hair); S(10, 22, 3, 4, L.hair); S(11, 8, 3, 2, L.accent); }
+        else { S(12, 9, 2, 6, L.hair); }
+      } else {
+        R(13, 3, 18, 5, L.hair);                              /* 윗머리 */
+        R(12, 5, 2, fem ? 16 : 9, L.hair);                    /* 옆머리 */
+        R(30, 5, 2, fem ? 16 : 9, L.hair);
+        /* 삐죽삐죽 앞머리 */
+        R(15, 8, 4, 2, L.hair);
+        R(19, 8, 3, 1, L.hair);
+        R(23, 8, 4, 2, L.hair);
+        R(27, 8, 3, 3, L.hair);
+        R(14, 9, 2, 3, L.hair);
+        R(29, 9, 2, 3, L.hair);
+        /* 광택 */
+        R(17, 4, 6, 1, L.hairHi);
+        R(25, 4, 3, 1, L.hairHi);
+        R(15, 5, 2, 1, L.hairHi);
+        R(20, 6, 4, 1, L.hairSh);
+        if (fem) {
+          /* 리본 머리띠 */
+          R(12, 4, 4, 2, L.accent);
+          R(11, 3, 2, 2, L.accent);
+          R(15, 3, 2, 2, L.accent);
+          R(13, 5, 2, 1, '#b84a3a');
+          R(16, 6, 14, 1, L.accent);                          /* 머리띠 */
+          R(12, 20, 3, 5, L.hair);                            /* 긴 옆머리 끝 */
+          R(29, 20, 3, 5, L.hair);
+          R(12, 23, 3, 2, L.hairHi);
+          R(29, 23, 3, 2, L.hairHi);
+        } else {
+          R(13, 7, 2, 1, L.hairSh);
+          R(30, 9, 2, 3, L.hair);
+        }
+      }
     }
   }
 
@@ -4133,18 +4294,40 @@ body{
   }
 
   /* ---------------- 캐릭터 스프라이트 (외곽선 + 확대) ---------------- */
-  const HUMAN_BAKE = 1.5;              // 스프라이트를 1.5배로 구워 또렷하게
+  const HUMAN_BAKE = 1.5;              // NPC 스프라이트를 1.5배로 구워 또렷하게
+  /* v11 : 주인공은 44x44 고밀도 아트를 그대로 쓴다(확대 없이 1:1, imageSmoothing=false).
+     art 중심 x=22 / 발 y=42 를 필드 타일 중심(x+8)·발끝(y+20)에 맞춘다. */
+  const PLAYER_ART = 44, PLAYER_PAD_X = 14, PLAYER_PAD_Y = 22;
   const humanSpriteCache = {};
   function humanSprite(who, dir, frame, genderOverride) {
     const isPlayer = (who === 'player');
     const gender = isPlayer ? ((genderOverride || Game.gender) === 'f' ? 'f' : 'm') : '';
     const key = who + '|' + dir + '|' + (frame ? 1 : 0) + '|' + gender;
     if (humanSpriteCache[key]) return humanSpriteCache[key];
+    if (isPlayer) {
+      /* 주인공 : 44x44 아트 → 그대로 1px 외곽선 */
+      const S = PLAYER_ART;
+      const art = mkCanvas(S, S), ag = art.getContext('2d');
+      ag.imageSmoothingEnabled = false;
+      drawPlayerP(ag, 0, 0, dir, frame, gender);
+      const sil = mkCanvas(S, S), sg = sil.getContext('2d');
+      sg.imageSmoothingEnabled = false;
+      sg.drawImage(art, 0, 0);
+      sg.globalCompositeOperation = 'source-in';
+      sg.fillStyle = '#141b17';
+      sg.fillRect(0, 0, S, S);
+      const out = mkCanvas(S + 2, S + 2), og = out.getContext('2d');
+      og.imageSmoothingEnabled = false;
+      for (const [ox, oy] of [[0, 1], [2, 1], [1, 0], [1, 2], [0, 0], [2, 0], [0, 2], [2, 2]]) og.drawImage(sil, ox, oy);
+      og.drawImage(art, 1, 1);
+      const res = { src: out, padX: PLAYER_PAD_X + 1, padY: PLAYER_PAD_Y + 1, pad: PLAYER_PAD_X + 1, w: S + 2 };
+      humanSpriteCache[key] = res;
+      return res;
+    }
     const S = 20, pad = 2;
     const art = mkCanvas(S, S), ag = art.getContext('2d');
     ag.imageSmoothingEnabled = false;
-    if (isPlayer) drawPlayerP(ag, pad, pad, dir, frame, gender);
-    else drawHuman(ag, pad, pad, dir, frame, who);
+    drawHuman(ag, pad, pad, dir, frame, who);
     // 확대 (한 번만 구워서 픽셀 흔들림 없이)
     const bw = Math.round(S * HUMAN_BAKE), bh = Math.round(S * HUMAN_BAKE);
     const baked = mkCanvas(bw, bh), bg = baked.getContext('2d');
@@ -4165,7 +4348,9 @@ body{
   }
   function drawHumanEx(g, x, y, dir, frame, who) {
     const sp = humanSprite(who, dir, frame);
-    g.drawImage(sp.src, Math.round(x) - sp.pad, Math.round(y) - sp.pad);
+    const px = (sp.padX === undefined) ? sp.pad : sp.padX;
+    const py = (sp.padY === undefined) ? sp.pad : sp.padY;
+    g.drawImage(sp.src, Math.round(x) - px, Math.round(y) - py);
   }
 
   /* ---------------- 몬스터볼 그래픽 (빨강/파랑/하이퍼) ---------------- */
@@ -6255,7 +6440,9 @@ body{
   /* ---------------- 저장 / 불러오기 ---------------- */
   const SAVE_KEY = 'monster_adventure_starlight_v1';
   function serMon(m) {
-    return { id: m.id, level: m.level, exp: m.exp, hp: m.hp, sex: m.sex === 'f' ? 'f' : 'm', moves: m.moves.map(x => ({ id: x.id, pp: x.pp })) };
+    return { id: m.id, level: m.level, exp: m.exp, hp: m.hp, sex: m.sex === 'f' ? 'f' : 'm',
+             moves: m.moves.map(x => ({ id: x.id, pp: x.pp })),
+             learned: (m.learned || m.moves.map(x => x.id)).slice() };
   }
   function saveGame(silent) {
     try {
@@ -6318,6 +6505,8 @@ body{
         }).filter(x => MOVES[x.id]);
         if (!m.moves.length) m.moves = defaultMoves(m.id, m.level);
       }
+      /* v11 : learned 목록 복원 (없는 구 세이브는 장착 기술에서 채운다) */
+      mergeLearned(m, mon.learned);
       return m;
     });
     if (!Game.party.length) Game.party = [makeMonster('igniryeong', 5)];
@@ -8625,6 +8814,7 @@ body{
     recalcStats(m);
     m.hp = m.maxhp;
     m.moves = defaultMoves(id, level);
+    m.learned = m.moves.map(x => x.id);   // v11 : 배운 기술 목록(전투 밖에서 다시 장착 가능)
     return m;
   }
   /* v10 : 스타터 계보 초반 보정.
@@ -8667,9 +8857,10 @@ body{
   }
   function defaultMoves(id, level) {
     const sp = SPECIES[id];
+    const cap = moveSlotsOf(id);
     const known = [];
     sp.learn.forEach(([lv, mv]) => { if (lv <= level && known.indexOf(mv) < 0) known.push(mv); });
-    const sel = known.slice(-4);
+    const sel = known.slice(-cap);
     if (!sel.length) sel.push(sp.learn[0][1]);
     /* v9 : 특별 캐릭터의 대표 특이스킬(변신·반사)은 언제나 기본 기술에 포함 */
     const sig = sp.learn.map(x => x[1]).filter(id => MOVES[id] && (MOVES[id].kind === 'transform' || MOVES[id].kind === 'reflect'));
@@ -8678,7 +8869,7 @@ body{
         const id = sig[i];
         if (sel.indexOf(id) < 0) sel.unshift(id);
       }
-      while (sel.length > 4) sel.pop();
+      while (sel.length > cap) sel.pop();
     }
     // 공격 기술을 앞에, 변화 기술을 뒤에 (안정 정렬)
     sel.sort((a, b) => moveRank(a) - moveRank(b));
@@ -9008,11 +9199,12 @@ body{
     el.classList.remove('show', 'one');
     battleMsgEl.style.display = 'block';
   }
-  function renderCommands(items) {
+  function renderCommands(items, mode) {
     const el = $('battleCmds');
     el.innerHTML = '';
     el.classList.add('show');
     el.classList.toggle('one', items.length === 1);
+    el.classList.toggle('moves', mode === 'moves');
     items.forEach(it => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -9124,7 +9316,7 @@ body{
     }
     items.push({ label: '뒤로', cls: 'back small', onClick: showCommandMenu });
     Battle.phase = 'moves';
-    renderCommands(items);
+    renderCommands(items, 'moves');
   }
 
   function showBagMenu() {
@@ -11256,12 +11448,31 @@ body{
   }
 
   /* ---------------- 기술 습득 ---------------- */
+  /* v11 : 배운 기술 목록에 기록 (잊어도 목록에 남아 다시 장착할 수 있다) */
+  function noteLearned(mon, mvId) {
+    if (!mon.learned) mon.learned = mon.moves.map(x => x.id);
+    if (mon.learned.indexOf(mvId) < 0) mon.learned.push(mvId);
+  }
+  /* 구 세이브(learned 없음)·장착 기술의 합집합으로 learned 를 만든다 */
+  function mergeLearned(mon, saved) {
+    const out = [];
+    (Array.isArray(saved) ? saved : []).forEach(id => { if (MOVES[id] && out.indexOf(id) < 0) out.push(id); });
+    (mon.moves || []).forEach(mv => { if (MOVES[mv.id] && out.indexOf(mv.id) < 0) out.push(mv.id); });
+    mon.learned = out;
+    return out;
+  }
+  function learnedList(mon) {
+    if (!mon.learned || !mon.learned.length) mon.learned = mon.moves.map(x => x.id);
+    return mon.learned.filter(id => MOVES[id]);
+  }
   async function learnMove(mon, mvId) {
     if (!MOVES[mvId]) return false;
     if (mon.moves.some(m => m.id === mvId)) return false;
     const learned = MOVES[mvId];
-    if (mon.moves.length < 4) {
+    const cap = moveSlotsOf(mon.id);
+    if (mon.moves.length < cap) {
       mon.moves.push({ id: mvId, pp: learned.pp, maxpp: learned.pp });
+      noteLearned(mon, mvId);
       await sayBattle(J(monName(mon), '은', '는') + ' 새로운 기술 ' + J(learned.name, '을', '를') + ' 익혔다!');
     } else {
       let worstIdx = 0, worstScore = 999;
@@ -11272,6 +11483,7 @@ body{
       });
       const old = mon.moves[worstIdx];
       mon.moves[worstIdx] = { id: mvId, pp: learned.pp, maxpp: learned.pp };
+      noteLearned(mon, mvId);
       await sayBattle(J(monName(mon), '은', '는') + ' ' + J(MOVES[old.id].name, '을', '를') + ' 잊고 ' + J(learned.name, '을', '를') + ' 익혔다!');
     }
     return true;
@@ -11311,6 +11523,7 @@ body{
     const sp = SPECIES[mon.id];
     const known = {};
     mon.moves.forEach(m => { known[m.id] = 1; });
+    learnedList(mon).forEach(id => { known[id] = 1; });
     const tierMax = level >= 26 ? 3 : level >= 12 ? 2 : 1;
     const out = [];
     const push = (id) => { if (id && MOVES[id] && !known[id] && out.indexOf(id) < 0) out.push(id); };
@@ -11377,6 +11590,7 @@ body{
         return btn;
       }
 
+      const cap = moveSlotsOf(mon.id);
       function stepChoose() {
         box.innerHTML = '';
         const top = el('div', 'skTop',
@@ -11390,8 +11604,9 @@ body{
           cards.appendChild(cardFor(id, true, () => {
             Sound.ok();
             const b = MOVES[id];
-            if (mon.moves.length < 4) {
+            if (mon.moves.length < cap) {
               mon.moves.push({ id, pp: b.pp, maxpp: b.pp });
+              noteLearned(mon, id);
               finish({ learned: b.name });
             } else {
               stepForget(id);
@@ -11405,7 +11620,7 @@ body{
         skip.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); finish({ skipped: true }); });
         foot.appendChild(skip);
         box.appendChild(foot);
-        box.appendChild(el('div', 'skNote', '기술은 최대 4개까지 기억할 수 있어요.'));
+        box.appendChild(el('div', 'skNote', '이 몬스터는 ' + RARITY[rarityKeyOf(mon.id)].name + ' 등급 — 기술을 최대 ' + cap + '개까지 장착할 수 있어요.'));
         Sound.blip();
       }
 
@@ -11425,6 +11640,7 @@ body{
             Sound.ok();
             const oldName = mb.name;
             mon.moves[idx] = { id: newId, pp: b.pp, maxpp: b.pp };
+            noteLearned(mon, newId);
             finish({ learned: b.name, forgotten: oldName });
           }, 'PP ' + mv.pp + '/' + mv.maxpp));
         });
@@ -11439,7 +11655,7 @@ body{
         skip.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); finish({ skipped: true }); });
         foot.appendChild(skip);
         box.appendChild(foot);
-        box.appendChild(el('div', 'skNote', '잊은 기술은 다시 떠올릴 수 없어요.'));
+        box.appendChild(el('div', 'skNote', '잊은 기술도 [배운 기술]에 남아, 파티 화면에서 언제든 다시 장착할 수 있어요.'));
         Sound.blip();
       }
 
@@ -12950,6 +13166,12 @@ body{
       ));
     });
     body.appendChild(moves);
+    const setup = el('button', 'menuBtn', '기술 세팅 · 장착 ' + m.moves.length + '/' + moveSlotsOf(m.id));
+    setup.type = 'button';
+    setup.style.width = '100%';
+    setup.style.marginTop = '.25em';
+    setup.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.blip(); openMoveSetup(i); });
+    body.appendChild(setup);
     body.appendChild(el('div', 'sub', sp.desc)).style.fontSize = '.82em';
 
     const back = el('button', 'menuBtn', '← 파티로');
@@ -12957,6 +13179,118 @@ body{
     back.style.width = '100%';
     back.style.marginTop = '.3em';
     back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); openParty(); });
+    body.appendChild(back);
+  }
+
+  /* ---------------- v11 : 기술 세팅 (장착/교체) ---------------- */
+  function movePowerText(b) {
+    if (b.kind === 'attack') return '위력 ' + b.power;
+    if (b.kind === 'heal') return '회복 ' + Math.round((b.heal || 0.5) * 100) + '%';
+    if (b.kind === 'transform' || b.kind === 'reflect') return '특이';
+    if (b.stages > 0) return '능력 ↑';
+    return '능력 ↓';
+  }
+  function swapEquipMove(m, slotIdx, mvId) {
+    const base = MOVES[mvId];
+    const dup = m.moves.findIndex((mv, i) => i !== slotIdx && mv.id === mvId);
+    if (dup >= 0) {
+      const a = m.moves[slotIdx];
+      m.moves[slotIdx] = m.moves[dup];
+      m.moves[dup] = a;                    // 이미 다른 칸에 있으면 자리만 바꾼다
+      return { swapped: MOVES[a.id].name };
+    }
+    const old = m.moves[slotIdx];
+    m.moves[slotIdx] = { id: mvId, pp: base.pp, maxpp: base.pp };
+    return { replaced: old ? MOVES[old.id].name : null };
+  }
+  function openMoveSetup(i) {
+    const m = Game.party[i];
+    if (!m) return;
+    const sp = SPECIES[m.id];
+    const cap = moveSlotsOf(m.id);
+    hideSheets();
+    const { body } = openSheet(sp.name + ' · 기술 세팅');
+    const head = el('div', 'infoCard');
+    head.innerHTML = '<div class="slotHead"><b>장착 기술</b> <span class="slotCount">' + m.moves.length + ' / ' + cap + '</span> ' +
+      rarityBadge(m.id, 'sm') + ' <span style="font-size:.78em;color:#6b6a5c">' + RARITY[rarityKeyOf(m.id)].name + ' 등급 슬롯</span></div>' +
+      '<div class="slotNote">칸을 누르면 배운 기술 중에서 골라 바꿔 낄 수 있어요. 진화로 등급이 오르면 칸이 늘어납니다.</div>';
+    body.appendChild(head);
+
+    for (let k = 0; k < cap; k++) {
+      const mv = m.moves[k];
+      const row = document.createElement('button');
+      row.type = 'button';
+      if (mv) {
+        const b = MOVES[mv.id], t = TYPES[b.type];
+        row.className = 'slotRow';
+        row.innerHTML = '<span class="no">' + (k + 1) + '</span>' +
+          '<span class="nm"><span class="tag" style="background:' + t.color + ';font-size:.85em">' + t.name + '</span> ' + b.name +
+          '<div class="sub">' + b.desc + '</div></span>' +
+          '<span class="rt">' + movePowerText(b) + '<br>PP ' + mv.pp + '/' + mv.maxpp + '</span>';
+      } else {
+        row.className = 'slotRow empty';
+        row.innerHTML = '<span class="no">' + (k + 1) + '</span><span class="nm">빈 칸 — 눌러서 기술 장착<div class="sub">배운 기술 중 하나를 넣을 수 있어요</div></span><span class="rt">＋</span>';
+      }
+      row.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.blip(); openMovePick(i, k); });
+      body.appendChild(row);
+    }
+
+    const lr = learnedList(m);
+    const rest = lr.filter(id => !m.moves.some(mv => mv.id === id));
+    const lc = el('div', 'infoCard');
+    lc.innerHTML = '<b>배운 기술</b> ' + lr.length + '개' +
+      (rest.length ? '<div class="slotNote">장착하지 않은 기술: ' + rest.map(id => MOVES[id].name).join(' · ') + '</div>'
+                   : '<div class="slotNote">아직 장착하지 않은 기술이 없어요.</div>');
+    body.appendChild(lc);
+
+    const back = el('button', 'menuBtn', '← 상세로');
+    back.type = 'button';
+    back.style.width = '100%';
+    back.style.marginTop = '.3em';
+    back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); openMonsterDetail(i); });
+    body.appendChild(back);
+  }
+  function openMovePick(i, slotIdx) {
+    const m = Game.party[i];
+    const sp = SPECIES[m.id];
+    const lr = learnedList(m);
+    const eqIdx = {};
+    m.moves.forEach((mv, idx) => { eqIdx[mv.id] = idx; });
+    hideSheets();
+    const { body } = openSheet('기술 고르기 · ' + sp.name);
+    const lead = el('div', 'infoCard',
+      '<b>' + (slotIdx + 1) + '번 칸</b>' + (m.moves[slotIdx] ? ' · 지금 ' + MOVES[m.moves[slotIdx].id].name : ' · 비어 있음') +
+      '<div class="slotNote">' + (m.moves[slotIdx] ? '다른 기술을 고르면 이 칸이 바뀝니다.' : '배운 기술 중 하나를 이 칸에 넣습니다.') + '</div>');
+    body.appendChild(lead);
+
+    lr.forEach(id => {
+      const b = MOVES[id], t = TYPES[b.type];
+      const here = eqIdx[id];
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'slotRow';
+      row.innerHTML = '<span class="no" style="background:' + t.color + '">' + (b.kind === 'attack' ? '◆' : (b.kind === 'heal' ? '＋' : '★')) + '</span>' +
+        '<span class="nm"><span class="tag" style="background:' + t.color + ';font-size:.85em">' + t.name + '</span> ' + b.name +
+        '<div class="sub">' + b.desc + '</div></span>' +
+        '<span class="rt">' + movePowerText(b) + '<br>' + (here === undefined ? '교체' : (here === slotIdx ? '이 칸' : '장착 중 ' + (here + 1))) + '</span>';
+      row.addEventListener('pointerdown', (ev) => {
+        ev.preventDefault();
+        if (here === slotIdx) { Sound.cancel(); openMoveSetup(i); return; }
+        Sound.ok();
+        const res = swapEquipMove(m, slotIdx, id);
+        noteLearned(m, id);
+        saveGame(true);
+        toast('기술 세팅을 바꿨어요 · ' + b.name);
+        openMoveSetup(i);
+      });
+      body.appendChild(row);
+    });
+
+    const back = el('button', 'menuBtn', '← 기술 세팅으로');
+    back.type = 'button';
+    back.style.width = '100%';
+    back.style.marginTop = '.3em';
+    back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); openMoveSetup(i); });
     body.appendChild(back);
   }
 
@@ -13291,7 +13625,8 @@ body{
       id: m.id, level: m.level, exp: m.exp || 0, hp: m.hp, maxhp: m.maxhp,
       atk: m.atk, def: m.def, spd: m.spd, sex: m.sex || 'm',
       stages: { atk: 0, def: 0, spd: 0 },
-      moves: (m.moves || []).map(x => ({ id: x.id, pp: x.pp, maxpp: x.maxpp }))
+      moves: (m.moves || []).map(x => ({ id: x.id, pp: x.pp, maxpp: x.maxpp })),
+      learned: (m.learned || (m.moves || []).map(x => x.id)).slice()
     };
   }
   function defaultP1Team() {
@@ -13602,14 +13937,14 @@ body{
       '<button id="genderGo" type="button">이 캐릭터로 시작하기</button>';
     const grid = $('genderGrid');
     const cards = [
-      { key: 'm', name: '남캐', sub: '짧은 머리 · 후드 재킷' },
-      { key: 'f', name: '여캐', sub: '긴 웨이브 · 리본 원피스' }
+      { key: 'm', name: '남캐', sub: '짧은 머리 · 후드 재킷 · 부츠' },
+      { key: 'f', name: '여캐', sub: '긴 웨이브 · 리본 머리띠 · 민트 스커트' }
     ];
     const paint = () => {
       Array.from(grid.children).forEach(ch => ch.classList.toggle('sel', ch.dataset.g === pick));
       $('genderInfo').textContent = pick === 'f'
-        ? '여캐 — 긴 웨이브 머리에 리본을 단 원피스 차림'
-        : '남캐 — 짧은 머리에 후드 재킷 차림';
+        ? '여캐 — 긴 웨이브 머리에 리본 머리띠, 크림 블라우스와 민트 스커트 차림'
+        : '남캐 — 짧은 머리에 후드 재킷과 가방 끈, 부츠 차림';
       $('genderGo').textContent = (pick === 'f' ? '여캐' : '남캐') + '로 시작하기';
     };
     cards.forEach(c => {
@@ -14163,6 +14498,7 @@ body{
     MON_ART, artReady, wildEncounterRoll, startWildBattle, touchProp, catchRateOf,
     Music, Sound, ENC, START_POOL, areaEncPool, SPECIES_ALIAS, migrateSpeciesId, isStarterLine, starterBoostOf,
     openShop, shopConfirm, buyItem, STARTERS, TYPE_ORDER, CHART, typeMult, SPECIES_IDS, recalcStats,
+    MOVE_SLOTS, moveSlotsOf, learnedList, noteLearned, mergeLearned, openMoveSetup, openMovePick, swapEquipMove, defaultMoves, serMon,
     drawPlayerP, PLAYER_LOOK, showGenderSelect, chooseGender, hideGender, isGenderOpen, humanSprite, playerPreview,
     wildScaleOf, EXP_BOOST, TRAINER_EXP_MULT, drawLandmark, awardExp, winBattle, beginBattle,
     version: '11.0'
