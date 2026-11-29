@@ -700,10 +700,51 @@ body{
 .slotRow.empty .no{background:#b8b09a;}
 .slotRow .nm{flex:1 1 auto;font-weight:700;font-size:.86em;min-width:0;}
 .slotRow .sub{font-size:.66em;color:#6b6a5c;font-weight:400;margin-top:.1em;line-height:1.25;}
-.slotRow .rt{flex:0 0 auto;font-size:.68em;font-weight:700;color:#8a6a12;text-align:right;}
+.slotRow .rt{flex:0 0 auto;font-size:.68em;font-weight:700;color:#8a6a12;text-align:right;white-space:nowrap;}
 .slotHead{display:flex;align-items:center;gap:.35em;flex-wrap:wrap;font-size:.82em;}
 .slotCount{font-weight:800;color:#1e4a41;}
 .slotNote{font-size:.72em;color:#6b6a5c;margin-top:.2em;line-height:1.35;}
+
+/* ---------- v14 : 기술 세팅 — 방향키 커서 + 별도 '선택' 버튼 ---------- */
+.slotRow.slotCur{
+  border-color:#c08a20;
+  background:linear-gradient(180deg,#fffbe9,#f7e9c6);
+  animation:curPulse 1.1s ease-in-out infinite;
+}
+.slotRow.slotCur .no{background:#c08a20;}
+.slotRow.slotCur .rt{color:#8a5a06;}
+@keyframes curPulse{
+  0%,100%{box-shadow:0 0 0 2.5px #f2d58a,0 .14em 0 rgba(34,50,44,.25);}
+  50%{box-shadow:0 0 0 4.5px #ffe9a8,0 .14em 0 rgba(34,50,44,.25);}
+}
+.skillNav{flex:0 0 auto;margin-top:.2em;padding-top:.2em;border-top:2px dashed #cbbfa0;}
+.skillNav .navNow{
+  font-size:.66em;font-weight:700;color:#1e4a41;text-align:center;
+  background:#f6efd9;border:1.5px solid #cbbfa0;border-radius:.4em;
+  padding:.08em .35em;margin-bottom:.16em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.skillNav .navRow{display:flex;align-items:stretch;gap:.26em;}
+.skillNav .navDirs{display:flex;flex-direction:row;gap:.22em;flex:0 0 auto;}
+.skillNav .navBtn{
+  font:inherit;font-size:.98em;font-weight:800;line-height:1;flex:0 0 auto;
+  width:2.4em;min-height:2.4em;color:var(--ink);background:linear-gradient(#fffdf4,#efe3c6);
+  border:2.5px solid #22322c;border-radius:.45em;cursor:pointer;
+  box-shadow:0 .12em 0 rgba(34,50,44,.25);padding:.26em 0;
+}
+.skillNav .navBtn:active{transform:translateY(.1em);box-shadow:0 .03em 0 rgba(34,50,44,.3);}
+.skillNav .navSel{
+  flex:1 1 auto;font:inherit;font-size:1.05em;font-weight:800;letter-spacing:.05em;min-height:2.4em;
+  color:#fffdf3;background:linear-gradient(180deg,#3f8f78,#2f6b5e);
+  border:2.5px solid #22322c;border-radius:.5em;cursor:pointer;
+  box-shadow:0 .16em 0 rgba(34,50,44,.35);
+}
+.skillNav .navSel:active{transform:translateY(.1em);box-shadow:0 .04em 0 rgba(34,50,44,.35);}
+.skillNav .navBack{
+  flex:0 0 auto;font:inherit;font-size:.74em;font-weight:700;color:var(--ink);white-space:nowrap;min-height:2.4em;
+  background:linear-gradient(#f0e8d4,#e2d7bb);border:2.5px solid #22322c;border-radius:.45em;
+  padding:.1em .5em;cursor:pointer;box-shadow:0 .12em 0 rgba(34,50,44,.25);
+}
+.skillNav .navBack:active{transform:translateY(.1em);box-shadow:0 .03em 0 rgba(34,50,44,.3);}
 
 /* ---------- v6 : 스킬 습득 모달 ---------- */
 #skillLearn{
@@ -15577,7 +15618,8 @@ body{
 
   const UI = {
     dialog: { open: false, name: '', pages: [], i: 0, shown: 0, cb: null, onClose: null, plain: false },
-    sheetType: null
+    sheetType: null,
+    sheetNav: null   /* v14 : 방향키 커서가 있는 시트(기술 세팅)의 키 입력 연결 */
   };
 
   /* ---------------- 대화 ---------------- */
@@ -15710,6 +15752,7 @@ body{
   function hideSheets() {
     if (typeof WorldMap !== 'undefined' && WorldMap.stop) WorldMap.stop();
     UI.sheetType = null;
+    UI.sheetNav = null;
     const s = $('sheet');
     s.classList.remove('show');
     s.innerHTML = '';
@@ -16699,7 +16742,7 @@ body{
     const { body } = openSheet('스킬 세팅');
     body.appendChild(el('div', 'infoCard',
       '<b>어떤 몬스터의 기술을 바꿀까?</b>' +
-      '<div class="slotNote">몬스터를 누르면 그 몬스터의 기술 세팅이 바로 열립니다. 배운 기술은 모두 남아 있어 원하는 조합으로 바꿔 낄 수 있고, 등급별 최대 장착 수는 그대로예요.</div>'));
+      '<div class="slotNote">몬스터를 누르면 그 몬스터의 기술 세팅이 바로 열립니다. 방향키(▲▼)로 칸을 고르고 선택 버튼으로 확정하기 때문에 터치만으로 기술이 바뀌지 않아요. 배운 기술은 모두 남아 있고, 등급별 최대 장착 수는 그대로입니다.</div>'));
     if (!Game.party.length) body.appendChild(el('div', 'emptyNote', '아직 몬스터가 없어요.'));
     Game.party.forEach((m, i) => {
       syncMovePool(m);
@@ -16726,7 +16769,46 @@ body{
     body.appendChild(back);
   }
 
-  function openMoveSetup(i) {
+  /* ---------- v14 : 기술 세팅 방향키 커서 + 별도 '선택' 버튼 ---------- */
+  function skillNavBar(root, cfg) {
+    const wrap = el('div', 'skillNav');
+    const now = el('div', 'navNow', '');
+    wrap.appendChild(now);
+    const row = el('div', 'navRow');
+    const dirs = el('div', 'navDirs');
+    const up = document.createElement('button');
+    up.type = 'button'; up.className = 'navBtn'; up.textContent = '▲';
+    up.setAttribute('aria-label', '위로');
+    const dn = document.createElement('button');
+    dn.type = 'button'; dn.className = 'navBtn'; dn.textContent = '▼';
+    dn.setAttribute('aria-label', '아래로');
+    dirs.appendChild(up);
+    dirs.appendChild(dn);
+    const sel = document.createElement('button');
+    sel.type = 'button'; sel.className = 'navSel'; sel.textContent = cfg.selectLabel || '선택';
+    const back = document.createElement('button');
+    back.type = 'button'; back.className = 'navBack'; back.textContent = cfg.backLabel || '← 뒤로';
+    row.appendChild(dirs);
+    row.appendChild(sel);
+    row.appendChild(back);
+    wrap.appendChild(row);
+    root.appendChild(wrap);
+    up.addEventListener('pointerdown', (ev) => { ev.preventDefault(); cfg.onMove(-1); });
+    dn.addEventListener('pointerdown', (ev) => { ev.preventDefault(); cfg.onMove(1); });
+    sel.addEventListener('pointerdown', (ev) => { ev.preventDefault(); cfg.onSelect(); });
+    back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); cfg.onBack(); });
+    /* 키보드 ↑/↓·Enter·Esc 와 게임패드 A/B 도 같은 동작 */
+    UI.sheetNav = { onMove: cfg.onMove, onSelect: cfg.onSelect, onBack: cfg.onBack };
+    return { refresh() { now.textContent = cfg.hint(); } };
+  }
+  function scrollRowIntoView(body, row) {
+    if (!body || !row) return;
+    const rr = row.getBoundingClientRect(), br = body.getBoundingClientRect();
+    if (rr.top < br.top) body.scrollTop -= (br.top - rr.top) + 4;
+    else if (rr.bottom > br.bottom) body.scrollTop += (rr.bottom - br.bottom) + 4;
+  }
+
+  function openMoveSetup(i, startCur) {
     const m = Game.party[i];
     if (!m) return;
     syncMovePool(m);
@@ -16734,13 +16816,15 @@ body{
     /* 구 세이브에서 슬롯보다 많이 장착돼 있으면 그만큼은 그대로 보여 준다 */
     const cap = Math.max(moveSlotsOf(m.id), m.moves.length);
     hideSheets();
-    const { body } = openSheet(sp.name + ' · 기술 세팅');
+    const { body, root } = openSheet(sp.name + ' · 기술 세팅');
+    let cur = Math.max(0, Math.min(typeof startCur === 'number' ? startCur : 0, cap - 1));
     const head = el('div', 'infoCard');
     head.innerHTML = '<div class="slotHead"><b>장착 기술</b> <span class="slotCount">' + m.moves.length + ' / ' + cap + '</span> ' +
       rarityBadge(m.id, 'sm') + ' <span style="font-size:.78em;color:#6b6a5c">' + RARITY[rarityKeyOf(m.id)].name + ' 등급 슬롯</span></div>' +
-      '<div class="slotNote">칸을 누르면 사용 가능 기술 중에서 골라 바꿔 낄 수 있어요. 레벨업 때 고르지 않은 기술도 여기 남아 있고, 진화로 등급이 오르면 칸이 늘어납니다.</div>';
+      '<div class="slotNote">▲▼로 칸을 옮기고 <b>선택</b>으로 확정 · 칸을 눌러도 기술은 안 바뀜 (키보드 ↑↓·Enter)</div>';
     body.appendChild(head);
 
+    const rows = [];
     for (let k = 0; k < cap; k++) {
       const mv = m.moves[k];
       const row = document.createElement('button');
@@ -16754,9 +16838,15 @@ body{
           '<span class="rt">' + movePowerText(b) + '<br>PP ' + mv.pp + '/' + mv.maxpp + '</span>';
       } else {
         row.className = 'slotRow empty';
-        row.innerHTML = '<span class="no">' + (k + 1) + '</span><span class="nm">빈 칸 — 눌러서 기술 장착<div class="sub">배운 기술 중 하나를 넣을 수 있어요</div></span><span class="rt">＋</span>';
+        row.innerHTML = '<span class="no">' + (k + 1) + '</span><span class="nm">빈 칸 — 선택하면 기술을 넣을 수 있어요<div class="sub">배운 기술 중 하나를 넣을 수 있어요</div></span><span class="rt">＋</span>';
       }
-      row.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.blip(); openMovePick(i, k); });
+      /* v14 : 칸을 눌러도 커서만 옮긴다 (기술 교체는 방향키 + 선택 버튼으로만) */
+      row.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        if (cur === k) return;
+        cur = k; Sound.blip(); paint();
+      });
+      rows.push(row);
       body.appendChild(row);
     }
 
@@ -16768,27 +16858,45 @@ body{
                    : '<div class="slotNote">모든 사용 가능 기술을 장착 중이에요.</div>');
     body.appendChild(lc);
 
-    const back = el('button', 'menuBtn', '← 상세로');
-    back.type = 'button';
-    back.style.width = '100%';
-    back.style.marginTop = '.3em';
-    back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); openMonsterDetail(i); });
-    body.appendChild(back);
+    let nav;
+    function paint() {
+      rows.forEach((r, k) => r.classList.toggle('slotCur', k === cur));
+      if (nav) nav.refresh();
+      scrollRowIntoView(body, rows[cur]);
+    }
+    nav = skillNavBar(root, {
+      hint: () => '▶ ' + (cur + 1) + '번 칸 · ' + (m.moves[cur] ? MOVES[m.moves[cur].id].name : '빈 칸') + ' — 선택하면 기술 고르기',
+      onMove: (d) => {
+        const n = cur + d;
+        if (n < 0 || n >= cap) { Sound.cancel(); return; }
+        cur = n; Sound.blip(); paint();
+      },
+      onSelect: () => { Sound.ok(); openMovePick(i, cur); },
+      onBack: () => { Sound.cancel(); openMonsterDetail(i); },
+      backLabel: '← 상세'
+    });
+    paint();
   }
+
   function openMovePick(i, slotIdx) {
     const m = Game.party[i];
+    if (!m) return;
     const sp = SPECIES[m.id];
     const lr = learnedList(m);
     const eqIdx = {};
     m.moves.forEach((mv, idx) => { eqIdx[mv.id] = idx; });
+    const nowMv = m.moves[slotIdx];
+    const nowId = nowMv ? nowMv.id : null;
     hideSheets();
-    const { body } = openSheet('기술 고르기 · ' + sp.name);
+    const { body, root } = openSheet('기술 고르기 · ' + sp.name);
+    let cur = Math.max(0, lr.indexOf(nowId));
     const lead = el('div', 'infoCard',
-      '<b>' + (slotIdx + 1) + '번 칸</b>' + (m.moves[slotIdx] ? ' · 지금 ' + MOVES[m.moves[slotIdx].id].name : ' · 비어 있음') +
-      '<div class="slotNote">' + (m.moves[slotIdx] ? '다른 기술을 고르면 이 칸이 바뀝니다.' : '배운 기술 중 하나를 이 칸에 넣습니다.') + '</div>');
+      '<b>' + (slotIdx + 1) + '번 칸</b>' + (nowMv ? ' · 지금 ' + MOVES[nowMv.id].name : ' · 비어 있음') +
+      '<div class="slotNote">▲▼로 기술을 옮기고 <b>선택</b>으로 확정 · 눌러도 안 바뀜</div>');
     body.appendChild(lead);
 
-    lr.forEach(id => {
+    const rows = [];
+    lr.forEach((id, idx) => {
       const b = MOVES[id], t = TYPES[b.type];
       const here = eqIdx[id];
       const row = document.createElement('button');
@@ -16797,26 +16905,48 @@ body{
       row.innerHTML = '<span class="no" style="background:' + t.color + '">' + (b.kind === 'attack' ? '◆' : (b.kind === 'heal' ? '＋' : '★')) + '</span>' +
         '<span class="nm"><span class="tag" style="background:' + t.color + ';font-size:.85em">' + t.name + '</span> ' + b.name +
         '<div class="sub">' + b.desc + '</div></span>' +
-        '<span class="rt">' + movePowerText(b) + '<br>' + (here === undefined ? '교체' : (here === slotIdx ? '이 칸' : '장착 중 ' + (here + 1))) + '</span>';
-      row.addEventListener('pointerdown', (ev) => {
+        '<span class="rt">' + movePowerText(b) + '<br>' + (here === undefined ? '교체' : (here === slotIdx ? '이 칸' : '장착 ' + (here + 1))) + '</span>';
+      /* v14 : 목록을 눌러도 커서만 옮긴다 — 교체는 '선택' 버튼으로 확정 */
+      row.addEventListener('click', (ev) => {
         ev.preventDefault();
-        if (here === slotIdx) { Sound.cancel(); openMoveSetup(i); return; }
-        Sound.ok();
-        const res = swapEquipMove(m, slotIdx, id);
-        noteLearned(m, id);
-        saveGame(true);
-        toast('기술 세팅을 바꿨어요 · ' + b.name);
-        openMoveSetup(i);
+        if (cur === idx) return;
+        cur = idx; Sound.blip(); paint();
       });
+      rows.push(row);
       body.appendChild(row);
     });
+    if (!lr.length || !rows.length) body.appendChild(el('div', 'emptyNote', '배운 기술이 없어요.'));
 
-    const back = el('button', 'menuBtn', '← 기술 세팅으로');
-    back.type = 'button';
-    back.style.width = '100%';
-    back.style.marginTop = '.3em';
-    back.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Sound.cancel(); openMoveSetup(i); });
-    body.appendChild(back);
+    let nav;
+    function paint() {
+      rows.forEach((r, k) => r.classList.toggle('slotCur', k === cur));
+      if (nav) nav.refresh();
+      scrollRowIntoView(body, rows[cur]);
+    }
+    function confirmPick() {
+      const id = lr[cur];
+      if (!id) return;
+      if (id === nowId) { Sound.cancel(); toast('이미 ' + (slotIdx + 1) + '번 칸에 있는 기술이에요'); return; }
+      const b = MOVES[id];
+      const res = swapEquipMove(m, slotIdx, id);
+      noteLearned(m, id);
+      saveGame(true);
+      Sound.ok();
+      toast(res.swapped ? ('기술 자리를 바꿨어요 · ' + b.name) : ('기술 세팅을 바꿨어요 · ' + b.name));
+      openMoveSetup(i, slotIdx);
+    }
+    nav = skillNavBar(root, {
+      hint: () => '▶ ' + (lr[cur] ? MOVES[lr[cur]].name : '—') + ' · 선택하면 ' + (slotIdx + 1) + '번 칸 교체',
+      onMove: (d) => {
+        const n = cur + d;
+        if (n < 0 || n >= lr.length) { Sound.cancel(); return; }
+        cur = n; Sound.blip(); paint();
+      },
+      onSelect: confirmPick,
+      onBack: () => { Sound.cancel(); openMoveSetup(i, slotIdx); },
+      backLabel: '← 취소'
+    });
+    paint();
   }
 
   /* ---------------- 가방 ---------------- */
@@ -17472,7 +17602,7 @@ body{
       '<button class="tbtn" id="btnContinue"' + (save ? '' : ' disabled') + '>' + (save ? '이어하기' : '저장된 기록 없음') + '<small>' + (save ? '저장된 모험 불러오기' : '새 모험을 시작하세요') + '</small></button>' +
       '<button class="tbtn" id="btnFriend">친구 대전<small>같은 기기 2P · 파티 코드로 겨루기</small></button>' +
       '</div>' +
-      '<div class="ver">PROTOTYPE v13.0 · 39개 지역(새벽 지방) · 몬스터 72종 6등급 · 진화의 돌 · 탈것 · 기술 84종 전용 이펙트</div>' +
+      '<div class="ver">PROTOTYPE v14.0 · 39개 지역(새벽 지방) · 몬스터 72종 6등급 · 진화의 돌 · 탈것 · 기술 세팅 방향키+선택</div>' +
       '<div class="hintline">소리를 켜면 더 즐거워요 · 카드 우측 상단 SOUND</div>';
     let armed = false;
     $('btnNew').addEventListener('click', () => {
@@ -17900,6 +18030,13 @@ body{
     }
     // 시트
     if (sheetOpen()) {
+      /* v14 : 기술 세팅 시트는 ▲▼/A(Enter)/B로 커서를 조작한다 */
+      if (UI.sheetNav) {
+        if (action === 'UP') { UI.sheetNav.onMove(-1); return; }
+        if (action === 'DOWN') { UI.sheetNav.onMove(1); return; }
+        if (action === 'A') { UI.sheetNav.onSelect(); return; }
+        if (action === 'B') { UI.sheetNav.onBack(); return; }
+      }
       if (action === 'B' || action === 'MENU') { Sound.cancel(); hideSheets(); }
       return;
     }
@@ -18097,7 +18234,7 @@ body{
     drawPlayerP, PLAYER_LOOK, showGenderSelect, chooseGender, hideGender, isGenderOpen, humanSprite, playerPreview,
     wildScaleOf, EXP_BOOST, TRAINER_EXP_MULT, drawLandmark, awardExp, winBattle, beginBattle,
     playSkillFx, MOVE_FX, FX_LIB, fxHome, HEAVY_FX,
-    version: '13.0'
+    version: '14.0'
   };
 
   init();
