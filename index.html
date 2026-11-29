@@ -15954,7 +15954,10 @@ body{
       if (!this.items.length) { this.el = null; this.paint(false); return L; }
       const before = this.el;
       let i = this.el ? this.items.indexOf(this.el) : -1;
-      if (i < 0) i = Math.max(0, Math.min(this.idx, this.items.length - 1));
+      if (i < 0) {
+        /* 목록이 통째로 다시 그려졌으면 첫 항목부터 (배틀 명령 → 가방 목록처럼 내용이 바뀐 경우) */
+        i = (before && !before.isConnected) ? 0 : Math.max(0, Math.min(this.idx, this.items.length - 1));
+      }
       this.idx = i;
       this.el = this.items[i];
       /* 커서가 바뀌였거나 새로 그린 레이어·요소일 때만 휴대스크롤을 맞춘다 */
