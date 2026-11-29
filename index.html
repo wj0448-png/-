@@ -6896,7 +6896,7 @@ body{
       const dest = MAPS[npc.to];
       if (!dest) { say(npc.name, ['지금은 물길이 막혀 있소.'], null); return; }
       say(npc.name, npc.lines, () => {
-        say(npc.name, ['돛을 올렸다.', J(npc.label || '건너편', '으로', '로') + ' 향한다...'], null, {
+        say(npc.name, ['돛을 올렸다.', (npc.label || '건너편') + ' 쪽으로 향한다...'], null, {
           plain: true, onClose: () => {
             placePlayer(npc.to, Math.floor(dest.w / 2), Math.floor(dest.h / 2) + 3, 'down');
             Game.visited[npc.to] = true;
@@ -14236,6 +14236,7 @@ body{
       const cv = playerPreview(c.key, 'down', 0, 3);
       cv.style.height = '6.4em';
       cv.style.width = 'auto';
+      cv.style.imageRendering = 'pixelated';   /* v11 : 미리보기에서도 도트가 뭉개지지 않게 */
       card.appendChild(cv);
       card.appendChild(el('div', 'gnm', c.name));
       card.appendChild(el('div', 'gsub', c.sub));
