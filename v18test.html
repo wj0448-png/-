@@ -10863,7 +10863,7 @@ body.mode-stick #stickBase{display:block;}
      · 바닥 그림자는 별도 패스(drawTreeShadows)에서 먼저 깐다
      ============================================================ */
   function buildBigTree(v, kind) {
-    const W = 34, H = 44;
+    const W = 36, H = 42;
     const c = mkCanvas(W, H), g = c.getContext('2d');
     g.imageSmoothingEnabled = false;
     const ell = (tgt, cx, cy, rx, ry, col) => {
@@ -10879,10 +10879,10 @@ body.mode-stick #stickBase{display:block;}
     const can = mkCanvas(W, H), cg = can.getContext('2d');
     cg.imageSmoothingEnabled = false;
     const R = seeded(1400 + v * 97 + (kind === 'pine' ? 311 : 0));
-    const cx0 = 17 + (v - 1) * 0.9;
+    const cx0 = 18 + (v - 1) * 0.9;
 
     if (kind === 'pine') {
-      const tiers = [[37, 10.0, 3.6], [32, 9.2, 4.0], [26, 7.8, 4.2], [20, 6.4, 4.0], [14, 4.6, 3.2], [9, 2.8, 2.4]];
+      const tiers = [[36, 11.4, 4.0], [31, 10.4, 4.4], [26, 9.0, 4.6], [21, 7.4, 4.4], [15.5, 5.4, 3.6], [10, 3.4, 2.6]];
       tiers.forEach(t => ell(cg, cx0, t[0], t[1], t[2], '#12331f'));
       tiers.forEach(t => ell(cg, cx0, t[0], t[1] - 0.6, t[2] - 0.6, TILE.treeMid));
       tiers.forEach(t => {
@@ -10891,33 +10891,33 @@ body.mode-stick #stickBase{display:block;}
       });
       for (let i = 0; i < 12; i++) {
         const a = R() * Math.PI * 2, rr = 8.5 + R() * 2.6;
-        const bx2 = cx0 + Math.cos(a) * rr, by2 = 23 + Math.sin(a) * rr * 1.7;
+        const bx2 = cx0 + Math.cos(a) * rr, by2 = 24 + Math.sin(a) * rr * 1.7;
         ell(cg, bx2, by2, 1.2 + R() * 1.2, 1.0 + R() * 1.1, '#12331f');
       }
       ell(cg, cx0, 7, 1.6, 2.4, TILE.treeLight);
     } else {
-      const cy0 = 17 + (v % 2) * 0.7;
+      const cy0 = 18 + (v % 2) * 0.7;
       const blobs = [
-        [0, 0, 9.4], [-6.4, 2.2, 6.2], [6.4, 2.2, 6.2], [0, -5.6, 6.8],
-        [-5.2, -3.4, 5.2], [5.2, -3.4, 5.2], [0, 5.4, 6.4],
-        [-8.2, -2.4, 3.8], [8.2, -2.4, 3.8], [0, -9.6, 4.2], [-2.4, -8.4, 3.4], [2.8, -8.4, 3.2]
+        [0, 0, 10.2], [-6.8, 2.6, 6.8], [6.8, 2.6, 6.8], [0, -6.0, 7.4],
+        [-5.6, -3.6, 5.6], [5.6, -3.6, 5.6], [0, 6.6, 7.0], [0, 9.4, 5.0],
+        [-8.8, -2.6, 4.2], [8.8, -2.6, 4.2], [0, -10.4, 4.6], [-2.6, -9.0, 3.8], [3.0, -9.0, 3.6]
       ];
       blobs.forEach(b => ell(cg, cx0 + b[0], cy0 + b[1], b[2], b[2] * 0.92, TILE.treeMid));
       for (let i = 0; i < 18; i++) {
-        const a = R() * Math.PI * 2, rr = 10.4 + R() * 2.4;
+        const a = R() * Math.PI * 2, rr = 11.2 + R() * 2.6;
         const bx2 = cx0 + Math.cos(a) * rr, by2 = cy0 + Math.sin(a) * rr * 0.92;
         ell(cg, bx2, by2, 1.2 + R() * 1.3, 1.1 + R() * 1.2, TILE.treeMid);
       }
       /* 아래 · 오른쪽 그늘 */
-      ell(cg, cx0 + 1.2, cy0 + 4.4, 8.6, 5.0, TILE.treeDark);
-      ell(cg, cx0 - 5.6, cy0 + 5.0, 4.4, 3.4, TILE.treeDark);
-      ell(cg, cx0 + 6.0, cy0 + 3.8, 4.2, 3.2, TILE.treeDark);
-      ell(cg, cx0 + 5.2, cy0 - 2.6, 2.9, 2.6, TILE.treeDark);
+      ell(cg, cx0 + 1.2, cy0 + 5.2, 9.2, 5.4, TILE.treeDark);
+      ell(cg, cx0 - 6.0, cy0 + 5.8, 4.8, 3.6, TILE.treeDark);
+      ell(cg, cx0 + 6.4, cy0 + 4.6, 4.6, 3.4, TILE.treeDark);
+      ell(cg, cx0 + 5.6, cy0 - 2.8, 3.2, 2.8, TILE.treeDark);
       /* 위 · 왼쪽 하이라이트 */
-      ell(cg, cx0 - 3.6, cy0 - 5.2, 4.4, 3.8, TILE.treeLight);
-      ell(cg, cx0 + 0.8, cy0 - 7.4, 3.1, 2.6, TILE.treeLight);
-      ell(cg, cx0 - 7.2, cy0 - 1.2, 2.6, 2.3, TILE.treeLight);
-      ell(cg, cx0 + 4.0, cy0 - 4.8, 2.1, 1.9, TILE.treeLight);
+      ell(cg, cx0 - 3.8, cy0 - 5.6, 4.8, 4.2, TILE.treeLight);
+      ell(cg, cx0 + 0.8, cy0 - 8.0, 3.4, 2.9, TILE.treeLight);
+      ell(cg, cx0 - 7.8, cy0 - 1.2, 2.9, 2.5, TILE.treeLight);
+      ell(cg, cx0 + 4.4, cy0 - 5.2, 2.3, 2.1, TILE.treeLight);
       /* 가장 밝은 잎 끝 */
       ell(cg, cx0 - 4.0, cy0 - 6.8, 1.8, 1.6, '#79c98c');
       ell(cg, cx0 + 0.8, cy0 - 10.0, 1.5, 1.3, '#79c98c');
@@ -10945,19 +10945,19 @@ body.mode-stick #stickBase{display:block;}
     const trunk = mkCanvas(W, H), tg = trunk.getContext('2d');
     const T = (x, y, w2, h2, col) => { tg.fillStyle = col; tg.fillRect(x, y, w2, h2); };
     if (kind === 'pine') {
-      T(15, 24, 5, 19, '#3f2a1a');
-      T(16, 24, 3, 19, '#7a5232');
-      T(17, 25, 1, 17, '#9c7442');
-      T(13, 41, 4, 3, '#3f2a1a'); T(18, 41, 4, 3, '#3f2a1a');
-      T(13, 41, 3, 1, '#6a482a'); T(19, 41, 3, 1, '#6a482a');
+      T(16, 29, 5, 13, '#3f2a1a');
+      T(17, 29, 3, 13, '#7a5232');
+      T(18, 30, 1, 11, '#9c7442');
+      T(13, 40, 5, 2, '#3f2a1a'); T(19, 40, 5, 2, '#3f2a1a');
+      T(13, 40, 4, 1, '#6a482a'); T(20, 40, 3, 1, '#6a482a');
     } else {
-      T(14, 23, 7, 20, '#3f2a1a');
-      T(16, 23, 4, 20, '#7a5232');
-      T(17, 24, 2, 18, '#9c7442');
-      T(18, 27, 1, 10, '#b08a52');
-      T(15, 28, 1, 1, '#5f3f24'); T(19, 34, 1, 2, '#5f3f24'); T(16, 37, 1, 1, '#5f3f24');
-      T(10, 41, 7, 3, '#3f2a1a'); T(19, 41, 6, 3, '#3f2a1a');
-      T(10, 41, 5, 1, '#6a482a'); T(21, 41, 4, 1, '#6a482a');
+      T(15, 27, 7, 15, '#3f2a1a');
+      T(17, 27, 4, 15, '#7a5232');
+      T(18, 28, 2, 13, '#9c7442');
+      T(19, 31, 1, 8, '#b08a52');
+      T(16, 30, 1, 1, '#5f3f24'); T(19, 36, 1, 1, '#5f3f24');
+      T(11, 40, 7, 2, '#3f2a1a'); T(20, 40, 6, 2, '#3f2a1a');
+      T(11, 40, 5, 1, '#6a482a'); T(22, 40, 4, 1, '#6a482a');
     }
     g.drawImage(trunk, 0, 0);
     return { img: c, trunk };
@@ -10972,7 +10972,7 @@ body.mode-stick #stickBase{display:block;}
   }
   function bigTree(theme, v, kind) {
     const h = THEME_HUE[theme] || THEME_HUE.spring;
-    const col = hsl(h[0] + 4, Math.max(30, h[1] + 10), Math.max(16, h[2] - 30));
+    const col = hsl(h[0] + 4, Math.max(28, h[1] + 4), Math.max(20, h[2] - 22));
     const key = 'big' + theme + kind + v;
     if (!themeTileCache[key]) {
       const src2 = bigTrees[kind][v % bigTrees[kind].length];
@@ -11502,8 +11502,8 @@ body.mode-stick #stickBase{display:block;}
         g.fillRect(x + 3, y - h + 1, 1, 1);
       }
       /* 점묘 */
-      for (let i = 0; i < 14; i++) {
-        g.fillStyle = r() > 0.5 ? 'rgba(255,255,255,.16)' : 'rgba(10,30,16,.14)';
+      for (let i = 0; i < 9; i++) {
+        g.fillStyle = r() > 0.5 ? 'rgba(255,255,255,.10)' : 'rgba(10,30,16,.09)';
         g.fillRect(Math.floor(r() * 32), Math.floor(r() * 32), 1, 1);
       }
       if (P.snow) {
@@ -12744,7 +12744,8 @@ body.mode-stick #stickBase{display:block;}
           const th2 = m.indoor ? null : m.theme;
           const kind = treeKindOf(th2, x, y);
           const tv = bigTree(th2, (x * 5 + y * 7) % 3, kind);
-          list.push({ y: y * TS + TS, draw: () => g.drawImage(tv, dx + 8 - (tv.width >> 1), dy + TS - tv.height + 3) });
+          const jy = ((x * 31 + y * 17) % 3) - 1;
+          list.push({ y: y * TS + TS, draw: () => g.drawImage(tv, dx + 8 - (tv.width >> 1), dy + TS - tv.height + 2 + jy) });
         }
       }
     }
@@ -13136,7 +13137,8 @@ body.mode-stick #stickBase{display:block;}
     const seen = {};
     if (m && !m.indoor && m.buildings) {
       for (const b of m.buildings) {
-        for (const lx of [b.x - 1, b.x + b.w]) {
+        if (b.style === 'hall' || b.style.indexOf('gym') === 0) continue;
+        for (const lx of [b.x + b.w]) {
           const ly = b.y + b.h - 1;
           if (lx < 1 || ly < 1 || lx >= m.w - 1 || ly >= m.h - 1) continue;
           const t = tileAt(m, lx, ly);
@@ -13153,22 +13155,23 @@ body.mode-stick #stickBase{display:block;}
   }
   function drawLampPost(g, dx, dy, night, t) {
     /* 받침 · 기둥 */
-    g.fillStyle = 'rgba(16,28,22,.20)'; g.fillRect(dx + 4, dy + 14, 8, 2);
-    g.fillStyle = '#4a3a28'; g.fillRect(dx + 5, dy + 11, 6, 3);
-    g.fillStyle = '#6b5238'; g.fillRect(dx + 5, dy + 11, 6, 1);
-    g.fillStyle = '#3c2f20'; g.fillRect(dx + 7, dy - 3, 2, 15);
-    g.fillStyle = '#7a6044'; g.fillRect(dx + 7, dy - 3, 1, 15);
-    /* 갓 · 유리 */
-    g.fillStyle = '#2f2618'; g.fillRect(dx + 5, dy - 9, 6, 2);
-    g.fillStyle = '#5a4830'; g.fillRect(dx + 4, dy - 7, 8, 2);
+    g.fillStyle = 'rgba(16,28,22,.20)'; g.fillRect(dx + 3, dy + 14, 10, 2);
+    g.fillStyle = '#4a3a28'; g.fillRect(dx + 4, dy + 11, 8, 3);
+    g.fillStyle = '#6b5238'; g.fillRect(dx + 4, dy + 11, 8, 1);
+    g.fillStyle = '#3c2f20'; g.fillRect(dx + 6, dy - 1, 4, 13);
+    g.fillStyle = '#7a6044'; g.fillRect(dx + 6, dy - 1, 1, 13);
+    /* 갓 · 유리 (큼직한 등) */
+    g.fillStyle = '#2f2618'; g.fillRect(dx + 3, dy - 10, 10, 2);
+    g.fillStyle = '#5a4830'; g.fillRect(dx + 2, dy - 8, 12, 2);
     const gl = night ? '#ffe6a0' : '#fff2c4';
-    g.fillStyle = gl; g.fillRect(dx + 6, dy - 5, 4, 3);
-    g.fillStyle = 'rgba(255,255,255,.8)'; g.fillRect(dx + 6, dy - 5, 1, 1);
-    g.fillStyle = '#3c2f20'; g.fillRect(dx + 6, dy - 2, 4, 1);
+    g.fillStyle = gl; g.fillRect(dx + 4, dy - 6, 8, 5);
+    g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(dx + 4, dy - 6, 2, 2);
+    g.fillStyle = '#3c2f20'; g.fillRect(dx + 4, dy - 1, 8, 1);
+    g.fillStyle = '#3c2f20'; g.fillRect(dx + 7, dy - 6, 1, 5);
     /* 깜빡이는 불씨 */
-    const fl = 0.75 + 0.25 * Math.sin(t / 220 + dx);
-    g.fillStyle = 'rgba(255,226,150,' + (0.18 * fl).toFixed(2) + ')';
-    g.fillRect(dx + 3, dy - 8, 10, 8);
+    const fl = 0.78 + 0.22 * Math.sin(t / 220 + dx);
+    g.fillStyle = 'rgba(255,226,150,' + (0.16 * fl).toFixed(2) + ')';
+    g.fillRect(dx + 1, dy - 9, 14, 10);
   }
   function fieldLightMood(m) {
     /* 테마별 필드 조명 결 (햇살 세기 · 어둠 · 등불색) */
