@@ -10395,9 +10395,7 @@ body.mode-stick #stickBase{display:block;}
       const first = !Game.visited['seen_' + toId];
       Game.visited['seen_' + toId] = true;
       updateHud();
-      if (first && tm.kind !== 'village') {
-        setTimeout(() => toast('★ ' + tm.name), 260);
-      }
+      /* v18 : 지역 이름은 진입 배너가 알려 준다 (중복 토스트 제거) */
     };
   }
 
@@ -11551,17 +11549,17 @@ body.mode-stick #stickBase{display:block;}
     return hiTile('p' + theme + v, (g) => {
       const r = seeded(500 + v * 53);
       g.fillStyle = P.path; g.fillRect(0, 0, 32, 32);
-      /* 흙 얼룩 */
-      for (let i = 0; i < 8; i++) {
-        g.globalAlpha = 0.18 + r() * 0.12;
+      /* 흙 얼룩 : 큰 톤 몇 개 (밋밋하지 않게) */
+      for (let i = 0; i < 6; i++) {
+        g.globalAlpha = 0.12 + r() * 0.10;
         g.fillStyle = r() > 0.5 ? P.pd : P.pl;
-        g.fillRect(Math.floor(r() * 13) * 2, Math.floor(r() * 13) * 2, 4, 2);
+        g.fillRect(Math.floor(r() * 11) * 2, Math.floor(r() * 11) * 2, 6, 4);
         g.globalAlpha = 1;
       }
-      /* 모래 알갱이 */
-      for (let i = 0; i < 40; i++) {
+      /* 모래 알갱이 : 적고 옅게 */
+      for (let i = 0; i < 26; i++) {
         g.fillStyle = r() > 0.5 ? P.pd : P.pl;
-        g.globalAlpha = 0.4 + r() * 0.4;
+        g.globalAlpha = 0.22 + r() * 0.24;
         g.fillRect(Math.floor(r() * 32), Math.floor(r() * 32), 1, 1);
         g.globalAlpha = 1;
       }
