@@ -11329,6 +11329,7 @@ body.mode-stick #stickBase{display:block;}
       else if (kind === 'S') col = hsl(30, 34, 52);                            // 나무 간판
       else if (kind === 'F') col = hsl(28, 26, 48);                            // 울타리
       else if (kind === 'tf') col = P.tall;                                    // 풀숲 앞 레이어
+      else if (kind === 'tl' || kind === 'tr') col = P.tall;                   // 갈라진 앞풀
       themeTileCache[key] = tintCanvas(base, col, P.snow * 0.8);
     }
     return themeTileCache[key];
@@ -11595,18 +11596,18 @@ body.mode-stick #stickBase{display:block;}
       const r = seeded(910 + f * 7);
       /* 바닥 그늘 */
       g.fillStyle = 'rgba(12,32,18,.28)'; g.fillRect(0, 26, 32, 6);
-      /* 빽빽한 풀잎 : 1px 줄기를 촘촘히 */
-      for (let i = 0; i < 70; i++) {
-        const x = Math.floor(r() * 32);
-        const h = 8 + Math.floor(r() * 16);
+      /* 빽빽한 풀잎 : 32px 아트를 16px 로 줄여도 남도록 2px 줄기로 그린다 */
+      for (let i = 0; i < 38; i++) {
+        const x = Math.floor(r() * 30);
+        const h = 8 + Math.floor(r() * 17);
         const lean = ((i + f) % 4) - 1;
         const tone = i % 3 === 0 ? base.tall : (i % 3 === 1 ? base.gdd : base.gd);
         for (let k = 0; k < h; k++) {
           const xx = x + (k > h - 4 ? lean : 0) + (k > h * 0.7 && lean ? lean : 0);
           g.fillStyle = k >= h - 1 ? base.gl : tone;
-          g.fillRect(xx, 31 - k, 1, 1);
+          g.fillRect(xx, 31 - k, 2, 1);
         }
-        if (i % 5 === 0) { g.fillStyle = base.tip || base.gl; g.fillRect(x + lean, 31 - h, 1, 1); }
+        if (i % 4 === 0) { g.fillStyle = base.tip || base.gl; g.fillRect(x + lean, 31 - h, 2, 1); }
       }
       /* 위쪽 하이라이트 · 이슬 */
       for (let i = 0; i < 7; i++) {
@@ -12135,6 +12136,23 @@ body.mode-stick #stickBase{display:block;}
   }
 
 
+  /* v18 : 주인공 발밑에서 좌우로 갈라진 앞풀 (왼쪽 · 오른쪽 덩이) */
+  function buildTallPart(dir) {
+    const c = mkCanvas(9, 11), g = c.getContext('2d');
+    const r = seeded(dir > 0 ? 4711 : 9133);
+    for (let i = 0; i < 7; i++) {
+      const x0 = dir > 0 ? 1 + Math.floor(r() * 4) : 8 - Math.floor(r() * 4);
+      const h = 5 + Math.floor(r() * 5);
+      for (let k = 0; k < h; k++) {
+        const xx = x0 + Math.round((k / h) * (dir > 0 ? -1 : 1) * 2);
+        g.fillStyle = k >= h - 1 ? TILE.tallTip : TILE.tall;
+        g.fillRect(xx, 10 - k, 1, 1);
+      }
+    }
+    return c;
+  }
+  const tallPartL = buildTallPart(-1), tallPartR = buildTallPart(1);
+
   function buildTallFront() {
     const c = mkCanvas(16, 16), g = c.getContext('2d');
     g.fillStyle = TILE.tall;
@@ -12157,21 +12175,21 @@ body.mode-stick #stickBase{display:block;}
     const t = tileAt(m, player.x, player.y);
     if (t === 'g') {
       const dx = Math.round(player.x * TS - cam.x), dy = Math.round(player.y * TS - cam.y);
-      const f = themeTile('tf', m.theme, 0, tallFront);
-      /* v18 : 발밑에서 좌우로 갈라진 앞풀 + 살랑임 */
-      const sway = Math.round(Math.sin(tNow / 170) * (player.moving ? 1.2 : 0.5));
-      const push = player.moving ? 2 : 1;
-      g.drawImage(f, dx - push + sway, dy + 9);
-      g.drawImage(f, dx + push - sway, dy + 9);
-      /* 갈라진 틈의 그늘 */
-      g.fillStyle = 'rgba(12,32,18,.30)';
-      g.fillRect(dx + 5, dy + 11, 6, 4);
-      /* 밟은 자리에서 일어서는 잎 두어 개 */
       const P = themePal(m.theme);
+      /* v18 : 발밑에서 좌우로 갈라진 앞풀 — 가운데가 비어 발이 보인다 */
+      const sway = Math.round(Math.sin(tNow / 180) * (player.moving ? 1.4 : 0.6));
+      const push = player.moving ? 1 : 0;
+      const l = themeTile('tl', m.theme, 0, tallPartL), r2 = themeTile('tr', m.theme, 0, tallPartR);
+      g.drawImage(l, dx - 1 + sway - push, dy + 6);
+      g.drawImage(r2, dx + 8 - sway + push, dy + 6);
+      /* 갈라진 틈 : 발밑 그늘 */
+      g.fillStyle = 'rgba(10,30,17,.22)';
+      g.fillRect(dx + 5, dy + 10, 6, 5);
+      /* 밟은 자리에서 일어서는 잎 두어 개 */
       for (let i = 0; i < 3; i++) {
-        const ph = Math.sin(tNow / 240 + i * 2.1);
+        const ph = Math.sin(tNow / 230 + i * 2.1);
         g.fillStyle = i % 2 ? P.gl : P.tall;
-        g.fillRect(dx + 4 + i * 4 + Math.round(ph), dy + 7 + i, 1, 4);
+        g.fillRect(dx + 3 + i * 5 + Math.round(ph), dy + 5 + i, 1, 4);
       }
     }
   }
