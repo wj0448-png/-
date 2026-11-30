@@ -2398,7 +2398,7 @@ body.mode-stick #stickBase{display:block;}
       if (!master) {
         try {
           master = c.createGain();
-          master.gain.value = muted ? 0 : 0.85;
+          master.gain.value = muted ? 0 : 0.62;
           /* 마스터 컴프레서 : 여러 악기가 겹쳐도 찢어지지 않게 */
           comp = c.createDynamicsCompressor();
           comp.threshold.value = -18;
@@ -2780,7 +2780,7 @@ body.mode-stick #stickBase{display:block;}
       ensureMaster();
       const c = ctx();
       if (master && c) {
-        try { master.gain.setTargetAtTime(muted ? 0 : 0.85, c.currentTime, 0.04); } catch (e) { /* noop */ }
+        try { master.gain.setTargetAtTime(muted ? 0 : 0.62, c.currentTime, 0.04); } catch (e) { /* noop */ }
       }
       if (!muted) resume();
     }
