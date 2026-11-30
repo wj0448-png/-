@@ -13647,6 +13647,9 @@ body.mode-stick #stickBase{display:block;}
     actionLock: false,
     actionSeq: 0,
     menuGuardUntil: 0,
+    /* v18 : 마지막 입력 시각 · 명령창 표시 대기 — 연타가 끝난 뒤에 명령창을 연다 */
+    lastInputAt: 0,
+    cmdPending: null,
     seqLog: [],
     // 진화 연출
     evo: null,
@@ -14125,8 +14128,11 @@ body.mode-stick #stickBase{display:block;}
       b.innerHTML = it.label + (it.sub ? '<span class="pp">' + it.sub + '</span>' : '');
       b.addEventListener('click', (ev) => {
         ev.preventDefault(); ev.stopPropagation();
+        Battle.lastInputAt = tNow;
         /* v18 : 턴이 진행 중이면 어떤 버튼도 받지 않는다 (연타로 기술이 두 번 나가는 것 방지) */
         if (Battle.actionLock) return;
+        /* v18 : 명령창 표시 대기 중에는 버튼을 받지 않는다 */
+        if (Battle.cmdPending) return;
         /* v18 : 메뉴가 막 그려진 직후의 같은 연타가 곧바로 다음 단계를 고르지 않게 */
         if (tNow < (Battle.menuGuardUntil || 0)) return;
         /* v16.1 : 두 번 눌러 같은 동작이 겹치는 것만 막는다 — 그 버튼 자신에만 잠금을 건다.
@@ -14156,6 +14162,7 @@ body.mode-stick #stickBase{display:block;}
        명령창을 다시 덮거나 두 번째 행동을 하지 못하게 한다. */
     newBattleTurn();
     Battle.actionLock = false;
+    Battle.cmdPending = null;
     Battle.turnHalt = false;
     battlePulse();
     if (!$('battleUI').classList.contains('show')) $('battleUI').classList.add('show');
@@ -14172,6 +14179,17 @@ body.mode-stick #stickBase{display:block;}
   function battleWatchdog(dt) {
     if (!Battle.active || Battle.over) { Battle.lockT = 0; return; }
     if (Game.mode !== 'battle') return;
+    /* v18 : 연타가 멎기를 기다렸다가 명령창을 연다 */
+    if (Battle.cmdPending) {
+      const idle = tNow - (Battle.lastInputAt || 0);
+      if (idle < 220) { Battle.cmdPending.at = (Battle.lastInputAt || 0) + 220; return; }
+      if (tNow >= Battle.cmdPending.at) {
+        const t2 = Battle.cmdPending.turn;
+        Battle.cmdPending = null;
+        showCommandMenu(t2 === null ? undefined : t2);
+      }
+      return;
+    }
     /* v18 : 턴이 진행 중(행동 잠금)이면 정상 진행으로 보고 절대 잠금을 풀지 않는다.
        정말로 멈춘 경우에만 30초 뒤 한 번 복구한다(그 복구도 새 턴 번호로 갈아 끼운다). */
     if (Battle.actionLock) {
@@ -14234,8 +14252,19 @@ body.mode-stick #stickBase{display:block;}
     Battle.phase = 'command';
     /* v18 : 한 턴이 완전히 끝났으므로 다음 행동을 받는다 (잠금 해제 지점) */
     Battle.actionLock = false;
-    Battle.menuGuardUntil = tNow + 150;
+    Battle.menuGuardUntil = tNow + 180;
     battlePulse();
+    /* v18 : 방금까지 연타가 이어지고 있었다면, 손이 멈춘 뒤에 명령창을 그린다.
+       그래야 턴이 끝나자마자 다음 기술이 자동으로 나가지 않는다. */
+    const sinceInput = tNow - (Battle.lastInputAt || 0);
+    if (sinceInput < 220) {
+      Battle.cmdPending = { turn: (turn === undefined ? null : turn), at: (Battle.lastInputAt || 0) + 220 };
+      clearCommands();
+      battleMsgEl.style.display = 'block';
+      battleMsgEl.textContent = '…';
+      return;
+    }
+    Battle.cmdPending = null;
     battleMsgEl.classList.remove('p2');
     battleMsgEl.style.display = 'block';
     if (Battle.friend) {
@@ -19642,6 +19671,7 @@ body.mode-stick #stickBase{display:block;}
     const backup = Battle.friendBackup;
     Battle.active = false;
     Battle.actionLock = false;
+    Battle.cmdPending = null;
     Battle.menuGuardUntil = 0;
     $('battleUI').classList.remove('show');
     $('hud').style.display = '';
@@ -23442,6 +23472,12 @@ body.mode-stick #stickBase{display:block;}
     }
     // 전투
     if (Game.mode === 'battle') {
+      /* v18 : 입력 시각 기록 — 명령창은 연타가 멎은 뒤에 열린다 */
+      if (action === 'A' || action === 'B' || action === 'UP' || action === 'DOWN' || action === 'LEFT' || action === 'RIGHT') {
+        Battle.lastInputAt = tNow;
+      }
+      /* v18 : 명령창 표시 대기 중에는 어떤 입력도 받지 않는다 */
+      if (Battle.cmdPending) return;
       /* v18 : 한 턴이 끝날 때까지 새 행동을 시작하지 않는다 — 메시지 넘기기만 허용 */
       if (Battle.actionLock) {
         if (action === 'A' || action === 'B') advanceBattleMsg();
