@@ -438,15 +438,15 @@ body.nav-on #toast{top:4.2em;}
 
 /* ---------- v18 : 지역 진입 배너 (하트골드풍) ---------- */
 #areaBanner{
-  position:absolute;left:0;top:.5em;z-index:41;
+  position:absolute;right:0;top:.5em;z-index:41;
   display:flex;align-items:baseline;gap:.42em;
-  padding:.24em .9em .3em .55em;
-  border-radius:0 .55em .55em 0;
+  padding:.24em .55em .3em .9em;
+  border-radius:.55em 0 0 .55em;
   background:linear-gradient(180deg,rgba(30,46,52,.95) 0%,rgba(16,28,33,.95) 55%,rgba(10,20,24,.96) 100%);
-  border:1px solid rgba(233,215,158,.85);border-left:0;
+  border:1px solid rgba(233,215,158,.85);border-right:0;
   box-shadow:0 .18em .5em rgba(0,0,0,.45), inset 0 1px 0 rgba(255,247,214,.25), inset 0 -.16em 0 rgba(0,0,0,.35);
   color:#fff6dd;white-space:nowrap;pointer-events:none;
-  opacity:0;transform:translateX(-120%);
+  opacity:0;transform:translateX(120%);
   transition:transform .46s cubic-bezier(.2,.9,.3,1),opacity .3s ease-out;
 }
 #areaBanner.show{opacity:1;transform:translateX(0);}
@@ -461,8 +461,8 @@ body.nav-on #toast{top:4.2em;}
 }
 #areaBanner .sub:empty{display:none;}
 #areaBanner::after{
-  content:"";position:absolute;left:0;right:.5em;bottom:.08em;height:1px;
-  background:linear-gradient(90deg,rgba(233,215,158,0),rgba(233,215,158,.55));
+  content:"";position:absolute;left:.5em;right:0;bottom:.08em;height:1px;
+  background:linear-gradient(270deg,rgba(233,215,158,0),rgba(233,215,158,.55));
 }
 
 /* ---------- sheets (menu / party / bag / dex / shop) ---------- */
@@ -22785,7 +22785,7 @@ body.mode-stick #stickBase{display:block;}
       '<button class="tbtn" id="btnContinue"' + (save ? '' : ' disabled') + '>' + (save ? '이어하기' : '저장된 기록 없음') + '<small>' + (save ? '저장된 모험 불러오기' : '새 모험을 시작하세요') + '</small></button>' +
       '<button class="tbtn" id="btnFriend">친구 대전<small>같은 기기 2P · 파티 코드로 겨루기</small></button>' +
       '</div>' +
-      '<div class="ver">PROTOTYPE v17.0 · 지역별 고밀도 배틀 배경 8종 · 트레이너 컷인/초상화 · 타격 팝업·포획 별빛 · 32px 필드 타일 · 다층 BGM</div>' +
+      '<div class="ver">PROTOTYPE v18.0 · 하트골드풍 필드(입체 건물·겹친 숲·길 오토타일) · 선두 몬스터 따라 걷기 · 지역 진입 배너 · 필드 조명</div>' +
       '<div class="hintline">소리를 켜면 더 즐거워요 · 카드 우측 상단 SOUND</div>';
     let armed = false;
     $('btnNew').addEventListener('click', () => {
@@ -23609,6 +23609,7 @@ body.mode-stick #stickBase{display:block;}
     drawPlayerP, PLAYER_LOOK, showGenderSelect, chooseGender, hideGender, isGenderOpen, humanSprite, playerPreview,
     wildScaleOf, EXP_BOOST, TRAINER_EXP_MULT, drawLandmark, awardExp, winBattle, beginBattle,
     playSkillFx, MOVE_FX, FX_LIB, fxHome, HEAVY_FX, wildHpScaleOf, Nav,
+    follower, followerMon, talkToFollower, lampsOf, bigTree, treeKindOf, fieldLightMood,
     version: '18.0',
     /* v17 : 검증용 노출 */
     battleBiomeFor, battleMoodOf, trainerPortrait, drawHuman32, spawnDmgPopup, drawDamagePopups,
