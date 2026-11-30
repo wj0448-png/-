@@ -5511,7 +5511,7 @@ body.mode-stick #stickBase{display:block;}
   const HUMAN_BAKE = 1.5;              // NPC 스프라이트를 1.5배로 구워 또렷하게
   /* v11 : 주인공은 44x44 고밀도 아트를 그대로 쓴다(확대 없이 1:1, imageSmoothing=false).
      art 중심 x=22 / 발 y=42 를 필드 타일 중심(x+8)·발끝(y+20)에 맞춘다. */
-  const PLAYER_ART = 44, PLAYER_PAD_X = 14, PLAYER_PAD_Y = 22, PLAYER_FIELD_SCALE = 0.64;   // v18 : 하트골드 비율 — 세계가 더 보이게
+  const PLAYER_ART = 44, PLAYER_PAD_X = 14, PLAYER_PAD_Y = 22, PLAYER_FIELD_SCALE = 0.78;
   const humanSpriteCache = {};
   function humanSprite(who, dir, frame, genderOverride) {
     const isPlayer = (who === 'player');
