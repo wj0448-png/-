@@ -118,6 +118,7 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 .mini-btn{font-size:11px;font-weight:800;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#dbe6ff;white-space:nowrap}
 .mini-btn:hover{background:rgba(255,255,255,.12)}
 .mini-btn.sell{border-color:rgba(255,212,121,.5);color:#ffe9b0}
+.mini-btn.ex{border-color:rgba(124,196,255,.5);color:#bfe4ff}
 .mini-btn.close{padding:7px 8px;color:var(--muted)}
 
 /* ---------- 대기석 ---------- */
@@ -165,7 +166,7 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 .cs-body{display:flex;gap:8px;overflow-x:auto;padding:2px 12px 9px;scrollbar-width:thin}
 .cs-body::-webkit-scrollbar{height:7px}
 .cs-body::-webkit-scrollbar-thumb{background:rgba(120,150,210,.3);border-radius:8px}
-.ccard{flex:0 0 auto;width:222px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px 8px;border-radius:12px;border:1px solid var(--line);background:rgba(14,22,42,.88);position:relative}
+.ccard{flex:0 0 auto;width:222px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px 8px;border-radius:12px;border:1px solid var(--line);background:rgba(14,22,42,.88);position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ccard.ready{border-color:rgba(87,227,155,.65);background:linear-gradient(180deg,rgba(19,48,35,.95),rgba(9,24,18,.95));box-shadow:0 0 0 1px rgba(87,227,155,.18) inset,0 6px 20px -12px rgba(87,227,155,.7)}
 .ccard.ready::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(180deg,#7df0b4,#1fa96a)}
 .ccard.goldonly{border-color:rgba(255,212,121,.4);background:linear-gradient(180deg,rgba(44,35,12,.85),rgba(18,14,6,.9))}
@@ -177,6 +178,8 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 .cc-req b.ok{color:#7df0b4}
 .cc-req b.no{color:#ff9aa8}
 .cc-btn{font-size:10.5px;font-weight:900;padding:6px 10px;border-radius:8px;background:rgba(255,212,121,.14);border:1px solid rgba(255,212,121,.45);color:var(--gold);white-space:nowrap}
+.cc-btn.off{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--muted)}
+.ccard:active{transform:scale(.985)}
 .cc-btn:disabled{opacity:.38}
 .ccard.ready .cc-btn{background:linear-gradient(180deg,#57e39b,#2fae74);color:#04241a;border-color:#9ff5c9;box-shadow:0 4px 14px -6px rgba(87,227,155,.8)}
 .cbadge{display:inline-block;font-size:9px;font-weight:900;padding:1px 5px;border-radius:5px;margin-top:2px}
@@ -229,8 +232,42 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 .codex-unit .cst b{color:#dbe8ff}
 .codex-scroll{max-height:58vh;overflow-y:auto;padding-right:4px}
 
+/* ---------- 판매 & 교환 ---------- */
+.modal.sellmodal{display:flex;flex-direction:column;overflow:hidden;max-height:min(94%,860px)}
+.modal.sellmodal h2,.modal.sellmodal .sub,.modal.sellmodal .sell-note,.modal.sellmodal .mact,.modal.sellmodal .exbox,.modal.sellmodal .hint{flex:0 0 auto}
+.modal.sellmodal .sell-list{flex:1 1 auto;min-height:110px;overflow-y:auto;padding-right:2px;-webkit-overflow-scrolling:touch}
+.sell-list{display:flex;flex-direction:column;gap:6px}
+.sellrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(20,29,52,.85),rgba(12,19,36,.85))}
+.sellrow.has{border-color:rgba(255,255,255,.15);background:linear-gradient(180deg,rgba(27,38,66,.95),rgba(14,22,42,.95))}
+.sr-info{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
+.sr-name{font-size:13.5px;font-weight:900;color:var(--sc,#cfe0ff)}
+.sr-cnt{font-size:11.5px;color:#c3d2ee;font-variant-numeric:tabular-nums}
+.sr-price{font-size:10.5px;color:var(--muted)}
+.sr-btn{font-size:12px;font-weight:900;padding:9px 12px;border-radius:10px;background:rgba(255,212,121,.14);border:1px solid rgba(255,212,121,.42);color:var(--gold);white-space:nowrap;min-width:120px;text-align:center}
+.sr-btn:hover:not(:disabled){background:rgba(255,212,121,.24)}
+.sr-btn:disabled{opacity:.45;background:rgba(255,255,255,.04);border-color:var(--line);color:var(--muted)}
+.sell-note{font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:11px}
+.sell-note b{color:#cfe0ff}
+.exbox{--sc:#7cc4ff;border:1px solid var(--sc);border-radius:14px;padding:10px;margin-bottom:12px;background:linear-gradient(180deg,rgba(30,42,74,.9),rgba(13,20,38,.92));box-shadow:0 0 22px -12px var(--sc)}
+.exhead{display:flex;align-items:center;gap:9px}
+.exicon{width:40px;height:40px;flex:0 0 auto;border-radius:11px;overflow:hidden;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--sc)}
+.exmain{min-width:0}
+.exname{font-size:13px;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.exsub{font-size:10.5px;color:var(--muted);margin-top:2px}
+.exlabel{font-size:11px;color:#cfe0ff;margin:9px 0 6px;font-weight:800}
+.exlabel b{color:var(--gold)}
+.exopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px}
+.exopt{display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:7px 8px;border-radius:11px;border:1px solid var(--line2);background:rgba(255,255,255,.05);text-align:left}
+.exopt .sp-img{width:34px;height:34px;grid-row:1/3;border-radius:8px}
+.exopt span{font-size:12px;font-weight:900}
+.exopt em{font-size:9.5px;color:var(--muted);font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exopt:hover:not(:disabled){background:rgba(255,255,255,.12);border-color:var(--sc)}
+.exopt:disabled{opacity:.42}
+.exnote{font-size:10px;color:var(--muted);margin-top:7px}
+
 /* ---------- 모달 ---------- */
 .overlay{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 50% 40%,rgba(10,16,34,.82),rgba(3,6,14,.94));backdrop-filter:blur(5px);border-radius:16px}
+.overlay.full{position:fixed;inset:0;border-radius:0;z-index:60;padding:10px}
 .modal{width:min(520px,100%);max-height:92%;overflow:auto;border-radius:18px;padding:20px;background:linear-gradient(180deg,rgba(23,33,60,.98),rgba(10,16,32,.99));border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.7)}
 .modal.wide{width:min(720px,100%)}
 .modal h2{margin:0 0 4px;font-size:20px;letter-spacing:.4px}
@@ -312,10 +349,24 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
   .diffbtn b{font-size:17px}
   .diffbtn span{font-size:8px}
   .unit-card{bottom:8px;min-width:0;width:calc(100% - 16px)}
+  .unit-card .uc-actions{gap:4px}
+  .unit-card .mini-btn{font-size:10px;padding:6px 7px}
+  .sr-btn{min-width:98px;font-size:11px;padding:8px 9px}
+  .sr-name{font-size:12.5px}
+  .exopts{grid-template-columns:1fr}
   .codex-scroll{max-height:52vh}
 }
 @media (max-width:520px){
   #btnSfx,#btnBgm{display:none}
+  .modal.sellmodal{padding:13px}
+  .modal.sellmodal h2{font-size:16px}
+  .modal.sellmodal .sub{font-size:11px;margin-bottom:9px;line-height:1.45}
+  .modal.sellmodal .sell-note{font-size:9.5px;margin-top:8px;line-height:1.45}
+  .modal.sellmodal .mact{margin-top:8px}
+  .exbox{padding:8px;margin-bottom:8px}
+  .exicon{width:34px;height:34px}
+  .exlabel{margin:7px 0 5px}
+  .sellrow{padding:7px 9px}
 }
 @media (max-width:380px){
   .stat.diff{display:none}
@@ -523,6 +574,9 @@ window.addEventListener('unhandledrejection', function (e) {
     hard:   { key: 'hard',   name: '상', hp: 1.4, spd: 1.12, boss: 1.45, gold: .9, color: '#ff6b81', desc: '체력 +40% · 속도 +12% · 보상 -10%' }
   };
   const SELL_VAL = { 1: 8, 2: 20, 3: 50, 4: 120, 5: 280, 6: 620, 7: 1400, 8: 3200, 9: 7000 };
+  // 일괄 판매는 6계급(드래곤)까지 · 7계급(태초인간)부터는 전장에서 같은 계급 타입으로 교환
+  const BULK_SELL_MAX = 6;
+  const EXCHANGE_COST = { 1: 10, 2: 20, 3: 40, 4: 80, 5: 160, 6: 320, 7: 600, 8: 1200, 9: 2400 };
 
   function U(o) {
     return Object.assign({
@@ -1086,6 +1140,15 @@ window.addEventListener('unhandledrejection', function (e) {
     if (!r) { toast('조합식이 없습니다', 'bad'); return; }
     craft(r);
   }
+  /* 카드 전체 탭: 조합 가능하면 바로 조합, 재료가 모자라면 재료 안내 창 */
+  function comboAction(id) {
+    const r = RECIPE_BY_ID[id];
+    if (!r) return;
+    const st = recipeStatus(r);
+    if (st.ready) { craft(r); return; }
+    if (!st.matOK) { showTree(id); return; }
+    toast('골드가 ' + fmt(Math.max(0, r.cost - state.gold)) + 'G 부족합니다 · ' + fmt(r.cost) + 'G 필요', 'bad');
+  }
   function autoMerge() {
     const ready = readyRecipes();
     if (!ready.length) { toast('조합 가능한 조합식이 없습니다', 'bad'); return; }
@@ -1101,10 +1164,11 @@ window.addEventListener('unhandledrejection', function (e) {
     if (state.sel === u.id) state.sel = null;
     if (!quiet) { refreshUI(); }
   }
+  function unitRefund(t) { return Math.round(SELL_VAL[t] * (0.6 + 0.15 * state.up.sell)); }
   function sellSelected() {
     const u = getSel();
     if (!u) return;
-    const refund = Math.round(SELL_VAL[u.def.t] * (0.6 + 0.15 * state.up.sell));
+    const refund = unitRefund(u.def.t);
     state.gold += refund;
     const p = u.cell ? { x: u.cell.x, y: u.cell.y } : { x: W / 2, y: H / 2 };
     addFx({ type: 'ring', x: p.x, y: p.y, r0: 4, r1: 46, color: '#ffd479', dur: .45, lw: 3 });
@@ -1114,6 +1178,56 @@ window.addEventListener('unhandledrejection', function (e) {
     toast(u.def.name + ' 판매 +' + fmt(refund) + 'G', 'gold');
     state.sel = null;
     refreshUI();
+  }
+
+  /* ---------- 판매 & 교환 ---------- */
+  /* 계급별 일괄 판매: 해당 계급 유닛(전장 + 대기석)을 한 번에 팔고 골드를 즉시 지급 */
+  function bulkSellTier(t) {
+    if (t > BULK_SELL_MAX) { toast(TIERS[t - 1].name + '은(는) 교환 전용입니다', 'bad'); return 0; }
+    const list = state.units.filter(function (u) { return u.def.t === t; });
+    if (!list.length) { toast('판매할 ' + TIERS[t - 1].name + '이(가) 없습니다', 'bad'); return 0; }
+    const each = unitRefund(t);
+    let total = 0;
+    list.forEach(function (u) {
+      total += each;
+      const p = u.cell ? { x: u.cell.x, y: u.cell.y } : { x: W / 2, y: H / 2 };
+      addFx({ type: 'ring', x: p.x, y: p.y, r0: 4, r1: 44, color: '#ffd479', dur: .45, lw: 3 });
+      addText(p.x, p.y - 12, '+' + fmt(each), '#ffd479', 13);
+      removeUnit(u, true);
+    });
+    state.gold += total;
+    Sound.sfx('coin');
+    toast(TIERS[t - 1].name + ' ' + list.length + '마리 판매 +' + fmt(total) + 'G', 'gold');
+    refreshUI();
+    renderSellModal();
+    return total;
+  }
+  /* 같은 계급의 다른 타입으로 교환 (배치 위치 유지) */
+  function altsFor(u) {
+    if (!u) return [];
+    return UNITS_BY_TIER[u.def.t].filter(function (d) { return d.id !== u.def.id; });
+  }
+  function exchangeUnit(u, targetId) {
+    if (!u) { toast('교환할 유닛을 먼저 선택하세요', 'bad'); return false; }
+    const target = UNIT_BY_ID[targetId];
+    if (!target || target.t !== u.def.t || target.id === u.def.id) { toast('교환할 수 없는 타입입니다', 'bad'); return false; }
+    const cost = EXCHANGE_COST[u.def.t] || 0;
+    if (state.gold < cost) { toast('골드가 부족합니다 · ' + fmt(cost) + 'G 필요', 'bad'); return false; }
+    const from = u.def;
+    state.gold -= cost;
+    u.def = target;
+    u.ultT = target.ultCd || 0;
+    u.flashT = .8;
+    u.cd = 0;
+    const p = u.cell ? { x: u.cell.x, y: u.cell.y } : { x: W / 2, y: H / 2 };
+    addFx({ type: 'ring', x: p.x, y: p.y, r0: 8, r1: 82, color: TIERS[u.def.t - 1].c, dur: .6, lw: 4 });
+    addFx({ type: 'burst', x: p.x, y: p.y, color: TIERS[u.def.t - 1].c, dur: .55 });
+    addText(p.x, p.y - 14, from.name + ' → ' + target.name, '#ffe9b0', 12);
+    Sound.sfx('merge');
+    toast(from.name + ' → ' + target.name + ' 교환 완료 · -' + fmt(cost) + 'G', 'gold');
+    refreshUI();
+    renderSellModal();
+    return true;
   }
 
   /* ---------- 선택 ---------- */
@@ -2223,7 +2337,7 @@ window.addEventListener('unhandledrejection', function (e) {
   }
 
   /* ---------- 루프 ---------- */
-  let lastT = 0, uiAcc = 0, affordAcc = 0;
+  let lastT = 0, uiAcc = 0, affordAcc = 0, sellAcc = 0;
   function frame(now) {
     const dt = Math.min(0.05, (now - lastT) / 1000 || 0);
     lastT = now;
@@ -2235,9 +2349,10 @@ window.addEventListener('unhandledrejection', function (e) {
       state.time += dt * 0.15;
     }
     draw();
-    uiAcc += dt; affordAcc += dt;
+    uiAcc += dt; affordAcc += dt; sellAcc += dt;
     if (uiAcc > 0.12) { uiAcc = 0; refreshHUD(); }
     if (affordAcc > 0.35) { affordAcc = 0; updateAffordability(); }
+    if (sellModalOpen && sellAcc > 0.4) { sellAcc = 0; patchSellModal(focusUnit()); }
     requestAnimationFrame(frame);
   }
 
@@ -2330,37 +2445,63 @@ window.addEventListener('unhandledrejection', function (e) {
     return '<span class="cbadge no">재료 부족</span>';
   }
 
+  /* 조합표: 카드 DOM은 처음 한 번만 만들고, 이후엔 클래스/글자만 제자리에서 갱신한다.
+     (innerHTML 재할당으로 터치/클릭이 씹히는 문제 방지) */
+  let comboCards = null;
+  function buildComboCards() {
+    el.comboBody.innerHTML = '';
+    comboCards = {};
+    RECIPES.forEach(function (r) {
+      const d = UNIT_BY_ID[r.id], ti = TIERS[d.t - 1];
+      const card = document.createElement('div');
+      card.className = 'ccard';
+      card.style.setProperty('--mc', ti.c);
+      card.setAttribute('data-craftcard', d.id);
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-label', d.name + ' 조합');
+      card.innerHTML =
+        '<div class="cc-img"><img class="sp-img" src="' + spriteSrc(d) + '" alt=""></div>' +
+        '<div class="cc-main">' +
+        '<div class="cc-name">' + d.name + '<span class="cc-tier"></span></div>' +
+        '<div class="cc-req"></div>' +
+        '<span class="cbadge"></span>' +
+        '</div>' +
+        '<button class="cc-btn" data-merge="' + d.id + '">조합</button>';
+      el.comboBody.appendChild(card);
+      comboCards[r.id] = {
+        card: card,
+        tier: card.querySelector('.cc-tier'),
+        req: card.querySelector('.cc-req'),
+        badge: card.querySelector('.cbadge'),
+        btn: card.querySelector('.cc-btn')
+      };
+    });
+  }
   function renderCombo() {
     if (!el.comboBody) return;
-    const list = RECIPES.map(function (r) {
+    if (!comboCards) buildComboCards();
+    let readyN = 0;
+    RECIPES.forEach(function (r) {
+      const c = comboCards[r.id];
+      if (!c) return;
+      const d = UNIT_BY_ID[r.id], ti = TIERS[d.t - 1], m0 = r.mats[0];
       const st = recipeStatus(r);
-      return { r: r, def: UNIT_BY_ID[r.id], st: st };
+      if (st.ready) readyN++;
+      c.card.className = 'ccard ' + (st.ready ? 'ready' : st.matOK ? 'goldonly' : 'none');
+      c.tier.textContent = d.t + ' ' + ti.name;
+      c.tier.style.color = ti.c;
+      c.req.innerHTML = m0.n + ' × ' + TIERS[m0.t - 1].name + ' <b class="' + (st.matOK ? 'ok' : 'no') + '">' + countTier(m0.t) + '/' + m0.n + '</b> · ' + fmt(r.cost) + 'G';
+      c.badge.className = 'cbadge ' + (st.ready ? 'ok' : st.matOK ? 'gold' : 'no');
+      c.badge.textContent = st.ready ? '조합 가능' : st.matOK ? '골드 부족' : '재료 부족';
+      c.btn.classList.toggle('off', !st.ready);
+      c.btn.setAttribute('aria-disabled', st.ready ? 'false' : 'true');
+      c.btn.disabled = false;
     });
-    list.sort(function (a, b) {
-      if (a.st.ready !== b.st.ready) return a.st.ready ? -1 : 1;
-      if (a.st.matOK !== b.st.matOK) return a.st.matOK ? -1 : 1;
-      return b.def.t - a.def.t;
-    });
-    const readyN = list.filter(function (x) { return x.st.ready; }).length;
     if (el.comboReady) {
       el.comboReady.textContent = readyN + '개 조합 가능';
       el.comboReady.classList.toggle('hot', readyN > 0);
     }
-    let html = '';
-    list.forEach(function (x) {
-      const d = x.def, r = x.r, st = x.st, ti = TIERS[d.t - 1], m0 = r.mats[0];
-      const have = countTier(m0.t);
-      html += '<div class="ccard ' + (st.ready ? 'ready' : st.matOK ? 'goldonly' : 'none') + '" style="--mc:' + ti.c + '">' +
-        '<div class="cc-img"><img class="sp-img" src="' + spriteSrc(d) + '" alt=""></div>' +
-        '<div class="cc-main" data-tree="' + d.id + '">' +
-        '<div class="cc-name">' + d.name + '<span class="cc-tier" style="color:' + ti.c + '">' + d.t + ' ' + ti.name + '</span></div>' +
-        '<div class="cc-req">' + m0.n + ' × ' + TIERS[m0.t - 1].name + ' <b class="' + (st.matOK ? 'ok' : 'no') + '">' + have + '/' + m0.n + '</b> · ' + fmt(r.cost) + 'G</div>' +
-        (st.ready ? '<span class="cbadge ok">조합 가능</span>' : st.matOK ? '<span class="cbadge gold">골드 부족</span>' : '<span class="cbadge no">재료 부족</span>') +
-        '</div>' +
-        '<button class="cc-btn" data-merge="' + d.id + '" data-mat="' + (st.matOK ? 1 : 0) + '" data-cost="' + r.cost + '"' + (st.ready ? '' : ' disabled') + '>조합</button>' +
-        '</div>';
-    });
-    el.comboBody.innerHTML = html;
   }
 
   function treeHTML(def) {
@@ -2370,9 +2511,17 @@ window.addEventListener('unhandledrejection', function (e) {
     }
     const m0 = r.mats[0];
     const have = countTier(m0.t);
+    const need = Math.max(0, m0.n - have);
     let html = '<div class="tree">';
     html += '<div class="lv"><span class="cnt">×1</span><span class="nm">' + def.name + '</span><span class="ms">' + def.t + '계급 ' + TIERS[def.t - 1].name + '</span></div>';
     html += '<div class="lv" style="--i:1"><span class="cnt">×' + m0.n + '</span><span class="nm">' + TIERS[m0.t - 1].name + '</span><span class="ms">보유 ' + have + ' · 소환 전용</span></div>';
+    if (need > 0) {
+      html += '<div class="sum">' + TIERS[m0.t - 1].name + ' <b>' + need + '마리 부족</b> (' + have + '/' + m0.n + ') · 소환·보스 드롭으로 모으세요</div>';
+    } else if (state.gold < r.cost) {
+      html += '<div class="sum">재료 준비 완료 · 골드 <b>' + fmt(r.cost - state.gold) + 'G 부족</b> (필요 ' + fmt(r.cost) + 'G)</div>';
+    } else {
+      html += '<div class="sum">지금 바로 조합할 수 있어요 · <b>' + fmt(r.cost) + 'G</b></div>';
+    }
     html += '<div class="sum">조합 골드 <b>' + fmt(r.cost) + 'G</b> · ' + m0.n + ' × ' + TIERS[m0.t - 1].name + ' 필요</div>';
     html += '</div>';
     return html;
@@ -2416,6 +2565,104 @@ window.addEventListener('unhandledrejection', function (e) {
     if (box) box.innerHTML = codexHTML();
   }
 
+  /* ---------- 판매 & 교환 모달 ---------- */
+  let sellModalOpen = false;
+  let sellFocusId = null;
+  let sellRenderedKey = '';
+  function focusUnit() {
+    if (sellFocusId != null) {
+      const f = state.units.filter(function (u) { return u.id === sellFocusId; })[0];
+      if (f) return f;
+      sellFocusId = null;
+    }
+    return getSel();
+  }
+  function openSellModal(focusId) {
+    sellFocusId = focusId == null ? null : Number(focusId);
+    const fu = focusUnit();
+    sellFocusId = fu ? fu.id : null;
+    showModal(sellModalHTML(fu), true);
+    el.modal.classList.add('sellmodal');
+    el.overlay.classList.add('full');
+    sellRenderedKey = (fu ? fu.id + ':' + fu.def.id : 'none') + '|' + state.up.sell;
+    sellModalOpen = true;
+  }
+  function renderSellModal(force) {
+    if (!sellModalOpen) return;
+    const fu = focusUnit();
+    const key = (fu ? fu.id + ':' + fu.def.id : 'none') + '|' + state.up.sell;
+    if (force || key !== sellRenderedKey || !el.modal.querySelector('.sell-list')) {
+      el.modal.classList.add('sellmodal');
+      el.modal.innerHTML = sellModalHTML(fu);
+      el.modal.scrollTop = 0;
+      sellRenderedKey = key;
+    }
+    patchSellModal(fu);
+    el.overlay.classList.remove('hidden');
+  }
+  /* 모달을 다시 그리지 않고 숫자/버튼 상태만 제자리 갱신 (모달 내 버튼 탭이 씹히지 않게) */
+  function patchSellModal(fu) {
+    $$('.sellrow', el.modal).forEach(function (row) {
+      const t = Number(row.getAttribute('data-t'));
+      if (!t) return;
+      const n = countTier(t), each = unitRefund(t), locked = t > BULK_SELL_MAX;
+      const cnt = row.querySelector('.sr-cnt');
+      if (cnt) cnt.textContent = n + '마리';
+      const price = row.querySelector('.sr-price');
+      if (price) price.textContent = '1마리' + (locked ? ' 교환' : ' ' + fmt(each) + 'G');
+      const btn = row.querySelector('.sr-btn');
+      if (btn) {
+        btn.disabled = locked || n <= 0;
+        btn.textContent = locked ? '교환 전용' : '모두 판매 +' + fmt(each * n);
+      }
+      row.classList.toggle('has', n > 0);
+    });
+    if (fu) {
+      const cost = EXCHANGE_COST[fu.def.t] || 0;
+      $$('.exopt', el.modal).forEach(function (b) { b.disabled = state.gold < cost; });
+      const lab = el.modal.querySelector('.exlabel b');
+      if (lab) lab.textContent = fmt(cost) + 'G';
+    }
+  }
+  function exchangeBoxHTML(u) {
+    if (!u) return '';
+    const t = u.def.t, ti = TIERS[t - 1], cost = EXCHANGE_COST[t] || 0;
+    const alts = altsFor(u);
+    let html = '<div class="exbox" style="--sc:' + ti.c + '">' +
+      '<div class="exhead"><div class="exicon"><img class="sp-img" src="' + spriteSrc(u.def) + '" alt=""></div>' +
+      '<div class="exmain"><div class="exname">' + u.def.name + ' <span class="tt t' + t + '">' + t + ' ' + ti.name + '</span></div>' +
+      '<div class="exsub">' + u.def.title + ' · ' + (u.cell ? '전장 배치' : '대기석') + '</div></div></div>' +
+      '<div class="exlabel">같은 계급 다른 타입으로 교환 <b>' + fmt(cost) + 'G</b></div>' +
+      '<div class="exopts">';
+    alts.forEach(function (d) {
+      html += '<button class="exopt" data-ex="' + d.id + '"' + (state.gold < cost ? ' disabled' : '') + '>' +
+        '<img class="sp-img" src="' + spriteSrc(d) + '" alt=""><span>' + d.name + '</span><em>' + d.title + '</em></button>';
+    });
+    html += '</div><div class="exnote">교환하면 이 유닛이 즉시 바뀌고 배치 위치는 그대로 유지됩니다.</div></div>';
+    return html;
+  }
+  function sellRowHTML(t) {
+    const ti = TIERS[t - 1], n = countTier(t), each = unitRefund(t), total = each * n;
+    const locked = t > BULK_SELL_MAX;
+    const dis = locked || n <= 0;
+    const label = locked ? '교환 전용' : '모두 판매 +' + fmt(total);
+    return '<div class="sellrow' + (n > 0 ? ' has' : '') + '" data-t="' + t + '" style="--sc:' + ti.c + '">' +
+      '<div class="sr-info"><span class="sr-name">' + ti.name + '</span>' +
+      '<span class="sr-cnt">' + n + '마리</span>' +
+      '<span class="sr-price">1마리' + (locked ? ' 교환' : ' ' + fmt(each) + 'G') + '</span></div>' +
+      '<button class="sr-btn" data-bulk="' + t + '"' + (dis ? ' disabled' : '') + '>' + label + '</button></div>';
+  }
+  function sellModalHTML(fu) {
+    let html = '<h2>판매 & 교환</h2>' +
+      '<p class="sub">계급별로 한 번에 팔 수 있어요. 태초인간 이상은 전장에서 유닛을 눌러 다른 타입으로 교환하세요.</p>';
+    if (fu) html += exchangeBoxHTML(fu);
+    html += '<div class="sell-list">';
+    for (let t = 1; t <= 9; t++) html += sellRowHTML(t);
+    html += '</div><p class="sell-note">드래곤(6계급)까지 <b>일괄 판매</b> · 태초인간(7계급)부터는 <b>전장에서 유닛을 눌러 교환</b>할 수 있어요. 판매 환급률은 업그레이드 <b>판매 보너스</b>를 따릅니다.</p>' +
+      '<div class="mact"><button class="big-btn dark" id="btnModalClose">닫기</button></div>';
+    return html;
+  }
+
   function openUpgrades() {
     showModal('<h2>업그레이드</h2><p class="sub">골드로 영구 강화 · 게임이 끝날 때까지 유지됩니다.</p><div class="up" id="upList">' + upgradesHTML() + '</div>' +
       '<div class="mact"><button class="big-btn dark" id="btnModalClose">닫기</button></div>', true);
@@ -2451,7 +2698,7 @@ window.addEventListener('unhandledrejection', function (e) {
     const u = getSel();
     if (!u) { el.unitCard.classList.add('hidden'); el.unitCard.innerHTML = ''; return; }
     const d = u.def, ti = TIERS[d.t - 1];
-    const refund = Math.round(SELL_VAL[d.t] * (0.6 + 0.15 * state.up.sell));
+    const refund = unitRefund(d.t);
     el.unitCard.className = 'unit-card';
     el.unitCard.style.setProperty('--uc', ti.c);
     el.unitCard.innerHTML =
@@ -2460,6 +2707,7 @@ window.addEventListener('unhandledrejection', function (e) {
       '<div class="uc-sub">' + d.title + ' · DPS ' + fmt(dpsOf(u)) + (u.cell ? '' : ' · 대기석') + '</div></div>' +
       '<div class="uc-actions">' +
       '<button class="mini-btn sell" data-cardsel="sell">판매 ' + fmt(refund) + 'G</button>' +
+      '<button class="mini-btn ex" data-cardsel="exchange">교환 ' + fmt(EXCHANGE_COST[d.t] || 0) + 'G</button>' +
       '<button class="mini-btn close" data-cardsel="close">✕</button></div>';
   }
 
@@ -2498,13 +2746,16 @@ window.addEventListener('unhandledrejection', function (e) {
     el.btnReroll.innerHTML = '리롤<small>' + Math.max(0, Math.ceil(REROLL_COST * Math.pow(.85, state.up.reroll))) + 'G</small>';
     el.btnSummon.innerHTML = (state.placeCell ? '선택 칸에 소환' : '유닛 소환') + ' <small>' + fmt(SUMMON_COST) + 'G</small>';
     el.btnSummon10.innerHTML = '10연<small>' + fmt(TEN_COST) + 'G</small>';
-    const u = getSel();
-    el.btnSell.disabled = !u;
-    el.btnSell.innerHTML = u ? '판매<small>' + fmt(Math.round(SELL_VAL[u.def.t] * (0.6 + 0.15 * state.up.sell))) + 'G</small>' : '판매';
+    el.btnSell.disabled = state.gameOver || state.victory;
+    el.btnSell.innerHTML = '판매·교환';
     if (state.up.luck !== lastLuckShown) { lastLuckShown = state.up.luck; renderOdds(); }
     const sig = readyRecipes().map(function (r) { return r.id; }).join(',');
     if (sig !== mergeSig) { mergeSig = sig; renderCombo(); }
   }  function showModal(html, wide) {
+    sellModalOpen = false;
+    el.modal.classList.remove('sellmodal');
+    el.overlay.classList.remove('full');
+    el.modal.scrollTop = 0;
     el.modal.innerHTML = html;
     el.modal.classList.toggle('wide', !!wide);
     el.overlay.classList.remove('hidden');
@@ -2679,7 +2930,11 @@ window.addEventListener('unhandledrejection', function (e) {
     const treeEl = ev.target.closest('[data-tree]');
     if (treeEl) { Sound.ensure(); showTree(treeEl.getAttribute('data-tree')); return; }
     const b = ev.target.closest('button');
-    if (!b) return;
+    if (!b) {
+      const cc = ev.target.closest('[data-craftcard]');
+      if (cc) { Sound.ensure(); comboAction(cc.getAttribute('data-craftcard')); }
+      return;
+    }
     Sound.ensure();
     const df = b.getAttribute('data-diff');
     if (df && DIFFS[df]) {
@@ -2709,8 +2964,12 @@ window.addEventListener('unhandledrejection', function (e) {
     }
     if (b.id === 'btnUpgrade') { openUpgrades(); return; }
     if (b.id === 'btnCodex') { openCodex(); return; }
-    if (b.id === 'btnSell') { sellSelected(); return; }
-    if (b.id === 'btnModalClose') { el.overlay.classList.add('hidden'); return; }
+    if (b.id === 'btnSell') { openSellModal(); return; }
+    if (b.id === 'btnModalClose') { sellModalOpen = false; el.overlay.classList.add('hidden'); return; }
+    const bk = b.getAttribute('data-bulk');
+    if (bk) { bulkSellTier(Number(bk)); return; }
+    const exId = b.getAttribute('data-ex');
+    if (exId) { exchangeUnit(focusUnit(), exId); return; }
     if (b.id === 'btnNext2') { if (state.waveState === 'prep') state.prepT = 0; return; }
     if (b.id === 'btnStartGame') {
       el.overlay.classList.add('hidden');
@@ -2742,11 +3001,12 @@ window.addEventListener('unhandledrejection', function (e) {
     if (b.id === 'btnSfx2') { const on = Sound.toggleSfx(); b.textContent = '효과음 ' + (on ? '켜짐' : '꺼짐'); return; }
     if (b.id === 'btnBgm2') { const on = Sound.toggleBgm(); b.textContent = '배경음악 ' + (on ? '켜짐' : '꺼짐'); return; }
     const mg = b.getAttribute('data-merge');
-    if (mg) { craftById(mg); return; }
+    if (mg) { comboAction(mg); return; }
     const up = b.getAttribute('data-up');
     if (up) { buyUpgrade(up); return; }
     const cs = b.getAttribute('data-cardsel');
     if (cs === 'sell') { sellSelected(); return; }
+    if (cs === 'exchange') { const su = getSel(); openSellModal(su ? su.id : null); return; }
     if (cs === 'close') { selectUnit(null); return; }
   });
 
@@ -2840,9 +3100,19 @@ window.addEventListener('unhandledrejection', function (e) {
           cells: state.units.filter(function (u) { return u.cell; }).map(function (u) { return [u.def.id, u.cell.c, u.cell.r]; }),
           errors: window.__ERRORS__.slice(), upgrades: Object.assign({}, state.up)
         };
+      },
+      sellInfo: function () {
+        const o = {};
+        for (let t = 1; t <= 9; t++) o[t] = { count: countTier(t), each: unitRefund(t), exchange: EXCHANGE_COST[t] || 0, bulk: t <= BULK_SELL_MAX };
+        return { tiers: o, gold: state.gold, bulkMax: BULK_SELL_MAX, modal: sellModalOpen };
       }
     };
     if (/[?&]dev=1/.test(location.search)) {
+      window.__TAECHO__.openSell = function (id) { openSellModal(id == null ? null : id); };
+      window.__TAECHO__.bulkSell = function (t) { return bulkSellTier(t); };
+      window.__TAECHO__.exchange = function (targetId) { return exchangeUnit(focusUnit(), targetId); };
+      window.__TAECHO__.select = function (id) { const u = state.units.filter(function (x) { return x.id === id; })[0]; selectUnit(u || null); return u ? u.def.id : null; };
+      window.__TAECHO__.units = function () { return state.units.map(function (u) { return { id: u.id, def: u.def.id, t: u.def.t, placed: !!u.cell }; }); };
       window.__TAECHO__.grant = function (tier) {
         const def = pick(UNITS_BY_TIER[clamp(tier, 1, 9)]);
         return dropUnit(def, true);
