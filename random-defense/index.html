@@ -2609,11 +2609,11 @@ window.addEventListener('unhandledrejection', function (e) {
       const cnt = row.querySelector('.sr-cnt');
       if (cnt) cnt.textContent = n + '마리';
       const price = row.querySelector('.sr-price');
-      if (price) price.textContent = '1마리' + (locked ? ' 교환' : ' ' + fmt(each) + 'G');
+      if (price) price.textContent = '1마리 ' + fmt(each) + 'G';
       const btn = row.querySelector('.sr-btn');
       if (btn) {
         btn.disabled = locked || n <= 0;
-        btn.textContent = locked ? '교환 전용' : '모두 판매 +' + fmt(each * n);
+        btn.textContent = locked ? '일괄 판매 불가' : '모두 판매 +' + fmt(each * n);
       }
       row.classList.toggle('has', n > 0);
     });
@@ -2645,11 +2645,11 @@ window.addEventListener('unhandledrejection', function (e) {
     const ti = TIERS[t - 1], n = countTier(t), each = unitRefund(t), total = each * n;
     const locked = t > BULK_SELL_MAX;
     const dis = locked || n <= 0;
-    const label = locked ? '교환 전용' : '모두 판매 +' + fmt(total);
+    const label = locked ? '일괄 판매 불가' : '모두 판매 +' + fmt(total);
     return '<div class="sellrow' + (n > 0 ? ' has' : '') + '" data-t="' + t + '" style="--sc:' + ti.c + '">' +
       '<div class="sr-info"><span class="sr-name">' + ti.name + '</span>' +
       '<span class="sr-cnt">' + n + '마리</span>' +
-      '<span class="sr-price">1마리' + (locked ? ' 교환' : ' ' + fmt(each) + 'G') + '</span></div>' +
+      '<span class="sr-price">1마리 ' + fmt(each) + 'G</span></div>' +
       '<button class="sr-btn" data-bulk="' + t + '"' + (dis ? ' disabled' : '') + '>' + label + '</button></div>';
   }
   function sellModalHTML(fu) {
@@ -2658,7 +2658,7 @@ window.addEventListener('unhandledrejection', function (e) {
     if (fu) html += exchangeBoxHTML(fu);
     html += '<div class="sell-list">';
     for (let t = 1; t <= 9; t++) html += sellRowHTML(t);
-    html += '</div><p class="sell-note">드래곤(6계급)까지 <b>일괄 판매</b> · 태초인간(7계급)부터는 <b>전장에서 유닛을 눌러 교환</b>할 수 있어요. 판매 환급률은 업그레이드 <b>판매 보너스</b>를 따릅니다.</p>' +
+    html += '</div><p class="sell-note">드래곤(6계급)까지 <b>일괄 판매</b> · 태초인간(7계급)부터는 일괄 판매 대신 <b>전장에서 유닛을 눌러 교환</b>하거나 유닛 카드에서 <b>하나씩 판매</b>할 수 있어요. 환급률은 업그레이드 <b>판매 보너스</b>를 따릅니다.</p>' +
       '<div class="mact"><button class="big-btn dark" id="btnModalClose">닫기</button></div>';
     return html;
   }
