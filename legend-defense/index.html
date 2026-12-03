@@ -4429,6 +4429,11 @@ button { font-family: inherit; }
       this.wm.begin(opts.wave || 1);
       this.ui.syncSpeed();
       this.ui.update(true);
+      if (!this.sim && !this._introShown && (this.save.meta.summons || 0) === 0) {
+        this._introShown = true;
+        setTimeout(() => { if (this.phase === 'battle') this.ui.toast('하단 소환(100G)으로 캐릭터를 뽑아보세요!', 'info'); }, 700);
+        setTimeout(() => { if (this.phase === 'battle') this.ui.toast('같은 등급 3개 선택 → 합성으로 상위 등급!', 'gold'); }, 3200);
+      }
     }
 
     resumeRun(snap) {
