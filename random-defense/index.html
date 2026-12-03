@@ -142,13 +142,16 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 .act-side{width:78px;border-radius:15px;background:rgba(255,255,255,.06);border:1px solid var(--line2);font-size:13px;font-weight:900;color:#dbe8ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
 .act-side small{font-size:10px;color:var(--muted);font-weight:700}
 .act-side:disabled{opacity:.45}
-.act-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.act-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .act{height:50px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   background:linear-gradient(180deg,rgba(44,66,112,.92),rgba(22,34,64,.92));border:1px solid var(--line2);
   font-size:13.5px;font-weight:900;color:#dbe8ff;transition:.12s}
 .act small{font-size:10px;color:#9db2d8;font-weight:700}
 .act:hover{border-color:rgba(140,190,255,.55)}
 .act:disabled{opacity:.42}
+.act.combo small{background:rgba(255,255,255,.12);border-radius:999px;padding:1px 6px;min-width:17px;display:inline-block;text-align:center;color:#dbe8ff}
+.act.combo.hot{border-color:rgba(87,227,155,.62);background:linear-gradient(180deg,rgba(24,74,52,.95),rgba(12,40,28,.95));box-shadow:0 0 18px -7px rgba(87,227,155,.9)}
+.act.combo.hot small{background:linear-gradient(180deg,#8bf5c2,#3fd68c);color:#04241a;font-weight:900}
 .act-row{display:flex;gap:6px}
 .pill{flex:1;min-width:0;height:34px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:11.5px;font-weight:800;color:#cfe0ff;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
 .pill small{font-size:10px;color:var(--muted);font-weight:700}
@@ -216,7 +219,12 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 .upcard .ui{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:rgba(255,255,255,.05);border:1px solid var(--line2)}
 .upcard .un{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800}
 .upcard .un .lv{color:var(--accent);font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px;background:rgba(119,200,255,.12)}
-.upcard .ud{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.upcard .ubar{height:4px;border-radius:3px;background:rgba(255,255,255,.08);margin:5px 0 4px;overflow:hidden}
+.upcard .ubar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#77c8ff,#4f8dff);transition:width .25s}
+.upcard .ud{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+.upsum{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px}
+.upsum span{font-size:10.5px;color:#a9bcdd;padding:3px 7px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.upsum b{color:#fff}
 .upcard .ud b{color:#cfe0ff}
 .upcard button{font-size:11.5px;font-weight:900;padding:8px 10px;border-radius:9px;background:rgba(255,212,121,.12);border:1px solid rgba(255,212,121,.38);color:var(--gold);white-space:nowrap;min-width:78px}
 .upcard button:disabled{opacity:.42}
@@ -231,6 +239,26 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 .codex-unit .cst{display:flex;gap:9px;margin-top:4px;font-size:10px;color:#8fa0c4;flex-wrap:wrap}
 .codex-unit .cst b{color:#dbe8ff}
 .codex-scroll{max-height:58vh;overflow-y:auto;padding-right:4px}
+
+/* ---------- 조합표 모달 ---------- */
+.combo-list{display:flex;flex-direction:column;gap:6px}
+.crow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:9px;align-items:center;padding:7px 9px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(20,29,52,.85),rgba(12,19,36,.85))}
+.crow.ready{border-color:rgba(87,227,155,.6);background:linear-gradient(180deg,rgba(19,48,35,.95),rgba(9,24,18,.95));box-shadow:0 0 0 1px rgba(87,227,155,.16) inset}
+.crow.goldonly{border-color:rgba(255,212,121,.38);background:linear-gradient(180deg,rgba(44,35,12,.8),rgba(18,14,6,.88))}
+.crow .ci{width:40px;height:40px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--mc,#7cc4ff)}
+.crow .cn{display:flex;align-items:baseline;gap:6px;font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .cn .ct{font-size:9.5px;font-weight:800}
+.crow .cr{font-size:10.5px;color:#a9bcdd;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .cr b.ok{color:#7df0b4}.crow .cr b.no{color:#ff9aa8}
+.crow .cc-btn{font-size:11px;font-weight:900;padding:7px 11px;border-radius:9px;background:rgba(255,212,121,.14);border:1px solid rgba(255,212,121,.45);color:var(--gold);white-space:nowrap}
+.crow.ready .cc-btn{background:linear-gradient(180deg,#57e39b,#2fae74);color:#04241a;border-color:#9ff5c9}
+.crow .cc-btn.off{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--muted)}
+.combo-head{display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:11px;color:var(--muted)}
+.combo-head .cnt{margin-left:auto;font-size:11px;font-weight:900;color:var(--muted);padding:2px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.combo-head .cnt.hot{color:#04241a;background:linear-gradient(180deg,#8bf5c2,#3fd68c);border-color:#b6fbd8}
+.combo-note{font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:10px}
+.combo-note b{color:#cfe0ff}
+.combo-scroll{max-height:56vh;overflow-y:auto;padding-right:3px;-webkit-overflow-scrolling:touch}
 
 /* ---------- 판매 & 교환 ---------- */
 .modal.sellmodal{display:flex;flex-direction:column;overflow:hidden;max-height:min(94%,860px)}
@@ -312,6 +340,14 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 
 /* ---------- 반응형 ---------- */
 @media (max-width:900px){
+  body{overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch}
+  #app{height:auto;min-height:100dvh}
+  .board-col{flex:0 0 auto}
+  .stage{flex:0 0 auto}
+  .combostrip{padding-bottom:env(safe-area-inset-bottom)}
+  .act{font-size:11px}
+  .act small{font-size:8.5px}
+  .act-grid{gap:5px}
   header#hud{padding:6px 9px 6px}
   .brand .mark{width:28px;height:28px;font-size:14px;border-radius:8px}
   .brand .t1{font-size:12.5px}
@@ -358,6 +394,7 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 }
 @media (max-width:520px){
   #btnSfx,#btnBgm{display:none}
+  .combo-scroll,.codex-scroll{max-height:none;overflow:visible;padding-right:0}
   .modal.sellmodal{padding:13px}
   .modal.sellmodal h2{font-size:16px}
   .modal.sellmodal .sub{font-size:11px;margin-bottom:9px;line-height:1.45}
@@ -370,7 +407,8 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 }
 @media (max-width:380px){
   .stat.diff{display:none}
-  .act{font-size:11px}
+  .act{font-size:10px}
+  .act small{font-size:8px}
   .speed button{min-width:30px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -430,18 +468,19 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 
       <div class="actionbar">
         <div class="act-top">
-          <button class="act-summon" id="btnSummon">유닛 소환 <small>18G</small></button>
-          <button class="act-side" id="btnReroll">리롤<small>8G</small></button>
+          <button class="act-summon" id="btnSummon">유닛 소환 <small>20G</small></button>
+          <button class="act-side" id="btnReroll">리롤<small>10G</small></button>
         </div>
         <div class="act-grid">
-          <button class="act" id="btnSummon10">10연<small>162G</small></button>
+          <button class="act" id="btnSummon10">10연<small>180G</small></button>
           <button class="act" id="btnUpgrade">업그레이드</button>
+          <button class="act combo" id="btnCombo">조합표<small id="comboBtnBadge">0</small></button>
           <button class="act" id="btnSell" disabled>판매</button>
-          <button class="act" id="btnCodex">도감·확률</button>
+          <button class="act" id="btnCodex">도감</button>
         </div>
         <div class="act-row">
-          <button class="pill" id="btnSummonGod">태초 소환 <small>2,000G</small></button>
-          <button class="pill" id="btnBounty">현상수배 <small>150G</small></button>
+          <button class="pill" id="btnSummonGod">태초 소환 <small>25,000G</small></button>
+          <button class="pill" id="btnBounty">현상수배 <small>250G</small></button>
           <button class="pill" id="btnNext2">다음 라운드</button>
         </div>
       </div>
@@ -537,8 +576,8 @@ window.addEventListener('unhandledrejection', function (e) {
   const TRACK_H = IS_MOBILE ? H - MARGIN * 2 : Math.min(W, H) - MARGIN * 2;
   const RAD = Math.min(IS_MOBILE ? 58 : 80, Math.min(TRACK_W, TRACK_H) * 0.16);
   const OX = (W - COLS * CELL) / 2, OY = (H - ROWS * CELL) / 2;
-  const START_GOLD = 200, MAX_WAVE = 30, CAP = 40, BOSS_EVERY = 10;
-  const SUMMON_COST = 18, TEN_COST = 162, REROLL_COST = 8, BOUNTY_COST = 150, GOD_COST = 2000;
+  const START_GOLD = 200, MAX_WAVE = 100, CAP = 40, BOSS_EVERY = 10;
+  const SUMMON_COST = 20, TEN_COST = 180, REROLL_COST = 10, BOUNTY_COST = 250, GOD_COST = 25000;
   const BENCH_MAX = 12;
   const FONT = '"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif';
   const EMOJI_FONT = '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
@@ -773,9 +812,9 @@ window.addEventListener('unhandledrejection', function (e) {
       waveState: 'prep', prepT: 12, plan: [], planIdx: 0,
       units: [], enemies: [], projs: [], fx: [], texts: [], parts: [],
       bench: [], nextId: 1, sel: null, hover: null, placeCell: null, drag: null, press: null,
-      up: { atk: 0, luck: 0, gold: 0, sell: 0, reroll: 0 },
+      up: { atk: 0, spd: 0, luck: 0, gold: 0, sell: 0, reroll: 0 },
       bountyCd: 0, totalGold: 0, flash: 0, flashColor: '#fff',
-      diff: 'normal', started: false,
+      diff: 'normal', started: false, endless: false,
       shake: 0, ultMsgT: 0, gameOver: false, victory: false, lastSummon: null, lastSummonUnit: null
     };
   }
@@ -811,6 +850,8 @@ window.addEventListener('unhandledrejection', function (e) {
     btnUpgrade: document.getElementById('btnUpgrade'),
     btnSell: document.getElementById('btnSell'),
     btnCodex: document.getElementById('btnCodex'),
+    btnCombo: document.getElementById('btnCombo'),
+    comboBadge: document.getElementById('comboBtnBadge'),
     btnBounty: document.getElementById('btnBounty'),
     btnNext: document.getElementById('btnNext'),
     btnNext2: document.getElementById('btnNext2'),
@@ -947,6 +988,7 @@ window.addEventListener('unhandledrejection', function (e) {
 
   /* ---------- UI: 토스트 ---------- */
   function toast(msg, kind) {
+    if (simMode) return;
     const d = document.createElement('div');
     d.className = 'toast ' + (kind || '');
     d.textContent = msg;
@@ -956,6 +998,7 @@ window.addEventListener('unhandledrejection', function (e) {
   }
   let bannerTimer = 0;
   function banner(title, sub) {
+    if (simMode) return;
     el.banner.innerHTML = '';
     el.banner.appendChild(document.createTextNode(title));
     if (sub) { const s = document.createElement('small'); s.textContent = sub; el.banner.appendChild(s); }
@@ -990,13 +1033,16 @@ window.addEventListener('unhandledrejection', function (e) {
   }
 
   /* ---------- 소환 ---------- */
-  function summonOdds() {
-    const L = state.up.luck;
-    const base = [58, 22, 10, 5, 2.6, 1.2, 0.5, 0.16, 0.04];
-    const w = base.map(function (v, i) { return v * Math.pow(1 + L * 0.06, i); });
+  /* 전 계급 확률 소환: 26유닛 전부가 확률로 등장한다(1~9계급, 합 100%).
+     7계급 0.12% · 8계급 0.03% · 9계급 0.005% — 행운 강화는 상위 계급일수록 크게 올린다. */
+  const BASE_ODDS = [59.415, 24, 10, 4.2, 1.6, 0.63, 0.12, 0.03, 0.005];
+  const LUCK_BOOST = [0, 0.02, 0.04, 0.08, 0.14, 0.22, 0.32, 0.50, 0.80];
+  function summonOddsAt(L) {
+    const w = BASE_ODDS.map(function (p, i) { return p * (1 + L * LUCK_BOOST[i]); });
     const sum = w.reduce(function (a, b) { return a + b; }, 0);
     return w.map(function (v) { return v / sum; });
   }
+  function summonOdds() { return summonOddsAt(state.up.luck); }
   function rollTier() {
     const odds = summonOdds();
     let r = Math.random(), acc = 0;
@@ -1055,10 +1101,10 @@ window.addEventListener('unhandledrejection', function (e) {
       if (u) { made++; state.lastSummonUnit = u; }
     }
     Sound.sfx('summon');
-    toast(made + '기 소환 완료' + (n === 10 ? ' · 10연 -18G' : ''), 'good');
+    toast(made + '기 소환 완료' + (n === 10 ? ' · 10연 -20G' : ''), 'good');
     refreshUI();
   }
-  const GOD_ODDS = [0.45, 0.28, 0.15, 0.12];
+  const GOD_ODDS = [0.38, 0.30, 0.22, 0.10];
   function summonGod() {
     if (state.gold < GOD_COST) { toast('골드가 부족합니다', 'bad'); return; }
     if (!freeCell() && state.bench.length >= BENCH_MAX) { toast('자리가 없습니다', 'bad'); return; }
@@ -1253,12 +1299,15 @@ window.addEventListener('unhandledrejection', function (e) {
   }
 
   /* ---------- 파티클/이펙트 ---------- */
-  function addFx(o) { o.t = 0; state.fx.push(o); if (state.fx.length > 90) state.fx.shift(); }
+  let simMode = false;
+  function addFx(o) { if (simMode) return; o.t = 0; state.fx.push(o); if (state.fx.length > 90) state.fx.shift(); }
   function addText(x, y, s, color, size) {
+    if (simMode) return;
     state.texts.push({ x: x, y: y, s: s, color: color || '#fff', size: size || 12, t: 0, dur: .85 });
     if (state.texts.length > 70) state.texts.shift();
   }
   function burst(x, y, color, n) {
+    if (simMode) return;
     for (let i = 0; i < (n || 10); i++) {
       const a = Math.random() * TAU, sp = rnd(40, 180);
       state.parts.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 30, life: rnd(.35, .8), t: 0, color: color, size: rnd(1.6, 3.4) });
@@ -1277,7 +1326,8 @@ window.addEventListener('unhandledrejection', function (e) {
     }
     return best;
   }
-  function atkPower(u) { return u.def.dmg * (1 + state.up.atk * 0.10); }
+  function atkPower(u) { return u.def.dmg * (1 + state.up.atk * 0.18); }
+  function atkSpeedMul() { return 1 + (state.up.spd || 0) * 0.07; }
 
   function fire(u, target) {
     const d = u.def;
@@ -1342,7 +1392,7 @@ window.addEventListener('unhandledrejection', function (e) {
     if (e.dead) return;
     e.dead = true;
     const mult = (1 + state.up.gold * 0.12) * (killer && killer.def.goldMul ? killer.def.goldMul : 1);
-    const g = Math.max(1, Math.round((4 + state.wave * 0.9) * e.def.gold * mult * (DIFFS[state.diff] || DIFFS.normal).gold));
+    const g = Math.max(1, Math.round((2 + state.wave * 0.35) * e.def.gold * mult * (DIFFS[state.diff] || DIFFS.normal).gold));
     state.gold += g;
     state.totalGold += g;
     state.kills++;
@@ -1358,11 +1408,11 @@ window.addEventListener('unhandledrejection', function (e) {
   }
 
   function onBossKill(e) {
-    const bonus = 120 + state.wave * 14;
+    const bonus = Math.round((90 + state.wave * 13) * (1 + state.up.gold * 0.12));
     state.gold += bonus;
     state.totalGold += bonus;
     addText(e.x, e.y - 30, '+' + fmt(bonus), '#ffe066', 18);
-    const dropTier = clamp(1 + Math.floor(state.wave / 4) + (e.kind === 'bounty' ? 1 : 0), 1, 8);
+    const dropTier = clamp(1 + Math.floor(state.wave / 8), 1, state.wave >= 80 ? 9 : 8);
     const def = pick(UNITS_BY_TIER[dropTier]);
     dropUnit(def);
     banner(e.def.name + ' 처치', '+ ' + fmt(bonus) + 'G · ' + dropTier + '계급 ' + def.name);
@@ -1379,11 +1429,18 @@ window.addEventListener('unhandledrejection', function (e) {
   }
 
   /* ---------- 업데이트 ---------- */
+  /* 100라운드 체력 곡선: 1~40라운드 ×1.10, 41~100라운드 ×1.072.
+     앞구간은 급하게, 뒷구간은 완만하게 이어져 100라운드까지 수치가 폭주하지 않는다. */
+  function waveHpScale(n) {
+    const a = Math.min(Math.max(0, n - 1), 39);
+    const b = Math.max(0, n - 40);
+    return Math.pow(1.10, a) * Math.pow(1.072, b);
+  }
   function spawnEnemy(kind, opts) {
     opts = opts || {};
     const def = ENEMY_DEFS[kind];
     const D = DIFFS[state.diff] || DIFFS.normal;
-    const base = 30 * Math.pow(1.19, Math.max(0, state.wave - 1)) * (opts.hpMul || 1) * D.hp;
+    const base = 26 * waveHpScale(state.wave) * (opts.hpMul || 1) * D.hp;
     const hp = base * def.hpMul * (def.boss ? D.boss : 1);
     const e = {
       id: state.nextId++, def: def, kind: kind, hp: hp, maxHp: hp,
@@ -1427,7 +1484,7 @@ window.addEventListener('unhandledrejection', function (e) {
 
   function clearWave() {
     state.waveState = 'prep';
-    let bonus = Math.round((40 + state.wave * 12) * (1 + state.up.gold * 0.12));
+    let bonus = Math.round((25 + state.wave * 6) * (1 + state.up.gold * 0.12));
     const perfect = state.enemies.length === 0;
     if (perfect) bonus = Math.round(bonus * 1.3);
     state.gold += bonus;
@@ -1435,7 +1492,7 @@ window.addEventListener('unhandledrejection', function (e) {
     toast('라운드 ' + state.wave + ' 완료 +' + fmt(bonus) + 'G' + (perfect ? ' · 완벽 방어' : ''), 'gold');
     addText(W / 2, 320, '+' + fmt(bonus) + 'G', '#ffd479', 26);
     Sound.sfx('wave');
-    if (state.wave >= MAX_WAVE) { victory(); return; }
+    if (state.wave >= MAX_WAVE && !state.endless) { victory(); return; }
     state.prepT = 7;
     refreshUI();
   }
@@ -1464,7 +1521,7 @@ window.addEventListener('unhandledrejection', function (e) {
     Sound.sfx('win');
     showModal(
       '<h2>태초의신 강림</h2>' +
-      '<p class="sub">30라운드를 모두 막아냈습니다. 태초의신 임우진·이다은·봉식·코코의 시대가 열렸습니다.</p>' +
+      '<p class="sub">100라운드를 모두 막아냈습니다. 태초의신 임우진·이다은·봉식·코코의 시대가 열렸습니다.</p>' +
       '<div class="res-stats">' +
       '<div><span>처치</span><b>' + fmt(state.kills) + '</b></div>' +
       '<div><span>조합</span><b>' + fmt(state.merges) + '</b></div>' +
@@ -1525,7 +1582,7 @@ window.addEventListener('unhandledrejection', function (e) {
         const tgt = targetFor(u);
         if (tgt) {
           fire(u, tgt);
-          u.cd = u.def.cd;
+          u.cd = u.def.cd / atkSpeedMul();
         } else {
           u.cd = 0.08;
         }
@@ -2444,9 +2501,9 @@ window.addEventListener('unhandledrejection', function (e) {
   /* ---------- HUD ---------- */
   function refreshHUD() {
     const D = DIFFS[state.diff] || DIFFS.normal;
-    el.wave.textContent = Math.max(1, state.wave);
-    const nextBoss = BOSS_EVERY - (state.wave % BOSS_EVERY);
-    el.boss.textContent = nextBoss === BOSS_EVERY ? BOSS_EVERY : nextBoss;
+    el.wave.textContent = Math.max(1, state.wave) + (state.wave > MAX_WAVE ? '' : '/' + MAX_WAVE);
+    const nextBossRound = state.endless ? (Math.floor(state.wave / BOSS_EVERY) + 1) * BOSS_EVERY : Math.min(MAX_WAVE, (Math.floor(state.wave / BOSS_EVERY) + 1) * BOSS_EVERY);
+    el.boss.textContent = nextBossRound;
     el.life.textContent = state.enemies.length + '/' + CAP;
     if (el.capFill) el.capFill.style.width = Math.min(100, state.enemies.length / CAP * 100) + '%';
     el.life.style.color = state.enemies.length >= CAP * 0.75 ? '#ff6b81' : state.enemies.length >= CAP * 0.5 ? '#ffd479' : '#8bf5c2';
@@ -2477,7 +2534,7 @@ window.addEventListener('unhandledrejection', function (e) {
       const t = i + 1, pct = odds[i] * 100;
       html += '<div class="odd"><span class="tier-tag tt t' + t + '">' + t + ' ' + TIERS[i].name + '</span>' +
         '<span class="bar"><i style="width:' + Math.max(1, pct).toFixed(1) + '%;background:' + TIERS[i].c + '"></i></span>' +
-        '<span class="pct">' + (pct < 0.1 ? pct.toFixed(2) : pct.toFixed(1)) + '%</span></div>';
+        '<span class="pct">' + pctStr(pct) + '%</span></div>';
     }
     return html;
   }
@@ -2486,25 +2543,46 @@ window.addEventListener('unhandledrejection', function (e) {
     if (box) box.innerHTML = oddsHTML();
   }
   function upCost(up, lv) { return Math.round(up.base * Math.pow(up.growth, lv)); }
+  function pctStr(p) { return p < 0.01 ? p.toFixed(3) : p < 1 ? p.toFixed(2) : p.toFixed(1); }
+  function luckTierPct(L, tier) { return summonOddsAt(L)[tier - 1] * 100; }
 
   const UPGRADES = [
-    { key: 'atk', icon: '⚔️', name: '공격력 강화', max: 20, base: 70, growth: 1.32, desc: function (l) { return '모든 유닛 공격력 <b>+' + (l * 10) + '%</b> → <b>+' + ((l + 1) * 10) + '%</b>'; } },
-    { key: 'luck', icon: '🍀', name: '행운 강화', max: 12, base: 120, growth: 1.4, desc: function (l) { return '소환 상위 계급 확률 <b>+' + (l) + 'Lv</b> → <b>' + (l + 1) + 'Lv</b>'; } },
-    { key: 'gold', icon: '💰', name: '골드 수급', max: 20, base: 140, growth: 1.35, desc: function (l) { return '처치·라운드 골드 <b>+' + (l * 12) + '%</b> → <b>+' + ((l + 1) * 12) + '%</b>'; } },
-    { key: 'sell', icon: '🏷️', name: '판매 보너스', max: 5, base: 100, growth: 1.5, desc: function (l) { return '유닛 판매 환급 <b>+' + (l * 15) + '%</b> → <b>+' + ((l + 1) * 15) + '%</b>'; } },
-    { key: 'reroll', icon: '🎲', name: '리롤 할인', max: 5, base: 90, growth: 1.6, desc: function (l) { return '소환 리롤 비용 <b>' + Math.max(0, Math.ceil(REROLL_COST * Math.pow(.85, l))) + 'G</b> → <b>' + Math.max(0, Math.ceil(REROLL_COST * Math.pow(.85, l + 1))) + 'G</b>'; } }
+    { key: 'atk', icon: '⚔️', name: '공격력 강화', max: 20, base: 80, growth: 1.2,
+      desc: function (l) { return '모든 유닛 공격력 <b>+' + (l * 18) + '%</b> → <b>+' + ((l + 1) * 18) + '%</b>'; } },
+    { key: 'spd', icon: '⚡', name: '공격 속도 강화', max: 12, base: 110, growth: 1.22,
+      desc: function (l) { return '공격 속도 <b>+' + (l * 7) + '%</b> → <b>+' + ((l + 1) * 7) + '%</b> · 초당 공격 ×' + (1 + l * 0.07).toFixed(2) + ' → ×' + (1 + (l + 1) * 0.07).toFixed(2); } },
+    { key: 'luck', icon: '🍀', name: '소환 행운 (상위 확률)', max: 15, base: 150, growth: 1.18,
+      desc: function (l) { return '태초의신 <b>' + pctStr(luckTierPct(l, 9)) + '%</b> → <b>' + pctStr(luckTierPct(l + 1, 9)) + '%</b> · 신 <b>' + pctStr(luckTierPct(l, 8)) + '%</b> → <b>' + pctStr(luckTierPct(l + 1, 8)) + '%</b> · 태초인간 <b>' + pctStr(luckTierPct(l, 7)) + '%</b> → <b>' + pctStr(luckTierPct(l + 1, 7)) + '%</b>'; } },
+    { key: 'gold', icon: '💰', name: '골드 수급', max: 15, base: 130, growth: 1.2,
+      desc: function (l) { return '처치·라운드·보스 골드 <b>+' + (l * 12) + '%</b> → <b>+' + ((l + 1) * 12) + '%</b>'; } },
+    { key: 'sell', icon: '🏷️', name: '판매 환급', max: 5, base: 100, growth: 1.5,
+      desc: function (l) { return '유닛 판매 환급률 <b>+' + (l * 15) + '%</b> → <b>+' + ((l + 1) * 15) + '%</b>'; } },
+    { key: 'reroll', icon: '🎲', name: '리롤 할인', max: 5, base: 90, growth: 1.6,
+      desc: function (l) { return '소환 리롤 비용 <b>' + Math.max(0, Math.ceil(REROLL_COST * Math.pow(.85, l))) + 'G</b> → <b>' + Math.max(0, Math.ceil(REROLL_COST * Math.pow(.85, l + 1))) + 'G</b>'; } }
   ];
-  function upCost(up, lv) { return Math.round(up.base * Math.pow(up.growth, lv)); }
+
+  function upSummaryHTML() {
+    const a = state.up.atk, s = state.up.spd, g = state.up.gold, sl = state.up.sell, lk = state.up.luck;
+    return '<div class="upsum">' +
+      '<span>공격력 <b>+' + (a * 18) + '%</b></span>' +
+      '<span>공속 <b>×' + (1 + s * .07).toFixed(2) + '</b></span>' +
+      '<span>골드 <b>+' + (g * 12) + '%</b></span>' +
+      '<span>판매 <b>+' + (sl * 15) + '%</b></span>' +
+      '<span>행운 <b>Lv.' + lk + '</b></span>' +
+      '</div>';
+  }
 
   function upgradesHTML() {
-    let html = '';
+    let html = upSummaryHTML();
     for (const up of UPGRADES) {
-      const lv = state.up[up.key];
+      const lv = state.up[up.key] || 0;
       const max = lv >= up.max;
       const cost = max ? 0 : upCost(up, lv);
+      const pip = Math.round(lv / up.max * 100);
       html += '<div class="upcard' + (max ? ' max' : '') + '">' +
         '<div class="ui">' + up.icon + '</div>' +
-        '<div><div class="un">' + up.name + ' <span class="lv">Lv.' + lv + '</span></div>' +
+        '<div><div class="un">' + up.name + ' <span class="lv">Lv.' + lv + '/' + up.max + '</span></div>' +
+        '<div class="ubar"><i style="width:' + pip + '%"></i></div>' +
         '<div class="ud">' + (max ? '최대 레벨 달성' : up.desc(lv)) + '</div></div>' +
         '<button data-up="' + up.key + '" data-cost="' + cost + '"' + (max ? ' disabled' : '') + '>' + (max ? 'MAX' : fmt(cost) + 'G') + '</button>' +
         '</div>';
@@ -2587,6 +2665,83 @@ window.addEventListener('unhandledrejection', function (e) {
       el.comboReady.textContent = readyN + '개 조합 가능';
       el.comboReady.classList.toggle('hot', readyN > 0);
     }
+    if (el.btnCombo) {
+      el.btnCombo.classList.toggle('hot', readyN > 0);
+      if (el.comboBadge) el.comboBadge.textContent = readyN;
+    }
+    renderComboModal();
+  }
+
+  /* ---------- 조합표 모달 ---------- */
+  let comboModalOpen = false, comboModalSig = '';
+  function comboRowHTML(r) {
+    const d = UNIT_BY_ID[r.id], ti = TIERS[d.t - 1], m0 = r.mats[0], st = recipeStatus(r);
+    const have = countTier(m0.t), need = Math.max(0, m0.n - have);
+    const cls = st.ready ? 'ready' : st.matOK ? 'goldonly' : 'none';
+    let tail;
+    if (need > 0) tail = ' · <b class="no">' + need + '기 부족</b>';
+    else if (!st.goldOK) tail = ' · <b class="no">' + fmt(r.cost - state.gold) + 'G 부족</b>';
+    else tail = ' · <b class="ok">바로 조합</b>';
+    return '<div class="crow ' + cls + '" style="--mc:' + ti.c + '">' +
+      '<div class="ci"><img class="sp-img" src="' + spriteSrc(d) + '" alt=""></div>' +
+      '<div><div class="cn">' + d.name + '<span class="ct" style="color:' + ti.c + '">' + d.t + ' ' + ti.name + '</span></div>' +
+      '<div class="cr">' + m0.n + ' × ' + TIERS[m0.t - 1].name + ' <b class="' + (st.matOK ? 'ok' : 'no') + '">' + have + '/' + m0.n + '</b> · ' + fmt(r.cost) + 'G' + tail + '</div></div>' +
+      '<button class="cc-btn' + (st.ready ? '' : ' off') + '" data-merge="' + d.id + '">' + (st.ready ? '조합' : '재료') + '</button></div>';
+  }
+  function comboRowsHTML() {
+    const sorted = RECIPES.slice().sort(function (a, b) {
+      const sa = recipeStatus(a).ready ? 0 : recipeStatus(a).matOK ? 1 : 2;
+      const sb = recipeStatus(b).ready ? 0 : recipeStatus(b).matOK ? 1 : 2;
+      return sa - sb || UNIT_BY_ID[b.id].t - UNIT_BY_ID[a.id].t;
+    });
+    return sorted.map(comboRowHTML).join('');
+  }
+  function readyCount() { return readyRecipes().length; }
+  function comboModalHTML() {
+    const n = readyCount();
+    return '<h2>조합표</h2><p class="sub">핵심 조합 10종 · 같은 계급 재료 2기 + 골드로 바로 제작합니다.</p>' +
+      '<div class="combo-head"><span>조합 가능한 식</span><span class="cnt' + (n > 0 ? ' hot' : '') + '" id="comboModalCount">' + n + '개</span></div>' +
+      '<div class="combo-scroll"><div class="combo-list" id="comboModalList">' + comboRowsHTML() + '</div></div>' +
+      '<p class="combo-note">재료는 <b>같은 계급 2기</b>면 됩니다(타입 무관). 재료가 모자라면 <b>재료</b> 버튼으로 부족 수량을 확인하세요. 아래 전장 조합표 패널은 그대로 남아 있습니다.</p>' +
+      '<div class="mact"><button class="big-btn" id="btnCraftAll">가능한 조합 모두</button><button class="big-btn dark" id="btnModalClose">닫기</button></div>';
+  }
+  function comboModalSigCalc() {
+    let s = '';
+    for (const r of RECIPES) { const st = recipeStatus(r); s += st.ready ? '2' : st.matOK ? '1' : '0'; }
+    for (let t = 1; t <= 9; t++) s += ',' + countTier(t);
+    return s + '|' + Math.floor(state.gold / 20);
+  }
+  function renderComboModal(force) {
+    if (!comboModalOpen) return;
+    const box = document.getElementById('comboModalList');
+    if (!box) { comboModalOpen = false; return; }
+    const sig = comboModalSigCalc();
+    if (!force && sig === comboModalSig) return;
+    comboModalSig = sig;
+    box.innerHTML = comboRowsHTML();
+    const cnt = document.getElementById('comboModalCount');
+    if (cnt) {
+      const n = readyCount();
+      cnt.textContent = n + '개';
+      cnt.className = 'cnt' + (n > 0 ? ' hot' : '');
+    }
+  }
+  function openComboModal() {
+    showModal(comboModalHTML(), true);
+    el.overlay.classList.add('full');
+    comboModalOpen = true;
+    comboModalSig = comboModalSigCalc();
+  }
+  function craftAll() {
+    let n = 0, guard = 0;
+    while (guard++ < 40) {
+      const ready = readyRecipes();
+      if (!ready.length) break;
+      ready.sort(function (a, b) { return UNIT_BY_ID[b.id].t - UNIT_BY_ID[a.id].t; });
+      if (!craft(ready[0])) break;
+      n++;
+    }
+    toast(n ? n + '종 조합 완료' : '조합 가능한 식이 없습니다', n ? 'gold' : 'bad');
   }
 
   function treeHTML(def) {
@@ -2623,20 +2778,31 @@ window.addEventListener('unhandledrejection', function (e) {
       '<div class="mact"><button class="big-btn dark" id="btnModalClose">닫기</button></div>', true);
   }
   function codexHTML() {
-    let html = '<div class="sec-title" style="margin:0 0 8px"><h3>소환 확률</h3><span class="hint">행운 Lv.' + state.up.luck + '</span></div>';
+    let html = '<div class="sec-title" style="margin:0 0 8px"><h3>일반 소환 확률 (20G)</h3><span class="hint">행운 Lv.' + state.up.luck + '</span></div>';
     html += '<div class="odds" id="oddsList">' + oddsHTML() + '</div>';
+    html += '<div class="hint-line" style="margin-top:7px">전 계급 전 유닛이 확률로 등장합니다. 행운 업그레이드마다 상위 계급일수록 크게 오르며, 표는 현재 확률입니다.</div>';
+    html += '<div class="sec-title" style="margin:14px 0 8px"><h3>태초 소환 확률 (' + fmt(GOD_COST) + 'G)</h3><span class="hint">6~9계급 확정</span></div>';
+    html += '<div class="odds">';
+    GOD_ODDS.forEach(function (p, i) {
+      const t = 6 + i, ti = TIERS[t - 1];
+      html += '<div class="odd"><span class="tier-tag tt t' + t + '">' + t + ' ' + ti.name + '</span>' +
+        '<span class="bar"><i style="width:' + Math.max(1, p * 100).toFixed(1) + '%;background:' + ti.c + '"></i></span>' +
+        '<span class="pct">' + (p * 100).toFixed(0) + '%</span></div>';
+    });
+    html += '</div>';
     html += '<div class="sec-title" style="margin:14px 0 8px"><h3>유닛 도감</h3><span class="hint">9계급 · 26유닛 · 조합식 10종</span></div>';
     for (let t = 9; t >= 1; t--) {
       html += '<div class="tier-head"><span class="tt t' + t + '">' + t + '계급 ' + TIERS[t - 1].name + '</span></div>';
       UNITS_BY_TIER[t].forEach(function (d) {
         const god = d.t === 9;
+        const perUnit = summonOdds()[t - 1] * 100 / UNITS_BY_TIER[t].length;
         html += '<div class="codex-unit' + (god ? ' god' : '') + '" style="--cc:' + TIERS[t - 1].c + '">' +
           '<div class="ci"><img class="sp-img" src="' + spriteSrc(d) + '" alt=""></div>' +
           '<div><div class="cn">' + d.name + ' <span class="tt t' + t + '">' + t + ' ' + TIERS[t - 1].name + '</span></div>' +
           '<div class="ct">' + d.title + ' · ' + recipeLine(d) + '</div>' +
           '<div class="cs">◆ ' + d.skill + ' — ' + d.role + '</div>' +
           '<div class="cd">' + d.desc + '</div>' +
-          '<div class="cst"><span>공격력 <b>' + fmt(d.dmg) + '</b></span><span>사거리 <b>' + d.range + '</b></span><span>쿨 <b>' + d.cd.toFixed(2) + 's</b></span>' +
+          '<div class="cst"><span>소환 <b>' + pctStr(perUnit) + '%</b></span><span>공격력 <b>' + fmt(d.dmg) + '</b></span><span>사거리 <b>' + d.range + '</b></span><span>쿨 <b>' + d.cd.toFixed(2) + 's</b></span>' +
           (d.burst ? '<span>연사 <b>' + d.burst + '</b></span>' : '') +
           (d.chain ? '<span>연쇄 <b>' + d.chain + '</b></span>' : '') +
           (d.aoe ? '<span>광역 <b>' + d.aoe + '</b></span>' : '') +
@@ -2749,7 +2915,7 @@ window.addEventListener('unhandledrejection', function (e) {
   }
 
   function openUpgrades() {
-    showModal('<h2>업그레이드</h2><p class="sub">골드로 영구 강화 · 게임이 끝날 때까지 유지됩니다.</p><div class="up" id="upList">' + upgradesHTML() + '</div>' +
+    showModal('<h2>업그레이드</h2><p class="sub">골드로 영구 강화 · 레벨마다 효과가 크게 오릅니다. <b>현재 → 다음 레벨</b> 효과를 확인하고 구매하세요.</p><div id="upList">' + upgradesHTML() + '</div>' +
       '<div class="mact"><button class="big-btn dark" id="btnModalClose">닫기</button></div>', true);
   }
   function openCodex() {
@@ -2777,7 +2943,7 @@ window.addEventListener('unhandledrejection', function (e) {
     let mult = 1;
     if (d.burst) mult = d.burst;
     if (d.crit) mult *= 1 + d.crit * (d.critMul - 1);
-    return d.dmg * (1 + state.up.atk * .1) * mult / d.cd;
+    return d.dmg * (1 + state.up.atk * .18) * mult * atkSpeedMul() / d.cd;
   }
   function renderUnitCard() {
     const u = getSel();
@@ -2799,6 +2965,7 @@ window.addEventListener('unhandledrejection', function (e) {
   /* ---------- UI 갱신 ---------- */
   let mergeDirty = true;
   function refreshUI() {
+    if (simMode) return;
     refreshHUD();
     renderCombo();
     renderBench();
@@ -2837,9 +3004,11 @@ window.addEventListener('unhandledrejection', function (e) {
     const sig = readyRecipes().map(function (r) { return r.id; }).join(',');
     if (sig !== mergeSig) { mergeSig = sig; renderCombo(); }
   }  function showModal(html, wide) {
+    if (simMode) return;
     sellModalOpen = false;
+    comboModalOpen = false;
     el.modal.classList.remove('sellmodal');
-    el.overlay.classList.remove('full');
+    el.overlay.classList.add('full');
     el.modal.scrollTop = 0;
     el.modal.innerHTML = html;
     el.modal.classList.toggle('wide', !!wide);
@@ -2850,6 +3019,7 @@ window.addEventListener('unhandledrejection', function (e) {
     if (en) en.addEventListener('click', function () {
       el.overlay.classList.add('hidden');
       state.victory = false;
+      state.endless = true;
       state.waveState = 'prep';
       state.prepT = 5;
       state.wave = MAX_WAVE;
@@ -2879,9 +3049,9 @@ window.addEventListener('unhandledrejection', function (e) {
       '<div class="diffrow" id="diffRow">' + diffButtonsHTML() + '</div>' +
       '<div class="rules" style="margin-top:13px">' +
       '<div>🎯 몬스터는 네모 순환 트랙을 계속 돕니다. 잡지 못한 몬스터가 <b>' + CAP + '기</b> 쌓이면 패배.</div>' +
-      '<div>🎲 소환은 <b>1~9계급 전부</b> 확률. 태초의신은 아주 낮은 확률로 등장.</div>' +
-      '<div>🧩 조합은 <b>핵심 10종</b>만 — 하단 조합표에서 재료 2기 + 골드로 제작.</div>' +
-      '<div>👑 <b>10라운드</b>마다 보스. 잡으면 큰 골드와 상위 유닛 드롭.</div>' +
+      '<div>🏁 <b>100라운드</b>까지 버티면 승리. <b>10라운드</b>마다 보스, 100라운드 보스를 잡으면 태초의신 시대.</div>' +
+      '<div>🎲 소환은 <b>1~9계급 전부</b> 확률. 태초의신은 <b>0.005%</b>, 행운 강화로 상승.</div>' +
+      '<div>🧩 조합은 <b>핵심 10종</b> — 하단 <b>[조합표]</b>에서 재료 2기 + 골드로 원클릭 제작.</div>' +
       '<div>🖐 캐릭터를 <b>드래그</b>해 배치/이동. 빈 칸을 먼저 탭하고 소환하면 그 칸에 소환.</div>' +
       '</div>' +
       '<div class="mact"><button class="big-btn" id="btnStartGame">게임 시작</button></div>'
@@ -2895,13 +3065,13 @@ window.addEventListener('unhandledrejection', function (e) {
       '<p class="sub">9계급 랜덤 디펜스 · 최강은 태초의신 <b>임우진</b>·<b>이다은</b>·<b>봉식</b>·<b>코코</b></p>' +
       '<div class="rules">' +
       '<div>🎯 몬스터는 네모 순환 트랙을 <b>계속</b> 돕니다. 잡지 못한 몬스터가 <b>' + CAP + '기</b> 쌓이면 패배.</div>' +
-      '<div>🪙 시작 골드 <b>200G</b> · 소환 18G. 소환은 <b>1~9계급 전부</b> 확률(상위일수록 희귀).</div>' +
-      '<div>🧩 조합은 <b>핵심 10종</b>만. 하단 <b>조합표</b>에서 재료 2기 + 골드로 원클릭 제작.</div>' +
-      '<div>👑 <b>10라운드마다</b> 보스 출현. 잡으면 상위 유닛이 드롭되고 큰 골드를 얻습니다.</div>' +
+      '<div>🏁 목표는 <b>100라운드</b> · <b>10라운드마다</b> 보스. 100라운드를 막으면 승리.</div>' +
+      '<div>🪙 시작 골드 <b>200G</b> · 소환 20G · 10연 180G · 리롤 10G · 태초 소환 <b>25,000G</b>(6~9계급 확정).</div>' +
+      '<div>🎲 소환은 <b>1~9계급 전부</b> 확률. 7계급 0.12% · 8계급 0.03% · 9계급 <b>0.005%</b>, 행운 강화로 상승.</div>' +
+      '<div>🧩 조합은 <b>핵심 10종</b>. 하단 <b>[조합표]</b> 버튼이나 조합표 패널에서 재료 2기 + 골드로 원클릭 제작.</div>' +
       '<div>⚡ 태초의신 <b>임우진</b>(종말의 태양) · <b>이다은</b>(창세의 빛) · <b>봉식</b>(서리 눈빛) · <b>코코</b>(복슬 연타)는 초필살기를 자동 발동.</div>' +
       '<div>🖐 전장 캐릭터를 <b>드래그</b>해 원하는 칸에 놓으세요. 탭-탭(선택 → 빈 칸)도 됩니다. 다른 캐릭터 위에 놓으면 자리 교대.</div>' +
-      '<div>🧩 <b>빈 칸을 먼저 탭</b>하고 소환하면 그 칸에 바로 소환됩니다. 하단 <b>조합표</b>에서 조합 가능한 레시피를 바로 조합하세요.</div>' +
-      '<div>⏩ 상단에서 1x · 2x · 3x 배속과 일시정지, 효과음·배경음악 토글.</div>' +
+      '<div>⏩ 상단에서 1x · 2x · 3x · 4x 배속과 일시정지, 효과음·배경음악 토글.</div>' +
       '</div>' +
       '<div class="mact"><button class="big-btn" id="btnHelpClose">전장으로</button></div>' +
       '<div class="mact" style="margin-top:8px"><button class="big-btn dark" id="btnSfx2">효과음 ' + (Sound.isSfx() ? '켜짐' : '꺼짐') + '</button>' +
@@ -3049,8 +3219,10 @@ window.addEventListener('unhandledrejection', function (e) {
     }
     if (b.id === 'btnUpgrade') { openUpgrades(); return; }
     if (b.id === 'btnCodex') { openCodex(); return; }
+    if (b.id === 'btnCombo') { openComboModal(); return; }
+    if (b.id === 'btnCraftAll') { craftAll(); return; }
     if (b.id === 'btnSell') { openSellModal(); return; }
-    if (b.id === 'btnModalClose') { sellModalOpen = false; el.overlay.classList.add('hidden'); return; }
+    if (b.id === 'btnModalClose') { sellModalOpen = false; comboModalOpen = false; el.overlay.classList.add('hidden'); return; }
     const bk = b.getAttribute('data-bulk');
     if (bk) { bulkSellTier(Number(bk)); return; }
     const exId = b.getAttribute('data-ex');
@@ -3237,6 +3409,95 @@ window.addEventListener('unhandledrejection', function (e) {
       window.__TAECHO__.fill = function (n) { for (var i = 0; i < n; i++) spawnEnemy('goblin', {}); };
       window.__TAECHO__.startWave = function (n) { startWave(n); };
       window.__TAECHO__.boss = function () { return spawnEnemy('boss_dragon', { hpMul: 0.02 }); };
+      window.__TAECHO__.victoryDemo = function () {
+        state.wave = MAX_WAVE; state.waveState = 'running';
+        state.plan = []; state.planIdx = 0; state.enemies = []; state.spawnDoneT = 99;
+        return true;
+      };
+      window.__TAECHO__.reset = function () {
+        simMode = false;
+        state = freshState();
+        ALL_CELLS.forEach(function (c) { c.unit = null; });
+        dropUnit(UNIT_BY_ID['geom'], true);
+        dropUnit(UNIT_BY_ID['twin'], true);
+        refreshUI();
+        return true;
+      };
+      /* 자동 플레이 시뮬레이션: 준비 시간을 건너뛰고 봇이 소환·조합·강화하며 100라운드까지 돌린다 */
+      window.__TAECHO__.sim = function (opts) {
+        opts = opts || {};
+        const wasSfx = Sound.isSfx();
+        if (wasSfx) Sound.toggleSfx();
+        simMode = true;
+        state.diff = opts.diff || 'normal';
+        state.paused = false; state.started = true;
+        state.gameOver = false; state.victory = false; state.endless = false;
+        state.wave = 0; state.waveState = 'prep'; state.prepT = 0; state.speed = 1;
+        const dt = 1 / 60;
+        const maxSteps = Math.round((opts.maxSeconds || 12000) / dt);
+        const botEvery = opts.botEvery || 0.6;
+        const reserve = opts.reserve == null ? 120 : opts.reserve;
+        let steps = 0, elapsed = 0, botT = 0, lastWave = -1;
+        const log = [];
+        const t0 = Date.now();
+        while (steps < maxSteps && !state.gameOver && !state.victory) {
+          if (state.waveState === 'prep' && state.prepT > 0.1) state.prepT = 0;
+          update(dt);
+          steps++; elapsed += dt;
+          botT -= dt;
+          if (botT <= 0) {
+            botT = botEvery;
+            const target = Math.min(34, 6 + Math.floor(state.wave * 0.6));
+            simBotStep(reserve, target);
+          }
+          if (state.wave !== lastWave) {
+            lastWave = state.wave;
+            const tiers = [];
+            for (let t = 1; t <= 9; t++) tiers.push(countTier(t));
+            log.push({
+              round: state.wave, gold: Math.round(state.gold), total: Math.round(state.totalGold),
+              units: state.units.length, tiers: tiers.join('/'), alive: state.enemies.length,
+              up: Object.assign({}, state.up), t: Math.round(elapsed)
+            });
+          }
+        }
+        simMode = false;
+        if (wasSfx) Sound.toggleSfx();
+        refreshUI();
+        const tiers = [];
+        for (let t = 1; t <= 9; t++) tiers.push(countTier(t));
+        return {
+          diff: state.diff, wave: state.wave, victory: state.victory, gameOver: state.gameOver,
+          kills: state.kills, merges: state.merges, totalGold: Math.round(state.totalGold), gold: Math.round(state.gold),
+          units: state.units.length, tiers: tiers.join('/'), up: Object.assign({}, state.up),
+          elapsed: Math.round(elapsed), ms: Date.now() - t0, log: log
+        };
+      };
+    }
+  }
+
+  /* 검증용 자동 플레이 봇: 사람 플레이를 근사해 100라운드 밸런스를 측정한다 */
+  function simBotStep(reserve, armyTarget) {
+    let guard = 0;
+    while (guard++ < 30) {
+      const ready = readyRecipes();
+      if (!ready.length) break;
+      ready.sort(function (a, b) { return UNIT_BY_ID[b.id].t - UNIT_BY_ID[a.id].t; });
+      if (!craft(ready[0])) break;
+    }
+    if (state.gold >= GOD_COST) summonGod();
+    let addGuard = 0;
+    while (state.gold - SUMMON_COST >= reserve && state.units.length < armyTarget && addGuard++ < 12) {
+      if (!freeCell() && state.bench.length >= BENCH_MAX) break;
+      summonOne();
+    }
+    const order = ['atk', 'spd', 'gold', 'luck', 'sell', 'reroll'];
+    for (const key of order) {
+      const up = UPGRADES.find(function (x) { return x.key === key; });
+      const lv = state.up[key] || 0;
+      if (lv >= up.max) continue;
+      const cost = upCost(up, lv);
+      if (state.gold - cost >= reserve) { state.gold -= cost; state.up[key] = lv + 1; break; }
     }
   }
 
