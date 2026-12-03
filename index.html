@@ -1127,6 +1127,21 @@ body.big-screen #screen{
 }
 body.big-screen #controls{flex:0 0 auto;margin-top:7px;}
 body.big-screen #hint{display:none;}
+/* v19 : 좁은 세로 화면에서는 타이틀이 화면 밖으로 잘리지 않게 압축 */
+body.title-tight #title{justify-content:center;padding:.7em .8em .8em;}
+body.title-tight #title h1{font-size:1.4em;}
+body.title-tight #title h1 small{font-size:.46em;margin-bottom:.25em;}
+body.title-tight #title .sub{font-size:.76em;margin:.25em 0 .55em;line-height:1.3;}
+body.title-tight #title .btns{width:min(80%,252px);gap:.3em;}
+body.title-tight #title .tbtn{padding:.4em .5em;border-radius:.55em;}
+body.title-tight #title .tbtn small{font-size:.58em;}
+body.title-tight #title .ver,
+body.title-tight #title .hintline{display:none;}
+/* v19 : 넓어진 세로 공간에서 카드가 지나치게 늘어나지 않게 */
+body.big-screen #starter{justify-content:center;}
+body.big-screen #starterGrid{flex:0 1 auto;max-height:min(62%,310px);}
+body.big-screen #gender{justify-content:center;}
+body.big-screen #genderGrid{flex:0 1 auto;max-height:min(64%,330px);}
 body.battle-fit #enemyPanel,body.battle-fit #playerPanel{
   left:.42em;right:.42em;min-width:0;width:auto;
   padding:.2em .5em .26em;
@@ -23258,8 +23273,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     }
     const fb = $('btnFriend');
     if (fb) fb.addEventListener('click', () => { openFriend(); });
+    try { markScreenFit(); } catch (e) {}
   }
-  function hideTitle() { $('title').classList.add('hide'); }
+  function hideTitle() { $('title').classList.add('hide'); try { markScreenFit(); } catch (e) {} }
 
   /* ---------------- v10 : 남캐 / 여캐 선택 ---------------- */
   function playerPreview(gender, dir, frame, scale) {
@@ -23940,6 +23956,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     const kind = screenFitKind();
     const body = document.body;
     const wasBattle = body.classList.contains('battle-fit');
+    const t = $('title');
+    body.classList.toggle('title-tight', !!(t && !t.classList.contains('hide') && isPortraitPhone()));
     body.classList.toggle('big-screen', !!kind);
     body.classList.toggle('battle-fit', kind === 'battle');
     if (!kind) { resetScreenFit(); return; }
