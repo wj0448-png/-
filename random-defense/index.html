@@ -143,8 +143,8 @@ header#hud{
 .bossbar .bb-pct{font-size:11px;font-weight:900;color:#ffdce2;font-variant-numeric:tabular-nums;white-space:nowrap;flex:0 0 auto;min-width:30px;text-align:right}
 @media (max-width:900px){
   .bossbar{margin-top:3px;padding:3px 7px;gap:5px}
-  .bossbar .bb-name{font-size:11.5px;max-width:34%}
-  .bossbar .bb-def{font-size:9px}
+  .bossbar .bb-name{font-size:11px;max-width:42%}
+  .bossbar .bb-def{font-size:8.5px}
   .bossbar .bb-track{height:14px;min-width:52px}
   .bossbar .bb-num{font-size:8.5px}
   .bossbar .bb-pct{font-size:10px;min-width:26px}
@@ -2031,6 +2031,13 @@ window.addEventListener('unhandledrejection', function (e) {
   const rndInt = (a, b) => Math.floor(a + Math.random() * (b - a + 1));
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   const fmt = (n) => Math.round(n).toLocaleString('ko-KR');
+  const fmtK = (n) => {
+    n = Math.max(0, n);
+    if (n >= 1e9) return (n / 1e9).toFixed(1) + 'B';
+    if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+    if (n >= 1e4) return Math.round(n / 1e3) + 'K';
+    return fmt(n);
+  };
   const TAU = Math.PI * 2;
 
   /* ---------- 유닛 데이터 (src/units.js 모듈) ----------
@@ -4880,7 +4887,7 @@ window.addEventListener('unhandledrejection', function (e) {
     ctx.fillText(e.def.name + '  ' + Math.ceil(f * 100) + '%', e.x, above ? by - 5 : by + 13);
     ctx.font = '800 9px ' + FONT;
     ctx.fillStyle = '#ffcf9a';
-    ctx.fillText(fmt(Math.max(0, e.hp)), e.x, above ? by - 15 : by + 23);
+    ctx.fillText(fmtK(Math.max(0, e.hp)), e.x, above ? by - 15 : by + 23);
     /* 보스 타입 배지 */
     if (e.bt) {
       const bt = e.bt;
@@ -5522,7 +5529,7 @@ window.addEventListener('unhandledrejection', function (e) {
     if (el.bbDef && b.bt) el.bbDef.style.color = b.bt.color;
     el.bbPct.textContent = Math.ceil(f * 100) + '%';
     el.bbFill.style.width = (f * 100).toFixed(1) + '%';
-    el.bbNum.textContent = 'HP ' + fmt(Math.max(0, Math.ceil(b.hp))) + ' / ' + fmt(Math.ceil(b.maxHp)) + ' · ' + Math.max(0, (b.needLaps || LAPS.boss) - (b.lap || 0)) + '바퀴';
+    el.bbNum.textContent = 'HP ' + fmtK(Math.max(0, Math.ceil(b.hp))) + ' / ' + fmtK(Math.ceil(b.maxHp)) + ' · ' + Math.max(0, (b.needLaps || LAPS.boss) - (b.lap || 0)) + '바퀴';
   }
 
   /* 다음 라운드까지 남은 시간(초) */
@@ -6309,7 +6316,11 @@ window.addEventListener('unhandledrejection', function (e) {
       '<div class="ud-img"><img class="sp-img" src="' + spriteSrc(d) + '" alt=""></div>' +
       '<div><div class="ud-name">' + d.name + ' <span class="tt t' + d.t + '">' + d.t + ' ' + ti.name + '</span></div>' +
       '<div class="ud-title">' + d.title + (d.role ? ' · ' + d.role : '') + '</div>' +
-      '<div class="ud-badges">' + gradeBadge(d.t) + trBadgeHTML(d) + tagsHTML(d) + (aura ? '<span class="trbadge" style="--trc:' + ti.c + '">' + aura.icon + ' ' + aura.name + '</span>' : '') + '</div></div></div>' +
+      '<div class="ud-badges">' + gradeBadge(d.t) + trBadgeHTML(d) + tagsHTML(d) + (aura ? '<span class="trbadge" style="--trc:' + ti.c + '">' + aura.icon + ' ' + aura.name + '</span>' : '') +
+      '<span class="trbadge" style="--trc:#9fb3d6">' + tg.icon + ' ' + tg.name + '</span>' +
+      '<span class="trbadge" style="--trc:#9fb3d6">대상 ' + d.targets + '기</span>' +
+      '<span class="trbadge" style="--trc:#ffd479">보스 +' + Math.round((d.bossDmg || 0) * 100) + '%</span>' +
+      '</div></div></div>' +
       '<div class="ud-specs">' +
       '<div class="ud-spec"><span>등급</span><b style="color:' + g.c + '">' + g.name + '</b><em>' + d.t + '계급 ' + ti.name + '</em></div>' +
       '<div class="ud-spec"><span>공격력</span><b>' + fmt(gain) + '</b><em>기본 ' + fmt(base) + (atkUp > 0 ? ' · 강화 +' + atkUp + '%' : '') + '</em></div>' +
