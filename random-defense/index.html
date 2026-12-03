@@ -470,11 +470,13 @@ main{flex:0 0 auto;display:flex;flex-direction:column}
 
 /* ---------- 데스크톱: HUD 한 줄 ---------- */
 @media (min-width:1000px){
-  header#hud{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 14px;padding:7px 16px}
-  .hud-top{grid-column:1;flex:0 0 auto}
+  header#hud{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 14px;padding:7px 16px}
+  .hud-top{grid-column:1;grid-row:1 / span 2;flex:0 0 auto}
   .controls{margin-left:0}
-  .nextbar{grid-column:2;margin-top:0;align-self:end}
-  .rbinfo{grid-column:2;margin-top:0;align-self:start}
+  .nextbar{grid-column:2;grid-row:1;margin-top:0;align-self:end}
+  .rbinfo{grid-column:2;grid-row:2;margin-top:0;align-self:start}
+  .bossbar{grid-column:1 / -1;grid-row:3;margin-top:2px;width:100%}
+  .synergy{grid-column:1 / -1;grid-row:4;margin-top:0}
   .brand .t2{font-size:9px}
   .hud-top{display:flex;align-items:center;gap:8px}
   .actionbar{padding:6px 12px 4px;gap:6px}
