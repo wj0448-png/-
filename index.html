@@ -1100,6 +1100,48 @@ body.mode-stick #stickBase{display:block;}
 }
 #livePop .liveClose:active{transform:translateY(.1em);}
 
+/* ============================================================
+   v19 : 아이폰·카톡 인앱 브라우저 세로 화면 배틀 레이아웃
+   - 좁은 세로 화면에서는 배틀 중에 기기(콘솔)를 화면 높이만큼 키우고,
+     배틀 무대(캔버스)는 폭에 맞춰 가운데에 두고 위/아래 여백을
+     적 HUD · 아군 HUD + 명령창 자리로 쓴다. (몬스터를 가리지 않는다)
+   ============================================================ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body.big-screen{padding:4px;overflow:hidden;height:var(--vvh,100vh);}
+@supports (height:100dvh){body.big-screen{height:var(--vvh,100dvh);}}
+body.big-screen #console{
+  height:auto;max-height:calc(var(--vvh,100vh) - 8px);
+  display:flex;flex-direction:column;align-items:stretch;
+  padding:7px 8px 8px;
+}
+@supports (height:100dvh){body.big-screen #console{max-height:calc(var(--vvh,100dvh) - 8px);}}
+body.big-screen #topbar{flex:0 0 auto;}
+body.big-screen #screenWrap{
+  flex:0 0 auto;aspect-ratio:auto;min-height:0;display:block;
+  background:linear-gradient(180deg,#f9f1de 0%,#f1e5c8 46%,#e8dab7 100%);
+  box-shadow:inset 0 0 0 2px #0a1210, 0 2px 0 #fff6dd;
+}
+body.big-screen #screen{
+  position:absolute;top:0;left:0;width:100%;height:auto;
+  box-shadow:0 0 0 2px #101d19, 0 3px 10px rgba(0,0,0,.4);
+}
+body.big-screen #controls{flex:0 0 auto;margin-top:7px;}
+body.big-screen #hint{display:none;}
+body.battle-fit #enemyPanel,body.battle-fit #playerPanel{
+  left:.42em;right:.42em;min-width:0;width:auto;
+  padding:.2em .5em .26em;
+  box-shadow:0 .16em 0 rgba(34,50,44,.26), inset 0 0 0 2px #f7edd2, 0 0 0 2px rgba(233,185,73,.38);
+}
+body.battle-fit #enemyPanel .statTags,body.battle-fit #playerPanel .statTags{margin-top:.1em;}
+body.battle-fit #enemyPanel .hpNum,body.battle-fit #playerPanel .hpNum{margin-top:.1em;font-size:.72em;}
+body.battle-fit #battleMsg,body.battle-fit #battleCmds{
+  left:.42em;right:.42em;
+  max-height:var(--ctrl-h,96px);
+}
+body.battle-fit #battleCmds.moves{max-height:var(--ctrl-h,96px);}
+body.battle-fit #battleMsg{min-height:0;padding:.4em .55em;font-size:.94em;}
+body.battle-fit #battleCmds .cmd{font-size:.88em;min-height:2em;padding:.28em .3em;}
+body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 </style>
 </head>
 <body>
@@ -13979,10 +14021,13 @@ body.mode-stick #stickBase{display:block;}
     }
     $('battleUI').classList.add('show');
     $('hud').style.display = 'none';
+    const _ab = $('areaBanner'); if (_ab) _ab.classList.remove('show');   /* v19 */
+    const _nb = $('navBar'); if (_nb) _nb.classList.remove('show');       /* v19 */
     hideDialog();
     hideSheets();
     clearCommands();
     syncBattleHud();
+    markScreenFit();
     Sound.encounter();
     runBattleIntro();
   }
@@ -14159,6 +14204,7 @@ body.mode-stick #stickBase{display:block;}
     } else {
       $('playerPanel').style.display = 'none';
     }
+    layoutScreenFit();
   }
 
   /* ---------------- 커맨드 UI ---------------- */
@@ -14167,6 +14213,7 @@ body.mode-stick #stickBase{display:block;}
     el.innerHTML = '';
     el.classList.remove('show', 'one');
     battleMsgEl.style.display = 'block';
+    layoutScreenFit();
   }
   function renderCommands(items, mode) {
     const el = $('battleCmds');
@@ -14200,6 +14247,7 @@ body.mode-stick #stickBase{display:block;}
       el.appendChild(b);
     });
     battleMsgEl.style.display = 'none';
+    layoutScreenFit();
   }
 
   /* v16 : 배틀이 어떤 이유로 잠겨도 풀어 주는 복구 장치 */
@@ -19301,6 +19349,7 @@ body.mode-stick #stickBase{display:block;}
       root.innerHTML = '';
       root.classList.add('show');
       SkillLearn.open = true;
+      try { markScreenFit(); } catch (e) {}
       const box = el('div', 'skBox');
       root.appendChild(box);
       const finish = (res) => {
@@ -19308,6 +19357,7 @@ body.mode-stick #stickBase{display:block;}
         SkillLearn.skipFn = null;
         root.classList.remove('show');
         root.innerHTML = '';
+        try { markScreenFit(); } catch (e) {}
         resolve(res || { skipped: true });
       };
       SkillLearn.skipFn = () => finish({ skipped: true });
@@ -19751,6 +19801,7 @@ body.mode-stick #stickBase{display:block;}
       if (fromTitle) { showTitle(); return; }
     }
     Game.mode = 'field';
+    markScreenFit();
     syncBattleHud();
     updateHud();
   }
@@ -20193,6 +20244,7 @@ body.mode-stick #stickBase{display:block;}
   /* v18 : 하트골드풍 지역 진입 배너 — 화면 왼쪽 위에서 미끄러져 들어왔다 나간다 */
   let areaBannerTimer = 0;
   function showLocation(name) {
+    if (Game.mode === 'battle') return;   /* v19 : 배틀 중에는 적 HUD 를 가리지 않는다 */
     const m = mapOf(Game.map);
     if (m && m.indoor) return;            /* 실내로 들어갈 때는 배너를 띄우지 않는다 */
     const el = $('areaBanner');
@@ -20285,8 +20337,10 @@ body.mode-stick #stickBase{display:block;}
     UI.sheetNav = null;
     if (typeof Nav !== 'undefined') { try { Nav.reset(); } catch (e) {} }
     const s = $('sheet');
+    const wasOpen = s.classList.contains('show');
     s.classList.remove('show');
     s.innerHTML = '';
+    if (wasOpen) { try { markScreenFit(); } catch (e) {} }
   }
   function sheetOpen() { return UI.sheetType !== null; }
   function openSheet(title, onClose) {
@@ -20306,6 +20360,7 @@ body.mode-stick #stickBase{display:block;}
     const body = el('div', 'sheetBody');
     s.appendChild(body);
     Nav.refreshSoon();
+    try { markScreenFit(); } catch (e) {}
     return { root: s, body, head, onClose };
   }
 
@@ -23184,7 +23239,7 @@ body.mode-stick #stickBase{display:block;}
       '<button class="tbtn" id="btnContinue"' + (save ? '' : ' disabled') + '>' + (save ? '이어하기' : '저장된 기록 없음') + '<small>' + (save ? '저장된 모험 불러오기' : '새 모험을 시작하세요') + '</small></button>' +
       '<button class="tbtn" id="btnFriend">친구 대전<small>같은 기기 2P · 파티 코드로 겨루기</small></button>' +
       '</div>' +
-      '<div class="ver">PROTOTYPE v18.1 · 하트골드풍 필드(입체 건물·겹친 숲·길 오토타일) · 선두 몬스터 따라 걷기 · 파티 순서 바꾸기 · 지역 진입 배너 · 필드 조명</div>' +
+      '<div class="ver">PROTOTYPE v19.0 · 아이폰·카톡 배틀 화면 레이아웃(몬스터 안 가림) · 하트골드풍 필드 · 선두 몬스터 따라 걷기 · 파티 순서 바꾸기 · 지역 진입 배너</div>' +
       '<div class="hintline">소리를 켜면 더 즐거워요 · 카드 우측 상단 SOUND</div>';
     let armed = false;
     $('btnNew').addEventListener('click', () => {
@@ -23218,13 +23273,14 @@ body.mode-stick #stickBase{display:block;}
     return out;
   }
   function isGenderOpen() { return $('gender').classList.contains('show'); }
-  function hideGender() { $('gender').classList.remove('show'); }
+  function hideGender() { $('gender').classList.remove('show'); try { markScreenFit(); } catch (e) {} }
   function showGenderSelect() {
     hideDialog();
     $('title').classList.add('hide');
     $('hud').style.display = 'none';
     const s = $('gender');
     s.classList.add('show');
+    try { markScreenFit(); } catch (e) {}
     let pick = (Game.gender === 'f') ? 'f' : 'm';
     s.innerHTML =
       '<div class="head">주인공을 골라 주세요<small>별빛 섬을 걸어 다닐 나의 캐릭터</small></div>' +
@@ -23280,6 +23336,7 @@ body.mode-stick #stickBase{display:block;}
     const s = $('starter');
     s.classList.add('show');
     s.classList.toggle('many', STARTERS.length > 3);
+    try { markScreenFit(); } catch (e) {}
     let selected = null;
     const typeChip = (id) => {
       return typesOf(SPECIES[id]).map(k => {
@@ -23336,7 +23393,7 @@ body.mode-stick #stickBase{display:block;}
       chooseStarter(selected);
     });
   }
-  function hideStarter() { $('starter').classList.remove('show'); }
+  function hideStarter() { $('starter').classList.remove('show'); try { markScreenFit(); } catch (e) {} }
 
   async function chooseStarter(id) {
     hideStarter();
@@ -23837,6 +23894,136 @@ body.mode-stick #stickBase{display:block;}
     window.addEventListener('blur', () => { heldDir = null; });
   }
 
+  /* ---------------- v19 : 좁은 세로 화면(아이폰·카톡 인앱) 레이아웃 ---------------- */
+  /* 세로로 긴 작은 화면인지 (390×660, 375×620, 360×640 …) */
+  function viewportH() {
+    try {
+      if (window.visualViewport && window.visualViewport.height) return Math.round(window.visualViewport.height);
+    } catch (e) {}
+    return window.innerHeight || 660;
+  }
+  function syncViewportVar() {
+    try { document.documentElement.style.setProperty('--vvh', viewportH() + 'px'); } catch (e) {}
+  }
+  function isPortraitPhone() {
+    const w = window.innerWidth || 390;
+    const h = window.innerHeight || 660;
+    return w <= 620 && h / Math.max(1, w) >= 1.1;
+  }
+  let fitToken = 0;
+  let ctrlHCache = 0;
+  /* 지금 '기기 화면을 키워야 하는' 상태인지 */
+  function screenFitKind() {
+    if (!isPortraitPhone()) return '';
+    if (Game.mode === 'battle') return 'battle';
+    if (sheetOpen()) return 'panel';
+    const ids = ['starter', 'gender', 'friend', 'skillLearn'];
+    for (let i = 0; i < ids.length; i++) {
+      const el = $(ids[i]);
+      if (el && el.classList.contains('show')) return 'panel';
+    }
+    return '';
+  }
+  function resetScreenFit() {
+    ['screen', 'enemyPanel', 'playerPanel', 'battleCmds', 'battleMsg'].forEach(id => {
+      const el = $(id);
+      if (!el) return;
+      el.style.top = ''; el.style.bottom = ''; el.style.left = '';
+      el.style.width = ''; el.style.maxHeight = '';
+      if (id === 'screen') el.style.height = '';
+    });
+    const wrap = $('screenWrap');
+    if (wrap) { wrap.style.height = ''; wrap.style.removeProperty('--ctrl-h'); }
+    ctrlHCache = 0;
+  }
+  function markScreenFit() {
+    const kind = screenFitKind();
+    const body = document.body;
+    const wasBattle = body.classList.contains('battle-fit');
+    body.classList.toggle('big-screen', !!kind);
+    body.classList.toggle('battle-fit', kind === 'battle');
+    if (!kind) { resetScreenFit(); return; }
+    if (kind === 'battle' && !wasBattle) ctrlHCache = 0;
+    try { layoutScreenFit(); } catch (e) {}
+    const token = ++fitToken;
+    requestAnimationFrame(() => {
+      if (token !== fitToken) return;
+      layoutScreenFit();
+      requestAnimationFrame(() => { if (token === fitToken) layoutScreenFit(); });
+    });
+  }
+  /* 캔버스는 폭에 맞춰 가운데, 배틀이면 적 HUD 위 / 아군 HUD·명령창 아래 */
+  function layoutScreenFit() {
+    if (!document.body.classList.contains('big-screen')) return;
+    const wrap = $('screenWrap'), screen = $('screen'), con = $('console');
+    if (!wrap || !screen || !con) return;
+    const battle = document.body.classList.contains('battle-fit') && Game.mode === 'battle';
+    const wrapW = wrap.clientWidth;
+    if (wrapW < 60) return;
+    const gap = 4;
+    const idealH = Math.round(wrapW * H / W);
+    const ep = $('enemyPanel'), pp = $('playerPanel');
+    const cmds = $('battleCmds'), msg = $('battleMsg');
+    let topBand = gap * 2, botBand = gap * 2, ctrlH = 0;
+    if (battle && ep && pp) {
+      const eh = ep.offsetHeight || 0;
+      const ph = pp.offsetHeight || 0;
+      /* 명령/대사 영역은 max-height 에 잘리지 않은 실제 높이로 잰다 */
+      const pc = cmds ? cmds.style.maxHeight : '', pm = msg ? msg.style.maxHeight : '';
+      if (cmds) cmds.style.maxHeight = 'none';
+      if (msg) msg.style.maxHeight = 'none';
+      const mC = cmds ? cmds.offsetHeight : 0;
+      const mM = msg ? msg.offsetHeight : 0;
+      if (cmds) cmds.style.maxHeight = pc;
+      if (msg) msg.style.maxHeight = pm;
+      ctrlH = Math.round(Math.max(44, Math.min(150, Math.max(mC, mM, ctrlHCache || 0))));
+      if (ctrlH > ctrlHCache) ctrlHCache = ctrlH;
+      topBand = eh + gap * 3;
+      botBand = ph + gap * 4 + ctrlH;
+    }
+    /* 이 화면에서 기기가 쓸 수 있는 세로 공간 */
+    const bY = Math.max(0, wrap.offsetHeight - wrap.clientHeight);
+    wrap.style.height = '0px';
+    const chromeH = con.offsetHeight;
+    const maxInner = Math.max(200, viewportH() - chromeH - 10 - bY);
+    const want = idealH + topBand + botBand;
+    const innerH = battle
+      ? Math.min(maxInner, want + clamp(maxInner - want, 0, 40))
+      : maxInner;
+    wrap.style.height = Math.round(innerH + bY) + 'px';
+    const innerW = wrap.clientWidth, innerH2 = wrap.clientHeight;
+    /* 무대 자리 */
+    const roomForCanvas = battle ? (innerH2 - topBand - botBand) : innerH2;
+    const ch = Math.round(Math.max(90, Math.min(idealH, roomForCanvas)));
+    const cw = Math.round(ch * W / H);
+    const cTop = battle
+      ? Math.round(Math.max(topBand, topBand + (roomForCanvas - ch) / 2))
+      : Math.round(Math.max(0, (innerH2 - ch) / 2));
+    screen.style.width = cw + 'px';
+    screen.style.height = ch + 'px';
+    screen.style.left = Math.round((innerW - cw) / 2) + 'px';
+    screen.style.top = cTop + 'px';
+    if (!battle) {
+      if (ep) { ep.style.top = ''; ep.style.bottom = ''; }
+      if (pp) { pp.style.top = ''; pp.style.bottom = ''; }
+      if (cmds) { cmds.style.top = ''; cmds.style.bottom = ''; cmds.style.maxHeight = ''; }
+      if (msg) { msg.style.top = ''; msg.style.bottom = ''; msg.style.maxHeight = ''; }
+      wrap.style.removeProperty('--ctrl-h');
+      return;
+    }
+    if (ctrlH) wrap.style.setProperty('--ctrl-h', ctrlH + 'px');
+    if (ep) {
+      ep.style.top = Math.round(Math.max(gap, (cTop - ep.offsetHeight) / 2)) + 'px';
+      ep.style.bottom = 'auto';
+    }
+    if (pp) {
+      pp.style.top = 'auto';
+      pp.style.bottom = Math.round(gap + ctrlH + gap) + 'px';
+    }
+    if (cmds) { cmds.style.top = 'auto'; cmds.style.bottom = gap + 'px'; if (ctrlH) cmds.style.maxHeight = ctrlH + 'px'; }
+    if (msg) { msg.style.top = 'auto'; msg.style.bottom = gap + 'px'; if (ctrlH) msg.style.maxHeight = ctrlH + 'px'; }
+  }
+
   /* ---------------- 레이아웃 ---------------- */
   function layoutUI() {
     const wrap = $('screenWrap');
@@ -23844,6 +24031,8 @@ body.mode-stick #stickBase{display:block;}
     const w = wrap.clientWidth || 480;
     const fs = clamp(w / 31, 10.2, 15);
     $('ui').style.fontSize = fs.toFixed(2) + 'px';
+    /* v19 : 세로 화면이면 배틀·시트 레이아웃을 다시 잡는다 */
+    try { markScreenFit(); } catch (e) {}
     /* v16 : 캔버스 HP 게이지 크기 갱신 */
     if (Game.mode === 'battle') { try { syncBattleHud(); } catch (e) {} }
   }
@@ -23891,7 +24080,7 @@ body.mode-stick #stickBase{display:block;}
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '18.1';
+  const APP_VERSION = '19.0';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -23930,9 +24119,16 @@ body.mode-stick #stickBase{display:block;}
   }
 
   function init() {
+    syncViewportVar();
     layoutUI();
-    window.addEventListener('resize', layoutUI);
-    window.addEventListener('orientationchange', () => setTimeout(layoutUI, 200));
+    window.addEventListener('resize', () => { syncViewportVar(); layoutUI(); });
+    window.addEventListener('orientationchange', () => setTimeout(() => { syncViewportVar(); layoutUI(); }, 200));
+    try {
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', () => { syncViewportVar(); markScreenFit(); });
+        window.visualViewport.addEventListener('scroll', syncViewportVar);
+      }
+    } catch (e) {}
     bindControls();
     bindKeyboard();
     /* v16 : 조작 방식 복원 + 조이스틱 연결 */
@@ -24017,7 +24213,7 @@ body.mode-stick #stickBase{display:block;}
     wildScaleOf, EXP_BOOST, TRAINER_EXP_MULT, drawLandmark, awardExp, winBattle, beginBattle,
     playSkillFx, MOVE_FX, FX_LIB, fxHome, HEAVY_FX, wildHpScaleOf, Nav,
     follower, followerMon, talkToFollower, lampsOf, bigTree, treeKindOf, fieldLightMood,
-    version: '18.1',
+    version: '19.0',
     /* v17 : 검증용 노출 */
     battleBiomeFor, battleMoodOf, trainerPortrait, drawHuman32, spawnDmgPopup, drawDamagePopups,
     endBattle: () => { try { endBattle(); } catch (e) {} },
