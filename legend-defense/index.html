@@ -3825,6 +3825,11 @@ button { font-family: inherit; }
     openModal(html, opts) {
       opts = opts || {};
       this.modalType = opts.type || 'generic';
+      // 전투 중 정보/도감/보유 창을 열면 자동으로 멈춘다(부당한 진행 방지)
+      if (this.g.phase === 'battle' && ['codex', 'roster', 'detail', 'help'].indexOf(opts.type) >= 0) {
+        this._autoPaused = true;
+        this.g.phase = 'paused';
+      }
       this.el.modalRoot.innerHTML = `
         <div class="modal-backdrop">
           <div class="modal ${opts.small ? 'small' : ''}">
@@ -3846,7 +3851,11 @@ button { font-family: inherit; }
       const type = this.modalType;
       this.el.modalRoot.innerHTML = '';
       this.modalType = null;
-      if (type === 'pause' && this.g.phase === 'paused') {
+      if (this._autoPaused) {
+        this._autoPaused = false;
+        if (this.g.phase === 'paused') this.g.phase = 'battle';
+        this.g.lastFrame = 0;
+      } else if (type === 'pause' && this.g.phase === 'paused') {
         this.g.phase = 'battle';
         this.g.lastFrame = 0;
       } else if (type === 'resume') {
