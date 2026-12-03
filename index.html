@@ -584,6 +584,10 @@ body.nav-on #toast{top:4.2em;}
 #title .tbtn:active{transform:translateY(.12em);box-shadow:0 .06em 0 rgba(0,0,0,.45);}
 #title .tbtn:disabled{opacity:.45;}
 #title .tbtn small{display:block;font-size:.62em;font-weight:400;opacity:.7;margin-top:.1em;}
+#title .tbtn.code{
+  font-size:.84em;font-weight:700;padding:.16em .5em;border-width:2px;border-radius:.5em;
+  background:linear-gradient(#fff8e2,#eddfbb);box-shadow:0 .13em 0 rgba(0,0,0,.32);
+}
 #title .ver{color:#9ec6bf;font-size:.66em;margin-top:.6em;letter-spacing:.08em;}
 #title .hintline{color:#d6e9e3;font-size:.66em;margin-top:.35em;opacity:.8;}
 
@@ -1128,13 +1132,14 @@ body.big-screen #screen{
 body.big-screen #controls{flex:0 0 auto;margin-top:7px;}
 body.big-screen #hint{display:none;}
 /* v19 : 좁은 세로 화면에서는 타이틀이 화면 밖으로 잘리지 않게 압축 */
-body.title-tight #title{justify-content:center;padding:.7em .8em .8em;}
-body.title-tight #title h1{font-size:1.4em;}
-body.title-tight #title h1 small{font-size:.46em;margin-bottom:.25em;}
-body.title-tight #title .sub{font-size:.76em;margin:.25em 0 .55em;line-height:1.3;}
-body.title-tight #title .btns{width:min(80%,252px);gap:.3em;}
-body.title-tight #title .tbtn{padding:.4em .5em;border-radius:.55em;}
-body.title-tight #title .tbtn small{font-size:.58em;}
+body.title-tight #title{justify-content:center;padding:.5em .7em .6em;}
+body.title-tight #title h1{font-size:1.28em;}
+body.title-tight #title h1 small{font-size:.44em;margin-bottom:.16em;}
+body.title-tight #title .sub{font-size:.7em;margin:.16em 0 .38em;line-height:1.25;}
+body.title-tight #title .btns{width:min(84%,262px);gap:.26em;}
+body.title-tight #title .tbtn{padding:.3em .5em;border-radius:.55em;}
+body.title-tight #title .tbtn small{font-size:.56em;}
+body.title-tight #title .tbtn.code{font-size:.78em;padding:.12em .5em;}
 body.title-tight #title .ver,
 body.title-tight #title .hintline{display:none;}
 /* v19 : 넓어진 세로 공간에서 카드가 지나치게 늘어나지 않게 */
@@ -10055,6 +10060,74 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     return { x: Math.floor(m.w / 2), y: Math.floor(m.h / 2) };
   }
 
+  /* v19.1 : 세이브 좌표가 사방이 막힌 칸이면 걸어 나갈 수 있는 칸으로 보정 */
+  function hasWalkNeighbour(m, x, y) {
+    const d = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+    for (let i = 0; i < d.length; i++) {
+      const nx = x + d[i][0], ny = y + d[i][1];
+      if (nx < 1 || ny < 1 || nx >= m.w - 1 || ny >= m.h - 1) continue;
+      if (isWalkable(m, nx, ny)) return true;
+    }
+    return false;
+  }
+  function safeStart(m, x, y) {
+    const sp = safeSpawn(m, x, y);
+    if (!m || hasWalkNeighbour(m, sp.x, sp.y)) return sp;
+    for (let r = 1; r <= Math.max(m.w, m.h); r++) {
+      for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+        const nx = sp.x + dx, ny = sp.y + dy;
+        if (nx < 1 || ny < 1 || nx >= m.w - 1 || ny >= m.h - 1) continue;
+        if (isWalkable(m, nx, ny) && !warpAt(m, nx, ny) && hasWalkNeighbour(m, nx, ny)) return { x: nx, y: ny };
+      }
+    }
+    for (let ny = 1; ny < m.h - 1; ny++) for (let nx = 1; nx < m.w - 1; nx++) {
+      if (isWalkable(m, nx, ny) && !warpAt(m, nx, ny) && hasWalkNeighbour(m, nx, ny)) return { x: nx, y: ny };
+    }
+    return sp;
+  }
+
+  /* v19.1 : 세이브 코드를 불러온 뒤, 대화창·시트·오버레이와 입력 잠금이 하나라도 남아 있으면
+     캐릭터가 움직이지 않는다. 필드로 돌아갈 때 화면과 입력을 한 번에 깨끗하게 만든다. */
+  function settleFieldState() {
+    try { if (SkillLearn.open && SkillLearn.skipFn) SkillLearn.skipFn(); } catch (e) {}
+    try { SkillLearn.open = false; SkillLearn.skipFn = null; const sk = $('skillLearn'); if (sk) { sk.classList.remove('show'); sk.innerHTML = ''; } } catch (e) {}
+    try { hideDialog(); } catch (e) {}
+    try { hideSheets(); } catch (e) {}
+    try { hideStarter(); } catch (e) {}
+    try { hideGender(); } catch (e) {}
+    try { hideFriend(); } catch (e) {}
+    try { hideTitle(); } catch (e) {}
+    try { Nav.reset(); } catch (e) {}
+    /* 입력·이동 상태 초기화 (조이스틱을 잡은 채였거나, 이동 중·페이드 중이던 상태 포함) */
+    try { Stick.end(); } catch (e) {}
+    try { heldDir = null; } catch (e) {}
+    try { stepLock = 0; } catch (e) {}
+    try { fade.alpha = 0; fade.dir = 0; fade.after = null; } catch (e) {}
+    try {
+      player.moving = false; player.prog = 0;
+      player.fromX = player.x; player.fromY = player.y;
+      player.px = player.x * TS; player.py = player.y * TS;
+    } catch (e) {}
+    Game.introLock = false;
+    Game.mode = 'field';
+    Game.started = true;
+    document.body.classList.remove('battle-fit');
+    try { resetScreenFit(); } catch (e) {}
+    try { syncViewportVar(); } catch (e) {}
+    try { markScreenFit(); } catch (e) {}
+    try { layoutUI(); } catch (e) {}
+    /* iOS 카톡 인앱 브라우저: 시트 입력창에 포커스가 남아 있으면 키보드가 조작부를 덮는다 */
+    try {
+      const ae = document.activeElement;
+      if (ae && ae !== document.body && typeof ae.blur === 'function') ae.blur();
+    } catch (e) {}
+    const hud = $('hud');
+    if (hud) hud.style.display = '';
+    try { updateCamera(true); } catch (e) {}
+    try { updateHud(); } catch (e) {}
+  }
+
   function placePlayer(mapId, x, y, dir) {
     if (!MAPS[mapId]) mapId = 'starlight';
     Game.map = mapId;
@@ -10238,7 +10311,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   function loadGame() {
     const d = hasSave();
     if (!d) { startNewGame(); return; }
-    Game.gender = d.gender === 'f' ? 'f' : 'm';
+    Game.gender = (d.gender || d.playerGender) === 'f' ? 'f' : 'm';
     Game.coins = d.coins || 0;
     // v2 이전 세이브 호환 : badge(boolean) → badges[]
     if (Array.isArray(d.badges)) Game.badges = d.badges.filter(id => GYMS.some(g => g.id === id));
@@ -10299,18 +10372,21 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     $('hud').style.display = '';
     const mapId = MAP_ALIAS[d.map] || d.map || 'starlight';
     const backMap = MAPS[mapId] ? MAPS[mapId] : MAPS.starlight;
-    const sp0 = safeSpawn(backMap, d.x === undefined ? 7 : d.x, d.y === undefined ? 9 : d.y);
+    const sp0 = safeStart(backMap, d.x === undefined ? 7 : d.x, d.y === undefined ? 9 : d.y);
     placePlayer(backMap.id, sp0.x, sp0.y, d.dir || 'down');
     /* v16 : 이전 세이브의 길안내 목적지 복원 */
     Game.nav = (d.nav && d.nav.to && AREA_BY_ID[d.nav.to]) ? { to: d.nav.to } : null;
     Game.mode = 'field';
     Game.introLock = false;
+    /* v19.1 : 남아 있는 대화창·시트·오버레이와 입력 잠금을 모두 풀어 바로 걸을 수 있게 한다 */
+    settleFieldState();
     updateHud();
     toast('이어서 모험을 시작합니다');
   }
 
   /* ---------------- 월드 업데이트 ---------------- */
   let stepLock = 0;
+  let introIdleTimer = 0;   /* v19.1 : 인트로 잠금만 남은 상태를 스스로 푸는 타이머 */
   function updateWorld(dt) {
     Game.playtime += dt;
     if (fade.dir !== 0) {
@@ -21518,8 +21594,17 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   function saveCodeApply(data) {
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); }
     catch (e) { toast('저장 공간이 부족해요'); Sound.cancel(); return false; }
+    /* v19.1 : 코드를 붙여넣은 입력창 포커스를 먼저 풀어야 iOS 키보드가 조작부를 덮지 않는다 */
+    try { const ae = document.activeElement; if (ae && typeof ae.blur === 'function') ae.blur(); } catch (e) {}
     hideSheets();
     loadGame();
+    try { settleFieldState(); } catch (e) {}
+    /* v19.1 : 키보드가 내려가며 뷰포트가 바뀌는 만큼 레이아웃을 몇 번 더 맞춘다 */
+    [0, 120, 350, 700].forEach(ms => setTimeout(() => {
+      try { syncViewportVar(); } catch (e) {}
+      try { markScreenFit(); } catch (e) {}
+      try { layoutUI(); } catch (e) {}
+    }, ms));
     setTimeout(() => toast('세이브 코드를 불러왔어요'), 120);
     return true;
   }
@@ -21533,8 +21618,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     } catch (e) {}
     return done;
   }
-  function openSaveImport(prefill) {
+  function openSaveImport(prefill, fromTitle) {
     hideSheets();
+    if (fromTitle) { $('title').classList.add('hide'); try { markScreenFit(); } catch (e) {} }
     const { body } = openSheet('세이브 코드 불러오기');
     body.appendChild(el('div', 'infoCard',
       '<b>세이브 코드를 붙여넣으세요</b>' +
@@ -21555,11 +21641,14 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     paste.type = 'button';
     grid.appendChild(paste);
     body.appendChild(grid);
-    const back = el('button', 'menuBtn', '← 설정');
+    const back = el('button', 'menuBtn', fromTitle ? '← 타이틀' : '← 설정');
     back.type = 'button';
     back.style.width = '100%';
     back.style.marginTop = '.3em';
-    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); openSettings(); });
+    back.addEventListener('click', (ev) => {
+      ev.preventDefault(); Sound.cancel();
+      if (fromTitle) { hideSheets(); showTitle(); } else openSettings();
+    });
     body.appendChild(back);
     paste.addEventListener('click', (ev) => {
       ev.preventDefault();
@@ -21597,7 +21686,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       g2.appendChild(ok); g2.appendChild(no);
       sh.body.appendChild(g2);
       ok.addEventListener('click', (ev2) => { ev2.preventDefault(); saveCodeApply(d); });
-      no.addEventListener('click', (ev2) => { ev2.preventDefault(); Sound.cancel(); openSaveImport(ta.value); });
+      no.addEventListener('click', (ev2) => { ev2.preventDefault(); Sound.cancel(); openSaveImport(ta.value, fromTitle); });
     });
   }
 
@@ -23253,8 +23342,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       '<button class="tbtn" id="btnNew">새 모험 시작<small>루나 박사가 기다리고 있어요</small></button>' +
       '<button class="tbtn" id="btnContinue"' + (save ? '' : ' disabled') + '>' + (save ? '이어하기' : '저장된 기록 없음') + '<small>' + (save ? '저장된 모험 불러오기' : '새 모험을 시작하세요') + '</small></button>' +
       '<button class="tbtn" id="btnFriend">친구 대전<small>같은 기기 2P · 파티 코드로 겨루기</small></button>' +
+      '<button class="tbtn code" id="btnCode">세이브 코드로 시작</button>' +
       '</div>' +
-      '<div class="ver">PROTOTYPE v19.0 · 아이폰·카톡 배틀 화면 레이아웃(몬스터 안 가림) · 하트골드풍 필드 · 선두 몬스터 따라 걷기 · 파티 순서 바꾸기 · 지역 진입 배너</div>' +
+      '<div class="ver">PROTOTYPE v19.1 · 타이틀에서 세이브 코드로 바로 시작 · 로드 직후 이동 멈춤 수정 · 아이폰·카톡 배틀 화면 레이아웃 · 하트골드풍 필드 · 파티 순서 바꾸기</div>' +
       '<div class="hintline">소리를 켜면 더 즐거워요 · 카드 우측 상단 SOUND</div>';
     let armed = false;
     $('btnNew').addEventListener('click', () => {
@@ -23273,6 +23363,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     }
     const fb = $('btnFriend');
     if (fb) fb.addEventListener('click', () => { openFriend(); });
+    /* v19.1 : 게임을 시작하지 않고도 받은 세이브 코드로 바로 시작 */
+    const cb = $('btnCode');
+    if (cb) cb.addEventListener('click', () => { Sound.ok(); openSaveImport('', true); });
     try { markScreenFit(); } catch (e) {}
   }
   function hideTitle() { $('title').classList.add('hide'); try { markScreenFit(); } catch (e) {} }
@@ -24064,6 +24157,16 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       try { battleWatchdog(dt); } catch (e) { console.error(e); }
     }
     else if (Game.mode === 'field') {
+      /* v19.1 : 화면에는 없는데 열려 있다고 남은 시트·대화창이 입력을 막고 있으면 스스로 복구 */
+      if (sheetOpen() && !$('sheet').classList.contains('show')) hideSheets();
+      if (isDialogOpen() && !$('dialog').classList.contains('show')) hideDialog();
+      /* v19.1 : 인트로 잠금만 남아 아무것도 못 하는 상태(대화·스타터 선택이 없음)를 푼다 */
+      if (Game.introLock && Game.started && !isDialogOpen() && !isStarterOpen() && !isGenderOpen()) {
+        introIdleTimer += dt;
+        if (introIdleTimer > 1.5) { Game.introLock = false; introIdleTimer = 0; }
+      } else {
+        introIdleTimer = 0;
+      }
       updateWorld(dt);
       if (!isDialogOpen() && !sheetOpen() && !isStarterOpen() && !Game.introLock && heldDir && !player.moving && fade.dir === 0) {
         tryStep(heldDir.toLowerCase());
@@ -24098,7 +24201,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '19.0';
+  const APP_VERSION = '19.1';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -24211,6 +24314,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     travelToVillage, openWarpList, openSettings, openSaveImport,
     talkTo, talkSideQuest, sideQuestReady, SIDE_QUEST_LIST, THEME_TALK, questMarkOf, press, release,
     ControlPref, Stick, saveCodeMake, saveCodeRead, saveCodeApply, b64encUtf8, b64decUtf8,
+    settleFieldState, safeStart, hasWalkNeighbour, openSaveImport,
     APP_VERSION, checkVersion, verNewer, battleRecover, battleWatchdog,
     FIELD_TRAINERS, VILLAGE_CONCEPT, isTrainerDefeated, markTrainerDefeated, trainerStats, challengeTrainer,
     RARITY, RARITY_ORDER, RARITY_ALIAS, rarityOf, rarityKeyOf, rarityBadge, specialBadge, rarityCounts, isSpecial, SPECIAL_IDS,
@@ -24231,7 +24335,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     wildScaleOf, EXP_BOOST, TRAINER_EXP_MULT, drawLandmark, awardExp, winBattle, beginBattle,
     playSkillFx, MOVE_FX, FX_LIB, fxHome, HEAVY_FX, wildHpScaleOf, Nav,
     follower, followerMon, talkToFollower, lampsOf, bigTree, treeKindOf, fieldLightMood,
-    version: '19.0',
+    version: '19.1',
     /* v17 : 검증용 노출 */
     battleBiomeFor, battleMoodOf, trainerPortrait, drawHuman32, spawnDmgPopup, drawDamagePopups,
     endBattle: () => { try { endBattle(); } catch (e) {} },
