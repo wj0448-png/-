@@ -4715,11 +4715,23 @@ button { font-family: inherit; }
       const cw = this.canvas.width / dpr, ch = this.canvas.height / dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cw, ch);
-      const frameGrad = ctx.createRadialGradient(cw / 2, ch * 0.42, 30, cw / 2, ch * 0.42, Math.max(cw, ch) * 0.72);
-      frameGrad.addColorStop(0, '#111c34');
-      frameGrad.addColorStop(1, '#04060c');
+      const frameGrad = ctx.createLinearGradient(0, 0, 0, ch);
+      frameGrad.addColorStop(0, '#080d1c');
+      frameGrad.addColorStop(0.5, '#0c1428');
+      frameGrad.addColorStop(1, '#0a1512');
       ctx.fillStyle = frameGrad;
       ctx.fillRect(0, 0, cw, ch);
+      // 여백에도 밤하늘 별을 이어 그려 한 장면처럼 보이게
+      ctx.save();
+      for (let i = 0; i < 70; i++) {
+        const sx = ((i * 197.3) % cw);
+        const sy = ((i * 137.9) % (ch * 0.62));
+        const r = 0.5 + (i % 3) * 0.45;
+        ctx.globalAlpha = 0.15 + ((i % 5) * 0.09);
+        ctx.fillStyle = i % 7 === 0 ? '#ffe6b0' : '#cfe4ff';
+        ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
 
       ctx.save();
       const shakeX = (Math.random() - 0.5) * this.shake;
