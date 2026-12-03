@@ -19,7 +19,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;height:100%}
-html{color-scheme:dark}
+html{color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
   background:
     radial-gradient(1100px 600px at 50% -10%, #16223f 0%, transparent 62%),
@@ -29,15 +29,20 @@ body{
   font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,-apple-system,sans-serif;
   -webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none;
 }
-button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:none;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 b{font-weight:800}
 .hidden{display:none!important}
 
-#app{height:100dvh;display:flex;flex-direction:column;min-height:0}
+/* iOS: 주소창·툴바를 뺀 실제 높이(100dvh) + JS 가 넣는 --app-h 폴백(구 iOS) */
+#app{
+  height:100vh;height:100dvh;height:var(--app-h,100dvh);
+  display:flex;flex-direction:column;min-height:0;
+  padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);
+}
 
 /* ---------- HUD ---------- */
 header#hud{
-  flex:0 0 auto;padding:8px 12px 7px;border-bottom:1px solid var(--line);
+  flex:0 0 auto;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 7px;border-bottom:1px solid var(--line);
   background:linear-gradient(180deg,rgba(13,20,38,.96),rgba(8,12,24,.82));
   backdrop-filter:blur(8px);z-index:5;
 }
@@ -194,7 +199,7 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 .pill:disabled{opacity:.4}
 
 /* ---------- 하단 조합표 ---------- */
-.combostrip{flex:0 0 auto;border-top:1px solid var(--line2);background:linear-gradient(180deg,rgba(11,18,34,.96),rgba(5,9,18,.98));display:flex;flex-direction:column}
+.combostrip{flex:0 0 auto;border-top:1px solid var(--line2);background:linear-gradient(180deg,rgba(11,18,34,.96),rgba(5,9,18,.98));display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
 .combostrip.collapsed .cs-body{display:none}
 .cs-head{display:flex;align-items:center;gap:9px;padding:6px 12px;min-height:32px}
 .cs-title{font-size:12px;font-weight:900;letter-spacing:1.2px;color:#dbe8ff}
@@ -344,8 +349,9 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 
 /* ---------- 모달 ---------- */
 .overlay{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 50% 40%,rgba(10,16,34,.82),rgba(3,6,14,.94));backdrop-filter:blur(5px);border-radius:16px}
-.overlay.full{position:fixed;inset:0;border-radius:0;z-index:60;padding:10px}
-.modal{width:min(520px,100%);max-height:92%;overflow:auto;border-radius:18px;padding:20px;background:linear-gradient(180deg,rgba(23,33,60,.98),rgba(10,16,32,.99));border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.overlay.full{position:fixed;inset:0;border-radius:0;z-index:60;
+  padding:calc(10px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px))}
+.modal{width:min(520px,100%);max-height:min(92%,calc(var(--app-h,100dvh) - 20px));overflow:auto;-webkit-overflow-scrolling:touch;border-radius:18px;padding:20px;background:linear-gradient(180deg,rgba(23,33,60,.98),rgba(10,16,32,.99));border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.7);overscroll-behavior:contain}
 .modal.wide{width:min(720px,100%)}
 .modal h2{margin:0 0 4px;font-size:20px;letter-spacing:.4px}
 .modal .sub{color:var(--muted);font-size:12px;margin-bottom:14px;line-height:1.5}
@@ -391,15 +397,20 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 
 /* ---------- 반응형 ---------- */
 @media (max-width:900px){
-  body{overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch}
-  #app{height:auto;min-height:100dvh}
-  .board-col{flex:0 0 auto}
-  .stage{flex:0 0 auto}
-  .combostrip{padding-bottom:env(safe-area-inset-bottom)}
+  /* 한 화면 고정: 페이지 스크롤 없이 HUD · 전장 · 액션바 · 조합표가 모두 들어간다 */
+  body{overflow:hidden;overscroll-behavior:none;-webkit-overflow-scrolling:auto}
+  #app{height:100vh;height:100dvh;height:var(--app-h,100dvh);min-height:0}
+  main{flex:1 1 auto;min-height:0;overflow:hidden}
+  .board-col{flex:1 1 auto;min-height:0;height:100%}
+  .stage{flex:1 1 auto;min-height:0;padding:4px 4px}
+  #game{max-width:100%;max-height:100%}
+  .cs-body{height:62px;overflow-x:auto;overflow-y:hidden}
+  .actionbar{flex:0 0 auto}
+  .combostrip{padding-bottom:env(safe-area-inset-bottom,0px)}
   .act{font-size:11px}
   .act small{font-size:8.5px}
   .act-grid{gap:5px}
-  header#hud{padding:6px 9px 6px}
+  header#hud{padding:calc(6px + env(safe-area-inset-top,0px)) 9px 6px}
   .brand .mark{width:28px;height:28px;font-size:14px;border-radius:8px}
   .brand .t1{font-size:12.5px}
   .brand .t2{display:none}
@@ -478,6 +489,77 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
   .act{font-size:10px}
   .act small{font-size:8px}
   .speed button{min-width:30px}
+}
+
+/* ---------- 세로가 짧은 아이폰(375×620 · 390×660 등): 상하 바를 납작하게 ---------- */
+@media (max-width:900px) and (max-height:800px){
+  header#hud{padding:calc(4px + env(safe-area-inset-top,0px)) 8px 4px}
+  .brand .mark{width:24px;height:24px;font-size:12px;border-radius:7px}
+  .brand .t1{font-size:11.5px}
+  .speed{padding:2px;border-radius:10px}
+  .speed button{min-width:30px;height:26px;font-size:10.5px}
+  .speed button.pause{min-width:26px;font-size:9px}
+  .icon-btn{width:26px;height:26px;font-size:11px;border-radius:8px}
+  .nextbar{margin-top:3px;gap:6px}
+  .nb-label{font-size:8.5px}
+  .nb-sec{font-size:10.5px;min-width:26px}
+  .nb-gauge{height:5px}
+  .rbinfo{margin-top:3px;gap:4px}
+  .rb-round{font-size:9.5px;padding:1px 5px}
+  .rb-name{font-size:10.5px;max-width:110px}
+  .rb-size,.rb-def,.rb-boss,.rb-unit,.rb-track,.rb-gold{font-size:9px}
+  .rb-gold b{font-size:11px}
+  .rb-diff{font-size:9px;padding:1px 5px}
+  .actionbar{padding:5px 8px 4px;gap:5px}
+  .act-top{gap:6px}
+  .act-summon{height:40px;font-size:15px;border-radius:11px}
+  .act-summon small{font-size:9.5px}
+  .act-side{width:58px;border-radius:11px;font-size:10.5px}
+  .act-grid{gap:4px}
+  .act{height:32px;font-size:10px;border-radius:9px}
+  .act small{font-size:7.5px}
+  .act-row{gap:4px}
+  .pill{height:24px;font-size:9.5px;border-radius:8px}
+  .cs-head{min-height:24px;padding:3px 8px;gap:5px}
+  .cs-title{font-size:10px;letter-spacing:.6px}
+  .cs-ready{font-size:9.5px;padding:1px 7px}
+  .cs-toggle{font-size:9.5px;padding:3px 8px}
+  .cs-body{height:52px;padding:0 8px 6px;gap:5px}
+  .ccard{width:184px;grid-template-columns:32px minmax(0,1fr) auto;gap:6px;padding:4px 6px 5px;border-radius:10px}
+  .cc-img{width:32px;height:32px;border-radius:8px}
+  .cc-name{font-size:10.5px}
+  .cc-req{font-size:9px}
+  .cc-btn{font-size:9.5px;padding:5px 7px}
+  .stage-log{top:32px}
+  .modal{padding:14px}
+  .modal h2{font-size:16px}
+  .modal .sub{font-size:11px;margin-bottom:10px}
+  .codex-unit{padding:7px}
+  .codex-unit .cd{display:none}
+}
+@media (max-width:900px) and (max-height:700px){
+  .brand .t2{display:none}
+  .act-summon{height:36px;font-size:14px}
+  .act{height:30px}
+  .pill{height:22px}
+  .cs-body{height:46px}
+  .ccard{width:172px;grid-template-columns:28px minmax(0,1fr) auto}
+  .cc-img{width:28px;height:28px}
+  .nextbar{margin-top:2px}
+  .rbinfo{margin-top:2px}
+  .rb-size{display:none}
+}
+/* 시작·도움말 모달: 짧은 화면에서도 '게임 시작' 버튼까지 한 번에 */
+@media (max-width:900px) and (max-height:760px){
+  .modal h2{font-size:16px;margin-bottom:2px}
+  .modal .sub{font-size:11px;margin-bottom:9px;line-height:1.45}
+  .modal .rules{font-size:11px;line-height:1.45;gap:5px}
+  .diffrow{gap:6px}
+  .diffbtn{padding:8px 4px;border-radius:10px}
+  .diffbtn b{font-size:16px}
+  .diffbtn span{font-size:8px;line-height:1.25}
+  .modal .mact{margin-top:10px;gap:6px}
+  .modal .mact .big-btn{padding:10px 12px;font-size:13.5px}
 }
 @media (prefers-reduced-motion:reduce){
   .toast,.ult-banner.show{animation-duration:.01s}
@@ -1063,11 +1145,32 @@ window.addEventListener('unhandledrejection', function (e) {
   /* ---------- 상수 ---------- */
   // 화면 폭에 따라 전장 밀도 선택 (모바일: 9x9 정사각 보드로 캐릭터/이름을 크게)
   const IS_MOBILE = window.innerWidth <= 900 || (window.matchMedia && window.matchMedia('(max-width:900px)').matches);
+  /* 아이폰·iOS 카톡 인앱처럼 세로가 짧은 화면: HUD·액션바·하단 조합표를 뺀 전장 영역의 비율에 맞춰
+     보드 칸 수를 고른다. 캔버스가 남는 공간을 꽉 채우고, 화면 밖으로 넘치지 않게. */
+  function fitBoardToStage() {
+    const barH = function (sel, fallback) {
+      const el = document.querySelector(sel);
+      if (!el) return fallback;
+      const r = el.getBoundingClientRect();
+      return r.height > 0 ? r.height : fallback;
+    };
+    const availW = Math.max(280, window.innerWidth - 16);
+    const availH = Math.max(220, window.innerHeight - barH('#hud', 96) - barH('.actionbar', 130) - 92);
+    const picks = [[9, 11], [9, 12], [9, 13], [10, 10], [10, 11], [10, 12], [11, 10], [11, 11], [12, 11], [12, 12]];
+    let best = { c: 10, r: 10, s: 0 };
+    picks.forEach(function (p) {
+      const w = p[0] * 54 + 44, h = p[1] * 54 + 44;
+      const s = Math.min(availW / w, availH / h);
+      if (s > best.s + 1e-4) best = { c: p[0], r: p[1], s: s };
+    });
+    return best;
+  }
+  const BOARD = IS_MOBILE ? fitBoardToStage() : { c: 15, r: 13 };
   const CELL = IS_MOBILE ? 54 : 56;
-  const COLS = IS_MOBILE ? 9 : 15;
-  const ROWS = IS_MOBILE ? 11 : 13;
-  const PADX = IS_MOBILE ? 27 : 10;
-  const PADY = IS_MOBILE ? 27 : 26;
+  const COLS = BOARD.c;
+  const ROWS = BOARD.r;
+  const PADX = IS_MOBILE ? 22 : 10;
+  const PADY = IS_MOBILE ? 22 : 26;
   const W = COLS * CELL + PADX * 2;
   const H = ROWS * CELL + PADY * 2;
   const MARGIN = IS_MOBILE ? 42 : 60;
@@ -1535,10 +1638,26 @@ window.addEventListener('unhandledrejection', function (e) {
     };
   })();
 
+  /* ---------- iOS 뷰포트 높이 ----------
+     iOS 사파리·카톡 인앱 브라우저는 주소창/툴바 때문에 100vh 가 실제 보이는 높이보다 크다.
+     실제 innerHeight 를 --app-h 로 넣어 주고(100dvh 지원 브라우저는 dvh 그대로) 리사이즈마다 갱신. */
+  (function syncAppH() {
+    const root = document.documentElement;
+    const set = function () {
+      const h = window.innerHeight || root.clientHeight || 0;
+      if (h) root.style.setProperty('--app-h', h + 'px');
+    };
+    set();
+    window.addEventListener('resize', set);
+    window.addEventListener('orientationchange', function () { setTimeout(set, 260); });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', set);
+  })();
+
   /* ---------- 캔버스 크기 ---------- */
   const stageEl = document.getElementById('stage');
   function resizeCanvas() {
-    const sw = stageEl.clientWidth - 26, sh = stageEl.clientHeight - 20;
+    const padX = IS_MOBILE ? 8 : 26, padY = IS_MOBILE ? 8 : 20;
+    const sw = stageEl.clientWidth - padX, sh = stageEl.clientHeight - padY;
     if (sw < 80 || sh < 80) return;
     const sc = Math.min(sw / W, sh / H);
     const cssW = Math.max(80, Math.floor(W * sc)), cssH = Math.max(60, Math.floor(H * sc));
@@ -3958,6 +4077,9 @@ window.addEventListener('unhandledrejection', function (e) {
     el.modal.innerHTML = html;
     el.modal.classList.toggle('wide', !!wide);
     el.overlay.classList.remove('hidden');
+    /* 이전 모달의 스크롤 위치가 남아 중간부터 열리는 문제 방지(특히 iOS) */
+    el.modal.scrollTop = 0;
+    requestAnimationFrame(function () { el.modal.scrollTop = 0; });
     const rs = $('#btnRestart', el.modal);
     if (rs) rs.addEventListener('click', function () { location.reload(); });
     const en = $('#btnEndless', el.modal);
@@ -4265,8 +4387,7 @@ window.addEventListener('unhandledrejection', function (e) {
   /* ---------- 시작 ---------- */
   function init() {
     if (IS_MOBILE) {
-      stageEl.style.aspectRatio = W + ' / ' + H;
-      stageEl.style.flex = '0 0 auto';
+      /* 전장은 남는 높이를 그대로 차지한다(aspect-ratio 고정 금지 → 화면 밖으로 넘치지 않게) */
       const bt = document.querySelector('.brand .t1');
       if (bt) bt.textContent = '태초의신 디펜스';
     }
