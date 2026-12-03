@@ -6047,7 +6047,7 @@ window.addEventListener('unhandledrejection', function (e) {
       window.__TAECHO__.setSpeed = function (n) { state.speed = n; };
       window.__TAECHO__.fill = function (n) { for (var i = 0; i < n; i++) spawnEnemy('line', {}); };
       window.__TAECHO__.startWave = function (n) { startWave(n); };
-      window.__TAECHO__.boss = function () { return spawnEnemy('boss_dragon', { hpMul: 0.02 }); };
+      window.__TAECHO__.boss = function (hpMul) { return spawnEnemy('boss_dragon', { hpMul: hpMul || 0.02 }); };
       window.__TAECHO__.victoryDemo = function () {
         state.wave = MAX_WAVE; state.waveState = 'running';
         state.plan = []; state.planIdx = 0; state.enemies = []; state.spawnDoneT = 99;
