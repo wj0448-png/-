@@ -1627,7 +1627,7 @@ window.addEventListener('unhandledrejection', function (e) {
   }
 
   /* ---------- 소환 ---------- */
-  /* 전 계급 확률 소환: 26유닛 전부가 확률로 등장한다(1~9계급, 합 100%).
+  /* 전 계급 확률 소환: 30유닛 전부가 확률로 등장한다(1~9계급, 합 100%).
      7계급 0.12% · 8계급 0.03% · 9계급 0.005% — 행운 강화는 상위 계급일수록 크게 올린다. */
   const BASE_ODDS = [59.415, 24, 10, 4.2, 1.6, 0.63, 0.12, 0.03, 0.005];
   const LUCK_BOOST = [0, 0.02, 0.04, 0.08, 0.14, 0.22, 0.32, 0.50, 0.80];
@@ -3673,7 +3673,7 @@ window.addEventListener('unhandledrejection', function (e) {
     const m0 = r.mats[0];
     const have = countMat(m0);
     const need = Math.max(0, m0.n - have);
-    const up = RECIPES.filter(function (x) { return x.mats.some(function (m) { return m.id === def.id; }); });
+    const up = RECIPES.filter(function (x) { return x.mats.some(function (m) { return m.id === def.id || (!m.id && m.t === def.t); }); });
     let html = '<div class="tree">';
     html += '<div class="lv"><span class="cnt">×1</span><span class="nm">' + def.name + '</span><span class="ms">' + def.t + '계급 ' + TIERS[def.t - 1].name + '</span></div>';
     html += '<div class="lv" style="--i:1"><span class="cnt">×' + m0.n + '</span><span class="nm">' + matName(m0) + '</span><span class="ms">보유 ' + have + ' · ' + (m0.id ? '조합·소환' : '소환 전용') + '</span></div>';
