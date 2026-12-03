@@ -107,6 +107,55 @@ header#hud{
 .rb-gold{font-size:10.5px;color:#a9bade;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
 .rb-gold b{font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums}
 .rb-diff{font-size:11px;font-weight:900;padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.06);border:1px solid var(--line2);white-space:nowrap}
+/* 생명력(방어선) */
+.rb-hp{font-size:10.5px;color:#ffc2cc;white-space:nowrap;display:inline-flex;align-items:center;gap:2px;padding:1px 6px;border-radius:7px;background:rgba(255,90,120,.12);border:1px solid rgba(255,120,145,.34)}
+.rb-hp b{font-size:12.5px;color:#ffdde3;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.rb-hp.warn{background:rgba(255,90,120,.24);border-color:rgba(255,120,145,.65);animation:hpPulse .9s ease-in-out infinite}
+.rb-hp.warn b{color:#fff}
+.rb-hp.low{background:rgba(255,60,90,.34);border-color:#ff5f7d;box-shadow:0 0 14px rgba(255,70,100,.55)}
+.rb-hp.low b{color:#fff}
+@keyframes hpPulse{0%,100%{box-shadow:0 0 0 rgba(255,90,120,0)}50%{box-shadow:0 0 14px rgba(255,90,120,.6)}}
+
+/* ---------- 보스 대형 체력바 (상단 HUD 고정 · 레이아웃 안 밀림) ---------- */
+.bossbar{
+  display:flex;align-items:center;gap:6px;margin-top:5px;padding:4px 9px;border-radius:10px;
+  background:linear-gradient(180deg,rgba(48,10,22,.92),rgba(16,8,20,.88));
+  border:1px solid rgba(255,110,140,.42);
+  box-shadow:inset 0 0 14px rgba(255,80,110,.1);
+}
+.bossbar.live{
+  border-color:rgba(255,110,140,.85);
+  box-shadow:0 0 18px rgba(255,60,100,.35),inset 0 0 18px rgba(255,80,110,.18);
+  animation:bbPulse 1.6s ease-in-out infinite;
+}
+@keyframes bbPulse{0%,100%{box-shadow:0 0 12px rgba(255,60,100,.28),inset 0 0 14px rgba(255,80,110,.14)}50%{box-shadow:0 0 22px rgba(255,60,100,.55),inset 0 0 20px rgba(255,80,110,.24)}}
+.bossbar .bb-tag{font-size:8px;font-weight:900;letter-spacing:1.1px;color:#0b0409;background:linear-gradient(180deg,#ff9db0,#ff4d6d);padding:2px 5px;border-radius:4px;flex:0 0 auto}
+.bossbar .bb-name{font-size:12.5px;font-weight:900;color:#fff;text-shadow:0 0 10px rgba(255,110,145,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;max-width:38%}
+.bossbar.idle .bb-name{color:#ffc9d4;text-shadow:none;font-size:11px}
+.bossbar .bb-def{font-size:9.5px;font-weight:800;color:#ffc9a8;white-space:nowrap;flex:0 0 auto}
+.bossbar.idle .bb-def{color:#8fa0c4}
+.bossbar .bb-track{position:relative;flex:1 1 auto;height:16px;min-width:64px;border-radius:5px;background:rgba(255,255,255,.09);overflow:hidden;border:1px solid rgba(255,140,160,.3)}
+.bossbar .bb-track b{display:block;height:100%;width:100%;border-radius:4px;background:linear-gradient(90deg,#ff2d55,#ff6b81 55%,#ffb3a0);box-shadow:0 0 12px rgba(255,80,110,.8);transition:width .12s linear}
+.bossbar.idle .bb-track b{background:linear-gradient(90deg,rgba(255,212,121,.35),rgba(255,212,121,.15))}
+.bossbar .bb-num{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:9px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9);font-variant-numeric:tabular-nums;letter-spacing:.2px;pointer-events:none}
+.bossbar .bb-pct{font-size:11px;font-weight:900;color:#ffdce2;font-variant-numeric:tabular-nums;white-space:nowrap;flex:0 0 auto;min-width:30px;text-align:right}
+@media (max-width:900px){
+  .bossbar{margin-top:3px;padding:3px 7px;gap:5px}
+  .bossbar .bb-name{font-size:11.5px;max-width:34%}
+  .bossbar .bb-def{font-size:9px}
+  .bossbar .bb-track{height:14px;min-width:52px}
+  .bossbar .bb-num{font-size:8.5px}
+  .bossbar .bb-pct{font-size:10px;min-width:26px}
+}
+
+/* ---------- 5대 등급 배지 ---------- */
+.gr{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:999px;font-size:9.5px;font-weight:900;letter-spacing:.2px;border:1px solid;line-height:1.35;white-space:nowrap}
+.gr.g1{color:#cfdcec;border-color:rgba(207,220,236,.42);background:rgba(207,220,236,.12)}
+.gr.g2{color:#8bf5c2;border-color:rgba(87,227,155,.48);background:rgba(87,227,155,.13)}
+.gr.g3{color:#c9a6ff;border-color:rgba(168,85,247,.5);background:rgba(168,85,247,.16)}
+.gr.g4{color:#ffd479;border-color:rgba(255,176,32,.55);background:rgba(255,176,32,.15);box-shadow:0 0 10px rgba(255,176,32,.22)}
+.gr.g5{color:#fff;border-color:rgba(255,95,141,.7);background:linear-gradient(90deg,rgba(255,95,141,.34),rgba(255,196,71,.26));box-shadow:0 0 14px rgba(255,110,150,.45)}
+.gr.g5::before{content:'✦'}
 
 /* 전장 좌상단 로그 (정예 · 보스 · 라운드 알림) */
 .stage-log{position:absolute;left:14px;top:44px;display:flex;flex-direction:column;gap:4px;pointer-events:none;z-index:4;max-width:56%}
@@ -154,7 +203,11 @@ main{flex:0 0 auto;display:flex;flex-direction:column}
 .unit-card{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:rgba(8,13,27,.95);border:1px solid var(--line2);box-shadow:0 12px 34px rgba(0,0,0,.6);z-index:5;min-width:260px;max-width:96%}
 .unit-card .uc-icon{width:42px;height:42px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid var(--uc,#7cc4ff);box-shadow:0 0 14px -2px var(--uc,#7cc4ff)}
 .unit-card .uc-main{flex:1;min-width:0}
-.unit-card .uc-name{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unit-card .uc-name{font-size:13px;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:4px;min-width:0}
+.unit-card .uc-name .un{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;font-weight:900}
+.unit-card .uc-name .tt{flex:0 0 auto}
+.unit-card .uc-name .gr{flex:0 0 auto}
+.unit-card .uc-name .trbadge{flex:0 0 auto}
 .unit-card .uc-sub{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .unit-card .uc-actions{display:flex;gap:6px;flex:0 0 auto}
 .mini-btn{font-size:11px;font-weight:800;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#dbe6ff;white-space:nowrap}
@@ -252,7 +305,7 @@ main{flex:0 0 auto;display:flex;flex-direction:column}
 .ccard.goldonly{border-color:rgba(255,212,121,.4);background:linear-gradient(180deg,rgba(44,35,12,.85),rgba(18,14,6,.9))}
 .cc-img{width:44px;height:44px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid var(--mc,#7cc4ff);overflow:hidden}
 .cc-main{min-width:0}
-.cc-name{font-size:11.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;gap:5px;align-items:baseline}
+.cc-name{font-size:11.5px;font-weight:900;display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center;line-height:1.3}
 .cc-tier{font-size:9px;font-weight:800}
 .cc-req{font-size:10px;color:#a9bcdd;margin-top:1px;line-height:1.32;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
 .cc-req b.ok{color:#7df0b4}
@@ -336,7 +389,7 @@ main{flex:0 0 auto;display:flex;flex-direction:column}
 .crow.ready{border-color:rgba(87,227,155,.6);background:linear-gradient(180deg,rgba(19,48,35,.95),rgba(9,24,18,.95));box-shadow:0 0 0 1px rgba(87,227,155,.16) inset}
 .crow.goldonly{border-color:rgba(255,212,121,.38);background:linear-gradient(180deg,rgba(44,35,12,.8),rgba(18,14,6,.88))}
 .crow .ci{width:40px;height:40px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--mc,#7cc4ff)}
-.crow .cn{display:flex;align-items:baseline;gap:6px;font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .cn{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:900;flex-wrap:wrap;line-height:1.35}
 .crow .cn .ct{font-size:9.5px;font-weight:800}
 .crow .cr{font-size:10.5px;color:#a9bcdd;margin-top:2px;line-height:1.4}
 .crow .cr .mreq{white-space:nowrap}
@@ -472,7 +525,7 @@ main{flex:0 0 auto;display:flex;flex-direction:column}
   .rb-track .capbar{width:34px}
   .rb-gold b{font-size:12px}
   .rb-diff{font-size:10px;padding:1px 6px}
-  .stage-log{top:38px;left:8px;max-width:70%}
+  .stage-log{top:38px;left:8px;max-width:58%}
   .stage-log .lg{font-size:10px;padding:2px 7px}
   .stat{padding:3px 6px;border-radius:8px}
   .stat span{font-size:8.5px}
@@ -502,9 +555,17 @@ main{flex:0 0 auto;display:flex;flex-direction:column}
   .modal h2{font-size:17px}
   .diffbtn b{font-size:17px}
   .diffbtn span{font-size:8px}
-  .unit-card{bottom:8px;min-width:0;width:calc(100% - 16px)}
-  .unit-card .uc-actions{gap:4px}
-  .unit-card .mini-btn{font-size:10px;padding:6px 7px}
+  .unit-card{bottom:8px;min-width:0;width:calc(100% - 16px);display:grid;grid-template-columns:36px minmax(0,1fr);
+    grid-template-areas:"icon main" "acts acts";gap:5px 8px;padding:7px 9px;align-items:center}
+  .unit-card .uc-icon{grid-area:icon;width:36px;height:36px;border-radius:10px}
+  .unit-card .uc-main{grid-area:main}
+  .unit-card .uc-name{font-size:12px;gap:3px}
+  .unit-card .uc-name .tt{font-size:8.5px;padding:0 4px}
+  .unit-card .uc-name .gr{font-size:8px;padding:0 4px}
+  .unit-card .uc-name .trbadge{font-size:8px;padding:0 4px}
+  .unit-card .uc-sub{font-size:9.5px}
+  .unit-card .uc-actions{grid-area:acts;justify-content:flex-end;gap:4px;flex-wrap:wrap}
+  .unit-card .mini-btn{font-size:10px;padding:6px 9px}
   .sr-btn{min-width:98px;font-size:11px;padding:8px 9px}
   .sr-name{font-size:12.5px}
   .exopts{grid-template-columns:1fr}
@@ -668,6 +729,57 @@ main{flex:0 0 auto;display:flex;flex-direction:column}
 .modal > .mact:last-child{pointer-events:none}
 .modal > .mact:last-child > *{pointer-events:auto}
 
+/* ---------- 유닛 상세 (5대 등급 · 6스펙) ---------- */
+.udetail{display:flex;flex-direction:column;gap:10px}
+.ud-head{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center}
+.ud-head .ud-img{width:84px;height:84px;border-radius:16px;overflow:hidden;border:2px solid var(--udc,#ffd479);box-shadow:0 0 22px -6px var(--udc,#ffd479);background:rgba(255,255,255,.04)}
+.ud-head .ud-img img{width:100%;height:100%;object-fit:cover}
+.ud-head .ud-name{font-size:17px;font-weight:900;color:#fff;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ud-head .ud-title{font-size:11.5px;color:#a9bade;margin-top:3px}
+.ud-head .ud-badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.ud-specs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ud-spec{padding:8px 10px;border-radius:10px;background:linear-gradient(180deg,rgba(22,32,56,.9),rgba(13,20,38,.9));border:1px solid var(--line)}
+.ud-spec span{display:block;font-size:9.5px;color:#8fa4c9;font-weight:800;letter-spacing:.3px}
+.ud-spec b{display:block;font-size:14.5px;color:#f2f7ff;font-variant-numeric:tabular-nums;margin-top:1px}
+.ud-spec em{font-style:normal;font-size:9.5px;color:#7f8dab}
+.ud-spec.skill{grid-column:1 / -1}
+.ud-spec.skill b{font-size:13.5px;color:#ffe9b0}
+.ud-spec.skill em{display:block;margin-top:3px;line-height:1.5;font-size:10.5px;color:#a9bade}
+.ud-tags{display:flex;gap:4px;flex-wrap:wrap}
+.ud-desc{font-size:11px;line-height:1.6;color:#b7c6e2;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.ud-foot{font-size:10.5px;color:#8fa4c9;line-height:1.6}
+.ud-foot b{color:#dce8ff}
+.mini-btn.detail{background:rgba(119,200,255,.14);border-color:rgba(119,200,255,.4);color:#cbeeff}
+@media (max-width:900px){
+  .ud-head{grid-template-columns:70px minmax(0,1fr);gap:9px}
+  .ud-head .ud-img{width:70px;height:70px;border-radius:13px}
+  .ud-head .ud-name{font-size:15px}
+  .ud-spec b{font-size:13px}
+}
+
+/* 등급 배지 — 카드/조합표/도감 안에서 작게 */
+.cc-name .gr,.ccard .gr{font-size:8px;padding:0 4px;border-radius:5px;line-height:1.5}
+.crow .cn .gr{font-size:8.5px;padding:0 5px}
+.codex-unit .cn .gr{font-size:9px;padding:0 5px}
+.tier-head .gr{font-size:9px;padding:0 5px}
+.sellrow .gr{font-size:8.5px;padding:0 4px;margin-left:2px}
+.codex-unit .cst .mini-btn{font-size:9.5px;padding:3px 8px;border-radius:7px;margin-top:2px}
+.exname .gr{font-size:9px;padding:0 5px}
+
+/* ---------- 이어서 하기 ---------- */
+.savebox{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0 4px;padding:10px 11px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,212,121,.13),rgba(255,176,32,.06));border:1px solid rgba(255,212,121,.42)}
+.savebox .sv-txt{flex:1 1 160px;min-width:0}
+.savebox .sv-txt b{display:block;font-size:12.5px;color:var(--gold);font-weight:900}
+.savebox .sv-txt span{display:block;font-size:10.5px;color:#c9d8f5;margin-top:2px}
+.savebox .big-btn{padding:9px 14px;font-size:13px;flex:0 0 auto}
+.savebox .mini-btn{flex:0 0 auto}
+
+/* ---------- 등급 범례 ---------- */
+.gradelegend{display:flex;flex-wrap:wrap;gap:6px 10px;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.gradelegend .gl{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#a9bade}
+.gradelegend .gl em{font-style:normal;color:#8fa4c9;font-size:9.5px}
+
 </style>
 </head>
 <body>
@@ -705,11 +817,19 @@ main{flex:0 0 auto;display:flex;flex-direction:column}
         <span class="rb-boss"><span id="bossLabel">다음 보스</span> <b id="statBoss">10</b></span>
       </div>
       <div class="rb-right">
+        <span class="rb-hp" id="lifeBox" title="생명력 · 몬스터가 방어선을 돌파하면 줄어듭니다">♥ <b id="statHp">20/20</b></span>
         <span class="rb-unit">유닛 <b id="riUnits">2/81</b></span>
         <span class="rb-track">트랙 <b id="statLife">0/120</b><i class="capbar"><b id="capFill"></b></i></span>
         <span class="rb-gold">🪙 <b id="statGold">200</b></span>
         <span class="rb-diff" id="statDiff">중</span>
       </div>
+    </div>
+    <div class="bossbar idle" id="bossBar">
+      <span class="bb-tag">BOSS</span>
+      <span class="bb-name" id="bbName">다음 보스</span>
+      <span class="bb-def" id="bbDef"></span>
+      <span class="bb-track"><b id="bbFill"></b><i class="bb-num" id="bbNum">HP —</i></span>
+      <span class="bb-pct" id="bbPct">—</span>
     </div>
     <div class="synergy" id="synergyBar" aria-label="특성 시너지"></div>
   </header>
@@ -1214,81 +1334,16 @@ window.__MONS__ = (function () {
 })();
 
 /* ============================================================
-   태초의신 랜덤 디펜스  ·  Primordial God Random Defense
-   단일 HTML · 외부 라이브러리 없음
+   태초의신 랜덤 디펜스 · 유닛 데이터 모듈 (src/units.js)
+   ------------------------------------------------------------
+   계급·등급·특성·사람 로스터·유닛 능력치·조합식만 모아 둔 데이터 모듈.
+   전투·소환·렌더링 같은 게임 로직은 src/game.js 에 있다.
+   game.js 는 빌드 시점에 이 파일 다음에 붙고, window.__TAECHO_DATA__ 로
+   같은 객체를 받아 쓴다 (데이터와 로직 분리 · 기획서 5항).
    ============================================================ */
 'use strict';
 
-/* ---------- 오류 수집 (검증용) ---------- */
-window.__ERRORS__ = window.__ERRORS__ || [];
-window.addEventListener('error', function (e) {
-  window.__ERRORS__.push(String((e && e.message) || e));
-});
-window.addEventListener('unhandledrejection', function (e) {
-  window.__ERRORS__.push('unhandledrejection: ' + String(e && e.reason));
-});
 (function () {
-  const orig = console.error.bind(console);
-  console.error = function () {
-    try { window.__ERRORS__.push(Array.prototype.join.call(arguments, ' ')); } catch (err) {}
-    orig.apply(console, arguments);
-  };
-})();
-
-(function () {
-  /* ---------- 유틸 ---------- */
-  const $ = (s, el) => (el || document).querySelector(s);
-  const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
-  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  const rndInt = (a, b) => Math.floor(a + Math.random() * (b - a + 1));
-  const pick = (a) => a[Math.floor(Math.random() * a.length)];
-  const fmt = (n) => Math.round(n).toLocaleString('ko-KR');
-  const TAU = Math.PI * 2;
-
-  /* ---------- 상수 ---------- */
-  // 화면 폭에 따라 전장 밀도 선택 (모바일: 9x9 정사각 보드로 캐릭터/이름을 크게)
-  const IS_MOBILE = window.innerWidth <= 900 || (window.matchMedia && window.matchMedia('(max-width:900px)').matches);
-  /* 아이폰·iOS 카톡 인앱처럼 세로가 짧은 화면: HUD·액션바·하단 조합표를 뺀 전장 영역의 비율에 맞춰
-     보드 칸 수를 고른다. 캔버스가 남는 공간을 꽉 채우고, 화면 밖으로 넘치지 않게. */
-  function fitBoardToStage() {
-    const barH = function (sel, fallback) {
-      const el = document.querySelector(sel);
-      if (!el) return fallback;
-      const r = el.getBoundingClientRect();
-      return r.height > 0 ? r.height : fallback;
-    };
-    const availW = Math.max(280, window.innerWidth - 16);
-    const availH = Math.max(220, window.innerHeight - barH('#hud', 96) - barH('.actionbar', 130) - 54);
-    const picks = [[9, 11], [9, 12], [9, 13], [10, 10], [10, 11], [10, 12], [11, 10], [11, 11], [12, 11], [12, 12]];
-    let best = { c: 10, r: 10, s: 0 };
-    picks.forEach(function (p) {
-      const w = p[0] * 54 + 44, h = p[1] * 54 + 44;
-      const s = Math.min(availW / w, availH / h);
-      if (s > best.s + 1e-4) best = { c: p[0], r: p[1], s: s };
-    });
-    return best;
-  }
-  const BOARD = IS_MOBILE ? fitBoardToStage() : { c: 15, r: 13 };
-  const CELL = IS_MOBILE ? 54 : 56;
-  const COLS = BOARD.c;
-  const ROWS = BOARD.r;
-  const PADX = IS_MOBILE ? 22 : 10;
-  const PADY = IS_MOBILE ? 22 : 26;
-  const W = COLS * CELL + PADX * 2;
-  const H = ROWS * CELL + PADY * 2;
-  const MARGIN = IS_MOBILE ? 42 : 60;
-  const TRACK_W = IS_MOBILE ? W - MARGIN * 2 : Math.min(W, H) - MARGIN * 2;
-  const TRACK_H = IS_MOBILE ? H - MARGIN * 2 : Math.min(W, H) - MARGIN * 2;
-  const RAD = Math.min(IS_MOBILE ? 58 : 80, Math.min(TRACK_W, TRACK_H) * 0.16);
-  const OX = (W - COLS * CELL) / 2, OY = (H - ROWS * CELL) / 2;
-  const START_GOLD = 200, MAX_WAVE = 100, CAP = 120, BOSS_EVERY = 10;
-  const PREP_TIME = 6;
-  const SUMMON_COST = 20, TEN_COST = 180, REROLL_COST = 10, BOUNTY_COST = 250, GOD_COST = 100000;
-  const BENCH_MAX = 12;
-  const FONT = '"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif';
-  const EMOJI_FONT = '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
-
   /* ---------- 계급 ---------- */
   const TIERS = [
     { t: 1, name: '몬스터', c: '#8ce99a' },
@@ -1302,6 +1357,18 @@ window.addEventListener('unhandledrejection', function (e) {
     { t: 9, name: '태초의신', c: '#ffe066' }
   ];
   const MERGE_COST = { 2: 10, 3: 20, 4: 40, 5: 80, 6: 160, 7: 320, 8: 600, 9: 1200 };
+  /* 5대 등급: 9계급 사다리 위에 얹는 표기 (일반 1~2 · 희귀 3~4 · 영웅 5~6 · 전설 7~8 · 신화 9) */
+  const GRADES = [
+    { g: 1, name: '일반', c: '#cfdcec', tiers: [1, 2] },
+    { g: 2, name: '희귀', c: '#57e39b', tiers: [3, 4] },
+    { g: 3, name: '영웅', c: '#a855f7', tiers: [5, 6] },
+    { g: 4, name: '전설', c: '#ffb020', tiers: [7, 8] },
+    { g: 5, name: '신화', c: '#ff5f8d', tiers: [9] }
+  ];
+  const GRADE_OF = {};
+  GRADES.forEach(function (g) { g.tiers.forEach(function (t) { GRADE_OF[t] = g; }); });
+  function gradeOf(t) { return GRADE_OF[t] || GRADES[0]; }
+
 
   /* ---------- 특성(Trait) 5종 ----------
      모든 유닛은 5특성 중 하나를 갖는다. 같은 특성 유닛을 전장에 2 / 4 / 6기 배치하면
@@ -1601,35 +1668,12 @@ window.addEventListener('unhandledrejection', function (e) {
     munchangbin: true, leejunkwon: true, kimmubin: true, kimdogyeong: true,
     eodagyeong: true, cheonseunghwan: true, parksungwon: true, anbyeongjin: true
   };
-  const DIFFS = {
-    easy:   { key: 'easy',   name: '하', hp: .8,  spd: .94, boss: .75, gold: 1.25, color: '#57e39b', desc: '체력 -20% · 보상 +25%' },
-    normal: { key: 'normal', name: '중', hp: 1.3, spd: 1.08, boss: 1.35, gold: .95,  color: '#ffd479', desc: '체력 +30% · 보스 +35%' },
-    hard:   { key: 'hard',   name: '상', hp: 2.35, spd: 1.30, boss: 2.10, gold: .70,  color: '#ff6b81', desc: '체력·속도 ↑↑ · 보스 +110% · 보상 -30%' }
-  };
-  const SELL_VAL = { 1: 8, 2: 20, 3: 50, 4: 120, 5: 280, 6: 620, 7: 1400, 8: 3200, 9: 7000 };
-  // 일괄 판매는 6계급(드래곤)까지 · 7계급(태초인간)부터는 전장에서 같은 계급 타입으로 교환
-  const BULK_SELL_MAX = 6;
-  const EXCHANGE_COST = { 1: 10, 2: 20, 3: 40, 4: 80, 5: 160, 6: 320, 7: 600, 8: 1200, 9: 2400 };
-
   function U(o) {
     return Object.assign({
       aoe: 0, chain: 0, burst: 0, stun: 0, slow: 0, pierce: 0,
       crit: 0, critMul: 2, goldMul: 0, pull: 0, ult: null, ultCd: 0, pspeed: 700
     }, o);
   }
-
-  /* ---------- 유닛 ---------- */
-  const SPRITE_IMG = {};
-  Object.keys(typeof SPRITES !== 'undefined' ? SPRITES : {}).forEach(function (id) {
-    const im = new Image();
-    im.src = SPRITES[id];
-    SPRITE_IMG[id] = im;
-  });
-  /* 나이 버전은 같은 사진을 sp 키로 재사용한다 (파일 용량 0 증가) */
-  function spriteId(def) { return def.sp || def.id; }
-  function spriteImg(def) { return SPRITE_IMG[spriteId(def)]; }
-  function isPhoto(def) { return !!PHOTO_IDS[spriteId(def)]; }
-  function spriteSrc(def) { return (typeof SPRITES !== 'undefined' && SPRITES[spriteId(def)]) ? SPRITES[spriteId(def)] : ''; }
 
   const UNITS = [
     /* 1계급 · 몬스터 — 인간 병사 대신 포켓몬풍 몬스터 9종 */
@@ -1749,6 +1793,140 @@ window.addEventListener('unhandledrejection', function (e) {
     CODEX_BY_TIER[t] = UNITS.filter((u) => u.t === t);
     UNITS_BY_TIER[t] = CODEX_BY_TIER[t].filter((u) => !u.hidden);
   }
+
+  /* ---------- 데이터 모듈 내보내기 ---------- */
+  window.__TAECHO_DATA__ = {
+    TIERS: TIERS, GRADES: GRADES, GRADE_OF: GRADE_OF, MERGE_COST: MERGE_COST,
+    TRAITS: TRAITS, TRAIT_BY_K: TRAIT_BY_K, TRAIT_UP: TRAIT_UP, NICK: NICK, TR_BY_ARCH: TR_BY_ARCH,
+    AGE_DEF: AGE_DEF, TIER_POWER: TIER_POWER, ARCH: ARCH, PEOPLE: PEOPLE,
+    RECIPE_COST: RECIPE_COST, MAT_NAME: MAT_NAME, RECIPES: RECIPES, HIDDEN_RECIPES: HIDDEN_RECIPES,
+    RECIPE_BY_ID: RECIPE_BY_ID, PHOTO_IDS: PHOTO_IDS, HIDDEN_UNITS: HIDDEN_UNITS,
+    UNITS: UNITS, UNIT_BY_ID: UNIT_BY_ID, UNITS_BY_TIER: UNITS_BY_TIER, CODEX_BY_TIER: CODEX_BY_TIER,
+    U: U, gradeOf: gradeOf, isGradeTable: true
+  };
+})();
+
+/* ============================================================
+   태초의신 랜덤 디펜스  ·  Primordial God Random Defense
+   단일 HTML · 외부 라이브러리 없음
+   ============================================================ */
+'use strict';
+
+/* ---------- 오류 수집 (검증용) ---------- */
+window.__ERRORS__ = window.__ERRORS__ || [];
+window.addEventListener('error', function (e) {
+  window.__ERRORS__.push(String((e && e.message) || e));
+});
+window.addEventListener('unhandledrejection', function (e) {
+  window.__ERRORS__.push('unhandledrejection: ' + String(e && e.reason));
+});
+(function () {
+  const orig = console.error.bind(console);
+  console.error = function () {
+    try { window.__ERRORS__.push(Array.prototype.join.call(arguments, ' ')); } catch (err) {}
+    orig.apply(console, arguments);
+  };
+})();
+
+(function () {
+  /* ---------- 유틸 ---------- */
+  const $ = (s, el) => (el || document).querySelector(s);
+  const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const rndInt = (a, b) => Math.floor(a + Math.random() * (b - a + 1));
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const fmt = (n) => Math.round(n).toLocaleString('ko-KR');
+  const TAU = Math.PI * 2;
+
+  /* ---------- 유닛 데이터 (src/units.js 모듈) ----------
+     데이터는 units.js 에서 관리하고, 여기서는 읽어 쓰기만 한다. */
+  const D = window.__TAECHO_DATA__ || {};
+  const TIERS = D.TIERS, GRADES = D.GRADES, GRADE_OF = D.GRADE_OF, MERGE_COST = D.MERGE_COST,
+    TRAITS = D.TRAITS, TRAIT_BY_K = D.TRAIT_BY_K, TRAIT_UP = D.TRAIT_UP, NICK = D.NICK, TR_BY_ARCH = D.TR_BY_ARCH,
+    AGE_DEF = D.AGE_DEF, TIER_POWER = D.TIER_POWER, ARCH = D.ARCH, PEOPLE = D.PEOPLE,
+    RECIPE_COST = D.RECIPE_COST, MAT_NAME = D.MAT_NAME, RECIPES = D.RECIPES, HIDDEN_RECIPES = D.HIDDEN_RECIPES,
+    RECIPE_BY_ID = D.RECIPE_BY_ID, PHOTO_IDS = D.PHOTO_IDS, HIDDEN_UNITS = D.HIDDEN_UNITS,
+    UNITS = D.UNITS, UNIT_BY_ID = D.UNIT_BY_ID, UNITS_BY_TIER = D.UNITS_BY_TIER, CODEX_BY_TIER = D.CODEX_BY_TIER;
+  const U = D.U, gradeOf = D.gradeOf;
+  function isHiddenRecipe(r) { return !!(r && r.hidden); }
+  function gradeBadge(t) {
+    const g = gradeOf(t);
+    return '<span class="gr g' + g.g + '" title="' + g.name + ' 등급 · ' + t + '계급">' + g.name + '</span>';
+  }
+
+  /* ---------- 상수 ---------- */
+  // 화면 폭에 따라 전장 밀도 선택 (모바일: 9x9 정사각 보드로 캐릭터/이름을 크게)
+  const IS_MOBILE = window.innerWidth <= 900 || (window.matchMedia && window.matchMedia('(max-width:900px)').matches);
+  /* 아이폰·iOS 카톡 인앱처럼 세로가 짧은 화면: HUD·액션바·하단 조합표를 뺀 전장 영역의 비율에 맞춰
+     보드 칸 수를 고른다. 캔버스가 남는 공간을 꽉 채우고, 화면 밖으로 넘치지 않게. */
+  function fitBoardToStage() {
+    const barH = function (sel, fallback) {
+      const el = document.querySelector(sel);
+      if (!el) return fallback;
+      const r = el.getBoundingClientRect();
+      return r.height > 0 ? r.height : fallback;
+    };
+    const availW = Math.max(280, window.innerWidth - 16);
+    const availH = Math.max(220, window.innerHeight - barH('#hud', 96) - barH('.actionbar', 130) - 54);
+    const picks = [[9, 11], [9, 12], [9, 13], [10, 10], [10, 11], [10, 12], [11, 10], [11, 11], [12, 11], [12, 12]];
+    let best = { c: 10, r: 10, s: 0 };
+    picks.forEach(function (p) {
+      const w = p[0] * 54 + 44, h = p[1] * 54 + 44;
+      const s = Math.min(availW / w, availH / h);
+      if (s > best.s + 1e-4) best = { c: p[0], r: p[1], s: s };
+    });
+    return best;
+  }
+  const BOARD = IS_MOBILE ? fitBoardToStage() : { c: 15, r: 13 };
+  const CELL = IS_MOBILE ? 54 : 56;
+  const COLS = BOARD.c;
+  const ROWS = BOARD.r;
+  const PADX = IS_MOBILE ? 22 : 10;
+  const PADY = IS_MOBILE ? 22 : 26;
+  const W = COLS * CELL + PADX * 2;
+  const H = ROWS * CELL + PADY * 2;
+  const MARGIN = IS_MOBILE ? 42 : 60;
+  const TRACK_W = IS_MOBILE ? W - MARGIN * 2 : Math.min(W, H) - MARGIN * 2;
+  const TRACK_H = IS_MOBILE ? H - MARGIN * 2 : Math.min(W, H) - MARGIN * 2;
+  const RAD = Math.min(IS_MOBILE ? 58 : 80, Math.min(TRACK_W, TRACK_H) * 0.16);
+  const OX = (W - COLS * CELL) / 2, OY = (H - ROWS * CELL) / 2;
+  const START_GOLD = 200, MAX_WAVE = 100, CAP = 120, BOSS_EVERY = 10;
+  /* ---------- 생명력 · 최종 방어선 (기획서 2항) ----------
+     몬스터는 트랙을 정해진 바퀴 수만큼 돌고, 마지막 바퀴에서 최종 방어선(게이트)을
+     돌파하면 플레이어 생명력을 깎는다. 생명력이 0 이 되면 게임 종료.
+     트랙 과밀(120기) 상한은 그대로 안전장치로 남긴다. */
+  const LIFE_MAX = 20;
+  const LAPS = { normal: 3, elite: 3, boss: 2 };
+  const BREACH_DMG = { normal: 1, elite: 2, boss: 5 };
+  const PREP_TIME = 6;
+  const SUMMON_COST = 20, TEN_COST = 180, REROLL_COST = 10, BOUNTY_COST = 250, GOD_COST = 100000;
+  const BENCH_MAX = 12;
+  const FONT = '"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif';
+  const EMOJI_FONT = '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+
+  const DIFFS = {
+    easy:   { key: 'easy',   name: '하', hp: .8,  spd: .94, boss: .75, gold: 1.25, color: '#57e39b', desc: '체력 -20% · 보상 +25%' },
+    normal: { key: 'normal', name: '중', hp: 1.3, spd: 1.08, boss: 1.35, gold: .95,  color: '#ffd479', desc: '체력 +30% · 보스 +35%' },
+    hard:   { key: 'hard',   name: '상', hp: 2.35, spd: 1.30, boss: 2.10, gold: .70,  color: '#ff6b81', desc: '체력·속도 ↑↑ · 보스 +110% · 보상 -30%' }
+  };
+  const SELL_VAL = { 1: 8, 2: 20, 3: 50, 4: 120, 5: 280, 6: 620, 7: 1400, 8: 3200, 9: 7000 };
+  // 일괄 판매는 6계급(드래곤)까지 · 7계급(태초인간)부터는 전장에서 같은 계급 타입으로 교환
+  const BULK_SELL_MAX = 6;
+  const EXCHANGE_COST = { 1: 10, 2: 20, 3: 40, 4: 80, 5: 160, 6: 320, 7: 600, 8: 1200, 9: 2400 };
+
+  /* ---------- 유닛 ---------- */
+  const SPRITE_IMG = {};
+  Object.keys(typeof SPRITES !== 'undefined' ? SPRITES : {}).forEach(function (id) {
+    const im = new Image();
+    im.src = SPRITES[id];
+    SPRITE_IMG[id] = im;
+  });
+  /* 나이 버전은 같은 사진을 sp 키로 재사용한다 (파일 용량 0 증가) */
+  function spriteId(def) { return def.sp || def.id; }
+  function spriteImg(def) { return SPRITE_IMG[spriteId(def)]; }
+  function isPhoto(def) { return !!PHOTO_IDS[spriteId(def)]; }
+  function spriteSrc(def) { return (typeof SPRITES !== 'undefined' && SPRITES[spriteId(def)]) ? SPRITES[spriteId(def)] : ''; }
 
   /* ---------- 몬스터 ---------- */
   const ENEMY_DEFS = {
@@ -1874,6 +2052,7 @@ window.addEventListener('unhandledrejection', function (e) {
   function freshState() {
     return {
       gold: START_GOLD, wave: 0, kills: 0, merges: 0, spawnDoneT: 0,
+      life: LIFE_MAX, lifeMax: LIFE_MAX, breaches: 0, lastBreachT: -99,
       speed: 1, prevSpeed: 1, paused: false, time: 0,
       waveState: 'prep', prepT: PREP_TIME, plan: [], planIdx: 0,
       units: [], enemies: [], projs: [], fx: [], texts: [], parts: [],
@@ -1896,7 +2075,15 @@ window.addEventListener('unhandledrejection', function (e) {
     boss: document.getElementById('statBoss'),
     bossLabel: document.getElementById('bossLabel'),
     life: document.getElementById('statLife'),
+    hp: document.getElementById('statHp'),
+    lifeBox: document.getElementById('lifeBox'),
     capFill: document.getElementById('capFill'),
+    bossBar: document.getElementById('bossBar'),
+    bbName: document.getElementById('bbName'),
+    bbDef: document.getElementById('bbDef'),
+    bbPct: document.getElementById('bbPct'),
+    bbFill: document.getElementById('bbFill'),
+    bbNum: document.getElementById('bbNum'),
     gold: document.getElementById('statGold'),
     diff: document.getElementById('statDiff'),
     chip: document.getElementById('stageChip'),
@@ -2605,6 +2792,50 @@ window.addEventListener('unhandledrejection', function (e) {
   function atkPower(u) { return u.def.dmg * (1 + state.up.atk * 0.18) * trDmgMul(u); }
   function atkSpeedMul() { return 1 + (state.up.spd || 0) * 0.07; }
 
+  /* ---------- 유닛 6스펙 (등급 · 공격력 · 공격속도 · 공격범위 · 치명타 · 특수 스킬) ----------
+     유닛 인스턴스 없이 정의(def)만으로도 같은 수치를 낼 수 있게 순수 함수로 둔다. */
+  function critOfDef(d) {
+    let c = d.crit || 0;
+    if (d.tr === 'burst') {
+      c += trLv('burst') * TRAIT_UP.burst.crit;
+      const s = trSyn('burst');
+      if (s) c += s.crit || 0;
+    }
+    return Math.min(0.85, c);
+  }
+  function critMulOfDef(d) {
+    let m = d.critMul || 2;
+    if (d.tr === 'burst') {
+      m += trLv('burst') * TRAIT_UP.burst.critMul;
+      const s = trSyn('burst');
+      if (s) m += s.critMul || 0;
+    }
+    return m;
+  }
+  function aspdOfDef(d) {
+    let mul = atkSpeedMul();
+    if (d.tr === 'rapid') {
+      const s = trSyn('rapid');
+      mul *= 1 + trLv('rapid') * TRAIT_UP.rapid.spd + ((s && s.spd) || 0);
+    }
+    return mul / Math.max(.05, d.cd);
+  }
+  /* 스킬 설명: 특수 스킬의 실제 효과(광역·연쇄·스턴·방깎·이감·홀딩·관통·연사·초필) */
+  function skillEffectText(d) {
+    const out = [];
+    if (d.ult) out.push('초필살기 ' + d.ultCd + '초');
+    if (d.aoe) out.push('광역 ' + d.aoe);
+    if (d.chain) out.push('연쇄 ' + d.chain);
+    if (d.burst) out.push('연사 ' + d.burst);
+    if (d.pierce) out.push('관통 ' + d.pierce);
+    if (d.stun) out.push('스턴 ' + d.stun.toFixed(2) + '초');
+    if (d.hold) out.push('홀딩 ' + d.hold.toFixed(2) + '초');
+    if (d.slow) out.push('이감 ' + Math.round(d.slow * 100) + '%');
+    if (d.defBreak) out.push('방깎 ' + Math.round(d.defBreak * 100) + '%');
+    if (d.pull) out.push('흡입');
+    return out.length ? out.join(' · ') : '기본 공격(자동)';
+  }
+
   function fire(u, target) {
     const d = u.def;
     const cx = u.cell.x, cy = u.cell.y;
@@ -2732,8 +2963,34 @@ window.addEventListener('unhandledrejection', function (e) {
     if (state.enemies.length >= CAP && !state.gameOver) {
       state.shake = Math.max(state.shake, 14);
       Sound.sfx('lose');
-      gameOver();
+      gameOver('cap');
     }
+  }
+
+  /* ---------- 최종 방어선 돌파 ----------
+     마지막 바퀴에서 게이트(경로 시작점)에 도달한 몬스터는 전장에서 사라지고
+     생명력을 깎는다. 일반 -1 · 정예 -2 · 보스 -5. 0 이 되면 패배. */
+  function gatePoint() { return PATH.pts[0]; }
+  function breachGate(e) {
+    if (e.dead || state.gameOver) return;
+    e.dead = true;
+    e.breached = true;
+    const kind = e.boss ? 'boss' : e.elite ? 'elite' : 'normal';
+    const dmg = BREACH_DMG[kind];
+    state.breaches++;
+    state.life = Math.max(0, state.life - dmg);
+    state.lastBreachT = state.time;
+    state.shake = Math.max(state.shake, e.boss ? 16 : e.elite ? 10 : 6);
+    const gp = gatePoint();
+    addFx({ type: 'ring', x: gp.x, y: gp.y, r0: 6, r1: e.boss ? 120 : 78, color: '#ff4d6d', dur: .6, lw: 4 });
+    addFx({ type: 'burst', x: gp.x, y: gp.y, color: '#ff3355', dur: .5 });
+    addText(gp.x, gp.y + 30, '-' + dmg + ' ♥', '#ff5f7d', e.boss ? 26 : 18);
+    if (!simMode) {
+      logMsg('방어선 돌파! 생명력 -' + dmg + ' (♥ ' + state.life + '/' + state.lifeMax + ')', '#ff6b81');
+      refreshHUD();
+    }
+    Sound.sfx(e.boss ? 'lose' : 'leak');
+    if (state.life <= 0) gameOver('life');
   }
 
   /* ---------- 업데이트 ---------- */
@@ -2765,8 +3022,11 @@ window.addEventListener('unhandledrejection', function (e) {
       dead: false, boss: !!def.boss, born: state.time,
       sumT: def.boss ? 7 : 0, adds: 0,
       r: def.size, defVal: def.defVal || 0, elite: !!def.elite,
+      lap: 0, needLaps: def.boss ? LAPS.boss : (def.elite ? LAPS.elite : LAPS.normal),
       variant: 0, spr: null
     };
+    /* 보스도 라운드에 따라 방어력을 갖는다 — 상단 대형 체력바에 이름·HP와 함께 표기 */
+    if (e.boss) e.defVal = Math.round(8 + state.wave * 0.8);
     if (!e.boss) {
       e.variant = e.id % 3;
       e.spr = MONS.spriteFor(state.line || MONS.lineFor(Math.max(1, state.wave)), e.elite, e.variant);
@@ -2837,17 +3097,24 @@ window.addEventListener('unhandledrejection', function (e) {
     state.prepT = PREP_TIME;
     state.etaMax = PREP_TIME;
     refreshUI();
+    saveGame();
   }
 
-  function gameOver() {
+  function gameOver(reason) {
     if (!state.gameOver) { state.gameOver = true; state.waveState = 'over'; Sound.sfx('lose'); }
+    clearSave();
+    const lostByLife = reason === 'life' || state.life <= 0;
     showResultPill(false);
     showModal(
       '<h2>패배</h2>' +
-      '<p class="sub">몬스터가 ' + CAP + '기까지 쌓였습니다. 전선이 무너졌습니다.</p>' +
+      '<p class="sub">' + (lostByLife
+        ? '최종 방어선이 무너졌습니다. 생명력이 <b>0</b> 이 되어 게임이 종료됩니다.'
+        : '몬스터가 ' + CAP + '기까지 쌓였습니다. 전선이 무너졌습니다.') + '</p>' +
       '<div class="res-stats">' +
       '<div><span>난이도</span><b>' + DIFFS[state.diff].name + '</b></div>' +
       '<div><span>도달 라운드</span><b>' + state.wave + '</b></div>' +
+      '<div><span>생명력</span><b>♥ ' + state.life + '/' + state.lifeMax + '</b></div>' +
+      '<div><span>방어선 돌파</span><b>' + state.breaches + '기</b></div>' +
       '<div><span>처치</span><b>' + fmt(state.kills) + '</b></div>' +
       '<div><span>조합</span><b>' + fmt(state.merges) + '</b></div>' +
       '</div>' +
@@ -2858,6 +3125,7 @@ window.addEventListener('unhandledrejection', function (e) {
   function victory() {
     state.victory = true;
     state.waveState = 'won';
+    clearSave();
     Sound.sfx('win');
     showResultPill(false);
     showModal(
@@ -2936,7 +3204,12 @@ window.addEventListener('unhandledrejection', function (e) {
         if (e.slowT > 0) { e.slowT -= dt; sp *= (1 - e.slowAmt); }
         e.t += sp * dt / PATH.len;
       }
-      if (e.t >= 1) e.t -= 1;
+      /* 정해진 바퀴 수를 다 돌면 최종 방어선(게이트)을 돌파한다 */
+      if (e.t >= 1) {
+        e.t = e.t % 1;
+        e.lap = (e.lap || 0) + 1;
+        if (e.lap >= (e.needLaps || LAPS.normal)) { breachGate(e); continue; }
+      }
       const p = posAt(e.t);
       e.x = p.x; e.y = p.y;
     }
@@ -3159,6 +3432,7 @@ window.addEventListener('unhandledrejection', function (e) {
     drawParticles();
     drawTexts();
     drawTrackPill();
+    drawGateLabel();
 
     if (state.flash > 0) {
       ctx.globalAlpha = Math.min(.8, state.flash);
@@ -3296,30 +3570,53 @@ window.addEventListener('unhandledrejection', function (e) {
     ctx.restore();
   }
 
+  /* 최종 방어선(게이트): 경로 시작점. 몬스터가 마지막 바퀴를 다 돌고 여기를 넘으면 생명력이 깎인다. */
   function drawGates() {
     const p0 = PATH.pts[0];
+    const pulse = 0.5 + 0.5 * Math.sin(state.time * 3.2);
+    const hit = state.lastBreachT > 0 && state.time - state.lastBreachT < 1.1;
+    const lowHp = state.life <= state.lifeMax * 0.25;
+    const col = lowHp || hit ? '255,70,100' : '255,110,140';
     ctx.save();
     ctx.translate(p0.x, p0.y);
-    const g = ctx.createRadialGradient(0, 0, 2, 0, 0, 40);
-    g.addColorStop(0, 'rgba(150,220,255,.95)');
-    g.addColorStop(.45, 'rgba(70,140,255,.45)');
-    g.addColorStop(1, 'rgba(70,140,255,0)');
+    /* 통로를 가로지르는 방어선 */
+    const g = ctx.createLinearGradient(-46, 0, 46, 0);
+    g.addColorStop(0, 'rgba(' + col + ',0)');
+    g.addColorStop(.5, 'rgba(' + col + ',' + (hit ? .95 : .40 + .30 * pulse) + ')');
+    g.addColorStop(1, 'rgba(' + col + ',0)');
     ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(0, 0, 40, 0, TAU); ctx.fill();
-    ctx.save();
-    ctx.rotate(state.time * .8);
-    ctx.strokeStyle = 'rgba(170,225,255,.85)'; ctx.lineWidth = 2;
-    ctx.setLineDash([7, 9]);
-    ctx.beginPath(); ctx.arc(0, 0, 20, 0, TAU); ctx.stroke();
+    ctx.fillRect(-46, -27, 92, 54);
+    ctx.strokeStyle = 'rgba(' + col + ',' + (0.7 + 0.28 * pulse) + ')';
+    ctx.lineWidth = hit ? 4.5 : 3;
+    ctx.beginPath(); ctx.moveTo(0, -27); ctx.lineTo(0, 27); ctx.stroke();
+    /* 기둥 */
+    ctx.fillStyle = '#2a0c16';
+    ctx.strokeStyle = '#ff6b81';
+    ctx.lineWidth = 2;
+    roundRect(-7, -35, 14, 13, 3); ctx.fill(); ctx.stroke();
+    roundRect(-7, 22, 14, 13, 3); ctx.fill(); ctx.stroke();
     ctx.restore();
-    ctx.strokeStyle = 'rgba(210,240,255,.9)'; ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.arc(0, 0, 12 + Math.sin(state.time * 3) * 2, 0, TAU); ctx.stroke();
-    ctx.restore();
+
+  }
+
+  /* 게이트 라벨은 몬스터/보스 위에 항상 보이도록 마지막에 그린다 */
+  function drawGateLabel() {
+    const p0 = PATH.pts[0];
+    const lowHp = state.life <= state.lifeMax * 0.25;
+    const col = lowHp ? '255,70,100' : '255,110,140';
+    const txt = '최종 방어선  ♥ ' + state.life + '/' + state.lifeMax;
     ctx.save();
-    ctx.font = '800 10px ' + FONT;
-    ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(160,215,255,.85)';
-    ctx.fillText('출현', p0.x, p0.y + 46);
+    ctx.font = '900 10.5px ' + FONT;
+    const tw = Math.min(W - 16, ctx.measureText(txt).width + 20);
+    const bx = clamp(p0.x - tw / 2, 4, W - tw - 4), by = Math.max(1, p0.y - 38);
+    ctx.fillStyle = lowHp ? 'rgba(60,6,16,.94)' : 'rgba(10,8,20,.88)';
+    roundRect(bx, by, tw, 17, 8); ctx.fill();
+    ctx.strokeStyle = 'rgba(' + col + ',' + (lowHp ? .95 : .6) + ')'; ctx.lineWidth = 1.2;
+    roundRect(bx, by, tw, 17, 8); ctx.stroke();
+    ctx.fillStyle = lowHp ? '#ffdde3' : '#ffc9d4';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(txt, bx + tw / 2, by + 9);
+    ctx.textBaseline = 'alphabetic';
     ctx.restore();
   }
 
@@ -3678,10 +3975,32 @@ window.addEventListener('unhandledrejection', function (e) {
         ctx.font = '900 9px ' + FONT; ctx.textAlign = 'center';
         ctx.fillText('방깎', e.x - e.r * 0.9, y + e.r * 0.2);
       }
-      if (e.t > .93) {
+      /* 마지막 바퀴로 게이트에 다가가면 경고 고리 */
+      if ((e.lap || 0) >= (e.needLaps || 3) - 1 && e.t > .9) {
         ctx.strokeStyle = 'rgba(255,90,110,' + (0.35 + 0.35 * Math.sin(t * 12)) + ')';
         ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(e.x, y, e.r * 1.5, 0, TAU); ctx.stroke();
+      }
+    }
+    /* 5) 머리 위 체력바 + 남은 바퀴 (정예는 전용 배지에 표시) */
+    for (const e of mobs) {
+      if (e.elite) continue;
+      const f = clamp(e.hp / e.maxHp, 0, 1);
+      const bw = Math.max(18, e.r * 2.2);
+      const bx = e.x - bw / 2;
+      const by = e._y - e.spr.box * .5 - 6;
+      ctx.fillStyle = 'rgba(4,8,16,.72)';
+      ctx.fillRect(bx - 1, by - 1, bw + 2, 4.5);
+      ctx.fillStyle = f > .55 ? '#57e39b' : f > .28 ? '#ffd479' : '#ff6b81';
+      ctx.fillRect(bx, by, bw * f, 2.6);
+      const left = Math.max(0, (e.needLaps || 3) - (e.lap || 0));
+      if (left <= 2) {
+        for (let i = 0; i < left; i++) {
+          ctx.beginPath();
+          ctx.fillStyle = i === 0 ? '#ff8fa3' : '#ffd479';
+          ctx.arc(bx + 2 + i * 5, by - 5, 1.7, 0, TAU);
+          ctx.fill();
+        }
       }
     }
     for (const e of mobs) if (e.elite) drawEliteBadge(e);
@@ -4109,6 +4428,15 @@ window.addEventListener('unhandledrejection', function (e) {
     el.life.textContent = state.enemies.length + '/' + CAP;
     if (el.capFill) el.capFill.style.width = Math.min(100, state.enemies.length / CAP * 100) + '%';
     el.life.style.color = state.enemies.length >= CAP * 0.75 ? '#ff6b81' : state.enemies.length >= CAP * 0.5 ? '#ffd479' : '#dce8ff';
+
+    /* 생명력 HUD */
+    const hp = clamp(state.life, 0, state.lifeMax);
+    if (el.hp) el.hp.textContent = hp + '/' + state.lifeMax;
+    if (el.lifeBox) {
+      el.lifeBox.classList.toggle('low', hp <= state.lifeMax * 0.25);
+      el.lifeBox.classList.toggle('warn', hp > state.lifeMax * 0.25 && hp <= state.lifeMax * 0.5);
+    }
+    refreshBossBar(bAlive);
     el.gold.textContent = fmt(state.gold);
     if (el.diff) { el.diff.textContent = D.name; el.diff.style.color = D.color; }
 
@@ -4167,6 +4495,33 @@ window.addEventListener('unhandledrejection', function (e) {
       el.chip.className = 'stage-chip warn';
       el.chipText.textContent = '승리';
     }
+  }
+
+  /* 보스 대형 체력바: 보스가 살아 있는 동안 화면 상단에 이름 · HP 수치 · 방어력을 크게 표시.
+     보스가 없을 때도 같은 높이의 '다음 보스' 줄을 유지해 HUD/전장 높이가 밀리지 않는다. */
+  function refreshBossBar(b) {
+    if (!el.bossBar) return;
+    if (!b) {
+      el.bossBar.classList.add('idle');
+      el.bossBar.classList.remove('live');
+      const next = state.endless
+        ? (Math.floor(state.wave / BOSS_EVERY) + 1) * BOSS_EVERY
+        : Math.min(MAX_WAVE, (Math.floor(Math.max(1, state.wave) / BOSS_EVERY) + 1) * BOSS_EVERY);
+      el.bbName.textContent = '다음 보스 ' + next + 'R';
+      el.bbDef.textContent = '';
+      el.bbFill.style.width = '0%';
+      el.bbPct.textContent = '—';
+      el.bbNum.textContent = '보스 대기 · ' + Math.max(0, next - Math.max(0, state.wave)) + '라운드 뒤 등장';
+      return;
+    }
+    el.bossBar.classList.remove('idle');
+    el.bossBar.classList.add('live');
+    const f = clamp(b.hp / b.maxHp, 0, 1);
+    el.bbName.textContent = b.def.name + (b.elite ? ' · 정예' : '');
+    el.bbDef.textContent = '방어 ' + Math.round(b.defVal || 0);
+    el.bbPct.textContent = Math.ceil(f * 100) + '%';
+    el.bbFill.style.width = (f * 100).toFixed(1) + '%';
+    el.bbNum.textContent = 'HP ' + fmt(Math.max(0, Math.ceil(b.hp))) + ' / ' + fmt(Math.ceil(b.maxHp)) + ' · ' + Math.max(0, (b.needLaps || LAPS.boss) - (b.lap || 0)) + '바퀴';
   }
 
   /* 다음 라운드까지 남은 시간(초) */
@@ -4353,7 +4708,7 @@ window.addEventListener('unhandledrejection', function (e) {
   function cardInner(d) {
     return '<div class="cc-img"><img class="sp-img" src="' + spriteSrc(d) + '" alt=""></div>' +
       '<div class="cc-main">' +
-      '<div class="cc-name">' + d.name + '<span class="cc-tier"></span></div>' +
+      '<div class="cc-name">' + d.name + '<span class="cc-grade"></span><span class="cc-tier"></span></div>' +
       '<div class="cc-tr">' + trBadgeHTML(d) + '</div>' +
       '<div class="cc-req"></div>' +
       '<span class="cbadge"></span>' +
@@ -4389,7 +4744,7 @@ window.addEventListener('unhandledrejection', function (e) {
       const id = card.getAttribute('data-rid');
       const rec = {
         card: card, hid: card.classList.contains('hid'),
-        tier: card.querySelector('.cc-tier'), req: card.querySelector('.cc-req'),
+        tier: card.querySelector('.cc-tier'), grade: card.querySelector('.cc-grade'), req: card.querySelector('.cc-req'),
         badge: card.querySelector('.cbadge'), btn: card.querySelector('.cc-btn')
       };
       if (rec.hid) hiddenCards[id] = rec; else comboCards[id] = rec;
@@ -4406,6 +4761,11 @@ window.addEventListener('unhandledrejection', function (e) {
     rec.card.className = 'ccard ' + (st.ready ? 'ready' : st.matOK ? 'goldonly' : 'none') + (r.hidden ? ' hid' : '');
     rec.tier.textContent = d.t + ' ' + ti.name;
     rec.tier.style.color = ti.c;
+    if (rec.grade) {
+      const g = gradeOf(d.t);
+      rec.grade.textContent = g.name;
+      rec.grade.className = 'cc-grade gr g' + g.g;
+    }
     rec.req.innerHTML = r.mats.map(matNeedShort).join(' + ') + ' · ' + (r.cost ? fmt(r.cost) + 'G' : '무비용');
     rec.badge.className = 'cbadge ' + (st.ready ? 'ok' : st.matOK ? 'gold' : 'no');
     rec.badge.textContent = st.ready ? '조합 가능' : st.matOK ? '골드 부족' : '재료 부족';
@@ -4426,6 +4786,8 @@ window.addEventListener('unhandledrejection', function (e) {
         const d = UNIT_BY_ID[card.getAttribute('data-craftcard')];
         card.querySelector('.cc-tier').textContent = d.t + ' ' + TIERS[d.t - 1].name;
         card.querySelector('.cc-tier').style.color = TIERS[d.t - 1].c;
+        const gc = card.querySelector('.cc-grade'), gg = gradeOf(d.t);
+        if (gc) { gc.textContent = gg.name; gc.className = 'cc-grade gr g' + gg.g; }
         const r = RECIPE_BY_ID[d.id];
         card.querySelector('.cc-req').innerHTML = r.mats.map(matNeedShort).join(' + ') + ' · ' + (r.cost ? fmt(r.cost) + 'G' : '무비용');
         const b = card.querySelector('.cbadge');
@@ -4499,7 +4861,7 @@ window.addEventListener('unhandledrejection', function (e) {
     return '<div class="crow ' + cls + (hid ? ' hidrow' : '') + '" style="--mc:' + (hid ? '#ffb020' : ti.c) + '">' +
       '<div class="ci"><img class="sp-img" src="' + spriteSrc(d) + '" alt=""></div>' +
       '<div class="cbody">' +
-      '<div class="cn">' + d.name + (hid ? '<span class="hidbadge">히든</span>' : '') + '<span class="ct" style="color:' + ti.c + '">' + d.t + ' ' + TIERS[d.t - 1].name + '</span>' +
+      '<div class="cn">' + d.name + (hid ? '<span class="hidbadge">히든</span>' : '') + '<span class="ct" style="color:' + ti.c + '">' + d.t + ' ' + TIERS[d.t - 1].name + '</span>' + gradeBadge(d.t) +
       '<span class="ctags">' + trBadgeHTML(d) + tagsHTML(d) + '</span></div>' +
       '<div class="cr">' + r.mats.map(matNeedHTML).join(' <i>+</i> ') + ' · ' + (r.cost ? fmt(r.cost) + 'G' : '<b class="ok">무비용</b>') + ' · ' + tail + '</div>' +
       (hid && r.note ? '<div class="cr note">✦ ' + r.note + '</div>' : '') +
@@ -4643,7 +5005,11 @@ window.addEventListener('unhandledrejection', function (e) {
       '<div class="mact"><button class="big-btn dark" id="btnModalClose">닫기</button></div>', true);
   }
   function codexHTML() {
-    let html = '<div class="sec-title" style="margin:0 0 8px"><h3>일반 소환 확률 (20G)</h3><span class="hint" id="oddsWave">' + waveOddsHint() + '</span></div>';
+    let html = '<div class="gradelegend">' + GRADES.map(function (g) {
+      const rng = g.tiers.length > 1 ? g.tiers[0] + '~' + g.tiers[g.tiers.length - 1] : String(g.tiers[0]);
+      return '<span class="gl"><span class="gr g' + g.g + '">' + g.name + '</span><em>' + rng + '계급</em></span>';
+    }).join('') + '</div>';
+    html += '<div class="sec-title" style="margin:0 0 8px"><h3>일반 소환 확률 (20G)</h3><span class="hint" id="oddsWave">' + waveOddsHint() + '</span></div>';
     html += '<div class="odds" id="oddsList">' + oddsHTML() + '</div>';
     html += '<div class="hint-line" style="margin-top:7px">1~9계급 <b>전 유닛</b>이 확률로 등장합니다. 히든 9종은 별도의 <b>히든 잭팟</b> 확률로 터지고, 라운드가 오를수록 상위 계급과 잭팟 확률이 함께 오릅니다. 히든 조합은 그대로 확정 루트입니다.</div>';
     html += '<div class="sec-title" style="margin:14px 0 8px"><h3>태초 소환 확률 (' + fmt(GOD_COST) + 'G)</h3><span class="hint">6~9계급 확정</span></div>';
@@ -4658,24 +5024,27 @@ window.addEventListener('unhandledrejection', function (e) {
     html += '<div class="sec-title" style="margin:14px 0 8px"><h3>유닛 도감</h3><span class="hint">9계급 · ' + UNITS.length + '유닛 · 조합식 ' + RECIPES.length + '종</span></div>';
     for (let t = 9; t >= 1; t--) {
       const pool = UNITS_BY_TIER[t].length;
-      html += '<div class="tier-head"><span class="tt t' + t + '">' + t + '계급 ' + TIERS[t - 1].name + '</span><em>' + CODEX_BY_TIER[t].length + '종' + (t >= 4 ? ' · ' + MAT_NAME[t] : '') + '</em></div>';
+      const gt = gradeOf(t);
+      html += '<div class="tier-head"><span class="tt t' + t + '">' + t + '계급 ' + TIERS[t - 1].name + '</span>' + gradeBadge(t) + '<em>' + CODEX_BY_TIER[t].length + '종' + (t >= 4 ? ' · ' + MAT_NAME[t] : '') + '</em></div>';
       CODEX_BY_TIER[t].forEach(function (d) {
         const god = d.t === 9;
         const perUnit = d.hidden ? 0 : summonOdds()[t - 1] * (1 - hiddenJackpotOdds()) * 100 / pool;
         html += '<div class="codex-unit' + (god ? ' god' : '') + (d.hidden ? ' hidden-u' : '') + '" style="--cc:' + TIERS[t - 1].c + '">' +
           '<div class="ci"><img class="sp-img" src="' + spriteSrc(d) + '" alt=""></div>' +
-          '<div><div class="cn">' + d.name + ' <span class="tt t' + t + '">' + t + ' ' + TIERS[t - 1].name + '</span>' + (d.hidden ? ' <span class="hidbadge">히든</span>' : '') + '</div>' +
+          '<div><div class="cn">' + d.name + ' <span class="tt t' + t + '">' + t + ' ' + TIERS[t - 1].name + '</span>' + gradeBadge(t) + (d.hidden ? ' <span class="hidbadge">히든</span>' : '') + '</div>' +
           '<div class="ct">' + d.title + ' · ' + recipeLine(d) + '</div>' +
           '<div class="cs">◆ ' + d.skill + ' — ' + d.role + ' ' + tagsHTML(d) + '</div>' +
           '<div class="cs">' + trBadgeHTML(d) + ' <span class="trstat">' + traitStatLine(d) + '</span></div>' +
           '<div class="cd">' + d.desc + '</div>' +
-          '<div class="cst"><span>소환 <b>' + (d.hidden ? '잭팟 ' + pctStr(hiddenUnitOdds(d) * 100) + '%' : pctStr(perUnit) + '%') + '</b></span><span>공격력 <b>' + fmt(d.dmg) + '</b></span><span>사거리 <b>' + d.range + '</b></span><span>쿨 <b>' + d.cd.toFixed(2) + 's</b></span>' +
+          '<div class="cst"><span>소환 <b>' + (d.hidden ? '잭팟 ' + pctStr(hiddenUnitOdds(d) * 100) + '%' : pctStr(perUnit) + '%') + '</b></span><span>공격력 <b>' + fmt(d.dmg) + '</b></span><span>공속 <b>' + aspdOfDef(d).toFixed(2) + '/s</b></span><span>사거리 <b>' + d.range + '</b></span><span>치명 <b>' + Math.round(critOfDef(d) * 100) + '%</b></span>' +
           (d.burst ? '<span>연사 <b>' + d.burst + '</b></span>' : '') +
           (d.chain ? '<span>연쇄 <b>' + d.chain + '</b></span>' : '') +
           (d.aoe ? '<span>광역 <b>' + d.aoe + '</b></span>' : '') +
           (d.defBreak ? '<span>방깎 <b>-' + Math.round(d.defBreak * 100) + '%</b></span>' : '') +
           (d.hold ? '<span>홀딩 <b>' + d.hold.toFixed(1) + 's</b></span>' : '') +
-          '</div></div></div>';
+          '</div>' +
+          '<div class="cst"><button class="mini-btn detail" data-udetail="' + d.id + '">6스펙 상세 →</button></div>' +
+          '</div></div>';
       });
     }
     return html;
@@ -4750,7 +5119,7 @@ window.addEventListener('unhandledrejection', function (e) {
     const alts = altsFor(u);
     let html = '<div class="exbox" style="--sc:' + ti.c + '">' +
       '<div class="exhead"><div class="exicon"><img class="sp-img" src="' + spriteSrc(u.def) + '" alt=""></div>' +
-      '<div class="exmain"><div class="exname">' + u.def.name + ' <span class="tt t' + t + '">' + t + ' ' + ti.name + '</span></div>' +
+      '<div class="exmain"><div class="exname">' + u.def.name + ' <span class="tt t' + t + '">' + t + ' ' + ti.name + '</span>' + gradeBadge(t) + '</div>' +
       '<div class="exsub">' + u.def.title + ' · ' + (u.cell ? '전장 배치' : '대기석') + '</div></div></div>' +
       '<div class="exlabel">같은 계급 다른 타입으로 교환 <b>' + fmt(cost) + 'G</b></div>' +
       '<div class="exopts">';
@@ -4767,7 +5136,7 @@ window.addEventListener('unhandledrejection', function (e) {
     const dis = locked || n <= 0;
     const label = locked ? '일괄 판매 불가' : '모두 판매 +' + fmt(total);
     return '<div class="sellrow' + (n > 0 ? ' has' : '') + '" data-t="' + t + '" style="--sc:' + ti.c + '">' +
-      '<div class="sr-info"><span class="sr-name">' + ti.name + '</span>' +
+      '<div class="sr-info"><span class="sr-name">' + ti.name + '</span>' + gradeBadge(t) +
       '<span class="sr-cnt">' + n + '마리</span>' +
       '<span class="sr-price">1마리 ' + fmt(each) + 'G</span></div>' +
       '<button class="sr-btn" data-bulk="' + t + '"' + (dis ? ' disabled' : '') + '>' + label + '</button></div>';
@@ -4794,6 +5163,79 @@ window.addEventListener('unhandledrejection', function (e) {
     codexOpen = true;
     codexWave = state.wave;
   }
+  /* ---------- 저장 / 이어하기 ----------
+     라운드를 마칠 때마다 localStorage 에 진행 상황을 남긴다. 새로고침하거나 앱을 껐다 켜도
+     '이어서 하기'로 같은 라운드부터 이어진다. (진행 중인 라운드는 저장하지 않아 새로고침으로
+     라운드를 건너뛰는 편법이 생기지 않게 한다) */
+  const SAVE_KEY = 'taecho-save-v8';
+  function saveGame() {
+    if (simMode || !state.started || state.gameOver || state.victory) return false;
+    if (state.wave < 1 || state.waveState !== 'prep') return false;
+    try {
+      const data = {
+        v: 8, ts: Date.now(), diff: state.diff, bonus: state.bonus,
+        gold: Math.round(state.gold), wave: state.wave, life: state.life, lifeMax: state.lifeMax,
+        kills: state.kills, merges: state.merges, totalGold: Math.round(state.totalGold), coupon: state.coupon,
+        endless: !!state.endless, up: state.up,
+        units: state.units.map(function (u) { return { d: u.def.id, c: u.cell ? [u.cell.c, u.cell.r] : null }; })
+      };
+      localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+      return true;
+    } catch (e) { return false; }
+  }
+  function readSave() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return null;
+      const s = JSON.parse(raw);
+      if (!s || s.v !== 8 || !(s.wave >= 1) || !Array.isArray(s.units)) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+  function applySave(s) {
+    const base = freshState();
+    state = base;
+    ALL_CELLS.forEach(function (c) { c.unit = null; });
+    state.diff = DIFFS[s.diff] ? s.diff : 'normal';
+    state.bonus = s.bonus || 'gold';
+    state.gold = Math.max(0, Math.round(s.gold || 0));
+    state.wave = clamp(Math.round(s.wave || 1), 1, MAX_WAVE);
+    state.life = clamp(Math.round(s.life == null ? LIFE_MAX : s.life), 0, LIFE_MAX);
+    state.lifeMax = LIFE_MAX;
+    state.kills = Math.max(0, s.kills | 0);
+    state.merges = Math.max(0, s.merges | 0);
+    state.totalGold = Math.max(0, s.totalGold | 0);
+    state.coupon = Math.max(0, s.coupon | 0);
+    state.endless = !!s.endless;
+    if (s.up && typeof s.up === 'object') {
+      ['atk', 'spd', 'luck', 'gold', 'sell', 'reroll'].forEach(function (k) {
+        state.up[k] = clamp(Math.round(s.up[k] || 0), 0, 30);
+      });
+      state.up.tr = Object.assign({ burst: 0, ctrl: 0, rapid: 0, crush: 0, god: 0 }, (s.up.tr && typeof s.up.tr === 'object') ? s.up.tr : {});
+    }
+    (s.units || []).slice(0, 400).forEach(function (o) {
+      const def = o && UNIT_BY_ID[o.d];
+      if (!def) return;
+      const u = createUnit(def);
+      let cell = null;
+      if (o.c && o.c.length === 2) {
+        cell = ALL_CELLS.filter(function (c) { return c.c === o.c[0] && c.r === o.c[1] && !c.blocked && !c.unit; })[0] || null;
+      }
+      if (cell) { cell.unit = u; u.cell = cell; }
+      state.units.push(u);
+    });
+    state.bench = state.units.filter(function (u) { return !u.cell; });
+    state.started = true;
+    state.paused = false;
+    state.waveState = 'prep';
+    state.prepT = PREP_TIME;
+    state.etaMax = PREP_TIME;
+    state.line = MONS.lineFor(Math.max(1, state.wave + 1));
+    refreshUI();
+    return true;
+  }
+
   function renderBench() {
     const bench = state.units.filter(function (u) { return !u.cell; });
     const wasHidden = el.benchRow ? el.benchRow.classList.contains('hidden') : true;
@@ -4828,12 +5270,57 @@ window.addEventListener('unhandledrejection', function (e) {
     el.unitCard.style.setProperty('--uc', ti.c);
     el.unitCard.innerHTML =
       '<div class="uc-icon"><img class="sp-img" src="' + spriteSrc(d) + '" alt=""></div>' +
-      '<div class="uc-main"><div class="uc-name">' + d.name + ' <span class="tt t' + d.t + '">' + d.t + ' ' + ti.name + '</span>' + trBadgeHTML(d) + '</div>' +
-      '<div class="uc-sub">' + d.title + ' · DPS ' + fmt(dpsOf(u)) + (u.cell ? '' : ' · 대기석') + '</div></div>' +
+      '<div class="uc-main"><div class="uc-name"><b class="un">' + d.name + '</b><span class="tt t' + d.t + '">' + d.t + ' ' + ti.name + '</span>' + gradeBadge(d.t) + trBadgeHTML(d) + '</div>' +
+      '<div class="uc-sub">' + d.title + ' · DPS ' + fmt(dpsOf(u)) + ' · 치명 ' + Math.round(critOfDef(d) * 100) + '%' + (u.cell ? '' : ' · 대기석') + '</div></div>' +
       '<div class="uc-actions">' +
+      '<button class="mini-btn detail" data-cardsel="detail">상세</button>' +
       '<button class="mini-btn sell" data-cardsel="sell">판매 ' + fmt(refund) + 'G</button>' +
       '<button class="mini-btn ex" data-cardsel="exchange">교환 ' + fmt(EXCHANGE_COST[d.t] || 0) + 'G</button>' +
       '<button class="mini-btn close" data-cardsel="close">✕</button></div>';
+  }
+
+  /* ---------- 유닛 상세 창 (5대 등급 + 6스펙 전부) ---------- */
+  let detailFromCodex = false;
+  function unitDetailHTML(d, u) {
+    const ti = TIERS[d.t - 1], g = gradeOf(d.t);
+    const base = d.dmg;
+    const gain = u ? atkPower(u) : base * (1 + state.up.atk * 0.18);
+    const aps = aspdOfDef(d), crit = critOfDef(d), critMul = critMulOfDef(d);
+    const dps = gain * aps * (d.burst || 1) * (1 + crit * (critMul - 1));
+    const atkUp = Math.round((gain / base - 1) * 100);
+    const shop = d.hidden
+      ? '히든 전용 · 소환·교환으로는 나오지 않음'
+      : '소환 확률 ' + pctStr((summonOdds()[d.t - 1] || 0) * (1 - hiddenJackpotOdds()) * 100 / Math.max(1, UNITS_BY_TIER[d.t].length)) + '% · 조합 ' + (RECIPE_BY_ID[d.id] ? '가능' : '불가(소환 전용)');
+    let html = '<h2>유닛 상세</h2>' +
+      '<p class="sub">' + (u && u.cell ? '전장 배치 · ' : u ? '대기석 · ' : '') + '5대 등급과 6가지 스펙을 한눈에 확인하세요.</p>' +
+      '<div class="udetail" style="--udc:' + ti.c + '">' +
+      '<div class="ud-head">' +
+      '<div class="ud-img"><img class="sp-img" src="' + spriteSrc(d) + '" alt=""></div>' +
+      '<div><div class="ud-name">' + d.name + ' <span class="tt t' + d.t + '">' + d.t + ' ' + ti.name + '</span></div>' +
+      '<div class="ud-title">' + d.title + (d.role ? ' · ' + d.role : '') + '</div>' +
+      '<div class="ud-badges">' + gradeBadge(d.t) + trBadgeHTML(d) + tagsHTML(d) + '</div></div></div>' +
+      '<div class="ud-specs">' +
+      '<div class="ud-spec"><span>등급</span><b style="color:' + g.c + '">' + g.name + '</b><em>' + d.t + '계급 ' + ti.name + '</em></div>' +
+      '<div class="ud-spec"><span>공격력</span><b>' + fmt(gain) + '</b><em>기본 ' + fmt(base) + (atkUp > 0 ? ' · 강화 +' + atkUp + '%' : '') + '</em></div>' +
+      '<div class="ud-spec"><span>공격속도</span><b>' + aps.toFixed(2) + '회/초</b><em>쿨 ' + d.cd.toFixed(2) + '초</em></div>' +
+      '<div class="ud-spec"><span>공격범위</span><b>' + Math.round(d.range) + '</b><em>사거리(전장 단위)</em></div>' +
+      '<div class="ud-spec"><span>치명타 확률</span><b>' + Math.round(crit * 100) + '%</b><em>치명피해 ×' + critMul.toFixed(2) + '</em></div>' +
+      '<div class="ud-spec skill"><span>특수 스킬</span><b>' + d.skill + '</b><em>' + (d.role || '단일 공격') + ' · ' + skillEffectText(d) + '</em></div>' +
+      '</div>' +
+      '<div class="ud-desc">' + (d.desc || '') + '</div>' +
+      '<div class="ud-foot">예상 DPS <b>' + fmt(dps) + '</b> · ' + shop + '</div>' +
+      '</div>' +
+      '<div class="mact">' + (detailFromCodex ? '<button class="big-btn dark" id="btnDetailBack">← 도감으로</button>' : '') +
+      '<button class="big-btn" id="btnModalClose">닫기</button></div>';
+    return html;
+  }
+  function openUnitDetail(id, fromCodex) {
+    const d = typeof id === 'object' && id ? id : UNIT_BY_ID[id];
+    if (!d) return;
+    detailFromCodex = !!fromCodex;
+    const u = state.units.filter(function (x) { return x.def.id === d.id; })[0] || null;
+    showModal(unitDetailHTML(d, u), true);
+    Sound.sfx('shoot');
   }
 
   /* ---------- UI 갱신 ---------- */
@@ -5000,15 +5487,22 @@ window.addEventListener('unhandledrejection', function (e) {
 
   function startModal() {
     state.paused = true;
+    const sv = readSave();
+    const resumeHTML = sv ? ('<div class="savebox">' +
+      '<div class="sv-txt"><b>이어서 하기</b><span>' + sv.wave + '라운드 · ♥ ' + sv.life + '/' + (sv.lifeMax || LIFE_MAX) + ' · 🪙 ' + fmt(sv.gold || 0) + ' · ' + (DIFFS[sv.diff] || DIFFS.normal).name + ' 난이도</span></div>' +
+      '<button class="big-btn" id="btnResume">이어서 하기</button>' +
+      '<button class="mini-btn" id="btnNewRun">새로 시작</button></div>') : '';
     showModal(
       '<h2>태초의신 랜덤 디펜스</h2>' +
       '<p class="sub">9계급 랜덤 디펜스 · 최강은 태초의신 <b>임우진</b>·<b>이다은</b>·<b>봉식</b>·<b>코코</b></p>' +
+      resumeHTML +
       '<div class="sec-title" style="margin:2px 0 7px"><h3>난이도</h3><span class="hint">새 게임에서 변경</span></div>' +
       '<div class="diffrow" id="diffRow">' + diffButtonsHTML() + '</div>' +
       '<div class="sec-title" style="margin:13px 0 7px"><h3>스타트 보너스</h3><span class="hint">1개 선택 · 파쿤처럼</span></div>' +
       bonusHTML() +
       '<div class="rules" style="margin-top:13px">' +
-      '<div>🎯 몬스터는 네모 순환 트랙을 계속 돕니다. 잡지 못한 몬스터가 <b>' + CAP + '기</b> 쌓이면 패배.</div>' +
+      '<div>🎯 몬스터는 네모 순환 트랙을 돕니다. 일반·정예는 <b>3바퀴</b>, 보스는 <b>2바퀴</b>를 다 돌고 <b>최종 방어선(게이트)</b>을 넘으면 생명력이 깎입니다.</div>' +
+      '<div>❤ 생명력 <b>' + LIFE_MAX + '</b>으로 시작 — 돌파한 몬스터가 일반 <b>-1</b> · 정예 <b>-2</b> · 보스 <b>-5</b>. <b>♥ 0</b> 이 되면 게임 종료(패배).</div>' +
       '<div>🌊 라운드마다 <b>25~35기</b>가 줄지어 행진합니다. 상단 <b>다음 라운드 타이머</b>를 보며 버티세요.</div>' +
       '<div>🏁 <b>100라운드</b>까지 버티면 승리. <b>10라운드</b>마다 보스, 100라운드 보스를 잡으면 태초의신 시대.</div>' +
       '<div>👑 보스는 <b>몬스터 물결 한가운데</b> 등장합니다. 오래 살아남으면 <b>부하를 계속 소환</b>해 ' + CAP + '기 압박을 키웁니다.</div>' +
@@ -5030,7 +5524,9 @@ window.addEventListener('unhandledrejection', function (e) {
       '<h2>태초의신 랜덤 디펜스</h2>' +
       '<p class="sub">9계급 랜덤 디펜스 · 최강은 태초의신 <b>임우진</b>·<b>이다은</b>·<b>봉식</b>·<b>코코</b></p>' +
       '<div class="rules">' +
-      '<div>🎯 몬스터는 네모 순환 트랙을 <b>계속</b> 돕니다. 잡지 못한 몬스터가 <b>' + CAP + '기</b> 쌓이면 패배.</div>' +
+      '<div>🎯 몬스터는 네모 순환 트랙을 돌고, 일반·정예 <b>3바퀴</b> · 보스 <b>2바퀴</b>를 다 돌아 <b>최종 방어선</b>을 넘으면 생명력이 깎입니다. 생명력은 <b>♥ ' + LIFE_MAX + '</b>에서 시작(일반 -1 · 정예 -2 · 보스 -5), <b>0</b> 이 되면 패배합니다.</div>' +
+      '<div>🧱 잡지 못한 몬스터가 <b>' + CAP + '기</b>까지 쌓이면 그것도 패배(전선 붕괴)입니다 — 트랙 과밀 안전장치.</div>' +
+      '<div>⭐ 유닛 등급은 <b>일반 · 희귀 · 영웅 · 전설 · 신화</b> 5단계(1~2 / 3~4 / 5~6 / 7~8 / 9계급). 전장 유닛을 탭하고 <b>[상세]</b>를 누르면 등급 · 공격력 · 공격속도 · 공격범위 · 치명타 · 특수 스킬 6스펙이 전부 나옵니다.</div>' +
       '<div>🌊 라운드당 <b>25~35기</b>가 줄지어 몰려옵니다. 라운드마다 <b>라인 몬스터</b>의 속성·크기(소형/중형/대형)·방어가 바뀝니다.</div>' +
       '<div>⏱ 상단 <b>다음 라운드까지</b> 타이머 게이지가 다음 라운드 시작까지 남은 시간을 보여줍니다.</div>' +
       '<div>⚠ <b>정예 몬스터</b>는 웨이브에 섞여 나오고, 처치하면 큰 골드 + <b>강화 할인권</b>(다음 강화 35% 할인)을 줍니다.</div>' +
@@ -5216,12 +5712,30 @@ window.addEventListener('unhandledrejection', function (e) {
     if (exId) { exchangeUnit(focusUnit(), exId); return; }
     if (b.id === 'btnNext2') { if (state.waveState === 'prep') state.prepT = 0; return; }
     if (b.id === 'btnStartGame') {
+      clearSave();
       el.overlay.classList.add('hidden');
       state.paused = false;
       state.started = true;
       applyStartBonus();
       toast('난이도 ' + DIFFS[state.diff].name + ' · 전장 개시!', 'gold');
       refreshHUD();
+      return;
+    }
+    if (b.id === 'btnResume') {
+      const save = readSave();
+      if (!save) { toast('저장된 진행이 없습니다', 'bad'); return; }
+      applySave(save);
+      el.overlay.classList.add('hidden');
+      state.paused = false;
+      toast('이어서 하기 · ' + state.wave + '라운드 · ♥ ' + state.life + '/' + state.lifeMax, 'gold');
+      refreshUI();
+      return;
+    }
+    if (b.id === 'btnNewRun') {
+      clearSave();
+      const box = b.closest('.savebox');
+      if (box) box.remove();
+      toast('새 게임으로 시작합니다', 'good');
       return;
     }
     if (b.id === 'btnSummon') { summonOne(); return; }
@@ -5252,9 +5766,13 @@ window.addEventListener('unhandledrejection', function (e) {
     const trup = b.getAttribute('data-trup');
     if (trup) { buyTrait(trup); return; }
     const cs = b.getAttribute('data-cardsel');
+    if (cs === 'detail') { const su = getSel(); if (su) openUnitDetail(su.def.id); return; }
     if (cs === 'sell') { sellSelected(); return; }
     if (cs === 'exchange') { const su = getSel(); openSellModal(su ? su.id : null); return; }
     if (cs === 'close') { selectUnit(null); return; }
+    const ud = b.getAttribute('data-udetail');
+    if (ud) { openUnitDetail(ud, codexOpen || !!document.getElementById('codexList')); return; }
+    if (b.id === 'btnDetailBack') { openCodex(); return; }
   });
 
   el.bench.addEventListener('click', function (ev) {
@@ -5272,6 +5790,9 @@ window.addEventListener('unhandledrejection', function (e) {
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape' && !el.overlay.classList.contains('hidden')) closeModal();
   });
+  /* 앱을 닫거나 다른 앱으로 전환할 때도 준비 시간 상태를 저장 */
+  window.addEventListener('pagehide', function () { saveGame(); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') saveGame(); });
 
   function buyUpgrade(key) {
     const up = UPGRADES.find(function (x) { return x.key === key; });
@@ -5387,6 +5908,7 @@ window.addEventListener('unhandledrejection', function (e) {
           waveState: state.waveState, units: state.units.length,
           line: state.line ? { n: state.line.n, name: state.line.name, theme: state.line.theme, sizeK: state.line.sizeK, defVal: state.line.defVal, count: state.line.count, elites: state.line.elites } : null,
           coupon: state.coupon || 0, eta: Math.round(nextRoundEta() * 10) / 10,
+          life: state.life, lifeMax: state.lifeMax, breaches: state.breaches, bossBarIdle: !aliveBoss(),
           eliteAlive: state.enemies.filter(function (e) { return e.elite && !e.dead; }).length,
           placed: state.units.filter(function (u) { return u.cell; }).length,
           bench: state.units.filter(function (u) { return !u.cell; }).length,
@@ -5431,6 +5953,57 @@ window.addEventListener('unhandledrejection', function (e) {
       window.__TAECHO__.setTrait = function (k, lv) { if (state.up.tr[k] == null) return null; state.up.tr[k] = clamp(lv, 0, TRAIT_UP[k].max); trCacheT = -1e9; refreshUI(); return state.up.tr[k]; };
       window.__TAECHO__.buyTrait = function (k) { buyTrait(k); return trLv(k); };
       window.__TAECHO__.modal = function () { return { open: !el.overlay.classList.contains('hidden'), full: el.overlay.classList.contains('full'), hasX: !!document.getElementById('btnModalX'), scrollH: el.modal.scrollHeight, clientH: el.modal.clientHeight, title: (el.modal.querySelector('h2') || {}).textContent || '' }; };
+      /* 생명력 · 방어선 · 보스 바 · 등급 검증 API */
+      window.__TAECHO__.lives = function () { return { life: state.life, max: state.lifeMax, breaches: state.breaches, over: state.gameOver, waveState: state.waveState }; };
+      window.__TAECHO__.setLives = function (n) { state.life = clamp(n, 0, state.lifeMax); refreshHUD(); return state.life; };
+      window.__TAECHO__.forceBreach = function (n, kind) {
+        const ids = [];
+        for (let i = 0; i < (n || 1); i++) {
+          let e;
+          if (kind === 'boss') e = spawnEnemy('boss_dragon', { hpMul: 0.02 });
+          else if (kind === 'elite') e = spawnEnemy('line', { elite: true });
+          else e = spawnEnemy('line', {});
+          e.lap = e.needLaps - 1;
+          e.t = 0.997;
+          ids.push(e.id);
+        }
+        return ids;
+      };
+      window.__TAECHO__.monsters = function () {
+        return state.enemies.map(function (e) {
+          return { id: e.id, boss: !!e.boss, elite: !!e.elite, t: Math.round(e.t * 1000) / 1000, lap: e.lap || 0, need: e.needLaps || 3, hp: Math.round(e.hp), maxHp: Math.round(e.maxHp), x: Math.round(e.x), y: Math.round(e.y) };
+        });
+      };
+      window.__TAECHO__.bossBar = function () {
+        return { cls: el.bossBar.className, name: el.bbName.textContent, def: el.bbDef.textContent, pct: el.bbPct.textContent, num: el.bbNum.textContent, visible: !!(el.bossBar.offsetWidth || el.bossBar.offsetHeight) };
+      };
+      window.__TAECHO__.grades = function () {
+        return TIERS.map(function (t) { const g = gradeOf(t.t); return { t: t.t, name: t.name, grade: g.name, g: g.g }; });
+      };
+      window.__TAECHO__.unitSpec = function (id) {
+        const d = UNIT_BY_ID[id];
+        if (!d) return null;
+        return { id: d.id, name: d.name, grade: gradeOf(d.t).name, t: d.t, dmg: d.dmg, aspd: Math.round(aspdOfDef(d) * 100) / 100, range: d.range, crit: Math.round(critOfDef(d) * 1000) / 1000, skill: d.skill, effects: skillEffectText(d) };
+      };
+      window.__TAECHO__.detailOpen = function (id) { openUnitDetail(id, false); return true; };
+      window.__TAECHO__.trySummon = function (n) {
+        const before = { gold: state.gold, units: state.units.length };
+        for (let i = 0; i < (n || 1); i++) summonOne();
+        return { before: before, gold: state.gold, units: state.units.length };
+      };
+      window.__TAECHO__.saveInfo = function () {
+        const s = readSave();
+        return s ? { wave: s.wave, life: s.life, gold: s.gold, units: s.units.length, diff: s.diff, ts: s.ts } : null;
+      };
+      window.__TAECHO__.saveNow = function () { return saveGame(); };
+      window.__TAECHO__.wipeSave = function () { clearSave(); return true; };
+      window.__TAECHO__.resume = function () { const s = readSave(); if (!s) return false; applySave(s); return true; };
+      window.__TAECHO__.hpBars = function () {
+        /* 화면에 체력바를 그리는 몬스터 수(정예 포함) + NaN 여부 */
+        let nan = 0, bars = 0;
+        for (const e of state.enemies) { if (!isFinite(e.hp) || !isFinite(e.t) || !isFinite(e.x) || !isFinite(e.y)) nan++; if (!e.dead) bars++; }
+        return { bars: bars, nan: nan };
+      };
       window.__TAECHO__.closeModal = function () { closeModal(); };
       window.__TAECHO__.summonProbe = function (n) {
         const tiers = {}, units = {}, hidden = {};
@@ -5481,6 +6054,7 @@ window.addEventListener('unhandledrejection', function (e) {
       window.__TAECHO__.reset = function () {
         simMode = false;
         state = freshState();
+        state.started = true;
         ALL_CELLS.forEach(function (c) { c.unit = null; });
         dropUnit(UNIT_BY_ID['emberpip'], true);
         dropUnit(UNIT_BY_ID['droplet'], true);
@@ -5532,6 +6106,7 @@ window.addEventListener('unhandledrejection', function (e) {
         for (let t = 1; t <= 9; t++) tiers.push(countTier(t));
         return {
           diff: state.diff, wave: state.wave, victory: state.victory, gameOver: state.gameOver,
+          life: state.life, lifeMax: state.lifeMax, breaches: state.breaches,
           kills: state.kills, merges: state.merges, totalGold: Math.round(state.totalGold), gold: Math.round(state.gold),
           units: state.units.length, tiers: tiers.join('/'), up: Object.assign({}, state.up),
           elapsed: Math.round(elapsed), ms: Date.now() - t0, log: log, bossLog: state.bossLog.slice()
