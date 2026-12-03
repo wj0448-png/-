@@ -604,6 +604,65 @@ main{flex:0 0 auto;display:flex;flex-direction:column}
   .toast,.ult-banner.show{animation-duration:.01s}
 }
 
+/* ---------- 특성 시너지 HUD ---------- */
+.synergy{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.syn{display:inline-flex;align-items:center;gap:3px;padding:1px 7px 1px 5px;border-radius:999px;font-size:9.5px;font-weight:900;color:#93a6c9;background:rgba(255,255,255,.04);border:1px solid var(--line);white-space:nowrap;line-height:1.6}
+.syn b{font-size:10.5px;filter:grayscale(.65) brightness(.9)}
+.syn i{font-style:normal;font-size:9px;min-width:13px;text-align:center;padding:0 3px;border-radius:5px;background:rgba(255,255,255,.08);color:#cfd9ee}
+.syn.off{opacity:.42}
+.syn.on{color:#fff;border-color:var(--trc);background:rgba(255,255,255,.09)}
+.syn.on b{filter:none}
+.syn.on i{background:var(--trc);color:#08111f}
+.syn.s4{box-shadow:0 0 10px -1px var(--trc)}
+.syn.s6{box-shadow:0 0 14px 0 var(--trc);animation:synPulse 1.6s ease-in-out infinite}
+@keyframes synPulse{0%,100%{box-shadow:0 0 8px 0 var(--trc)}50%{box-shadow:0 0 18px 2px var(--trc)}}
+@media (min-width:1000px){#hud .synergy{grid-column:1/-1;margin-top:-2px}}
+@media (max-width:900px){.synergy{margin-top:3px}.syn{font-size:9px;padding:0 6px 0 4px}.syn b{font-size:10px}}
+
+/* ---------- 특성 배지 ---------- */
+.trbadge{display:inline-flex;align-items:center;gap:2px;font-size:9px;font-weight:900;padding:1px 5px;border-radius:5px;color:var(--trc,#9fb3d6);border:1px solid var(--trc,#9fb3d6);background:rgba(255,255,255,.05);white-space:nowrap;vertical-align:middle}
+.cc-tr{display:flex;gap:3px;margin-top:1px}
+.cc-tr .trbadge{font-size:8.5px;padding:0 4px}
+.crow .cn .ctags .trbadge{margin-right:2px}
+.codex-unit .trstat{font-size:9.5px;color:#8fa4c9}
+.odd.hid .hidt{background:rgba(255,176,32,.18);color:#ffb020;border:1px solid rgba(255,176,32,.45)}
+
+/* ---------- 특성 강화 카드 ---------- */
+.trlist{display:flex;flex-direction:column;gap:7px}
+.trcard{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(20,29,52,.85),rgba(12,19,36,.85))}
+.trcard.live{border-color:var(--trc);box-shadow:0 0 14px -7px var(--trc)}
+.trcard .tri{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:rgba(255,255,255,.05);border:1px solid var(--line2)}
+.trcard .trn{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800}
+.trcard .trn .lv{color:var(--accent);font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px;background:rgba(119,200,255,.12)}
+.trcard .trn .trcnt{margin-left:auto;font-size:10px;color:var(--trc);font-weight:900;white-space:nowrap}
+.trcard .ubar{height:4px;border-radius:3px;background:rgba(255,255,255,.08);margin:5px 0 4px;overflow:hidden}
+.trcard .ubar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--trc),rgba(255,255,255,.5));transition:width .25s}
+.trcard .ud{font-size:10.5px;color:var(--muted);line-height:1.5}
+.trcard .ud b{color:#cfe0ff}
+.trcard .trsyn{font-size:9.5px;font-weight:800;color:#7f8dab;margin-top:3px}
+.trcard .trsyn.on{color:var(--trc)}
+.trcard button{font-size:11.5px;font-weight:900;padding:8px 10px;border-radius:9px;background:rgba(255,212,121,.12);border:1px solid rgba(255,212,121,.38);color:var(--gold);white-space:nowrap;min-width:78px}
+.trcard button:disabled{opacity:.42}
+.trcard button s{opacity:.55;font-size:9.5px;margin-right:2px}
+@media (max-width:900px){
+  .trcard{grid-template-columns:30px minmax(0,1fr) auto;gap:8px;padding:8px}
+  .trcard .tri{width:30px;height:30px;font-size:15px}
+  .trcard button{min-width:66px;font-size:10.5px;padding:7px 8px}
+  .trcard .ud{font-size:9.5px}
+}
+
+/* ---------- 모든 창 공통 닫기 바 · 하단 고정 ---------- */
+.modal .mbar{position:sticky;top:-16px;z-index:8;display:flex;justify-content:flex-end;margin:-16px 0 2px;padding:12px 0 7px;
+  background:linear-gradient(180deg,#17213c 0%,#17213c 74%,rgba(23,33,60,0) 100%)}
+.modal .mbar .mx{font-size:12px;font-weight:900;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.09);
+  border:1px solid rgba(180,205,255,.45);color:#eaf2ff;box-shadow:0 4px 12px rgba(0,0,0,.35);letter-spacing:.3px}
+.modal .mbar .mx:active{transform:scale(.97)}
+.modal > .mact:last-child{position:sticky;bottom:-16px;z-index:7;padding:10px 0 8px;margin-top:14px;
+  background:linear-gradient(0deg,#0b1120 46%,rgba(11,17,32,.94) 74%,rgba(11,17,32,0) 100%)}
+.modal.sellmodal > .mbar{position:static;margin:-6px 0 2px;padding:0 0 4px;background:none}
+.modal.sellmodal > .mact:last-child{position:static;background:none}
+.pill.warn{border-color:rgba(255,212,121,.55);color:#ffe9b0;background:rgba(255,212,121,.12)}
+
 </style>
 </head>
 <body>
@@ -647,6 +706,7 @@ main{flex:0 0 auto;display:flex;flex-direction:column}
         <span class="rb-diff" id="statDiff">중</span>
       </div>
     </div>
+    <div class="synergy" id="synergyBar" aria-label="특성 시너지"></div>
   </header>
 
   <main>
@@ -1237,6 +1297,71 @@ window.addEventListener('unhandledrejection', function (e) {
     { t: 9, name: '태초의신', c: '#ffe066' }
   ];
   const MERGE_COST = { 2: 10, 3: 20, 4: 40, 5: 80, 6: 160, 7: 320, 8: 600, 9: 1200 };
+
+  /* ---------- 특성(Trait) 5종 ----------
+     모든 유닛은 5특성 중 하나를 갖는다. 같은 특성 유닛을 전장에 2 / 4 / 6기 배치하면
+     시너지가 자동 발동하고, 업그레이드 모달에서 특성별로 레벨업하면 그 특성을 가진
+     모든 유닛이 함께(공격력 + 특수효과) 성장한다. */
+  const TRAITS = [
+    { k: 'burst', icon: '🔥', name: '폭딜', color: '#ff7a45', role: '화력',
+      desc: '치명타와 폭발로 한 방에 몰아친다',
+      syn: [
+        { n: 2, crit: .06, critMul: .30, txt: '치명 +6% · 치명피해 +30%' },
+        { n: 4, crit: .12, critMul: .60, txt: '치명 +12% · 치명피해 +60%' },
+        { n: 6, crit: .20, critMul: 1.10, txt: '치명 +20% · 치명피해 +110%' }
+      ] },
+    { k: 'ctrl', icon: '❄️', name: '제어', color: '#5fd3ff', role: '이감·홀딩',
+      desc: '느리게 묶어 트랙을 늘린다',
+      syn: [
+        { n: 2, dur: .25, slowAmt: .05, txt: '이감·홀딩 +25% · 이감량 +5%' },
+        { n: 4, dur: .50, slowAmt: .10, txt: '이감·홀딩 +50% · 이감량 +10%' },
+        { n: 6, dur: .90, slowAmt: .18, txt: '이감·홀딩 +90% · 이감량 +18%' }
+      ] },
+    { k: 'rapid', icon: '⚡', name: '연타', color: '#ffe066', role: '속공·연쇄',
+      desc: '빠르고 연달아 때린다',
+      syn: [
+        { n: 2, spd: .12, txt: '공격 속도 +12%' },
+        { n: 4, spd: .24, txt: '공격 속도 +24%' },
+        { n: 6, spd: .42, txt: '공격 속도 +42%' }
+      ] },
+    { k: 'crush', icon: '🛡️', name: '파쇄', color: '#c9a6ff', role: '방깎·스턴',
+      desc: '방어를 깎고 기절시킨다',
+      syn: [
+        { n: 2, defBreak: .08, stun: .15, txt: '방깎 +8% · 스턴 +0.15초' },
+        { n: 4, defBreak: .16, stun: .30, txt: '방깎 +16% · 스턴 +0.30초' },
+        { n: 6, defBreak: .26, stun: .50, txt: '방깎 +26% · 스턴 +0.50초' }
+      ] },
+    { k: 'god', icon: '👑', name: '태초', color: '#ffd479', role: '지배·보스 특효',
+      desc: '보스를 노려 전장을 지배한다',
+      syn: [
+        { n: 2, bossDmg: .25, txt: '보스 피해 +25%' },
+        { n: 4, bossDmg: .55, dmg: .08, txt: '보스 피해 +55% · 전체 피해 +8%' },
+        { n: 6, bossDmg: 1.00, dmg: .18, txt: '보스 피해 +100% · 전체 피해 +18%' }
+      ] }
+  ];
+  const TRAIT_BY_K = {};
+  TRAITS.forEach(function (tr) { TRAIT_BY_K[tr.k] = tr; });
+  const TRAIT_UP = {
+    burst: { max: 12, base: 220, growth: 1.42, dmg: .10, crit: .012, critMul: .05 },
+    ctrl:  { max: 12, base: 220, growth: 1.42, dmg: .10, dur: .06, slowAmt: .012 },
+    rapid: { max: 12, base: 220, growth: 1.42, dmg: .10, spd: .03 },
+    crush: { max: 12, base: 220, growth: 1.42, dmg: .10, defBreak: .012, stun: .02 },
+    god:   { max: 12, base: 260, growth: 1.45, dmg: .10, bossDmg: .06 }
+  };
+  /* 계급별 밈 별명 — '' 는 밈 없이 나이 그대로(중1 이름). 같은 사람은 나이마다 별명이 바뀐다. */
+  const NICK = {
+    4: ['개좆밥', '개좆밥', '', '개좆밥', '찐따', '개좆밥', '', '개좆밥', '개좆밥', '초딩', '', '개좆밥', '개좆밥', '개좆밥'],
+    5: ['전성기', '전성기', '', '전성기', '폼미쳤다', '', '전성기', '', '전성기', '전성기', '', '전성기', '전성기', '폼미쳤다'],
+    6: ['흑염룡', '질풍', '', '중2병', '흑염룡', '', '질풍', '', '흑염룡', '질풍', '', '흑염룡', '중2병', '질풍'],
+    7: ['각성', '', '', '각성', '폼미쳤다', '', '각성', '', '각성', '', '각성', '', '각성', '폼미쳤다'],
+    8: ['패왕', '', '', '패왕', '만렙', '', '패왕', '', '패왕', '', '패왕', '', '패왕', '만렙']
+  };
+  /* 계열 → 특성 */
+  const TR_BY_ARCH = {
+    bolt: 'rapid', tide: 'ctrl', iron: 'crush', rift: 'ctrl', slash: 'burst', flame: 'burst',
+    frost: 'ctrl', night: 'crush', coin: 'burst', storm: 'rapid', blaze: 'burst', wall: 'crush',
+    gale: 'rapid', earth: 'crush'
+  };
   /* ---------- 사람 캐릭터 성장 로스터 (중1 ~ 30살) ----------
      친구 14명이 중1 · 중3 · 고2/고3 · 20/23살 · 25/28살로 자라며 4~8계급을 채우고,
      30살 최상위 2명은 9계급 태초의신이 된다. 사진(sp)은 기존 176×176 WebP 를 그대로
@@ -1474,7 +1599,7 @@ window.addEventListener('unhandledrejection', function (e) {
   const DIFFS = {
     easy:   { key: 'easy',   name: '하', hp: .8,  spd: .94, boss: .75, gold: 1.25, color: '#57e39b', desc: '체력 -20% · 보상 +25%' },
     normal: { key: 'normal', name: '중', hp: 1.3, spd: 1.08, boss: 1.35, gold: .95,  color: '#ffd479', desc: '체력 +30% · 보스 +35%' },
-    hard:   { key: 'hard',   name: '상', hp: 1.95, spd: 1.26, boss: 1.85, gold: .74,  color: '#ff6b81', desc: '체력·속도 ↑ · 보스 +85% · 보상 -26%' }
+    hard:   { key: 'hard',   name: '상', hp: 2.35, spd: 1.30, boss: 2.10, gold: .70,  color: '#ff6b81', desc: '체력·속도 ↑↑ · 보스 +110% · 보상 -30%' }
   };
   const SELL_VAL = { 1: 8, 2: 20, 3: 50, 4: 120, 5: 280, 6: 620, 7: 1400, 8: 3200, 9: 7000 };
   // 일괄 판매는 6계급(드래곤)까지 · 7계급(태초인간)부터는 전장에서 같은 계급 타입으로 교환
@@ -1503,41 +1628,48 @@ window.addEventListener('unhandledrejection', function (e) {
 
   const UNITS = [
     /* 1계급 · 몬스터 — 인간 병사 대신 포켓몬풍 몬스터 9종 */
-    U({ id: 'emberpip', cls: 'mon', t: 1, name: '불씨몽', title: '새내기 불꽃몬', icon: '🔥', skill: '불꽃 강타', role: '단일', dmg: 12, cd: .85, range: 135, proj: 'fire', pspeed: 560,
+    U({ id: 'emberpip', cls: 'mon', t: 1, tr: 'burst', name: '불씨몽', title: '새내기 불꽃몬', icon: '🔥', skill: '불꽃 강타', role: '단일', dmg: 12, cd: .85, range: 135, proj: 'fire', pspeed: 560,
       desc: '꼬리 불꽃을 튕겨 단일 적을 재빠르게 태우는 불꽃 스타터. 값싸게 배치해 초반을 버틴다.' }),
-    U({ id: 'droplet', cls: 'mon', t: 1, name: '물방울몽', title: '새내기 물결몬', icon: '💧', skill: '물방울 연격', role: '고속 단일', dmg: 7, cd: .42, range: 125, proj: 'ice', pspeed: 640,
+    U({ id: 'droplet', cls: 'mon', t: 1, tr: 'rapid', name: '물방울몽', title: '새내기 물결몬', icon: '💧', skill: '물방울 연격', role: '고속 단일', dmg: 7, cd: .42, range: 125, proj: 'ice', pspeed: 640,
       desc: '물방울을 연달아 튕겨 공격 속도가 매우 빠른 물결 스타터.' }),
-    U({ id: 'sproutmon', cls: 'mon', t: 1, name: '잎새몽', title: '새내기 새싹몬', icon: '🌱', skill: '덩굴 강타', role: '스턴', dmg: 20, cd: 1.5, range: 118, proj: 'shock', pspeed: 520, stun: .45,
+    U({ id: 'sproutmon', cls: 'mon', t: 1, tr: 'crush', name: '잎새몽', title: '새내기 새싹몬', icon: '🌱', skill: '덩굴 강타', role: '스턴', dmg: 20, cd: 1.5, range: 118, proj: 'shock', pspeed: 520, stun: .45,
       desc: '덩굴 채찍을 내리쳐 적을 0.45초 기절시키는 새싹 스타터.' }),
     /* 2계급 · 진화몬 */
-    U({ id: 'flamewhelp', cls: 'mon', t: 2, name: '화염몽', title: '불꽃 진화몬', icon: '🔥', skill: '불꽃 탄', role: '장거리 단일', dmg: 34, cd: 1.1, range: 182, proj: 'fire', pspeed: 980,
+    U({ id: 'flamewhelp', cls: 'mon', t: 2, tr: 'burst', name: '화염몽', title: '불꽃 진화몬', icon: '🔥', skill: '불꽃 탄', role: '장거리 단일', dmg: 34, cd: 1.1, range: 182, proj: 'fire', pspeed: 980,
       desc: '불씨몽이 진화한 모습. 불꽃 탄을 멀리 쏘아 단일 피해를 준다.' }),
-    U({ id: 'wavefang', cls: 'mon', t: 2, name: '파도몽', title: '물결 진화몬', icon: '🌊', skill: '급소 물대포', role: '치명타', dmg: 46, cd: 1.9, range: 218, proj: 'ice', pspeed: 1200, crit: .45, critMul: 2.4,
+    U({ id: 'wavefang', cls: 'mon', t: 2, tr: 'burst', name: '파도몽', title: '물결 진화몬', icon: '🌊', skill: '급소 물대포', role: '치명타', dmg: 46, cd: 1.9, range: 218, proj: 'ice', pspeed: 1200, crit: .45, critMul: 2.4,
       desc: '물방울몽이 진화한 모습. 45% 확률로 급소를 맞혀 2.4배 피해를 준다.' }),
-    U({ id: 'vinelash', cls: 'mon', t: 2, name: '덩굴몽', title: '덩굴 진화몬', icon: '🌿', skill: '씨앗 폭발', role: '소형 광역', dmg: 28, cd: 1.5, range: 168, proj: 'bomb', pspeed: 700, aoe: 58,
+    U({ id: 'vinelash', cls: 'mon', t: 2, tr: 'ctrl', name: '덩굴몽', title: '덩굴 진화몬', icon: '🌿', skill: '씨앗 폭발', role: '소형 광역', dmg: 28, cd: 1.5, range: 168, proj: 'bomb', pspeed: 700, aoe: 58,
       desc: '잎새몽이 진화한 모습. 씨앗 폭탄이 착탄 지점에서 터져 주변 적을 다친다.' }),
     /* 3계급 · 희귀몬 */
-    U({ id: 'magmahorn', cls: 'mon', t: 3, name: '용암뿔몽', title: '희귀 · 용암수', icon: '🌋', skill: '용암 관통', role: '관통', dmg: 60, cd: 1.05, range: 205, proj: 'fire', pspeed: 880, pierce: 3,
+    U({ id: 'magmahorn', cls: 'mon', t: 3, tr: 'burst', name: '용암뿔몽', title: '희귀 · 용암수', icon: '🌋', skill: '용암 관통', role: '관통', dmg: 60, cd: 1.05, range: 205, proj: 'fire', pspeed: 880, pierce: 3,
       desc: '희귀몬. 작렬하는 뿔이 최대 3명의 적을 꿰뚫고 지나간다.' }),
-    U({ id: 'stormwing', cls: 'mon', t: 3, name: '번개날개몽', title: '희귀 · 폭풍조', icon: '⚡', skill: '번개 3연사', role: '3연사', dmg: 22, cd: 1.25, range: 192, proj: 'arrow', pspeed: 900, burst: 3,
+    U({ id: 'stormwing', cls: 'mon', t: 3, tr: 'rapid', name: '번개날개몽', title: '희귀 · 폭풍조', icon: '⚡', skill: '번개 3연사', role: '3연사', dmg: 22, cd: 1.25, range: 192, proj: 'arrow', pspeed: 900, burst: 3,
       desc: '희귀몬. 한 번에 번개 깃털 3발을 연달아 퍼붓는다.' }),
-    U({ id: 'frostfox', cls: 'mon', t: 3, name: '서리여우몽', title: '희귀 · 서리수', icon: '❄️', skill: '서리 폭풍', role: '슬로우', dmg: 42, cd: 1.15, range: 200, proj: 'ice', pspeed: 820, aoe: 44, slow: .4,
+    U({ id: 'frostfox', cls: 'mon', t: 3, tr: 'ctrl', name: '서리여우몽', title: '희귀 · 서리수', icon: '❄️', skill: '서리 폭풍', role: '슬로우', dmg: 42, cd: 1.15, range: 200, proj: 'ice', pspeed: 820, aoe: 44, slow: .4,
       desc: '희귀몬. 서리 폭발로 적을 1.4초간 40% 느려지게 한다.' }),
     /* 6계급 · 드래곤 (사람 라인과 함께 6계급을 이룬다) */
-    U({ id: 'firedragon', cls: 'dragon', t: 6, name: '화룡', title: '적염의 용', icon: '🔥', skill: '용염 브레스', role: '광역 화염', dmg: 540, cd: 1.5, range: 214, proj: 'fire', pspeed: 620, aoe: 112,
+    U({ id: 'firedragon', cls: 'dragon', t: 6, tr: 'burst', name: '화룡', title: '적염의 용', icon: '🔥', skill: '용염 브레스', role: '광역 화염', dmg: 540, cd: 1.5, range: 214, proj: 'fire', pspeed: 620, aoe: 112,
       desc: '맹렬한 화염을 뿜어 넓은 범위를 태운다.' }),
-    U({ id: 'thunderdragon', cls: 'dragon', t: 6, name: '뇌룡', title: '천둥의 용', icon: '⚡', skill: '뇌전 브레스', role: '연쇄 번개', dmg: 472, cd: 1.3, range: 210, proj: 'lightning', chain: 5,
+    U({ id: 'thunderdragon', cls: 'dragon', t: 6, tr: 'rapid', name: '뇌룡', title: '천둥의 용', icon: '⚡', skill: '뇌전 브레스', role: '연쇄 번개', dmg: 472, cd: 1.3, range: 210, proj: 'lightning', chain: 5,
       desc: '뇌전이 5명의 적을 연쇄로 관통한다.' }),
-    U({ id: 'icedragon', cls: 'dragon', t: 6, name: '빙룡', title: '빙하의 용', icon: '🧊', skill: '빙하 브레스', role: '광역 슬로우', dmg: 430, cd: 1.5, range: 216, proj: 'ice', pspeed: 600, aoe: 126, slow: .6,
+    U({ id: 'icedragon', cls: 'dragon', t: 6, tr: 'ctrl', name: '빙룡', title: '빙하의 용', icon: '🧊', skill: '빙하 브레스', role: '광역 슬로우', dmg: 430, cd: 1.5, range: 216, proj: 'ice', pspeed: 600, aoe: 126, slow: .6,
       desc: '빙하 폭발로 적을 2.5초간 60% 느리게 만든다.' })
   ];
 
   /* 4~9계급 · 친구들 성장 라인: 나이마다 칭호·스킬·능력치가 오른다 (사진은 재사용) */
-  function personUnit(p, stage) {
+  function personUnit(p, stage, pi) {
     const age = AGE_DEF[stage[0]], A = ARCH[p.arch], t = age.t;
+    /* 밈 별명: 중1=개좆밥 · 중3=전성기 · 고등=흑염룡/질풍 · 20살=각성 · 25/28살=패왕.
+       별명이 붙은 유닛은 '개좆밥 천승환' 처럼 표시하고, 전장 칩은 '중1 개좆밥' 이 된다. */
+    const pool = NICK[t] || [];
+    let nick = pool[(pi == null ? 0 : pi) % pool.length] || '';
+    if (t === 9) nick = (p.sp === 'cheonseunghwan' || p.sp === 'parkjunseok') ? '만렙' : '태초의신';
+    const label = nick ? nick + ' ' + p.name : age.label + ' ' + p.name;
     const o = {
       id: p.sp + '_' + stage[0], sp: p.sp, cls: 'friend', t: t,
-      name: age.label + ' ' + p.name, title: stage[1], icon: A.icon, skill: stage[2], role: A.role,
+      name: label, pname: p.name, age: age.label, nick: nick, tr: t === 9 ? 'god' : (TR_BY_ARCH[p.arch] || 'burst'),
+      title: stage[1], icon: A.icon, skill: stage[2], role: A.role,
       dmg: Math.round(TIER_POWER[t] * A.dmgF), cd: A.cd, range: A.range + (t - 4) * 8,
       proj: A.proj, pspeed: A.pspeed, desc: p.motto
     };
@@ -1556,49 +1688,49 @@ window.addEventListener('unhandledrejection', function (e) {
     }
     return o;
   }
-  PEOPLE.forEach(function (p) {
-    p.stages.forEach(function (st) { UNITS.push(U(personUnit(p, st))); });
+  PEOPLE.forEach(function (p, pi) {
+    p.stages.forEach(function (st) { UNITS.push(U(personUnit(p, st, pi))); });
   });
 
   /* 9계급 · 태초의신 4명 (사진) */
   UNITS.push(
-    U({ id: 'limujin', cls: 'primordial', t: 9, name: '30살 임우진', title: '태초의신', icon: '☀️', skill: '종말의 태양', role: '전장 심판', dmg: 3200, cd: 1.0, range: 332, proj: 'sun', pspeed: 760, aoe: 172, ult: 'sun', ultCd: 13,
+    U({ id: 'limujin', cls: 'primordial', t: 9, tr: 'god', name: '태초의신 임우진', pname: '임우진', age: '30살', nick: '태초의신', title: '태초의신', icon: '☀️', skill: '종말의 태양', role: '전장 심판', dmg: 3200, cd: 1.0, range: 332, proj: 'sun', pspeed: 760, aoe: 172, ult: 'sun', ultCd: 13,
       desc: '태초의 태양을 소환해 모든 적을 심판하는 최강의 신.' }),
-    U({ id: 'leedaeun', cls: 'primordial', t: 9, name: '30살 이다은', title: '태초의신', icon: '🌸', skill: '창세의 빛', role: '전장 축복', dmg: 2800, cd: 1.1, range: 340, proj: 'bloom', pspeed: 760, aoe: 202, slow: .4, ult: 'bloom', ultCd: 13,
+    U({ id: 'leedaeun', cls: 'primordial', t: 9, tr: 'god', name: '태초의신 이다은', pname: '이다은', age: '30살', nick: '태초의신', title: '태초의신', icon: '🌸', skill: '창세의 빛', role: '전장 축복', dmg: 2800, cd: 1.1, range: 340, proj: 'bloom', pspeed: 760, aoe: 202, slow: .4, ult: 'bloom', ultCd: 13,
       desc: '창세의 빛으로 전장을 감싸 모든 적을 멈추고 골드를 내린다.' }),
-    U({ id: 'bongsik', cls: 'primordial', t: 9, name: '봉식', title: '태초의신', icon: '🐺', skill: '서리 눈빛', role: '광역 빙결', dmg: 2600, cd: 1.05, range: 326, proj: 'ice', pspeed: 820, aoe: 168, slow: .55, ult: 'frost', ultCd: 13,
+    U({ id: 'bongsik', cls: 'primordial', t: 9, tr: 'god', name: '봉식', title: '태초의신', icon: '🐺', skill: '서리 눈빛', role: '광역 빙결', dmg: 2600, cd: 1.05, range: 326, proj: 'ice', pspeed: 820, aoe: 168, slow: .55, ult: 'frost', ultCd: 13,
       desc: '푸른 눈빛으로 노려보면 서리 파동이 터져 적을 얼려 세운다. 초필살기에서는 전장이 통째로 얼어붙는다.' }),
-    U({ id: 'coco', cls: 'primordial', t: 9, name: '코코', title: '태초의신', icon: '🐩', skill: '복슬 연타', role: '4연타', dmg: 830, cd: 1.0, range: 300, proj: 'paw', pspeed: 920, burst: 4, ult: 'paw', ultCd: 12,
+    U({ id: 'coco', cls: 'primordial', t: 9, tr: 'god', name: '코코', title: '태초의신', icon: '🐩', skill: '복슬 연타', role: '4연타', dmg: 830, cd: 1.0, range: 300, proj: 'paw', pspeed: 920, burst: 4, ult: 'paw', ultCd: 12,
       desc: '폴짝 뛰어들어 네 번 연달아 물어뜯는 코코. 초필살기로 전장을 콩콩 뛰어다니며 모든 적을 때린다.' })
   );
 
   /* 히든 조합 전용 유닛 — 소환·교환으로는 절대 나오지 않는다 */
   const HIDDEN_UNITS = [
-    U({ id: 'kimseorim', sp: 'emberpip', hidden: true, t: 4, name: '김서림몽', title: '히든 · 증기수', icon: '💨', skill: '김서림 강타', role: '스턴+방깎',
+    U({ id: 'kimseorim', sp: 'emberpip', hidden: true, tr: 'crush', t: 4, name: '김서림몽', title: '히든 · 증기수', icon: '💨', skill: '김서림 강타', role: '스턴+방깎',
       dmg: 126, cd: 1.25, range: 176, proj: 'ice', pspeed: 720, aoe: 74, stun: .8, defBreak: .35,
       desc: '불씨몽과 물방울몽이 부딪혀 태어난 증기 몬스터. 뜨거운 김으로 적을 기절시키고 방어를 녹인다.' }),
-    U({ id: 'thundervine', sp: 'sproutmon', hidden: true, t: 4, name: '번개덩굴몽', title: '히든 · 감전덩굴', icon: '🌿', skill: '감전 덩굴', role: '홀딩+이감',
+    U({ id: 'thundervine', sp: 'sproutmon', hidden: true, tr: 'ctrl', t: 4, name: '번개덩굴몽', title: '히든 · 감전덩굴', icon: '🌿', skill: '감전 덩굴', role: '홀딩+이감',
       dmg: 112, cd: 1.3, range: 184, proj: 'shock', pspeed: 640, aoe: 86, hold: .9, slow: .4,
       desc: '잎새몽의 덩굴에 번개날개몽의 전류가 감긴 모습. 적을 묶어 세우고 느리게 만든다.' }),
-    U({ id: 'mid1duo', sp: 'parkjunseok', hidden: true, t: 5, name: '중1 콤비', title: '히든 · 절친 듀오', icon: '🤝', skill: '콤비 방패격', role: '스턴+방깎',
+    U({ id: 'mid1duo', sp: 'parkjunseok', hidden: true, tr: 'crush', t: 5, name: '중1 콤비', title: '히든 · 절친 듀오', icon: '🤝', skill: '콤비 방패격', role: '스턴+방깎',
       dmg: 252, cd: 1.35, range: 186, proj: 'shock', pspeed: 660, aoe: 118, stun: 1.0, defBreak: .4,
       desc: '중1 천승환과 중1 박준석의 첫 콤비 플레이. 방패로 밀어붙이고 번개로 마무리한다.' }),
-    U({ id: 'heukseol', sp: 'eodagyeong', hidden: true, t: 7, name: '흑설 폭풍', title: '히든 · 삼인 콤비', icon: '🌨️', skill: '흑설 참극', role: '관통+홀딩',
+    U({ id: 'heukseol', sp: 'eodagyeong', hidden: true, tr: 'ctrl', t: 7, name: '흑설 폭풍', title: '히든 · 삼인 콤비', icon: '🌨️', skill: '흑설 참극', role: '관통+홀딩',
       dmg: 830, cd: 1.3, range: 236, proj: 'ice', pspeed: 900, pierce: 4, hold: 1.2, slow: .5,
       desc: '고3 어다경·김도경·노종민이 겹친 밤눈보라. 꿰뚫는 눈보라가 지나간 자리를 얼려 묶는다.' }),
-    U({ id: 'hidden_raimei', sp: 'cheonseunghwan', hidden: true, t: 9, name: '뇌명의 태초신', title: '히든 · 태초의신', icon: '⚡', skill: '만천 뇌명', role: '연쇄 스턴',
+    U({ id: 'hidden_raimei', sp: 'cheonseunghwan', hidden: true, tr: 'god', t: 9, name: '뇌명의 태초신', title: '히든 · 태초의신', icon: '⚡', skill: '만천 뇌명', role: '연쇄 스턴',
       dmg: 3400, cd: 1.0, range: 348, proj: 'lightning', chain: 12, stun: .55, ult: 'sun', ultCd: 12,
       desc: '화룡·뇌룡·빙룡 세 용의 심장을 삼킨 천승환. 하늘 전체에 뇌명이 울린다.' }),
-    U({ id: 'duo_earth', sp: 'hanseungwon', hidden: true, t: 9, name: '대지 질풍', title: '히든 · 태초의신', icon: '🌍', skill: '대지 질풍', role: '광역 스턴+방깎',
+    U({ id: 'duo_earth', sp: 'hanseungwon', hidden: true, tr: 'god', t: 9, name: '대지 질풍', title: '히든 · 태초의신', icon: '🌍', skill: '대지 질풍', role: '광역 스턴+방깎',
       dmg: 3300, cd: 1.15, range: 340, proj: 'shock', pspeed: 700, aoe: 250, stun: 1.2, defBreak: .5, ult: 'sun', ultCd: 13,
       desc: '질풍의 신 지훈석과 대지의 신 한승원이 만든 회오리. 땅이 갈라지고 적이 뜬다.' }),
-    U({ id: 'duo_couple', sp: 'leedaeun', hidden: true, t: 9, name: '우진♥다은', title: '히든 · 태초의 신혼', icon: '💞', skill: '종말의 창세', role: '전장 심판',
+    U({ id: 'duo_couple', sp: 'leedaeun', hidden: true, tr: 'god', t: 9, name: '우진♥다은', title: '히든 · 태초의 신혼', icon: '💞', skill: '종말의 창세', role: '전장 심판',
       dmg: 7200, cd: .88, range: 356, proj: 'sun', pspeed: 820, aoe: 300, slow: .4, ult: 'sun', ultCd: 11,
       desc: '30살 임우진과 30살 이다은이 손을 잡았다. 태양과 창세의 빛이 동시에 전장을 덮친다.' }),
-    U({ id: 'duo_frost', sp: 'coco', hidden: true, t: 9, name: '복슬 콤비', title: '히든 · 태초의신', icon: '🐾', skill: '서리 연타', role: '광역 빙결',
+    U({ id: 'duo_frost', sp: 'coco', hidden: true, tr: 'god', t: 9, name: '복슬 콤비', title: '히든 · 태초의신', icon: '🐾', skill: '서리 연타', role: '광역 빙결',
       dmg: 5400, cd: .95, range: 336, proj: 'ice', pspeed: 900, aoe: 250, slow: .62, burst: 2, ult: 'frost', ultCd: 12,
       desc: '봉식의 서리 눈빛과 코코의 복슬 연타가 겹쳤다. 얼어붙은 적을 콩콩 밟고 지나간다.' }),
-    U({ id: 'duo_thunder', sp: 'cheonseunghwan', hidden: true, t: 9, name: '태초의 쌍벽', title: '히든 · 태초의신', icon: '⚔️', skill: '쌍벽 뇌격', role: '연쇄 폭격',
+    U({ id: 'duo_thunder', sp: 'cheonseunghwan', hidden: true, tr: 'god', t: 9, name: '태초의 쌍벽', title: '히든 · 태초의신', icon: '⚔️', skill: '쌍벽 뇌격', role: '연쇄 폭격',
       dmg: 6600, cd: .9, range: 350, proj: 'lightning', pspeed: 980, chain: 14, stun: .5, ult: 'sun', ultCd: 12,
       desc: '30살 천승환과 30살 박준석이 나란히 선다. 번개와 방패가 전장을 양쪽에서 밀어붙인다.' })
   ];
@@ -1741,12 +1873,12 @@ window.addEventListener('unhandledrejection', function (e) {
       waveState: 'prep', prepT: PREP_TIME, plan: [], planIdx: 0,
       units: [], enemies: [], projs: [], fx: [], texts: [], parts: [],
       bench: [], nextId: 1, sel: null, hover: null, placeCell: null, drag: null, press: null,
-      up: { atk: 0, spd: 0, luck: 0, gold: 0, sell: 0, reroll: 0 },
+      up: { atk: 0, spd: 0, luck: 0, gold: 0, sell: 0, reroll: 0, tr: { burst: 0, ctrl: 0, rapid: 0, crush: 0, god: 0 } },
       bountyCd: 0, totalGold: 0, flash: 0, flashColor: '#fff',
       line: null, coupon: 0, etaMax: PREP_TIME,
       diff: 'normal', bonus: 'gold', started: false, endless: false,
       shake: 0, ultMsgT: 0, gameOver: false, victory: false, lastSummon: null, lastSummonUnit: null,
-      bossLog: [], bossWarnT: 0
+      bossLog: [], bossWarnT: 0, modalPaused: false
     };
   }
   state = freshState();
@@ -1796,7 +1928,8 @@ window.addEventListener('unhandledrejection', function (e) {
     btnNext2: document.getElementById('btnNext2'),
     speedBox: document.getElementById('speedBox'),
     btnSfx: document.getElementById('btnSfx'),
-    btnBgm: document.getElementById('btnBgm')
+    btnBgm: document.getElementById('btnBgm'),
+    synergy: document.getElementById('synergyBar')
   };
 
   /* ---------- 사운드 ---------- */
@@ -2046,6 +2179,31 @@ window.addEventListener('unhandledrejection', function (e) {
     return w.map(function (v) { return v / sum; });
   }
   function summonOdds() { return summonOddsAt(state.up.luck, state.wave); }
+  /* 히든 잭팟: 일반 소환(20G·10연 180G)에서도 히든 9종이 극저확률로 등장한다.
+     기본 0.45% → 100라운드 0.85% → 행운 Lv.15에서 최대 1%. 낮은 계급 히든이 더 자주, 9계급 히든은 꿈의 확률. */
+  const HIDDEN_WEIGHT = {
+    kimseorim: 30, thundervine: 30, mid1duo: 18, heukseol: 6,
+    hidden_raimei: 1, duo_earth: 1, duo_couple: 1, duo_frost: 1, duo_thunder: 1
+  };
+  let HIDDEN_WEIGHT_SUM = 0;
+  Object.keys(HIDDEN_WEIGHT).forEach(function (k) { HIDDEN_WEIGHT_SUM += HIDDEN_WEIGHT[k]; });
+  function hiddenJackpotOdds() {
+    const wf = clamp((state.wave || 0) / MAX_WAVE, 0, 1);
+    return clamp(0.0045 + wf * 0.004 + (state.up.luck || 0) * 0.0001, 0, 0.012);
+  }
+  function hiddenUnitOdds(def) {
+    return hiddenJackpotOdds() * (HIDDEN_WEIGHT[def.id] || 1) / HIDDEN_WEIGHT_SUM;
+  }
+  function rollHidden() {
+    let r = Math.random() * HIDDEN_WEIGHT_SUM, acc = 0;
+    for (const id in HIDDEN_WEIGHT) { acc += HIDDEN_WEIGHT[id]; if (r <= acc) return UNIT_BY_ID[id]; }
+    return UNIT_BY_ID.kimseorim;
+  }
+  /* 일반 소환 1회의 결과: ① 히든 잭팟 ② 1~9계급 확률 룰 */
+  function rollSummonDef() {
+    if (Math.random() < hiddenJackpotOdds()) return rollHidden();
+    return pick(UNITS_BY_TIER[rollTier()]);
+  }
   function rollTier() {
     const odds = summonOdds();
     let r = Math.random(), acc = 0;
@@ -2080,14 +2238,19 @@ window.addEventListener('unhandledrejection', function (e) {
     if (state.gold < SUMMON_COST) { toast('골드가 부족합니다', 'bad'); return null; }
     const pickCell = (state.placeCell && !state.placeCell.blocked && !state.placeCell.unit) ? state.placeCell : null;
     if (!pickCell && !freeCell() && state.bench.length >= BENCH_MAX) { toast('자리가 없습니다', 'bad'); return null; }
-    const def = pick(UNITS_BY_TIER[rollTier()]);
+    const def = rollSummonDef();
     state.gold -= SUMMON_COST;
     state.lastSummon = def;
     const u = dropUnit(def, false, pickCell);
     if (pickCell && u) state.placeCell = null;
     state.lastSummonUnit = u;
     Sound.sfx('summon');
-    if (def.t >= 5) toast(def.name + ' 등장!', 'gold');
+    if (def.hidden) {
+      banner('✦ 히든 잭팟 ✦', def.name + ' · ' + def.title);
+      toast('히든 잭팟! ' + def.name, 'gold');
+      state.flash = .35; state.flashColor = '#ffb020'; state.shake = Math.max(state.shake, 8);
+      addFx({ type: 'ring', x: u && u.cell ? u.cell.x : W / 2, y: u && u.cell ? u.cell.y : H / 2, r0: 8, r1: 170, color: '#ffb020', dur: .8, lw: 4 });
+    } else if (def.t >= 5) toast(def.name + ' 등장!', 'gold');
     refreshUI();
     return u;
   }
@@ -2095,16 +2258,23 @@ window.addEventListener('unhandledrejection', function (e) {
     const cost = n === 10 ? TEN_COST : SUMMON_COST * n;
     if (state.gold < cost) { toast('골드가 부족합니다', 'bad'); return; }
     state.gold -= cost;
-    let made = 0;
+    let made = 0, jackpot = null;
     for (let i = 0; i < n; i++) {
       if (!freeCell() && state.bench.length >= BENCH_MAX) break;
-      const def = pick(UNITS_BY_TIER[rollTier()]);
+      const def = rollSummonDef();
       state.lastSummon = def;
       const u = dropUnit(def, true);
+      if (def.hidden) jackpot = def;
       if (u) { made++; state.lastSummonUnit = u; }
     }
     Sound.sfx('summon');
-    toast(made + '기 소환 완료' + (n === 10 ? ' · 10연 -20G' : ''), 'good');
+    if (jackpot) {
+      banner('✦ 히든 잭팟 ✦', jackpot.name + ' · ' + jackpot.title);
+      toast('10연 히든 잭팟! ' + jackpot.name, 'gold');
+      state.flash = .35; state.flashColor = '#ffb020'; state.shake = Math.max(state.shake, 8);
+    } else {
+      toast(made + '기 소환 완료' + (n === 10 ? ' · 10연 -20G' : ''), 'good');
+    }
     refreshUI();
   }
   const GOD_ODDS = [0.30, 0.30, 0.28, 0.12];
@@ -2134,7 +2304,7 @@ window.addEventListener('unhandledrejection', function (e) {
     if (state.gold < cost) { toast('골드가 부족합니다', 'bad'); return; }
     removeUnit(last, true);
     state.gold -= cost;
-    const def = pick(UNITS_BY_TIER[rollTier()]);
+    const def = rollSummonDef();
     state.lastSummon = def;
     state.lastSummonUnit = dropUnit(def);
     Sound.sfx('summon');
@@ -2159,7 +2329,11 @@ window.addEventListener('unhandledrejection', function (e) {
   function matTier(m) { return m.id ? UNIT_BY_ID[m.id].t : m.t; }
   function countMat(m) { return m.id ? countUnit(m.id) : countTier(m.t); }
   function matName(m) { return m.id ? UNIT_BY_ID[m.id].name : (MAT_NAME[m.t] || TIERS[m.t - 1].name); }
-  function shortName(name) { const sp = splitAge(name); return sp.name; }
+  function shortName(d) {
+    if (d && typeof d === 'object') return d.pname || d.name;
+    const sp = splitAge(String(d || ''));
+    return sp.name;
+  }
   function matLabel(m) { return m.n + ' × ' + matName(m); }
   function matsLabel(r) { return r.mats.map(matLabel).join(' + '); }
   function countUnit(id) { let n = 0; for (const u of state.units) if (u.def.id === id) n++; return n; }
@@ -2344,7 +2518,86 @@ window.addEventListener('unhandledrejection', function (e) {
     }
     return best;
   }
-  function atkPower(u) { return u.def.dmg * (1 + state.up.atk * 0.18); }
+  /* ---------- 특성 시너지 계산 ---------- */
+  let trCacheT = -1e9;
+  const TR_COUNTS = { burst: 0, ctrl: 0, rapid: 0, crush: 0, god: 0 };
+  /* 전장에 배치된(대기석 제외) 유닛을 특성별로 센다. 100ms 캐시로 매 프레임 재계산을 피한다. */
+  function trCounts() {
+    const now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+    if (now - trCacheT > 100) {
+      trCacheT = now;
+      TR_COUNTS.burst = TR_COUNTS.ctrl = TR_COUNTS.rapid = TR_COUNTS.crush = TR_COUNTS.god = 0;
+      for (const u of state.units) if (u.cell && u.def.tr && TR_COUNTS[u.def.tr] != null) TR_COUNTS[u.def.tr]++;
+    }
+    return TR_COUNTS;
+  }
+  /* 해당 특성의 현재 발동 시너지 단계(2/4/6) — 없으면 null */
+  function trSyn(k) {
+    const n = trCounts()[k] || 0;
+    const list = (TRAIT_BY_K[k] || {}).syn || [];
+    let best = null;
+    for (const s of list) if (n >= s.n) best = s;
+    return best;
+  }
+  function trNext(k) {
+    const n = trCounts()[k] || 0;
+    const list = (TRAIT_BY_K[k] || {}).syn || [];
+    for (const s of list) if (n < s.n) return s.n;
+    return 0;
+  }
+  function trLv(k) { return (state.up.tr && state.up.tr[k]) || 0; }
+  /* 특성 강화 레벨만큼 그 특성 유닛 전체 공격력 상승 */
+  function trDmgMul(u) {
+    const k = u.def.tr;
+    if (!k || !TRAIT_UP[k]) return 1;
+    let m = 1 + trLv(k) * TRAIT_UP[k].dmg;
+    const s = trSyn(k);
+    if (k === 'god' && s && s.dmg) m *= 1 + s.dmg;
+    return m;
+  }
+  function trCrit(u) {
+    let c = u.def.crit || 0, m = u.def.critMul || 2;
+    if (u.def.tr === 'burst') {
+      c += trLv('burst') * 0.012;
+      const s = trSyn('burst');
+      if (s) { c += s.crit || 0; m += s.critMul || 0; }
+    }
+    return { c: Math.min(0.85, c), m: m };
+  }
+  function trSpd(u) {
+    if (u.def.tr !== 'rapid') return 1;
+    const s = trSyn('rapid');
+    return 1 + trLv('rapid') * 0.03 + ((s && s.spd) || 0);
+  }
+  /* 제어(지속시간·이감량) · 파쇄(방깎·스턴) 보정치 */
+  function trFx(u) {
+    const k = u.def.tr, s = trSyn(k);
+    let dur = 1, slowAmt = 0, stunAdd = 0, breakAdd = 0;
+    if (k === 'ctrl') { dur += trLv('ctrl') * 0.06 + ((s && s.dur) || 0); slowAmt = trLv('ctrl') * 0.012 + ((s && s.slowAmt) || 0); }
+    if (k === 'crush') { breakAdd = trLv('crush') * 0.012 + ((s && s.defBreak) || 0); stunAdd = trLv('crush') * 0.02 + ((s && s.stun) || 0); }
+    return { dur: dur, slowAmt: slowAmt, stunAdd: stunAdd, breakAdd: breakAdd };
+  }
+  function trBossMul(u) {
+    if (!u || u.def.tr !== 'god') return 1;
+    const s = trSyn('god');
+    return 1 + trLv('god') * TRAIT_UP.god.bossDmg + ((s && s.bossDmg) || 0);
+  }
+  function trBadgeHTML(d) {
+    const tr = TRAIT_BY_K[d.tr];
+    if (!tr) return '';
+    return '<span class="trbadge" style="--trc:' + tr.color + '" title="' + tr.name + ' 특성 · ' + tr.role + '">' + tr.icon + ' ' + tr.name + '</span>';
+  }
+  /* 도감 카드용: 이 유닛이 지금 받고 있는 특성 강화/시너지 */
+  function traitStatLine(d) {
+    const tr = TRAIT_BY_K[d.tr];
+    if (!tr) return '';
+    const lv = trLv(d.tr), syn = trSyn(d.tr), out = [];
+    if (lv) out.push('강화 Lv.' + lv + ' · 공격력 +' + Math.round(lv * TRAIT_UP[d.tr].dmg * 100) + '%');
+    if (syn) out.push('시너지 ' + syn.n + '기 · ' + syn.txt);
+    return out.length ? out.join(' · ') : tr.role + ' 특성 · 같은 특성 2기부터 시너지';
+  }
+
+  function atkPower(u) { return u.def.dmg * (1 + state.up.atk * 0.18) * trDmgMul(u); }
   function atkSpeedMul() { return 1 + (state.up.spd || 0) * 0.07; }
 
   function fire(u, target) {
@@ -2354,6 +2607,7 @@ window.addEventListener('unhandledrejection', function (e) {
     u.aim = Math.atan2(target.y - cy, target.x - cx);
     addFx({ type: 'muzzle', x: cx + Math.cos(u.aim) * 12, y: cy + Math.sin(u.aim) * 12, a: u.aim, color: TIERS[d.t - 1].c, dur: .13 });
     const dmg = atkPower(u);
+    const tfx = trFx(u), tcr = trCrit(u), critRoll = tcr.c > 0 ? Math.random() < tcr.c : false;
     if (d.chain) {
       const hit = [], used = new Set();
       let cur = target, from = { x: cx, y: cy };
@@ -2380,9 +2634,12 @@ window.addEventListener('unhandledrejection', function (e) {
         x: cx + rnd(-6, 6), y: cy + rnd(-6, 6),
         tx: target.x, ty: target.y, target: target,
         speed: d.pspeed, dmg: dmg, def: d, unit: u,
-        kind: d.proj, aoe: d.aoe, slow: d.slow, stun: d.stun, hold: d.hold, defBreak: d.defBreak,
+        kind: d.proj, aoe: d.aoe, slow: d.slow ? Math.min(.9, d.slow + tfx.slowAmt) : 0,
+        slowDur: d.slow ? (d.t >= 6 ? 2.5 : 1.6) * tfx.dur : 0,
+        stun: d.stun ? d.stun + tfx.stunAdd : 0, hold: d.hold ? d.hold * tfx.dur : 0,
+        defBreak: d.defBreak ? Math.min(.85, d.defBreak + tfx.breakAdd) : 0,
         pierce: d.pierce, hitSet: null, t: 0, delay: i * 0.07, dead: false, color: TIERS[d.t - 1].c,
-        crit: d.crit ? Math.random() < d.crit : false, critMul: d.critMul, pull: d.pull
+        crit: critRoll, critMul: tcr.m, pull: d.pull
       });
     }
     Sound.sfx(d.aoe ? 'boom' : 'shoot');
@@ -2393,10 +2650,11 @@ window.addEventListener('unhandledrejection', function (e) {
     let amt = dmg;
     if (opts.crit) amt *= opts.critMul || 1;
     damageEnemy(e, amt, { crit: opts.crit, unit: u, color: opts.color });
-    if (u && u.def.stun) e.stunT = Math.max(e.stunT, u.def.stun);
-    if (u && u.def.hold) e.holdT = Math.max(e.holdT, u.def.hold);
-    if (u && u.def.defBreak) { e.defBreakT = Math.max(e.defBreakT, 4); e.defBreakPct = Math.max(e.defBreakPct || 0, u.def.defBreak); }
-    if (u && u.def.slow) { e.slowT = Math.max(e.slowT, u.def.t >= 6 ? 2.5 : 1.6); e.slowAmt = Math.max(e.slowAmt, u.def.slow); }
+    const fx = u ? trFx(u) : null;
+    if (u && u.def.stun) e.stunT = Math.max(e.stunT, u.def.stun + fx.stunAdd);
+    if (u && u.def.hold) e.holdT = Math.max(e.holdT, u.def.hold * fx.dur);
+    if (u && u.def.defBreak) { e.defBreakT = Math.max(e.defBreakT, 4); e.defBreakPct = Math.max(e.defBreakPct || 0, Math.min(.85, u.def.defBreak + fx.breakAdd)); }
+    if (u && u.def.slow) { e.slowT = Math.max(e.slowT, (u.def.t >= 6 ? 2.5 : 1.6) * fx.dur); e.slowAmt = Math.max(e.slowAmt, Math.min(.9, u.def.slow + fx.slowAmt)); }
   }
 
   function damageEnemy(e, amt, opts) {
@@ -2405,6 +2663,8 @@ window.addEventListener('unhandledrejection', function (e) {
     /* 방어력: 피해에서 방어 수치만큼 깎는다(최소 18%) · 방깎 중이면 방어가 그만큼 줄어든다 */
     const dv = e.defVal ? e.defVal * (1 - (e.defBreakT > 0 ? e.defBreakPct : 0)) : 0;
     if (dv) amt = Math.max(amt * 0.18, amt - dv);
+    /* 👑 태초 특성은 보스에게 추가 피해 */
+    if (e.boss && opts.unit) amt *= trBossMul(opts.unit);
     e.hp -= amt;
     e.hitT = 0.14;
     const crit = !!opts.crit;
@@ -2575,10 +2835,8 @@ window.addEventListener('unhandledrejection', function (e) {
   }
 
   function gameOver() {
-    if (state.gameOver) return;
-    state.gameOver = true;
-    state.waveState = 'over';
-    Sound.sfx('lose');
+    if (!state.gameOver) { state.gameOver = true; state.waveState = 'over'; Sound.sfx('lose'); }
+    showResultPill(false);
     showModal(
       '<h2>패배</h2>' +
       '<p class="sub">몬스터가 ' + CAP + '기까지 쌓였습니다. 전선이 무너졌습니다.</p>' +
@@ -2588,7 +2846,7 @@ window.addEventListener('unhandledrejection', function (e) {
       '<div><span>처치</span><b>' + fmt(state.kills) + '</b></div>' +
       '<div><span>조합</span><b>' + fmt(state.merges) + '</b></div>' +
       '</div>' +
-      '<div class="mact"><button class="big-btn" id="btnRestart">다시 시작</button></div>'
+      '<div class="mact"><button class="big-btn" id="btnRestart">다시 시작</button><button class="big-btn dark" id="btnModalClose">닫기</button></div>'
     );
   }
 
@@ -2596,6 +2854,7 @@ window.addEventListener('unhandledrejection', function (e) {
     state.victory = true;
     state.waveState = 'won';
     Sound.sfx('win');
+    showResultPill(false);
     showModal(
       '<h2>태초의신 강림</h2>' +
       '<p class="sub">100라운드를 모두 막아냈습니다. 태초의신 임우진·이다은·봉식·코코의 시대가 열렸습니다.</p>' +
@@ -2604,7 +2863,7 @@ window.addEventListener('unhandledrejection', function (e) {
       '<div><span>조합</span><b>' + fmt(state.merges) + '</b></div>' +
       '<div><span>골드</span><b>' + fmt(state.totalGold) + '</b></div>' +
       '</div>' +
-      '<div class="mact"><button class="big-btn" id="btnRestart">다시 시작</button><button class="big-btn dark" id="btnEndless">무한 모드</button></div>'
+      '<div class="mact"><button class="big-btn" id="btnRestart">다시 시작</button><button class="big-btn dark" id="btnEndless">무한 모드</button><button class="big-btn dark" id="btnModalClose">닫기</button></div>'
     );
   }
 
@@ -2695,7 +2954,7 @@ window.addEventListener('unhandledrejection', function (e) {
         const tgt = targetFor(u);
         if (tgt) {
           fire(u, tgt);
-          u.cd = u.def.cd / atkSpeedMul();
+          u.cd = u.def.cd / (atkSpeedMul() * trSpd(u));
         } else {
           u.cd = 0.08;
         }
@@ -2758,7 +3017,7 @@ window.addEventListener('unhandledrejection', function (e) {
         const dd = Math.hypot(e.x - p.x, e.y - p.y);
         if (dd <= rad + e.def.size) {
           damageEnemy(e, p.dmg, { crit: p.crit, unit: p.unit, color: p.color });
-          if (p.slow) { e.slowT = Math.max(e.slowT, p.def.t >= 6 ? 2.5 : 1.6); e.slowAmt = Math.max(e.slowAmt, p.slow); }
+          if (p.slow) { e.slowT = Math.max(e.slowT, p.slowDur || (p.def.t >= 6 ? 2.5 : 1.6)); e.slowAmt = Math.max(e.slowAmt, p.slow); }
           if (p.stun) e.stunT = Math.max(e.stunT, p.stun);
           if (p.hold) e.holdT = Math.max(e.holdT, p.hold);
           if (p.defBreak) { e.defBreakT = Math.max(e.defBreakT, 4); e.defBreakPct = Math.max(e.defBreakPct || 0, p.defBreak); }
@@ -2788,7 +3047,7 @@ window.addEventListener('unhandledrejection', function (e) {
     }
     targets.forEach(function (t, i) {
       damageEnemy(t, p.dmg * (i === 0 ? 1 : 0.8), { crit: p.crit, unit: p.unit, color: p.color });
-      if (p.slow) { t.slowT = Math.max(t.slowT, 1.5); t.slowAmt = Math.max(t.slowAmt, p.slow); }
+      if (p.slow) { t.slowT = Math.max(t.slowT, p.slowDur || 1.5); t.slowAmt = Math.max(t.slowAmt, p.slow); }
       if (p.stun) t.stunT = Math.max(t.stunT, p.stun);
       if (p.hold) t.holdT = Math.max(t.holdT, p.hold);
       if (p.defBreak) { t.defBreakT = Math.max(t.defBreakT, 4); t.defBreakPct = Math.max(t.defBreakPct || 0, p.defBreak); }
@@ -2807,7 +3066,7 @@ window.addEventListener('unhandledrejection', function (e) {
       state.flash = .55; state.flashColor = '#ffe9b0';
       state.shake = 16;
       addFx({ type: 'sun', x: cx, y: cy, dur: 1.8 });
-      banner(d.skill, '태초의신 · ' + shortName(d.name));
+      banner(d.skill, '태초의신 · ' + shortName(d));
       Sound.sfx('ult');
       const dmg = atkPower(u) * 11;
       const list = state.enemies.slice();
@@ -2820,7 +3079,7 @@ window.addEventListener('unhandledrejection', function (e) {
       state.flash = .5; state.flashColor = '#cfe9ff';
       state.shake = 12;
       addFx({ type: 'frost', x: cx, y: cy, dur: 1.7 });
-      banner(d.skill, '태초의신 · ' + shortName(d.name));
+      banner(d.skill, '태초의신 · ' + shortName(d));
       Sound.sfx('ult');
       const dmg = atkPower(u) * 9.5;
       state.enemies.slice().forEach(function (e, i) {
@@ -2837,7 +3096,7 @@ window.addEventListener('unhandledrejection', function (e) {
       state.flash = .4; state.flashColor = '#ffd9e8';
       state.shake = 9;
       addFx({ type: 'paws', x: cx, y: cy, dur: 1.5 });
-      banner(d.skill, '태초의신 · ' + shortName(d.name));
+      banner(d.skill, '태초의신 · ' + shortName(d));
       Sound.sfx('ult');
       const dmg = atkPower(u) * 3.2;
       state.enemies.slice().forEach(function (e) {
@@ -2851,7 +3110,7 @@ window.addEventListener('unhandledrejection', function (e) {
       state.flash = .45; state.flashColor = '#ffd6f0';
       state.shake = 10;
       addFx({ type: 'bloom', x: cx, y: cy, dur: 1.8 });
-      banner(d.skill, '태초의신 · ' + shortName(d.name));
+      banner(d.skill, '태초의신 · ' + shortName(d));
       Sound.sfx('ult');
       const dmg = atkPower(u) * 9;
       const list = state.enemies.slice();
@@ -3248,17 +3507,22 @@ window.addEventListener('unhandledrejection', function (e) {
     const m = /^(초[1-6]|중[1-3]|고[1-3]|[0-9]{1,2}살)\s+(.+)$/.exec(name);
     return m ? { age: m[1], name: m[2] } : { age: '', name: name };
   }
+  /* 9계급 칩은 '30살'만, 4~8계급은 '중1 개좆밥' · '중3 전성기' 처럼 나이+밈 별명을 같이 보여 준다 */
+  function ageChipOf(d) {
+    if (!d.age) return '';
+    return d.age + (d.nick && d.t < 9 ? ' ' + d.nick : '');
+  }
 
   function drawUnitLabel(u, x, y) {
     const d = u.def, ti = TIERS[d.t - 1];
     const sel = state.sel === u.id;
     if (state.drag && state.drag.unit === u) return;
     const feet = CELL * 0.42;
-    const parts = splitAge(d.name);
-    const twoLine = !!parts.age;
     const photo = isPhoto(d);
-    const label = twoLine ? parts.name : (photo ? '' : (d.t >= 4 ? d.t + ' ' : '')) + d.name;
-    const nameFs = Math.max(twoLine ? 10 : (photo ? 10 : 11), CELL * (twoLine ? 0.205 : (photo ? 0.235 : 0.26)));
+    const chip = ageChipOf(d);
+    const twoLine = !!chip;
+    const label = twoLine ? (d.pname || d.name) : (photo ? '' : (d.t >= 4 ? d.t + ' ' : '')) + d.name;
+    const nameFs = Math.max(twoLine ? 10 : (photo ? 10 : 11), CELL * (twoLine ? 0.22 : (photo ? 0.235 : 0.26)));
     const ageFs = Math.max(7.2, CELL * 0.145);
     ctx.save();
     ctx.translate(x, y);
@@ -3284,7 +3548,7 @@ window.addEventListener('unhandledrejection', function (e) {
     /* 학년·나이 칩: 이름표 위에 작게 붙여 이름표가 길어지거나 사진을 가리지 않게 한다 */
     if (twoLine) {
       ctx.font = '900 ' + ageFs.toFixed(1) + 'px ' + FONT;
-      const aw = ctx.measureText(parts.age).width + ageFs * 0.9;
+      const aw = ctx.measureText(chip).width + ageFs * 0.9;
       const ah = ageFs * 1.42;
       const ay = by - ah - 2;
       ctx.fillStyle = 'rgba(34,26,8,.94)';
@@ -3292,7 +3556,7 @@ window.addEventListener('unhandledrejection', function (e) {
       ctx.strokeStyle = sel ? '#ffffff' : 'rgba(255,214,102,.85)';
       ctx.lineWidth = 1; ctx.stroke();
       ctx.fillStyle = '#ffe066';
-      ctx.fillText(parts.age, 0, ay + ah / 2 + 0.4);
+      ctx.fillText(chip, 0, ay + ah / 2 + 0.4);
     }
     ctx.restore();
     ctx.textBaseline = 'alphabetic';
@@ -3843,6 +4107,18 @@ window.addEventListener('unhandledrejection', function (e) {
     el.gold.textContent = fmt(state.gold);
     if (el.diff) { el.diff.textContent = D.name; el.diff.style.color = D.color; }
 
+    /* 특성 시너지 배지: 같은 특성 유닛을 전장에 2/4/6기 배치하면 실시간 발동 */
+    if (el.synergy) {
+      const c = trCounts();
+      let sh = '';
+      for (const tr of TRAITS) {
+        const n = c[tr.k] || 0, syn = trSyn(tr.k);
+        sh += '<span class="syn' + (syn ? ' on s' + syn.n : '') + (n === 0 ? ' off' : '') + '" style="--trc:' + tr.color + '" title="' +
+          tr.name + ' · ' + tr.syn.map(function (s) { return s.n + '기 ' + s.txt; }).join(' / ') + '"><b>' + tr.icon + '</b>' + tr.name + '<i>' + n + '</i></span>';
+      }
+      if (el.synergy.__sig !== sh) { el.synergy.__sig = sh; el.synergy.innerHTML = sh; }
+    }
+
     /* 라인 몬스터 정보 */
     const line = state.line;
     if (line) {
@@ -3869,8 +4145,7 @@ window.addEventListener('unhandledrejection', function (e) {
     }
 
     if (state.paused) {
-      el.chip.className = 'stage-chip warn';
-      el.chipText.textContent = '일시정지 · 재개하려면 ▶';
+      el.chip.className = 'stage-chip warn';      el.chipText.textContent = '일시정지 · 재개하려면 ▶';
     } else if (state.waveState === 'prep') {
       el.chip.className = 'stage-chip warn';
       el.chipText.textContent = '다음 라운드 ' + (state.wave + 1) + ' · ' + Math.max(0, state.prepT).toFixed(1) + 's';
@@ -3904,13 +4179,18 @@ window.addEventListener('unhandledrejection', function (e) {
   function waveOddsHint() { return '현재 ' + Math.max(1, state.wave) + '라운드 기준 · 행운 Lv.' + state.up.luck; }
   function oddsHTML() {
     const odds = summonOdds();
+    const hj = hiddenJackpotOdds() * 100;
+    const rest = 1 - hiddenJackpotOdds();  // 잭팟을 뺀 나머지에서 계급이 나뉜다
     let html = '';
     for (let i = 0; i < odds.length; i++) {
-      const t = i + 1, pct = odds[i] * 100;
+      const t = i + 1, pct = odds[i] * rest * 100;
       html += '<div class="odd"><span class="tier-tag tt t' + t + '">' + t + ' ' + TIERS[i].name + '</span>' +
         '<span class="bar"><i style="width:' + Math.max(1, pct).toFixed(1) + '%;background:' + TIERS[i].c + '"></i></span>' +
         '<span class="pct">' + pctStr(pct) + '%</span></div>';
     }
+    html += '<div class="odd hid"><span class="tier-tag tt hidt">✦ 히든 잭팟</span>' +
+      '<span class="bar"><i style="width:' + Math.max(1, hj).toFixed(1) + '%;background:#ffb020"></i></span>' +
+      '<span class="pct">' + pctStr(hj) + '%</span></div>';
     return html;
   }
   function renderOdds() {
@@ -3938,13 +4218,57 @@ window.addEventListener('unhandledrejection', function (e) {
 
   function upSummaryHTML() {
     const a = state.up.atk, s = state.up.spd, g = state.up.gold, sl = state.up.sell, lk = state.up.luck;
+    let trS = '';
+    TRAITS.forEach(function (tr) {
+      const lv = trLv(tr.k);
+      if (lv > 0) trS += '<span>' + tr.icon + ' ' + tr.name + ' <b>Lv.' + lv + '</b></span>';
+    });
     return '<div class="upsum">' +
       '<span>공격력 <b>+' + (a * 18) + '%</b></span>' +
       '<span>공속 <b>×' + (1 + s * .07).toFixed(2) + '</b></span>' +
       '<span>골드 <b>+' + (g * 12) + '%</b></span>' +
       '<span>판매 <b>+' + (sl * 15) + '%</b></span>' +
       '<span>행운 <b>Lv.' + lk + '</b></span>' +
+      trS +
       '</div>';
+  }
+
+  function traitUpCost(k, lv) { const up = TRAIT_UP[k]; return Math.round(up.base * Math.pow(up.growth, lv)); }
+  function traitUpDesc(k, lv) {
+    const up = TRAIT_UP[k];
+    const pc = function (v) { return Math.round(v * 100); };
+    const f1 = function (v) { return (Math.round(v * 1000) / 10).toFixed(1); };
+    let a = '공격력 <b>+' + pc(lv * up.dmg) + '%</b> → <b>+' + pc((lv + 1) * up.dmg) + '%</b>';
+    if (k === 'burst') a += ' · 치명 <b>+' + f1(lv * up.crit) + '%</b> → <b>+' + f1((lv + 1) * up.crit) + '%</b> · 치명피해 <b>+' + pc(lv * up.critMul) + '%</b> → <b>+' + pc((lv + 1) * up.critMul) + '%</b>';
+    if (k === 'ctrl') a += ' · 이감·홀딩 지속 <b>+' + pc(lv * up.dur) + '%</b> → <b>+' + pc((lv + 1) * up.dur) + '%</b> · 이감량 <b>+' + f1(lv * up.slowAmt) + '%</b> → <b>+' + f1((lv + 1) * up.slowAmt) + '%</b>';
+    if (k === 'rapid') a += ' · 공속 <b>+' + pc(lv * up.spd) + '%</b> → <b>+' + pc((lv + 1) * up.spd) + '%</b>';
+    if (k === 'crush') a += ' · 방깎 <b>+' + f1(lv * up.defBreak) + '%p</b> → <b>+' + f1((lv + 1) * up.defBreak) + '%p</b> · 스턴 <b>+' + (lv * up.stun).toFixed(2) + '초</b> → <b>+' + ((lv + 1) * up.stun).toFixed(2) + '초</b>';
+    if (k === 'god') a += ' · 보스 피해 <b>+' + pc(lv * up.bossDmg) + '%</b> → <b>+' + pc((lv + 1) * up.bossDmg) + '%</b>';
+    return a;
+  }
+  function traitUpHTML() {
+    const counts = trCounts();
+    let html = '<div class="sec-title" style="margin:16px 0 8px"><h3>특성 강화 (5종)</h3><span class="hint">같은 특성 유닛이 전부 함께 성장</span></div>' +
+      '<div class="trlist">';
+    for (const tr of TRAITS) {
+      const up = TRAIT_UP[tr.k], lv = trLv(tr.k), max = lv >= up.max;
+      const raw = max ? 0 : traitUpCost(tr.k, lv);
+      const cost = max ? 0 : (state.coupon > 0 ? Math.round(raw * 0.65) : raw);
+      const n = counts[tr.k] || 0, syn = trSyn(tr.k), next = trNext(tr.k);
+      const pip = Math.round(lv / up.max * 100);
+      const synTxt = syn ? '시너지 ' + syn.n + '기 발동 · ' + syn.txt
+        : (next ? '시너지 ' + next + '기까지 ' + Math.max(0, next - n) + '기' : '시너지 최대');
+      html += '<div class="trcard' + (syn ? ' live' : '') + (max ? ' max' : '') + '" style="--trc:' + tr.color + '">' +
+        '<div class="tri">' + tr.icon + '</div>' +
+        '<div class="trb"><div class="trn">' + tr.name + ' 강화 <span class="lv">Lv.' + lv + '/' + up.max + '</span>' +
+        '<span class="trcnt">전장 ' + n + '기</span></div>' +
+        '<div class="ubar"><i style="width:' + pip + '%"></i></div>' +
+        '<div class="ud">' + (max ? '최대 레벨 달성 · ' + tr.role : traitUpDesc(tr.k, lv)) + '</div>' +
+        '<div class="trsyn' + (syn ? ' on' : '') + '">' + synTxt + '</div></div>' +
+        '<button data-trup="' + tr.k + '"' + (max ? ' disabled' : '') + '>' + (max ? 'MAX' : (state.coupon > 0 ? '<s>' + fmt(raw) + '</s> ' : '') + fmt(cost) + 'G') + '</button>' +
+        '</div>';
+    }
+    return html + '</div>';
   }
 
   function upgradesHTML() {
@@ -3952,6 +4276,8 @@ window.addEventListener('unhandledrejection', function (e) {
     if (state.coupon > 0) {
       html += '<div class="coupon">🎟️ 정예 할인권 <b>' + state.coupon + '장</b> · 다음 강화 <b>35% 할인</b> 자동 적용</div>';
     }
+    html += traitUpHTML();
+    html += '<div class="sec-title" style="margin:16px 0 8px"><h3>공용 강화</h3><span class="hint">모든 유닛 공통</span></div>';
     for (const up of UPGRADES) {
       const lv = state.up[up.key] || 0;
       const max = lv >= up.max;
@@ -4023,6 +4349,7 @@ window.addEventListener('unhandledrejection', function (e) {
     return '<div class="cc-img"><img class="sp-img" src="' + spriteSrc(d) + '" alt=""></div>' +
       '<div class="cc-main">' +
       '<div class="cc-name">' + d.name + '<span class="cc-tier"></span></div>' +
+      '<div class="cc-tr">' + trBadgeHTML(d) + '</div>' +
       '<div class="cc-req"></div>' +
       '<span class="cbadge"></span>' +
       '</div>' +
@@ -4168,7 +4495,7 @@ window.addEventListener('unhandledrejection', function (e) {
       '<div class="ci"><img class="sp-img" src="' + spriteSrc(d) + '" alt=""></div>' +
       '<div class="cbody">' +
       '<div class="cn">' + d.name + (hid ? '<span class="hidbadge">히든</span>' : '') + '<span class="ct" style="color:' + ti.c + '">' + d.t + ' ' + TIERS[d.t - 1].name + '</span>' +
-      '<span class="ctags">' + tagsHTML(d) + '</span></div>' +
+      '<span class="ctags">' + trBadgeHTML(d) + tagsHTML(d) + '</span></div>' +
       '<div class="cr">' + r.mats.map(matNeedHTML).join(' <i>+</i> ') + ' · ' + (r.cost ? fmt(r.cost) + 'G' : '<b class="ok">무비용</b>') + ' · ' + tail + '</div>' +
       (hid && r.note ? '<div class="cr note">✦ ' + r.note + '</div>' : '') +
       '</div>' +
@@ -4313,7 +4640,7 @@ window.addEventListener('unhandledrejection', function (e) {
   function codexHTML() {
     let html = '<div class="sec-title" style="margin:0 0 8px"><h3>일반 소환 확률 (20G)</h3><span class="hint" id="oddsWave">' + waveOddsHint() + '</span></div>';
     html += '<div class="odds" id="oddsList">' + oddsHTML() + '</div>';
-    html += '<div class="hint-line" style="margin-top:7px">1~9계급 전 유닛이 확률로 등장합니다. 라운드가 오를수록 상위 계급 확률이 계속 오르고, 행운 업그레이드가 더해집니다. 표는 지금 이 순간의 확률입니다.</div>';
+    html += '<div class="hint-line" style="margin-top:7px">1~9계급 <b>전 유닛</b>이 확률로 등장합니다. 히든 9종은 별도의 <b>히든 잭팟</b> 확률로 터지고, 라운드가 오를수록 상위 계급과 잭팟 확률이 함께 오릅니다. 히든 조합은 그대로 확정 루트입니다.</div>';
     html += '<div class="sec-title" style="margin:14px 0 8px"><h3>태초 소환 확률 (' + fmt(GOD_COST) + 'G)</h3><span class="hint">6~9계급 확정</span></div>';
     html += '<div class="odds">';
     GOD_ODDS.forEach(function (p, i) {
@@ -4329,14 +4656,15 @@ window.addEventListener('unhandledrejection', function (e) {
       html += '<div class="tier-head"><span class="tt t' + t + '">' + t + '계급 ' + TIERS[t - 1].name + '</span><em>' + CODEX_BY_TIER[t].length + '종' + (t >= 4 ? ' · ' + MAT_NAME[t] : '') + '</em></div>';
       CODEX_BY_TIER[t].forEach(function (d) {
         const god = d.t === 9;
-        const perUnit = d.hidden ? 0 : summonOdds()[t - 1] * 100 / pool;
+        const perUnit = d.hidden ? 0 : summonOdds()[t - 1] * (1 - hiddenJackpotOdds()) * 100 / pool;
         html += '<div class="codex-unit' + (god ? ' god' : '') + (d.hidden ? ' hidden-u' : '') + '" style="--cc:' + TIERS[t - 1].c + '">' +
           '<div class="ci"><img class="sp-img" src="' + spriteSrc(d) + '" alt=""></div>' +
           '<div><div class="cn">' + d.name + ' <span class="tt t' + t + '">' + t + ' ' + TIERS[t - 1].name + '</span>' + (d.hidden ? ' <span class="hidbadge">히든</span>' : '') + '</div>' +
           '<div class="ct">' + d.title + ' · ' + recipeLine(d) + '</div>' +
           '<div class="cs">◆ ' + d.skill + ' — ' + d.role + ' ' + tagsHTML(d) + '</div>' +
+          '<div class="cs">' + trBadgeHTML(d) + ' <span class="trstat">' + traitStatLine(d) + '</span></div>' +
           '<div class="cd">' + d.desc + '</div>' +
-          '<div class="cst"><span>소환 <b>' + (d.hidden ? '히든 전용' : pctStr(perUnit) + '%') + '</b></span><span>공격력 <b>' + fmt(d.dmg) + '</b></span><span>사거리 <b>' + d.range + '</b></span><span>쿨 <b>' + d.cd.toFixed(2) + 's</b></span>' +
+          '<div class="cst"><span>소환 <b>' + (d.hidden ? '잭팟 ' + pctStr(hiddenUnitOdds(d) * 100) + '%' : pctStr(perUnit) + '%') + '</b></span><span>공격력 <b>' + fmt(d.dmg) + '</b></span><span>사거리 <b>' + d.range + '</b></span><span>쿨 <b>' + d.cd.toFixed(2) + 's</b></span>' +
           (d.burst ? '<span>연사 <b>' + d.burst + '</b></span>' : '') +
           (d.chain ? '<span>연쇄 <b>' + d.chain + '</b></span>' : '') +
           (d.aoe ? '<span>광역 <b>' + d.aoe + '</b></span>' : '') +
@@ -4380,7 +4708,7 @@ window.addEventListener('unhandledrejection', function (e) {
     const key = (fu ? fu.id + ':' + fu.def.id : 'none') + '|' + state.up.sell;
     if (force || key !== sellRenderedKey || !el.modal.querySelector('.sell-list')) {
       el.modal.classList.add('sellmodal');
-      el.modal.innerHTML = sellModalHTML(fu);
+      el.modal.innerHTML = modalShell(sellModalHTML(fu));
       el.modal.scrollTop = 0;
       sellRenderedKey = key;
     }
@@ -4451,7 +4779,7 @@ window.addEventListener('unhandledrejection', function (e) {
   }
 
   function openUpgrades() {
-    showModal('<h2>업그레이드</h2><p class="sub">골드로 영구 강화 · 레벨마다 효과가 크게 오릅니다. <b>현재 → 다음 레벨</b> 효과를 확인하고 구매하세요.</p><div id="upList">' + upgradesHTML() + '</div>' +
+    showModal('<h2>업그레이드</h2><p class="sub">골드로 영구 강화. <b>특성 강화</b>는 같은 특성을 가진 모든 유닛을 함께 키우고, <b>공용 강화</b>는 전 유닛에 적용됩니다. <b>현재 → 다음</b> 효과를 보고 구매하세요.</p><div id="upList">' + upgradesHTML() + '</div>' +
       '<div class="mact"><button class="big-btn dark" id="btnModalClose">닫기</button></div>', true);
   }
   let codexOpen = false, codexWave = -1;
@@ -4495,7 +4823,7 @@ window.addEventListener('unhandledrejection', function (e) {
     el.unitCard.style.setProperty('--uc', ti.c);
     el.unitCard.innerHTML =
       '<div class="uc-icon"><img class="sp-img" src="' + spriteSrc(d) + '" alt=""></div>' +
-      '<div class="uc-main"><div class="uc-name">' + d.name + ' <span class="tt t' + d.t + '">' + d.t + ' ' + ti.name + '</span></div>' +
+      '<div class="uc-main"><div class="uc-name">' + d.name + ' <span class="tt t' + d.t + '">' + d.t + ' ' + ti.name + '</span>' + trBadgeHTML(d) + '</div>' +
       '<div class="uc-sub">' + d.title + ' · DPS ' + fmt(dpsOf(u)) + (u.cell ? '' : ' · 대기석') + '</div></div>' +
       '<div class="uc-actions">' +
       '<button class="mini-btn sell" data-cardsel="sell">판매 ' + fmt(refund) + 'G</button>' +
@@ -4544,7 +4872,39 @@ window.addEventListener('unhandledrejection', function (e) {
     if (state.up.luck !== lastLuckShown) { lastLuckShown = state.up.luck; renderOdds(); }
     const sig = readyRecipes().map(function (r) { return r.id; }).join(',');
     if (sig !== mergeSig) { mergeSig = sig; renderCombo(); }
-  }  function showModal(html, wide) {
+  }  /* 모든 모달 공통: 상단에 항상 보이는 ✕ 닫기 바를 붙인다(내용은 그 아래에서 스크롤). */
+  function modalShell(html) {
+    return '<div class="mbar"><button class="mx" id="btnModalX" type="button" aria-label="창 닫기">✕ 닫기</button></div>' + html;
+  }
+  function showResultPill(on) {
+    if (simMode) return;
+    let b = document.getElementById('btnResultOpen');
+    if (on && !b) {
+      b = document.createElement('button');
+      b.id = 'btnResultOpen';
+      b.className = 'pill warn';
+      b.textContent = state.victory ? '결과 보기' : '패배 · 결과';
+      b.addEventListener('click', function () {
+        if (state.victory) victory(); else if (state.gameOver) gameOver();
+      });
+      const host = document.querySelector('.stage-btns');
+      if (host) host.appendChild(b);
+    } else if (!on && b) {
+      b.parentNode.removeChild(b);
+    }
+  }
+  /* 닫기: 시작 창은 닫기=게임 시작, 나머지는 창을 닫고 게임으로 돌아간다. */
+  function closeModal() {
+    if (simMode) return;
+    const startBtn = document.getElementById('btnStartGame');
+    if (startBtn && !el.overlay.classList.contains('hidden')) { startBtn.click(); return; }
+    el.overlay.classList.add('hidden');
+    sellModalOpen = false; comboModalOpen = false; codexOpen = false;
+    if (state.modalPaused) { state.paused = false; state.modalPaused = false; Sound.sfx('shoot'); }
+    if (state.gameOver || state.victory) showResultPill(true);
+    refreshHUD();
+  }
+  function showModal(html, wide) {
     if (simMode) return;
     sellModalOpen = false;
     comboModalOpen = false;
@@ -4552,9 +4912,10 @@ window.addEventListener('unhandledrejection', function (e) {
     el.modal.classList.remove('sellmodal');
     el.overlay.classList.add('full');
     el.modal.scrollTop = 0;
-    el.modal.innerHTML = html;
+    el.modal.innerHTML = modalShell(html);
     el.modal.classList.toggle('wide', !!wide);
     el.overlay.classList.remove('hidden');
+    showResultPill(false);
     /* 이전 모달의 스크롤 위치가 남아 중간부터 열리는 문제 방지(특히 iOS) */
     el.modal.scrollTop = 0;
     requestAnimationFrame(function () { el.modal.scrollTop = 0; });
@@ -4575,6 +4936,7 @@ window.addEventListener('unhandledrejection', function (e) {
     if (hc) hc.addEventListener('click', function () {
       el.overlay.classList.add('hidden');
       state.paused = false;
+      state.modalPaused = false;
       refreshHUD();
     });
   }
@@ -4646,7 +5008,8 @@ window.addEventListener('unhandledrejection', function (e) {
       '<div>🏁 <b>100라운드</b>까지 버티면 승리. <b>10라운드</b>마다 보스, 100라운드 보스를 잡으면 태초의신 시대.</div>' +
       '<div>👑 보스는 <b>몬스터 물결 한가운데</b> 등장합니다. 오래 살아남으면 <b>부하를 계속 소환</b>해 ' + CAP + '기 압박을 키웁니다.</div>' +
       '<div>⚠ <b>정예 몬스터</b>를 잡으면 큰 골드와 <b>강화 할인권</b>을 받습니다.</div>' +
-      '<div>🎲 소환은 <b>1~9계급 전부</b> 확률. 라운드·행운이 오를수록 상위 계급 확률이 상승.</div>' +
+      '<div>🎲 소환은 <b>1~9계급 전부 + 히든 9종 잭팟</b> 확률. 라운드·행운이 오를수록 상위 계급과 잭팟 확률이 상승.</div>' +
+      '<div>🎯 유닛마다 <b>특성 5종</b>(🔥폭딜 · ❄️제어 · ⚡연타 · 🛡️파쇄 · 👑태초) 중 하나. 같은 특성 <b>2/4/6기</b>를 전장에 배치하면 시너지가 자동 발동합니다.</div>' +
       '<div>🧩 조합은 <b>사다리 ' + (RECIPES.length - HIDDEN_RECIPES.length) + '종 + 히든 ' + HIDDEN_RECIPES.length + '종</b> — 몬스터 → 중1 → 중3 → 고등학생 → 20살 → 25살 → 태초의신. 하단 <b>[조합표]</b>에서 원클릭 제작.</div>' +
       '<div>🎁 시작할 때 <b>스타트 보너스</b> 1개(추가 골드 · 몬스터 3기 · 중1 친구 · 미스터리 상자)를 고릅니다.</div>' +
       '<div>🖐 캐릭터를 <b>드래그</b>해 배치/이동. 빈 칸을 먼저 탭하고 소환하면 그 칸에 소환.</div>' +
@@ -4657,6 +5020,7 @@ window.addEventListener('unhandledrejection', function (e) {
 
   function helpModal() {
     state.paused = true;
+    state.modalPaused = true;
     showModal(
       '<h2>태초의신 랜덤 디펜스</h2>' +
       '<p class="sub">9계급 랜덤 디펜스 · 최강은 태초의신 <b>임우진</b>·<b>이다은</b>·<b>봉식</b>·<b>코코</b></p>' +
@@ -4668,7 +5032,8 @@ window.addEventListener('unhandledrejection', function (e) {
       '<div>🏁 목표는 <b>100라운드</b> · <b>10라운드마다</b> 보스. 100라운드를 막으면 승리.</div>' +
       '<div>👑 보스는 <b>몬스터 물결 한가운데</b> 등장하고, 오래 살아남으면 <b>부하를 소환</b>합니다. 보스 체력은 상단 HUD와 전장 HP 바에 숫자로 표시됩니다.</div>' +
       '<div>🪙 시작 골드 <b>200G</b> · 소환 20G · 10연 180G · 리롤 10G · 태초 소환 <b>' + fmt(GOD_COST) + 'G</b>(6~9계급 확정).</div>' +
-      '<div>🎲 소환은 <b>1~9계급 전부</b> 확률. 라운드가 오를수록 상위 계급 확률이 오르고, 행운 강화로 더 상승합니다.</div>' +
+      '<div>🎲 소환은 <b>1~9계급 전부 + 히든 잭팟</b> 확률. 라운드가 오를수록 상위 계급 확률이 오르고, 행운 강화로 더 상승합니다.</div>' +
+      '<div>🎯 <b>특성 5종</b> — 🔥폭딜(치명) · ❄️제어(이감·홀딩) · ⚡연타(속공·연쇄) · 🛡️파쇄(방깎·스턴) · 👑태초(보스 특효). 전장에 같은 특성 <b>2 / 4 / 6기</b>를 배치하면 상단 HUD 배지가 켜지며 시너지가 발동합니다. 업그레이드 창에서 특성별로 레벨업하면 그 특성 유닛이 전부 함께 강해집니다.</div>' +
       '<div>🧩 조합은 <b>사다리 ' + (RECIPES.length - HIDDEN_RECIPES.length) + '종</b> + <b>히든 ' + HIDDEN_RECIPES.length + '종</b>. 하단 <b>[조합표]</b>에서 단계별로 원클릭 제작하고, 아래로 스크롤하면 조합 카드가 계급별로 펼쳐집니다.</div>' +
       '<div>✦ <b>히든 조합</b> — 불씨몽+물방울몽, 중1 천승환+중1 박준석, 30살 임우진+30살 이다은, 봉식+코코, 삼룡 합체 등 특정 조합으로만 나오는 유닛. 조합표 <b>[✦ 히든]</b> 탭에서 확인.</div>' +
       '<div>🩸 상태 효과 — <b>방깎</b>(방어 감소) · <b>홀딩</b>(속박) · <b>이감</b>(이동 둔화) · <b>스턴</b>(기절). 도감에서 유닛별 [태그]를 보고 방깎+이감+폭딜 조합을 짜세요.</div>' +
@@ -4839,7 +5204,7 @@ window.addEventListener('unhandledrejection', function (e) {
     if (b.id === 'btnCombo') { openComboModal(); return; }
     if (b.id === 'btnCraftAll') { craftAll(); return; }
     if (b.id === 'btnSell') { openSellModal(); return; }
-    if (b.id === 'btnModalClose') { sellModalOpen = false; comboModalOpen = false; codexOpen = false; el.overlay.classList.add('hidden'); return; }
+    if (b.id === 'btnModalClose' || b.id === 'btnModalX') { closeModal(); return; }
     const bk = b.getAttribute('data-bulk');
     if (bk) { bulkSellTier(Number(bk)); return; }
     const exId = b.getAttribute('data-ex');
@@ -4879,6 +5244,8 @@ window.addEventListener('unhandledrejection', function (e) {
     if (mg) { comboAction(mg); return; }
     const up = b.getAttribute('data-up');
     if (up) { buyUpgrade(up); return; }
+    const trup = b.getAttribute('data-trup');
+    if (trup) { buyTrait(trup); return; }
     const cs = b.getAttribute('data-cardsel');
     if (cs === 'sell') { sellSelected(); return; }
     if (cs === 'exchange') { const su = getSel(); openSellModal(su ? su.id : null); return; }
@@ -4891,6 +5258,14 @@ window.addEventListener('unhandledrejection', function (e) {
     const id = Number(s.getAttribute('data-bench'));
     const u = state.units.find(function (x) { return x.id === id; });
     if (u) { selectUnit(u); toast('빈 칸을 탭해 배치', 'good'); }
+  });
+
+  /* 어두운 바깥 영역을 탭하거나 ESC 를 누르면 어떤 창이든 닫힌다 */
+  el.overlay.addEventListener('click', function (ev) {
+    if (ev.target === el.overlay) closeModal();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && !el.overlay.classList.contains('hidden')) closeModal();
   });
 
   function buyUpgrade(key) {
@@ -4910,6 +5285,26 @@ window.addEventListener('unhandledrejection', function (e) {
     toast(up.name + ' Lv.' + (lv + 1) + (useCoupon ? ' · 할인권 사용 -' + fmt(raw - cost) + 'G' : ''), 'good');
     if (document.getElementById('upList')) renderUpgrades();
     renderOdds();
+    refreshUI();
+  }
+
+  function buyTrait(k) {
+    const up = TRAIT_UP[k], tr = TRAIT_BY_K[k];
+    if (!up || !tr) return;
+    const lv = trLv(k);
+    if (lv >= up.max) return;
+    const raw = traitUpCost(k, lv);
+    const useCoupon = state.coupon > 0;
+    const cost = useCoupon ? Math.round(raw * 0.65) : raw;
+    if (state.gold < cost) { toast('골드가 부족합니다', 'bad'); return; }
+    state.gold -= cost;
+    if (useCoupon) state.coupon--;
+    state.up.tr[k] = lv + 1;
+    addFx({ type: 'ring', x: W / 2, y: H / 2, r0: 20, r1: 210, color: tr.color, dur: .6, lw: 2 });
+    Sound.sfx('merge');
+    const n = trCounts()[k] || 0;
+    toast(tr.icon + ' ' + tr.name + ' 강화 Lv.' + (lv + 1) + (n ? ' · 전장 ' + n + '기 적용' : '') + (useCoupon ? ' · 할인권 -' + fmt(raw - cost) + 'G' : ''), 'good');
+    if (document.getElementById('upList')) renderUpgrades();
     refreshUI();
   }
 
@@ -5018,7 +5413,30 @@ window.addEventListener('unhandledrejection', function (e) {
         refreshUI();
         return u ? u.id : null;
       };
-      window.__TAECHO__.defs = function () { return UNITS.map(function (u) { return { id: u.id, t: u.t, name: u.name, skill: u.skill, ult: u.ult || null }; }); };
+      window.__TAECHO__.defs = function () { return UNITS.map(function (u) { return { id: u.id, t: u.t, name: u.name, tr: u.tr, skill: u.skill, ult: u.ult || null, hidden: !!u.hidden }; }); };
+      window.__TAECHO__.traits = function () {
+        const c = trCounts();
+        const out = {};
+        TRAITS.forEach(function (tr) {
+          const syn = trSyn(tr.k);
+          out[tr.k] = { name: tr.name, icon: tr.icon, count: c[tr.k] || 0, lv: trLv(tr.k), syn: syn ? syn.n : 0, synTxt: syn ? syn.txt : '', next: trNext(tr.k) };
+        });
+        return out;
+      };
+      window.__TAECHO__.setTrait = function (k, lv) { if (state.up.tr[k] == null) return null; state.up.tr[k] = clamp(lv, 0, TRAIT_UP[k].max); trCacheT = -1e9; refreshUI(); return state.up.tr[k]; };
+      window.__TAECHO__.buyTrait = function (k) { buyTrait(k); return trLv(k); };
+      window.__TAECHO__.modal = function () { return { open: !el.overlay.classList.contains('hidden'), full: el.overlay.classList.contains('full'), hasX: !!document.getElementById('btnModalX'), scrollH: el.modal.scrollHeight, clientH: el.modal.clientHeight, title: (el.modal.querySelector('h2') || {}).textContent || '' }; };
+      window.__TAECHO__.closeModal = function () { closeModal(); };
+      window.__TAECHO__.summonProbe = function (n) {
+        const tiers = {}, units = {}, hidden = {};
+        for (let i = 0; i < (n || 3000); i++) {
+          const d = rollSummonDef();
+          tiers[d.t] = (tiers[d.t] || 0) + 1;
+          units[d.id] = (units[d.id] || 0) + 1;
+          if (d.hidden) hidden[d.id] = (hidden[d.id] || 0) + 1;
+        }
+        return { tiers: tiers, units: units, hidden: hidden, jackpot: hiddenJackpotOdds() };
+      };
       window.__TAECHO__.rollProbe = function (n) {
         const cnt = {}, tiers = {};
         for (let i = 0; i < (n || 3000); i++) {
