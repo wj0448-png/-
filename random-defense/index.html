@@ -616,7 +616,7 @@ window.addEventListener('unhandledrejection', function (e) {
   const DIFFS = {
     easy:   { key: 'easy',   name: '하', hp: .8,  spd: .92, boss: .75, gold: 1.25, color: '#57e39b', desc: '체력 -20% · 보상 +25%' },
     normal: { key: 'normal', name: '중', hp: 1,   spd: 1,   boss: 1,   gold: 1,    color: '#ffd479', desc: '표준 난이도' },
-    hard:   { key: 'hard',   name: '상', hp: 1.4, spd: 1.12, boss: 1.45, gold: .9, color: '#ff6b81', desc: '체력 +40% · 속도 +12% · 보상 -10%' }
+    hard:   { key: 'hard',   name: '상', hp: 1.6, spd: 1.15, boss: 1.7, gold: .85, color: '#ff6b81', desc: '체력 +60% · 속도 +15% · 보상 -15%' }
   };
   const SELL_VAL = { 1: 8, 2: 20, 3: 50, 4: 120, 5: 280, 6: 620, 7: 1400, 8: 3200, 9: 7000 };
   // 일괄 판매는 6계급(드래곤)까지 · 7계급(태초인간)부터는 전장에서 같은 계급 타입으로 교환
@@ -1104,7 +1104,7 @@ window.addEventListener('unhandledrejection', function (e) {
     toast(made + '기 소환 완료' + (n === 10 ? ' · 10연 -20G' : ''), 'good');
     refreshUI();
   }
-  const GOD_ODDS = [0.38, 0.30, 0.22, 0.10];
+  const GOD_ODDS = [0.30, 0.30, 0.28, 0.12];
   function summonGod() {
     if (state.gold < GOD_COST) { toast('골드가 부족합니다', 'bad'); return; }
     if (!freeCell() && state.bench.length >= BENCH_MAX) { toast('자리가 없습니다', 'bad'); return; }
@@ -1434,7 +1434,7 @@ window.addEventListener('unhandledrejection', function (e) {
   function waveHpScale(n) {
     const a = Math.min(Math.max(0, n - 1), 39);
     const b = Math.max(0, n - 40);
-    return Math.pow(1.10, a) * Math.pow(1.072, b);
+    return Math.pow(1.095, a) * Math.pow(1.072, b);
   }
   function spawnEnemy(kind, opts) {
     opts = opts || {};
@@ -3447,7 +3447,7 @@ window.addEventListener('unhandledrejection', function (e) {
           botT -= dt;
           if (botT <= 0) {
             botT = botEvery;
-            const target = Math.min(34, 6 + Math.floor(state.wave * 0.6));
+            const target = Math.min(52, 10 + Math.floor(state.wave * 1.2));
             simBotStep(reserve, target);
           }
           if (state.wave !== lastWave) {
