@@ -662,6 +662,11 @@ main{flex:0 0 auto;display:flex;flex-direction:column}
 .modal.sellmodal > .mbar{position:static;margin:-6px 0 2px;padding:0 0 4px;background:none}
 .modal.sellmodal > .mact:last-child{position:static;background:none}
 .pill.warn{border-color:rgba(255,212,121,.55);color:#ffe9b0;background:rgba(255,212,121,.12)}
+/* 고정 바는 보이기만 하고, 바 아래 내용을 탭할 수 있게 통과시킨다(버튼만 탭 받음) */
+.modal .mbar{pointer-events:none}
+.modal .mbar .mx{pointer-events:auto}
+.modal > .mact:last-child{pointer-events:none}
+.modal > .mact:last-child > *{pointer-events:auto}
 
 </style>
 </head>
