@@ -2263,6 +2263,17 @@ window.addEventListener('unhandledrejection', function (e) {
     const benchH = (benchEl && !benchEl.classList.contains('hidden')) ? barHt('#benchRow', 0) : 0;
     const sh = Math.max(240, Math.round(h - barHt('#hud', 96) - barHt('.actionbar', 130) - benchH - 46));
     document.documentElement.style.setProperty('--stage-h', sh + 'px');
+    /* 한 번 더 보정: 화면 높이가 다른 기기에서 조합표 헤더가 1px이라도 화면 밖으로
+       나가면 그만큼 전장을 줄여 'HUD + 전장 + 액션바 + 조합표 헤더'를 한 화면에 맞춘다. */
+    requestAnimationFrame(function () {
+      const csHead = document.querySelector('.cs-head');
+      if (!csHead) return;
+      const over = Math.ceil(csHead.getBoundingClientRect().bottom - (window.innerHeight || h));
+      if (over > 0) {
+        document.documentElement.style.setProperty('--stage-h', Math.max(240, sh - over) + 'px');
+        resizeCanvas();
+      }
+    });
   }
   function resizeCanvas() {
     const padX = IS_MOBILE ? 8 : 26, padY = IS_MOBILE ? 8 : 20;
