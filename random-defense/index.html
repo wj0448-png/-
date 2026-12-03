@@ -2716,6 +2716,8 @@ window.addEventListener('unhandledrejection', function (e) {
     const placed = state.units.filter(function (u) { return u.cell; })
       .sort(function (a, b) { return a.cell.y - b.cell.y; });
     for (const u of placed) drawUnitChar(u, u.cell.x, u.cell.y);
+    /* 이름표는 모든 캐릭터를 그린 뒤 한 번에 올려서, 다음 줄 사진에 가려지지 않게 한다 */
+    for (const u of placed) drawUnitLabel(u, u.cell.x, u.cell.y);
   }
 
   function drawUnitChar(u, x, y) {
@@ -2812,9 +2814,19 @@ window.addEventListener('unhandledrejection', function (e) {
       ctx.setLineDash([]);
     }
 
-    // 이름표 (반투명 배지 + 굵은 글씨)
+    ctx.restore();
+  }
+
+  /* 이름표 (반투명 배지 + 굵은 글씨) */
+  function drawUnitLabel(u, x, y) {
+    const d = u.def, ti = TIERS[d.t - 1];
+    const sel = state.sel === u.id;
+    if (state.drag && state.drag.unit === u) return;
+    const feet = CELL * 0.42;
     const label = (PHOTO_IDS[d.id] ? '' : (d.t >= 4 ? d.t + ' ' : '')) + d.name;
     const fs = Math.max(PHOTO_IDS[d.id] ? 10 : 11, CELL * (PHOTO_IDS[d.id] ? 0.235 : 0.27));
+    ctx.save();
+    ctx.translate(x, y);
     ctx.font = '900 ' + fs.toFixed(1) + 'px ' + FONT;
     const tw = ctx.measureText(label).width + fs * 0.9;
     const bh = fs * 1.4;
@@ -2823,7 +2835,7 @@ window.addEventListener('unhandledrejection', function (e) {
     roundRect(-tw / 2, by, tw, bh, bh * 0.5); ctx.fill();
     ctx.strokeStyle = sel ? '#ffffff' : hexA(ti.c, .75);
     ctx.lineWidth = 1.2; ctx.stroke();
-    ctx.fillStyle = sel ? '#ffffff' : '#ffffff';
+    ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(label, 0, by + bh / 2 + 0.5);
     ctx.restore();
