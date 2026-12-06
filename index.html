@@ -1036,6 +1036,11 @@ body.mode-stick #stickBase{display:block;}
 .wmapCv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;}
 .wmapCv:active{cursor:grabbing;}
 .sheetBody.mapBody{display:flex;flex-direction:column;overflow:hidden;padding-right:0;gap:0;}
+.wmapBar{display:flex;flex-wrap:wrap;align-items:center;gap:.3em;margin:0 0 .32em;flex:0 0 auto;}
+.wmapBar .wmapChips{margin:0;}
+.wmapBar .wmapTabs{margin:0;}
+.wmapBar .wmapTools{margin:0 0 0 auto;}
+@media (max-width:520px){ .wmapBar .wmapTools{margin-left:0;} }
 .wmapTabs{display:flex;gap:.3em;margin:0 0 .34em;flex:0 0 auto;}
 .wmapTab{
   font:inherit;font-size:.78em;font-weight:700;color:#3d554b;cursor:pointer;
@@ -21552,6 +21557,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   function openSheet(title, onClose) {
     UI.sheetType = title;
     UI.sheetOpenedAt = Date.now();
+    /* v21 : 시트를 열면 필드 지역 배너가 시트 위에 겹치지 않게 숨긴다 */
+    try { const _ab = $('areaBanner'); if (_ab) _ab.classList.remove('show'); } catch (e) {}
     const s = $('sheet');
     s.innerHTML = '';
     s.classList.add('show');
@@ -22204,10 +22211,16 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     padTop: 8, padBottom: 92,
     compute: function () {
       const D = this.data();
-      this.baseS = this.w / D.vw;
-      /* 세로 화면에서는 지도가 화면 높이를 채우도록 세로 좌표를 늘린다.
-         아래쪽 정보 카드가 가리지 않도록 그 높이를 빼고 맞춘다. */
-      const usable = Math.max(160, this.h - this.padTop - this.padBottom);
+      /* 짧은 화면(PC 콘솔)에서는 정보 카드가 지도 아래 바다를 덮게 두어
+         지도가 최대한 커지도록 하고, 긴 세로 화면에서는 카드 자리를 비워 둔다. */
+      this.padBottom = this.h < 380 ? 34 : 92;
+      const usable = Math.max(120, this.h - this.padTop - this.padBottom);
+      const fitW = this.w / D.vw;
+      /* 짧은 화면에서는 세로로 12%쯤 넘치게 키워 지도를 크게 보여 주고
+         (드래그로 위아래를 볼 수 있다) 긴 화면은 폭에 맞춘다. */
+      const fitH = usable / D.vh * (this.h < 380 ? 1.14 : 1);
+      this.baseS = Math.min(fitW, fitH);
+      /* 세로 화면에서는 지도가 화면 높이를 채우도록 세로 좌표를 늘린다 */
       const raw = usable / (D.vh * this.baseS);
       this.ky = clamp(raw, 1, 2.6);
       this.buildPos();
@@ -22900,11 +22913,13 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
     const visited = AREA_DEFS.filter(a => Game.visited[a.id]).length;
     const sanCnt = AREA_DEFS.filter(a => a.kind === 'sanctum' && Game.visited[a.id]).length;
-    body.appendChild(el('div', 'wmapChips',
+    const bar = el('div', 'wmapBar');
+    bar.appendChild(el('div', 'wmapChips',
       '<span class="chip">탐험 ' + visited + ' / ' + AREA_DEFS.filter(a => a.kind !== 'sanctum').length + '</span>' +
       '<span class="chip">배지 ' + Game.badges.length + ' / 8</span>' +
       '<span class="chip">비경 ' + sanCnt + ' / ' + AREA_DEFS.filter(a => a.kind === 'sanctum').length + '</span>' +
       (WorldMap.dawnOpen() ? '<span class="chip dawn">여명 대륙 개방</span>' : '<span class="chip lock">여명 대륙 잠김</span>')));
+    body.appendChild(bar);
 
     const tabs = el('div', 'wmapTabs');
     [['starlight', '별빛 섬'], ['dawn', '여명 대륙']].forEach(function (p) {
@@ -22914,7 +22929,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       b.addEventListener('click', function (ev) { ev.preventDefault(); WorldMap.setProvince(p[0]); });
       tabs.appendChild(b);
     });
-    body.appendChild(tabs);
+    bar.appendChild(tabs);
 
     const wrap = el('div', 'wmapWrap fill');
     const cv = document.createElement('canvas');
@@ -22933,7 +22948,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     tools.appendChild(mkTool('+', '확대', function () { WorldMap.zoomBy(1.35); }));
     tools.appendChild(mkTool('◎', '현재 위치로', function () { WorldMap.centerNow(); }));
     tools.appendChild(mkTool('⤢', '전체 보기', function () { WorldMap.resetView(); }));
-    body.appendChild(tools);
+    bar.appendChild(tools);
 
     const info = el('div', 'wmapInfo');
     wrap.appendChild(info);
