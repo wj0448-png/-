@@ -1086,6 +1086,147 @@ body.mode-stick #stickBase{display:block;}
   font-size:.66em;font-weight:700;color:#1e4a41;background:#eef7ee;
   border:2px solid #7fae8c;border-radius:.45em;padding:.05em .45em;
 }
+/* ---------- v21 : 2대2 더블 배틀 ---------- */
+.dblPanel{
+  position:absolute;inset:.3em;z-index:13;display:flex;flex-direction:column;gap:.3em;
+  background:linear-gradient(180deg,rgba(20,32,40,.98),rgba(12,20,26,.99));
+  border:2.5px solid #22322c;border-radius:.7em;pointer-events:auto;overflow:hidden;
+  padding:.35em .4em;color:#f2ead2;box-shadow:0 .3em 1em rgba(0,0,0,.5);
+}
+.dblPanel .fpHead{border-bottom:1px dashed rgba(240,230,200,.3);color:#ffe9a8;}
+.dblPanel .fpClose{background:#2a3a40;color:#ffe9a8;border-color:#8a7a4a;}
+.dblFoe,.dblMine{display:flex;flex-direction:column;gap:.2em;flex:0 0 auto;}
+.dblSideName{font-size:.72em;color:#a8c8b8;}
+.dblCard{display:flex;align-items:center;gap:.35em;background:rgba(255,253,243,.08);border:1.5px solid rgba(240,230,200,.28);border-radius:.45em;padding:.2em .3em;}
+.dblCard.ko{opacity:.42;filter:grayscale(.7);}
+.dblCard.act{outline:2px solid #ffe08a;}
+.dblIco{width:2.1em;height:2.1em;flex:0 0 auto;display:flex;align-items:center;justify-content:center;}
+.dblIco canvas{width:100%;height:100%;image-rendering:pixelated;}
+.dblInfo{flex:1 1 auto;min-width:0;font-size:.72em;}
+.dblInfo b{font-size:1.08em;color:#fff6dd;}
+.dblInfo span{color:#a8c8b8;margin-left:.3em;font-size:.9em;}
+.dblHp{height:.42em;background:rgba(0,0,0,.45);border-radius:999px;margin-top:.12em;overflow:hidden;}
+.dblHp i{display:block;height:100%;background:linear-gradient(90deg,#7ee08a,#39a86a);}
+.dblHpTx{font-size:.82em;color:#cfe6d8;text-align:right;margin-top:.05em;}
+.dblLog{flex:0 0 auto;min-height:2.2em;font-size:.72em;line-height:1.35;color:#ffe9b8;background:rgba(0,0,0,.28);border-radius:.4em;padding:.25em .35em;}
+.dblCmd{flex:0 0 auto;display:flex;flex-direction:column;gap:.25em;}
+.dblPrompt{font-size:.78em;font-weight:700;color:#ffe08a;}
+.dblMoves{display:grid;grid-template-columns:1fr 1fr;gap:.25em;}
+.dblMove{display:flex;align-items:center;gap:.25em;font:inherit;font-size:.74em;font-weight:700;color:#f6efd8;background:rgba(255,253,243,.1);border:1.5px solid rgba(240,230,200,.4);border-radius:.4em;padding:.35em .4em;cursor:pointer;text-align:left;}
+.dblMove i{width:.55em;height:.55em;border-radius:50%;flex:0 0 auto;}
+.dblMove span{margin-left:auto;font-size:.85em;color:#a8c8b8;}
+.dblMove:disabled{opacity:.4;}
+.dblMove.tgt{border-color:#e0a326;background:rgba(224,163,38,.18);}
+.dblWait{font-size:.78em;color:#a8c8b8;padding:.3em 0;}
+.dblResult{font-size:.86em;font-weight:800;color:#ffe08a;text-align:center;padding:.3em 0;}
+/* ---------- v21 : 교환 · 파티 패널 ---------- */
+.friendPanel{
+  position:absolute;left:.45em;right:.45em;bottom:.5em;z-index:12;display:flex;flex-direction:column;
+  max-height:76%;overflow:hidden;background:rgba(255,253,243,.985);
+  border:2.5px solid #22322c;border-radius:.7em;pointer-events:auto;
+  box-shadow:0 .3em .9em rgba(0,0,0,.4), inset 0 0 0 2px #f5e9c9;
+}
+.fpHead{display:flex;align-items:center;gap:.4em;padding:.38em .5em;border-bottom:2px dashed #cbbfa0;font-size:.86em;color:#1e4a41;flex:0 0 auto;}
+.fpHead b{font-size:1em;}
+.fpCode{font-size:.78em;color:#6b6a5c;}
+.fpClose{margin-left:auto;font:inherit;font-size:.78em;font-weight:700;border:2px solid #22322c;background:#fffdf3;border-radius:.45em;padding:.1em .5em;cursor:pointer;}
+.fpNote{font-size:.76em;color:#6b6a5c;padding:.35em .55em 0;line-height:1.35;}
+.fpFoot{display:flex;gap:.35em;padding:.42em .5em;border-top:2px solid #e2d6b8;flex:0 0 auto;}
+.fpBtn{flex:1 1 0;font:inherit;font-size:.86em;font-weight:800;border:2px solid #22322c;border-radius:.5em;padding:.45em .4em;cursor:pointer;background:linear-gradient(#fffdf4,#efe3c6);color:#22322c;box-shadow:0 .1em 0 rgba(34,50,44,.25);}
+.fpBtn.pri{background:linear-gradient(#d8f0c0,#a8dd8a);}
+.tradeBody{display:flex;gap:.4em;padding:.45em .5em .2em;overflow:auto;flex:1 1 auto;min-height:0;}
+.tradeSide{flex:1 1 0;min-width:0;background:#fffdf3;border:2px solid #22322c;border-radius:.5em;padding:.35em;display:flex;flex-direction:column;gap:.25em;}
+.tradeWho{font-size:.76em;font-weight:700;color:#2f6b5e;}
+.tradeWho .ok{color:#1e8a5a;}
+.tradeOffer{font-size:.8em;font-weight:700;color:#3a2612;min-height:1.2em;}
+.tradeQty{display:flex;align-items:center;gap:.3em;font-size:.82em;font-weight:800;}
+.tradeQty button{width:1.8em;height:1.8em;font:inherit;font-weight:800;border:2px solid #22322c;border-radius:.35em;background:#fff;cursor:pointer;}
+.tradeList{display:flex;flex-direction:column;gap:.2em;overflow-y:auto;max-height:8.5em;margin-top:.1em;}
+.tradeItem{display:flex;justify-content:space-between;gap:.3em;font:inherit;font-size:.74em;border:2px solid #b8ac90;border-radius:.4em;background:#fff;padding:.28em .4em;cursor:pointer;color:#22322c;text-align:left;}
+.tradeItem.sel{border-color:#a8791a;background:#fff2c2;}
+.tradeItem span{color:#6b6a5c;}
+.tradeEmpty,.tradeNote{font-size:.74em;color:#7a7264;line-height:1.3;}
+.ppList{display:flex;flex-direction:column;gap:.3em;padding:.4em .5em .6em;overflow:auto;}
+.ppQuest{display:flex;flex-direction:column;gap:.15em;font:inherit;text-align:left;border:2px solid #22322c;border-radius:.5em;background:#fffdf3;padding:.45em .5em;cursor:pointer;box-shadow:0 .1em 0 rgba(34,50,44,.2);}
+.ppQuest b{font-size:.86em;color:#1e4a41;}
+.ppQuest span{font-size:.72em;color:#6b6a5c;}
+.partyHud{
+  position:absolute;left:.5em;top:4.4em;z-index:7;width:11.5em;pointer-events:auto;
+  background:rgba(255,253,243,.96);border:2px solid #22322c;border-radius:.55em;
+  padding:.35em .45em;box-shadow:0 .16em 0 rgba(34,50,44,.3);font-size:.78em;color:#22322c;
+}
+.partyHud .phTop{display:flex;justify-content:space-between;gap:.3em;font-size:.92em;}
+.partyHud .phTop span{color:#6b6a5c;font-size:.9em;max-width:6.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.partyHud .phQuest{font-weight:700;font-size:.95em;margin-top:.1em;color:#1e4a41;}
+.partyHud .phBar{height:.5em;background:#e6dcc2;border:1px solid #b8ac90;border-radius:999px;margin-top:.3em;overflow:hidden;}
+.partyHud .phBar i{display:block;height:100%;background:linear-gradient(90deg,#7ecb8a,#3fa86a);}
+.partyHud .phFoot{display:flex;align-items:center;justify-content:space-between;margin-top:.25em;font-size:.9em;}
+.partyHud .phOut{font:inherit;font-size:.85em;border:1.5px solid #22322c;background:#fffdf3;border-radius:.35em;padding:.05em .35em;cursor:pointer;}
+#liveAsk{
+  position:absolute;inset:0;z-index:15;display:none;align-items:center;justify-content:center;
+  background:rgba(8,16,20,.42);pointer-events:auto;padding:1em;
+}
+#liveAsk.show{display:flex;}
+#liveAsk .inviteCard{width:min(20em,92%);}
+/* ---------- v21 : 오토바이 탈것 버튼 ---------- */
+#motoBtn{
+  position:absolute;left:.55em;bottom:.7em;z-index:8;display:none;align-items:center;justify-content:center;
+  width:2.9em;height:2.9em;font-size:.95em;line-height:1;cursor:pointer;pointer-events:auto;
+  background:rgba(255,253,243,.95);border:2px solid #22322c;border-radius:999px;
+  box-shadow:0 .16em 0 rgba(34,50,44,.32), inset 0 1px 0 #fff;
+}
+#motoBtn.show{display:flex;}
+#motoBtn.on{background:linear-gradient(#ffe08a,#e9b949);box-shadow:0 0 0 3px rgba(233,185,73,.45),0 .16em 0 rgba(90,66,10,.35);}
+#motoBtn:active{transform:translateY(.1em);}
+/* ---------- v21 : 지역 실시간 채팅 ---------- */
+#liveChatBtn{
+  position:absolute;right:.55em;bottom:.7em;z-index:8;display:none;align-items:center;gap:.24em;pointer-events:auto;
+  font:inherit;font-size:.8em;font-weight:800;color:#123d2c;cursor:pointer;
+  background:rgba(226,255,240,.96);border:2px solid #123d2c;border-radius:.7em;
+  padding:.34em .55em;box-shadow:0 .16em 0 rgba(10,40,30,.32), inset 0 1px 0 #fff;
+}
+#liveChatBtn.show{display:flex;}
+#liveChatBtn:active{transform:translateY(.1em);}
+#liveChatBtn .ico{font-size:1.05em;line-height:1;}
+#liveChatBtn .unread{
+  min-width:1.35em;height:1.35em;border-radius:999px;background:#d63d5a;color:#fff;
+  font-size:.78em;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 .2em;
+}
+#liveChat{
+  position:absolute;left:.4em;right:.4em;bottom:.4em;z-index:9;display:none;flex-direction:column;pointer-events:auto;
+  max-height:52%;overflow:hidden;background:rgba(255,253,243,.985);
+  border:2.5px solid #22322c;border-radius:.7em;
+  box-shadow:0 .3em .9em rgba(0,0,0,.35), inset 0 0 0 2px #f5e9c9;
+}
+#liveChat.show{display:flex;}
+#liveChat .chatHead{
+  display:flex;align-items:center;gap:.4em;padding:.34em .5em;flex:0 0 auto;
+  border-bottom:2px dashed #cbbfa0;font-size:.82em;font-weight:700;color:#1e4a41;
+}
+#liveChat .chatArea{font-size:.8em;color:#6b6a5c;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#liveChat .chatClose{
+  font:inherit;font-size:.78em;font-weight:700;border:2px solid #22322c;background:#fffdf3;
+  border-radius:.45em;padding:.1em .5em;cursor:pointer;color:#22322c;
+}
+#liveChat .chatList{flex:1 1 auto;min-height:3.2em;overflow-y:auto;padding:.4em .5em;display:flex;flex-direction:column;gap:.22em;font-size:.8em;}
+#liveChat .chatMsg{display:flex;gap:.3em;line-height:1.32;align-items:baseline;word-break:break-word;}
+#liveChat .chatMsg b{flex:0 0 auto;color:#2f6b5e;font-size:.92em;}
+#liveChat .chatMsg .txt{flex:1 1 auto;color:#22322c;}
+#liveChat .chatMsg .time{flex:0 0 auto;font-size:.82em;color:#9a9182;}
+#liveChat .chatMsg.mine b{color:#8a6a12;}
+#liveChat .chatMsg.mine .txt{color:#5a3d00;}
+#liveChat .chatEmpty{color:#8a8272;font-size:.92em;line-height:1.35;padding:.3em .1em;}
+#liveChat .chatForm{display:flex;gap:.3em;padding:.34em .4em;border-top:2px solid #e2d6b8;background:#fffdf3;flex:0 0 auto;}
+#liveChat .chatInput{
+  flex:1 1 auto;min-width:0;font:inherit;font-size:.86em;color:#22322c;
+  border:2px solid #22322c;border-radius:.45em;background:#fff;padding:.4em .5em;
+}
+#liveChat .chatSend{
+  flex:0 0 auto;font:inherit;font-size:.84em;font-weight:800;color:#22322c;cursor:pointer;
+  border:2px solid #22322c;border-radius:.45em;padding:.4em .75em;
+  background:linear-gradient(#d8f0c0,#a8dd8a);box-shadow:0 .1em 0 rgba(34,50,44,.25);
+}
+body.big-screen #liveChat{max-height:46%;}
 /* ---------- v15 : 실시간 접속자 (Firebase Realtime Database) ---------- *//* ---------- v16 : 새 버전 알림 배너 ---------- */
 #updBanner{
   position:fixed;z-index:19;left:50%;top:6px;transform:translateX(-50%) translateY(-260%);
@@ -10778,6 +10919,10 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
   function placePlayer(mapId, x, y, dir) {
     if (!MAPS[mapId]) mapId = 'starlight';
+    try {
+      const _a = AREA_BY_ID[mapId];
+      if (_a && _a.prov === 'dawn' && _a.kind === 'sanctum' && window.__MA_FRIEND) window.__MA_FRIEND.party.add('explore', 1, mapId);
+    } catch (e) {}
     Game.map = mapId;
     Game.visited[mapId] = true;
     const m = mapOf(mapId);
@@ -10839,12 +10984,17 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   /* ---------------- v13 : 탈것 (자전거 · 나룻배) ---------------- */
   function hasBike() { return (Game.bag.bicycle || 0) > 0; }
   function hasBoat() { return (Game.bag.boat || 0) > 0; }
-  function rideSpeed() { return Game.ride === 'bike' ? 0.072 : (Game.ride === 'boat' ? 0.105 : 0.13); }
+  /* v21 : 오토바이는 처음부터 언제든 탈 수 있다 */
+  function hasMoto() { return true; }
+  function rideSpeed() {
+    return Game.ride === 'moto' ? 0.062 : (Game.ride === 'bike' ? 0.072 : (Game.ride === 'boat' ? 0.105 : 0.13));
+  }
   function setRide(kind) {
     Game.ride = kind;
     player.stepTime = rideSpeed();
     updateHud();
     saveGame(true);
+    try { if (window.__MA_MULTI && window.__MA_MULTI.push) window.__MA_MULTI.push(); } catch (e) {}
   }
   function toggleBike() {
     if (!hasBike()) { toast('자전거가 없어요 · 상점에서 살 수 있어요'); Sound.cancel(); return false; }
@@ -10852,6 +11002,16 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     setRide(Game.ride === 'bike' ? null : 'bike');
     Sound.ok();
     toast(Game.ride === 'bike' ? '자전거에 탔어요! 이동이 빨라집니다' : '자전거에서 내렸어요');
+    return true;
+  }
+  function toggleMoto(quiet) {
+    if (!hasMoto()) return false;
+    const m = mapOf(Game.map);
+    if (m && m.indoor) { if (!quiet) { toast('건물 안에서는 오토바이를 탈 수 없어요'); Sound.cancel(); } return false; }
+    if (Game.ride === 'boat') { if (!quiet) { toast('물 위에서는 배를 먼저 내려야 해요'); Sound.cancel(); } return false; }
+    setRide(Game.ride === 'moto' ? null : 'moto');
+    Sound.ok();
+    if (!quiet) toast(Game.ride === 'moto' ? '🏍️ 오토바이 시동! 이동이 약 2배 빨라집니다' : '오토바이에서 내렸어요');
     return true;
   }
   function toggleBoat() {
@@ -10866,8 +11026,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     hideSheets();
     const { body } = openSheet('탈것');
     body.appendChild(el('div', 'infoCard',
-      '<b>지금 상태 · ' + (Game.ride === 'bike' ? '자전거 탑승 중 (이동 1.8배)' : Game.ride === 'boat' ? '나룻배 탑승 중' : '걸어서 이동 중') + '</b>' +
-      '<div class="slotNote">자전거는 지상 이동을 빠르게 하고, 나룻배는 물 타일을 직접 건너게 해 줍니다. 땅에 오르면 배에서 자동으로 내립니다.</div>'));
+      '<b>지금 상태 · ' + (Game.ride === 'moto' ? '🏍️ 오토바이 탑승 중 (이동 약 2배)' : Game.ride === 'bike' ? '자전거 탑승 중 (이동 1.8배)' : Game.ride === 'boat' ? '나룻배 탑승 중' : '걸어서 이동 중') + '</b>' +
+      '<div class="slotNote">오토바이는 처음부터 언제든 탈 수 있고 지상 이동이 약 2배 빨라집니다. 자전거는 1.8배, 나룻배는 물 타일을 건넙니다. 건물에 들어가면 오토바이에서 자동으로 내립니다.</div>'));
     const mk = (name, owned, label, fn) => {
       const row = el('div', 'row');
       row.appendChild(el('div', 'main', '<div class="nm">' + name + '</div><div class="sub">' + (owned ? '보유 중' : '미보유 · 상점에서 구매') + '</div>'));
@@ -10876,6 +11036,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       row.addEventListener('click', (ev) => { ev.preventDefault(); fn(); });
       body.appendChild(row);
     };
+    mk('오토바이', hasMoto(), Game.ride === 'moto' ? '내리기 ▶' : '타기 ▶', () => { toggleMoto(); openRideMenu(); });
     mk('자전거', hasBike(), Game.ride === 'bike' ? '내리기 ▶' : '타기 ▶', () => { toggleBike(); openRideMenu(); });
     mk('나룻배', hasBoat(), Game.ride === 'boat' ? '내리기 ▶' : '타기 ▶', () => { toggleBoat(); openRideMenu(); });
     const back = el('button', 'menuBtn', '← 메뉴');
@@ -10884,9 +11045,58 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     body.appendChild(back);
   }  function drawRideEx(g, x, y, dir, frame) {
     if (!Game.ride) return;
+    drawRideKind(g, x, y, dir, frame, Game.ride);
+  }
+  function drawRideKind(g, x, y, dir, frame, kind) {
+    if (!kind) return;
     /* drawHumanEx 는 스프라이트를 (x-12, y-18) 에 그린다 — 탈것도 같은 기준을 쓴다 */
     const X = x - 12, Y = y - 18 + 4;
-    if (Game.ride === 'bike') {
+    if (kind === 'moto') {
+      const bob = frame ? 1 : 0;
+      const back = (dir === 'up');
+      /* 배기 연기 */
+      if (frame) {
+        const ph = (tNow / 160) % 1;
+        g.fillStyle = 'rgba(200,205,210,' + (0.24 * (1 - ph)) + ')';
+        g.beginPath(); g.arc(X + 5 - ph * 6, Y + 33 - ph * 4, 2.4 + ph * 2.6, 0, Math.PI * 2); g.fill();
+      }
+      /* 그림자 */
+      g.fillStyle = 'rgba(14,28,20,.22)';
+      g.beginPath(); g.ellipse(X + 22, Y + 39, 19, 3.4, 0, 0, Math.PI * 2); g.fill();
+      /* 바퀴 */
+      g.fillStyle = '#1d1d22';
+      g.beginPath(); g.arc(X + 9, Y + 35 - bob, 6.4, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(X + 36, Y + 35 - bob, 6.4, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#c9d2dc';
+      g.beginPath(); g.arc(X + 9, Y + 35 - bob, 2.4, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(X + 36, Y + 35 - bob, 2.4, 0, Math.PI * 2); g.fill();
+      /* 차체 */
+      g.fillStyle = '#c8452f';
+      g.beginPath();
+      g.moveTo(X + 8, Y + 30 - bob); g.lineTo(X + 18, Y + 24 - bob); g.lineTo(X + 33, Y + 25 - bob);
+      g.lineTo(X + 38, Y + 31 - bob); g.lineTo(X + 30, Y + 32 - bob); g.lineTo(X + 16, Y + 32 - bob);
+      g.closePath(); g.fill();
+      g.fillStyle = '#e2684f';
+      g.beginPath(); g.moveTo(X + 16, Y + 24 - bob); g.lineTo(X + 28, Y + 23 - bob); g.lineTo(X + 31, Y + 27 - bob); g.lineTo(X + 18, Y + 28 - bob); g.closePath(); g.fill();
+      /* 시트 */
+      g.fillStyle = '#2b2b33'; g.fillRect(X + 18, Y + 21 - bob, 11, 4);
+      /* 핸들 */
+      g.strokeStyle = '#3a3a44'; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(X + 35, Y + 20 - bob); g.lineTo(X + 35, Y + 27 - bob); g.stroke();
+      g.beginPath(); g.moveTo(X + 31, Y + 20 - bob); g.lineTo(X + 38, Y + 20 - bob); g.stroke();
+      /* 헤드라이트 (앞을 볼 때) */
+      if (!back) {
+        g.fillStyle = 'rgba(255,240,170,.95)';
+        g.beginPath(); g.arc(X + 40, Y + 26 - bob, 2.6, 0, Math.PI * 2); g.fill();
+        g.fillStyle = 'rgba(255,240,170,.16)';
+        g.beginPath(); g.moveTo(X + 40, Y + 26 - bob); g.lineTo(X + 50, Y + 22 - bob); g.lineTo(X + 50, Y + 30 - bob); g.closePath(); g.fill();
+      } else {
+        g.fillStyle = '#d63d3d';
+        g.fillRect(X + 6, Y + 26 - bob, 3, 2.4);
+      }
+      /* 머플러 */
+      g.fillStyle = '#b9c3d0'; g.fillRect(X + 10, Y + 31 - bob, 8, 2.6);
+    } else if (kind === 'bike') {
       const bob = frame ? 1 : 0;
       g.fillStyle = 'rgba(18,36,26,.18)';
       g.beginPath(); g.ellipse(X + 22, Y + 41, 17, 3, 0, 0, Math.PI * 2); g.fill();
@@ -10906,7 +11116,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       g.fillStyle = '#2b2b33'; g.fillRect(X + 15, Y + 25 - bob, 7, 3);
       g.strokeStyle = '#7f8ba1'; g.lineWidth = 2;
       g.beginPath(); g.moveTo(X + 22, Y + 25 - bob); g.lineTo(X + 22, Y + 35 - bob); g.stroke();
-    } else if (Game.ride === 'boat') {
+    } else if (kind === 'boat') {
       const bob = Math.sin(tNow / 260) * 1.2;
       g.fillStyle = 'rgba(190,240,255,.55)';
       g.beginPath(); g.ellipse(X + 22, Y + 40, 24, 4, 0, 0, Math.PI * 2); g.fill();
@@ -11210,6 +11420,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     fade.dir = 1; fade.alpha = 0;
     fade.after = () => {
       placePlayer(wp.to, wp.tx, wp.ty, wp.dir);
+      /* v21 : 건물에 들어가면 오토바이·자전거에서 자동으로 내린다 */
+      const nm = MAPS[wp.to];
+      if (nm && nm.indoor && Game.ride === 'moto') { setRide(null); toast('건물 안이라 오토바이에서 내렸어요'); }
       updateHud();
     };
   }
@@ -13897,6 +14110,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
           /* 다른 트레이너 캐릭터 — 모험가마다 다른 색 옷 */
           const ci = hashStr(String(av.sid || av.name || 'x')) % REMOTE_COLS.length;
           const gender = av.gender === 'f' ? 'f' : 'm';
+          /* v21 : 상대가 탈것에 타고 있으면 그 모습으로 보인다 */
+          if (av.ride) { try { drawRideKind(g, dx, dy, dir, frame, av.ride); } catch (e) {} }
           try {
             const sp = humanSprite('player', dir, frame, gender);
             const px = (sp.padX === undefined) ? sp.pad : sp.padX;
@@ -20635,6 +20850,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (kind === 'wild' || kind === 'legend') {
       await sayBattle((kind === 'legend' ? '전설의 ' : '야생 ') + monName(activeEnemy()) + '과의 승부에서 이겼다!');
       Game.coins += kind === 'legend' ? 3000 : 40 + activeEnemy().level * 6;
+      try { if (window.__MA_FRIEND) window.__MA_FRIEND.party.add('hunt', 1); } catch (e) {}
       if (kind === 'legend') {
         Game.flags['legend_fled_' + activeEnemy().id] = true;
         await sayBattle(J(monName(activeEnemy()), '은', '는') + ' 모습을 감추었다...');
@@ -20673,6 +20889,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       } else {
         Game.flags.hallOfFame = true;
         unlockDawn(true);
+        try { if (window.__MA_FRIEND) window.__MA_FRIEND.party.add('boss', 1); } catch (e) {}
         clearEliteQuestBuff();
         saveGame(true);
         setTimeout(() => {
@@ -20686,6 +20903,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       Game.coins += rew;
       if (Battle.trainer) {
         markTrainerDefeated(Battle.trainer.id);
+        if (Battle.trainer.id === 'dawn_guardian') { try { if (window.__MA_FRIEND) window.__MA_FRIEND.party.add('boss', 1); } catch (e) {} }
         await sayBattle('상금 ' + rew + ' C를 받았다!');
       }
     }
@@ -21235,7 +21453,25 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     hudBallIcons[id] = c;
     return c;
   }
+  function updateMotoBtn() {
+    let b = document.getElementById('motoBtn');
+    if (!b) {
+      const ui = document.getElementById('ui');
+      if (!ui) return;
+      b = document.createElement('button');
+      b.id = 'motoBtn';
+      b.type = 'button';
+      b.setAttribute('aria-label', '오토바이 타기 · 내리기');
+      b.innerHTML = '<span class="ico">🏍️</span>';
+      b.addEventListener('click', function (ev) { ev.preventDefault(); if (!isDialogOpen() && !sheetOpen()) toggleMoto(); });
+      ui.appendChild(b);
+    }
+    const on = Game.mode === 'field' && !!Game.started && !sheetOpen();
+    b.className = on ? ('show' + (Game.ride === 'moto' ? ' on' : '')) : '';
+    b.title = Game.ride === 'moto' ? '오토바이에서 내리기' : '오토바이 타기 (이동 2배)';
+  }
   function updateHud() {
+    try { updateMotoBtn(); } catch (e) {}
     const hud = $('hud');
     hud.innerHTML = '';
     const m = mapOf(Game.map);
@@ -24765,6 +25001,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     teamA: null, teamB: null,
     backup: null,
     nameA: '', nameB: '',
+    mode: 'single',
     startedAt: 0,
     ended: false,
     msg: '', err: false,
@@ -24773,6 +25010,727 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     onVal: null
   };
   window.__MA_PVP_STATE = Pvp;
+
+  /* ============================================================
+     v21 : 친구 기능 — 아이템 교환 · 파티 협동 퀘스트
+     (presence/roomTXXXX · presence/roomPXXXX 방을 쓴다)
+     ============================================================ */
+  const Trade = {
+    code: '', role: null, ref: null, room: null, onVal: null,
+    item: '', qty: 1, panel: null, invitedBy: ''
+  };
+  const PartyQ = {
+    code: '', role: null, ref: null, room: null, onVal: null,
+    quest: 'hunt', seen: {}, panel: null, doneShown: ''
+  };
+  const PARTY_QUESTS = {
+    hunt:    { name: '야생 몬스터 6마리 함께 토벌', short: '야생 6마리', target: 6,
+               reward: { coins: 1200, hyperball: 2, superpotion: 2 } },
+    boss:    { name: '수호자·보스 1회 함께 격파', short: '보스 1회', target: 1,
+               reward: { coins: 1800, hyperball: 1, stone_light: 1 } },
+    explore: { name: '여명 대륙 성소 2곳 함께 탐험', short: '성소 2곳', target: 2,
+               reward: { coins: 1500, hyperball: 2, stone_psychic: 1 } }
+  };
+  window.__MA_PARTY_QUESTS = PARTY_QUESTS;
+
+  /* DB 규칙이 presence/room… 방 노드를 허용하므로 같은 형식(room + 4자리)을 쓴다 */
+  function tradeKey(code) { return 'presence/room' + String(code || ''); }
+  function partyKey(code) { return 'presence/room' + String(code || ''); }
+  function friendDb() { return pvpDb(); }
+  function mySidLive() { const L = window.__MA_LIVE; return L ? L.sid : ''; }
+  function friendToast(m) { try { toast(m); } catch (e) {} }
+
+  function friendInviteRef(kind) {
+    const L = window.__MA_LIVE;
+    if (!L || !L.db) return null;
+    return L.db.ref('presence/' + L.sid + '/' + kind);
+  }
+  function clearFriendInvite(kind) {
+    const r = friendInviteRef(kind);
+    if (r) { try { r.remove(); } catch (e) {} }
+  }
+
+  /* ---------- 아이템 교환 ---------- */
+  function tradeInvite(targetSid) {
+    const db = friendDb(), L = window.__MA_LIVE;
+    if (!db || !L || !L.online) { friendToast('지금은 연결되지 않아 교환을 시작할 수 없어요'); return false; }
+    if (!targetSid) return false;
+    const code = pvpNewCode();
+    const now0 = Date.now();
+    const room = {
+      joinedAt: now0, area: '교환 방', starter: '-', v: 21,
+      code: code, createdAt: now0, kind: 'trade', status: 'open',
+      host: { side: 'A', sid: L.sid, name: pvpMyName(), at: now0 },
+      guest: null, online: { A: true },
+      hostOffer: null, guestOffer: null,
+      hostOk: false, guestOk: false
+    };
+    try { db.ref(tradeKey(code)).set(room); } catch (e) { return false; }
+    const r = friendInviteRef('tradeInvite');
+    if (r) { try { r.set({ target: String(targetSid), code: code, at: Date.now(), name: pvpMyName() }); } catch (e) {} }
+    tradeOpen(code, 'host');
+    return true;
+  }
+  function tradeAccept(code) {
+    const db = friendDb(), L = window.__MA_LIVE;
+    if (!db || !L) { friendToast('연결되지 않아 교환을 열 수 없어요'); return false; }
+    clearFriendInvite('tradeInvite');
+    try {
+      db.ref(tradeKey(code)).update({ guest: { side: 'B', sid: L.sid, name: pvpMyName(), at: Date.now() }, 'online/B': true });
+    } catch (e) {}
+    tradeOpen(code, 'guest');
+    return true;
+  }
+  function tradeOpen(code, role) {
+    if (!code) return;
+    tradeDetach();
+    Trade.code = String(code);
+    Trade.role = role;
+    Trade.item = '';
+    Trade.qty = 1;
+    Trade.ref = friendDb().ref(tradeKey(code));
+    const cb = function (snap) { tradeOnRoom(snap); };
+    Trade.onVal = cb;
+    Trade.ref.on('value', cb, function () {});
+    renderTradePanel();
+  }
+  function tradeDetach() {
+    if (Trade.ref && Trade.onVal) { try { Trade.ref.off('value', Trade.onVal); } catch (e) {} }
+    Trade.onVal = null;
+    Trade.ref = null;
+  }
+  function tradeClose(silent) {
+    const wasOpen = !!Trade.code;
+    try { if (Trade.ref) Trade.ref.remove(); } catch (e) {}
+    tradeDetach();
+    Trade.code = ''; Trade.room = null; Trade.item = ''; Trade.qty = 1;
+    renderTradePanel();
+    if (wasOpen && !silent) friendToast('아이템 교환을 닫았어요');
+  }
+  function tradeOnRoom(snap) {
+    const v = snap.val();
+    if (!v) { Trade.room = null; if (Trade.code) { Trade.code = ''; renderTradePanel(); } return; }
+    Trade.room = v;
+    if (v.status === 'done') tradeApply(v);
+    renderTradePanel();
+  }
+  function tradeMine() { const r = Trade.room; if (!r) return null; return Trade.role === 'host' ? r.hostOffer : r.guestOffer; }
+  function tradeTheirs() { const r = Trade.room; if (!r) return null; return Trade.role === 'host' ? r.guestOffer : r.hostOffer; }
+  function tradeSetOffer(item, qty) {
+    if (!Trade.ref || !Trade.room) return;
+    const have = Game.bag[item] || 0;
+    const q = clamp(parseInt(qty, 10) || 0, 0, Math.max(0, have));
+    const offer = q > 0 ? { item: item, qty: q } : null;
+    const patch = Trade.role === 'host'
+      ? { hostOffer: offer, hostOk: false, guestOk: false }
+      : { guestOffer: offer, hostOk: false, guestOk: false };
+    try { Trade.ref.update(patch); } catch (e) {}
+  }
+  function tradeConfirm() {
+    if (!Trade.ref || !Trade.room) return;
+    const offer = tradeMine();
+    if (!offer || !offer.qty) { friendToast('먼저 줄 아이템을 골라 주세요'); Sound.cancel(); return; }
+    if ((Game.bag[offer.item] || 0) < offer.qty) { friendToast('가지고 있는 수량보다 많이 올렸어요'); Sound.cancel(); return; }
+    const patch = Trade.role === 'host' ? { hostOk: true } : { guestOk: true };
+    try { Trade.ref.update(patch); } catch (e) {}
+    Sound.ok();
+  }
+  function tradeApply(room) {
+    if (!room || !room.settledAt) return;
+    const key = 'ma_trade_' + Trade.code + '_' + room.settledAt;
+    try { if (window.localStorage.getItem(key)) return; } catch (e) {}
+    const mine = Trade.role === 'host' ? room.hostOffer : room.guestOffer;
+    const theirs = Trade.role === 'host' ? room.guestOffer : room.hostOffer;
+    if (mine && mine.item && mine.qty > 0) {
+      if ((Game.bag[mine.item] || 0) < mine.qty) {
+        friendToast('교환 실패 · 내 아이템 수량이 부족합니다');
+        try { window.localStorage.setItem(key, '1'); } catch (e) {}
+        return;
+      }
+      Game.bag[mine.item] -= mine.qty;
+      if (Game.bag[mine.item] <= 0) delete Game.bag[mine.item];
+    }
+    if (theirs && theirs.item && theirs.qty > 0) {
+      Game.bag[theirs.item] = (Game.bag[theirs.item] || 0) + theirs.qty;
+    }
+    try { window.localStorage.setItem(key, '1'); } catch (e) {}
+    saveGame(true);
+    updateHud();
+    Sound.ok();
+    const getTxt = theirs && ITEMS[theirs.item] ? (ITEMS[theirs.item].name + ' x' + theirs.qty) : '없음';
+    const giveTxt = mine && ITEMS[mine.item] ? (ITEMS[mine.item].name + ' x' + mine.qty) : '없음';
+    say('아이템 교환', ['교환이 완료되었다!', '보낸 것 · ' + giveTxt, '받은 것 · ' + getTxt], null, { plain: true });
+  }
+
+  function renderTradePanel() {
+    const ui = $('ui');
+    if (!ui) return;
+    let panel = $('tradePanel');
+    if (!Trade.code) { if (panel) panel.remove(); return; }
+    if (!panel) {
+      panel = el('div', 'friendPanel');
+      panel.id = 'tradePanel';
+      ui.appendChild(panel);
+      panel.addEventListener('click', function (ev) {
+        const t = ev.target;
+        if (t.closest('[data-close]')) { tradeClose(); }
+      });
+    }
+    const room = Trade.room;
+    const mine = tradeMine();
+    const theirs = tradeTheirs();
+    const hostName = room && room.host ? room.host.name : '방장';
+    const guestName = room && room.guest ? room.guest.name : '손님';
+    const foeName = Trade.role === 'host' ? guestName : hostName;
+    const myOk = room ? (Trade.role === 'host' ? room.hostOk : room.guestOk) : false;
+    const foeOk = room ? (Trade.role === 'host' ? room.guestOk : room.hostOk) : false;
+    let list = '';
+    Object.keys(ITEMS).forEach(function (id) {
+      const it = ITEMS[id];
+      const n = Game.bag[id] || 0;
+      if (n <= 0) return;
+      if (it.quest) return;
+      const sel = (Trade.item === id) ? ' sel' : '';
+      list += '<button type="button" class="tradeItem' + sel + '" data-item="' + id + '">' +
+        '<b>' + escHud(it.name) + '</b><span>x' + n + '</span></button>';
+    });
+    if (!list) list = '<div class="tradeEmpty">가방에 교환할 아이템이 없어요.</div>';
+    const offerName = mine && ITEMS[mine.item] ? ITEMS[mine.item].name : '없음';
+    const theirName = theirs && ITEMS[theirs.item] ? ITEMS[theirs.item].name : '아직 없음';
+    const status = !room ? '상대를 기다리는 중…'
+      : (room.status === 'done' ? '교환 완료!' : (myOk && foeOk ? '확정 중…' : '서로 확정하면 바로 교환됩니다'));
+    panel.innerHTML =
+      '<div class="fpHead"><b>🤝 아이템 교환</b><span class="fpCode">방 ' + escHud(Trade.code) + '</span>' +
+      '<button type="button" class="fpClose" data-close="1">닫기</button></div>' +
+      '<div class="tradeBody">' +
+        '<div class="tradeSide"><div class="tradeWho">내가 줄 것' + (myOk ? ' · <b class="ok">확정 ✓</b>' : '') + '</div>' +
+          '<div class="tradeOffer">' + escHud(offerName) + (mine ? ' x' + mine.qty : '') + '</div>' +
+          '<div class="tradeQty"><button type="button" data-q="-1">−</button><span>' + (mine ? mine.qty : 0) + '</span><button type="button" data-q="1">＋</button></div>' +
+          '<div class="tradeList">' + list + '</div>' +
+        '</div>' +
+        '<div class="tradeSide"><div class="tradeWho">' + escHud(foeName) + ' 님이 줄 것' + (foeOk ? ' · <b class="ok">확정 ✓</b>' : '') + '</div>' +
+          '<div class="tradeOffer">' + escHud(theirName) + (theirs ? ' x' + theirs.qty : '') + '</div>' +
+          '<div class="tradeNote">' + escHud(status) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="fpFoot"><button type="button" class="fpBtn pri" data-act="ok">확정</button>' +
+      '<button type="button" class="fpBtn" data-act="cancel">취소</button></div>';
+
+    panel.querySelectorAll('[data-item]').forEach(function (b) {
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        Trade.item = b.getAttribute('data-item');
+        Trade.qty = Math.max(1, Math.min(Game.bag[Trade.item] || 1, Trade.qty || 1));
+        tradeSetOffer(Trade.item, Trade.qty);
+        renderTradePanel();
+      });
+    });
+    panel.querySelectorAll('[data-q]').forEach(function (b) {
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        if (!mine) { friendToast('아이템을 먼저 골라 주세요'); return; }
+        const have = Game.bag[mine.item] || 0;
+        const q = clamp((mine.qty || 1) + (parseInt(b.getAttribute('data-q'), 10) || 0), 1, Math.max(1, have));
+        Trade.qty = q;
+        tradeSetOffer(mine.item, q);
+      });
+    });
+    const okB = panel.querySelector('[data-act="ok"]');
+    if (okB) okB.addEventListener('click', function (ev) { ev.preventDefault(); tradeConfirm(); });
+    const canB = panel.querySelector('[data-act="cancel"]');
+    if (canB) canB.addEventListener('click', function (ev) { ev.preventDefault(); tradeClose(); });
+    /* 양쪽 확정 → 방장이 완료 처리 */
+    if (room && room.status === 'open' && room.hostOk && room.guestOk && Trade.role === 'host') {
+      try { Trade.ref.update({ status: 'done', settledAt: Date.now() }); } catch (e) {}
+    }
+  }
+
+  /* ---------- 파티 협동 퀘스트 ---------- */
+  function partyInvite(targetSid, quest) {
+    const db = friendDb(), L = window.__MA_LIVE;
+    if (!db || !L || !L.online) { friendToast('지금은 연결되지 않아 파티를 만들 수 없어요'); return false; }
+    quest = PARTY_QUESTS[quest] ? quest : 'hunt';
+    const code = pvpNewCode();
+    const now0 = Date.now();
+    const room = {
+      joinedAt: now0, area: '파티 방', starter: '-', v: 21,
+      code: code, createdAt: now0, kind: 'party', status: 'open',
+      host: { side: 'A', sid: L.sid, name: pvpMyName(), at: now0 },
+      guest: null, online: { A: true },
+      quest: quest, progress: {}
+    };
+    try { db.ref(partyKey(code)).set(room); } catch (e) { return false; }
+    const r = friendInviteRef('partyInvite');
+    if (r) { try { r.set({ target: String(targetSid), code: code, quest: quest, at: Date.now(), name: pvpMyName() }); } catch (e) {} }
+    partyOpen(code, 'host');
+    return true;
+  }
+  function partyAccept(code) {
+    const db = friendDb(), L = window.__MA_LIVE;
+    if (!db || !L) { friendToast('연결되지 않아 파티에 들어갈 수 없어요'); return false; }
+    clearFriendInvite('partyInvite');
+    try { db.ref(partyKey(code)).update({ guest: { side: 'B', sid: L.sid, name: pvpMyName(), at: Date.now() }, 'online/B': true }); } catch (e) {}
+    partyOpen(code, 'guest');
+    return true;
+  }
+  function partyOpen(code, role) {
+    if (!code) return;
+    partyDetach();
+    PartyQ.code = String(code);
+    PartyQ.role = role;
+    PartyQ.seen = {};
+    PartyQ.ref = friendDb().ref(partyKey(code));
+    const cb = function (snap) { partyOnRoom(snap); };
+    PartyQ.onVal = cb;
+    PartyQ.ref.on('value', cb, function () {});
+    renderPartyHud();
+  }
+  function partyDetach() {
+    if (PartyQ.ref && PartyQ.onVal) { try { PartyQ.ref.off('value', PartyQ.onVal); } catch (e) {} }
+    PartyQ.onVal = null;
+    PartyQ.ref = null;
+  }
+  function partyLeave(silent) {
+    const was = !!PartyQ.code;
+    try { if (PartyQ.ref) PartyQ.ref.remove(); } catch (e) {}
+    partyDetach();
+    PartyQ.code = ''; PartyQ.room = null;
+    renderPartyHud();
+    if (was && !silent) friendToast('파티를 나왔어요');
+  }
+  function partyOnRoom(snap) {
+    const v = snap.val();
+    if (!v) { PartyQ.room = null; if (PartyQ.code) { PartyQ.code = ''; renderPartyHud(); } return; }
+    PartyQ.room = v;
+    const q = PARTY_QUESTS[v.quest || 'hunt'] || PARTY_QUESTS.hunt;
+    if (v.status === 'open' && PartyQ.role === 'host' && partyTotal(v) >= q.target) {
+      try { PartyQ.ref.update({ status: 'done', doneAt: Date.now() }); } catch (e) {}
+    }
+    if (v.status === 'done') partyReward(v);
+    renderPartyHud();
+  }
+  function partyTotal(room) {
+    let t = 0;
+    Object.keys(room.progress || {}).forEach(function (k) { t += Number(room.progress[k]) || 0; });
+    return t;
+  }
+  function partyAdd(kind, val, areaId) {
+    if (!PartyQ.ref || !PartyQ.room || PartyQ.room.status !== 'open') return false;
+    const q = PARTY_QUESTS[PartyQ.room.quest || 'hunt'];
+    if (!q) return false;
+    if (PartyQ.room.quest === 'hunt' && kind !== 'hunt') return false;
+    if (PartyQ.room.quest === 'boss' && kind !== 'boss') return false;
+    if (PartyQ.room.quest === 'explore' && kind !== 'explore') return false;
+    const sid = mySidLive();
+    if (!sid) return false;
+    let mine = 0;
+    if (kind === 'explore') {
+      if (!areaId || PartyQ.seen[areaId]) return false;
+      PartyQ.seen[areaId] = 1;
+      mine = Object.keys(PartyQ.seen).length;
+    } else {
+      mine = (Number((PartyQ.room.progress || {})[sid]) || 0) + (val || 1);
+    }
+    const patch = {};
+    patch['progress/' + sid] = mine;
+    try { PartyQ.ref.update(patch); } catch (e) { return false; }
+    return true;
+  }
+  function partyReward(room) {
+    if (!room || !room.doneAt) return;
+    const key = 'ma_party_' + PartyQ.code + '_' + room.doneAt;
+    try { if (window.localStorage.getItem(key)) return; } catch (e) {}
+    const q = PARTY_QUESTS[room.quest || 'hunt'];
+    if (!q) return;
+    try { window.localStorage.setItem(key, '1'); } catch (e) {}
+    const got = [];
+    Object.keys(q.reward).forEach(function (k) {
+      if (k === 'coins') { Game.coins += q.reward[k]; got.push('코인 ' + q.reward[k] + 'C'); }
+      else { Game.bag[k] = (Game.bag[k] || 0) + q.reward[k]; got.push((ITEMS[k] ? ITEMS[k].name : k) + ' x' + q.reward[k]); }
+    });
+    saveGame(true);
+    updateHud();
+    Sound.catchOk();
+    say('파티 퀘스트 완료!', ['🤝 파티 협동 퀘스트를 달성했다!', q.name, '보상 · ' + got.join(' · ')], null, { plain: true });
+  }
+  function renderPartyHud() {
+    const ui = $('ui');
+    if (!ui) return;
+    let h = $('partyHud');
+    if (!PartyQ.code || !PartyQ.room) { if (h) h.remove(); return; }
+    if (!h) {
+      h = el('div', 'partyHud');
+      h.id = 'partyHud';
+      ui.appendChild(h);
+    }
+    const room = PartyQ.room;
+    const q = PARTY_QUESTS[room.quest || 'hunt'] || PARTY_QUESTS.hunt;
+    const total = partyTotal(room);
+    const foe = PartyQ.role === 'host' ? (room.guest ? room.guest.name : '기다리는 중') : (room.host ? room.host.name : '');
+    const done = room.status === 'done';
+    h.innerHTML = '<div class="phTop"><b>🚩 파티 퀘스트</b><span>' + escHud(foe) + '</span></div>' +
+      '<div class="phQuest">' + escHud(q.name) + '</div>' +
+      '<div class="phBar"><i style="width:' + Math.min(100, Math.round(total / q.target * 100)) + '%"></i></div>' +
+      '<div class="phFoot"><span>' + Math.min(total, q.target) + ' / ' + q.target + (done ? ' · 완료!' : '') + '</span>' +
+      '<button type="button" class="phOut">나가기</button></div>';
+    const b = h.querySelector('.phOut');
+    if (b) b.addEventListener('click', function (ev) { ev.preventDefault(); partyLeave(); });
+  }
+
+  function partyChoose(targetSid) {
+    const ui = $('ui');
+    if (!ui || !targetSid) return;
+    let p = $('partyPick');
+    if (p) p.remove();
+    p = el('div', 'friendPanel');
+    p.id = 'partyPick';
+    let btns = '';
+    Object.keys(PARTY_QUESTS).forEach(function (k) {
+      const q = PARTY_QUESTS[k];
+      btns += '<button type="button" class="ppQuest" data-qid="' + k + '"><b>' + escHud(q.name) + '</b><span>보상 · ' +
+        (q.reward.coins ? '코인 ' + q.reward.coins + 'C ' : '') +
+        Object.keys(q.reward).filter(function (x) { return x !== 'coins'; }).map(function (x) {
+          return (ITEMS[x] ? ITEMS[x].name : x) + ' x' + q.reward[x];
+        }).join(' · ') + '</span></button>';
+    });
+    p.innerHTML = '<div class="fpHead"><b>🚩 파티 협동 퀘스트</b><button type="button" class="fpClose">닫기</button></div>' +
+      '<div class="fpNote">함께 할 퀘스트를 고르면 상대에게 파티 신청이 갑니다.</div>' +
+      '<div class="ppList">' + btns + '</div>';
+    ui.appendChild(p);
+    p.querySelector('.fpClose').addEventListener('click', function (ev) { ev.preventDefault(); p.remove(); });
+    p.querySelectorAll('[data-qid]').forEach(function (b) {
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        const qid = b.getAttribute('data-qid');
+        p.remove();
+        partyInvite(targetSid, qid);
+      });
+    });
+  }
+
+
+  /* ============================================================
+     v21 : 2대2 더블 배틀 (친구 대전 · 만나서 배틀 신청)
+     - 양쪽 2마리씩 필드에 내고, 내 두 마리 각각 기술과 대상을 고른다.
+     - 판정은 방 코드+턴 시드로 양쪽이 동일하게 계산하고 방장이 결과를 기록한다.
+     ============================================================ */
+  const Dbl = {
+    on: false, role: 'A', ref: null, room: null,
+    teams: { A: [], B: [] }, st: null, myActs: null, log: '', done: false,
+    panel: null, step: 0, picks: null,
+    resolve: null
+  };
+
+  function dblInitState(teams) {
+    return {
+      turn: 1,
+      ahp: teams.A.map(m => m.maxhp),
+      bhp: teams.B.map(m => m.maxhp),
+      app: dblPPObj(teams.A),
+      bpp: dblPPObj(teams.B),
+      winner: null, log: '2대2 더블 배틀 시작!'
+    };
+  }
+  function dblPPObj(team) {
+    const o = {};
+    team.forEach((m, i) => { (m.moves || []).forEach((x, k) => { o[i + '_' + k] = x.pp; }); });
+    return o;
+  }
+  function dblPPGet(st, side, i, k) {
+    const src = side === 'A' ? st.app : st.bpp;
+    if (!src) return 0;
+    if (Array.isArray(src)) { const row = src[i]; return row ? (row[k] || 0) : 0; }
+    return src[i + '_' + k] || 0;
+  }
+  function dblPPSet(st, side, i, k, val) {
+    const src = side === 'A' ? st.app : st.bpp;
+    if (!src) return;
+    if (Array.isArray(src)) { if (src[i]) src[i][k] = val; return; }
+    src[i + '_' + k] = val;
+  }
+  function dblAdoptRoom(v) {
+    if (!v || v.mode !== 'double' || !v.host || !v.guest) return;
+    if (!v.host.party || !v.guest.party) return;
+    Dbl.on = true;
+    Dbl.role = Pvp.role || 'A';
+    Dbl.ref = Pvp.ref;
+    Dbl.room = v;
+    if (!Dbl.teams.A.length) {
+      Dbl.teams.A = pvpBuildTeam(v.host.party).slice(0, 2);
+      Dbl.teams.B = pvpBuildTeam(v.guest.party).slice(0, 2);
+    }
+    if (v.forfeit && !Dbl.done) {
+      Dbl.st = Dbl.st || dblInitState(Dbl.teams);
+      Dbl.st.winner = v.forfeit === 'A' ? 'B' : 'A';
+      Dbl.st.log = '상대가 기권했다.';
+      Dbl.done = true;
+      renderDbl(true);
+      return;
+    }
+    if (v.st) {
+      if (!Dbl.st || (v.st.turn || 1) > (Dbl.st.turn || 1)) {
+        Dbl.st = v.st;
+        Dbl.log = v.st.log || Dbl.log;
+        Dbl.myActs = null;
+      }
+    } else if (!Dbl.st) {
+      Dbl.st = dblInitState(Dbl.teams);
+      Dbl.log = Dbl.st.log;
+      if (Dbl.role === 'A') { try { Dbl.ref.update({ st: Dbl.st, turn: 1, acts: null, actsTurn: 0 }); } catch (e) {} }
+    }
+    if (Dbl.st && Dbl.st.winner && !Dbl.done) { Dbl.done = true; renderDbl(true); return; }
+    if (Dbl.role === 'A' && v.acts && v.acts.A && v.acts.B && Dbl.st && !Dbl.st.winner &&
+        v.acts.A.turn === Dbl.st.turn && v.acts.B.turn === Dbl.st.turn) {
+      const st2 = dblResolve(v, v.acts);
+      try { Dbl.ref.update({ st: st2, turn: st2.turn, acts: null, actsTurn: 0 }); } catch (e) {}
+    }
+    renderDbl();
+  }
+
+  function dblMyTeam() { return Dbl.role === 'A' ? Dbl.teams.A : Dbl.teams.B; }
+  function dblFoeTeam() { return Dbl.role === 'A' ? Dbl.teams.B : Dbl.teams.A; }
+  function dblMyHp() { return Dbl.role === 'A' ? Dbl.st.ahp : Dbl.st.bhp; }
+  function dblFoeHp() { return Dbl.role === 'A' ? Dbl.st.bhp : Dbl.st.ahp; }
+
+  function dblSubmit(list) {
+    if (!Dbl.on || !Dbl.ref || !Dbl.st) return;
+    Dbl.myActs = { turn: Dbl.st.turn, list: list };
+    const patch = {};
+    patch['acts/' + Dbl.role] = Dbl.myActs;
+    try { Dbl.ref.update(patch); } catch (e) {}
+    Dbl.picks = null;
+    renderDbl();
+  }
+
+  function dblResolve(room, acts) {
+    const st = JSON.parse(JSON.stringify(room.st || {}));
+    const teams = { A: pvpBuildTeam(room.host.party).slice(0, 2), B: pvpBuildTeam(room.guest.party).slice(0, 2) };
+    if (!st.ahp) return st;
+    const seed = hashStr(String(room.code || '') + ':' + st.turn + ':' + JSON.stringify(acts));
+    const R = seeded(seed);
+    const logs = [];
+    const hp = { A: st.ahp, B: st.bhp };
+    const queue = [];
+    ['A', 'B'].forEach(side => {
+      const a = acts[side];
+      if (!a || !a.list) return;
+      a.list.forEach((act, i) => {
+        if (!act) return;
+        const team = teams[side];
+        const mon = team[i];
+        if (!mon || hp[side][i] <= 0) return;
+        const mv = (mon.moves || [])[act.mv];
+        if (!mv || dblPPGet(st, side, i, act.mv) <= 0) return;
+        queue.push({ side: side, i: i, mv: mv, mvi: act.mv, tgt: act.tgt === 1 ? 1 : 0, spd: mon.spd || 50, lv: mon.level || 50 });
+      });
+    });
+    queue.sort((x, y) => (y.spd - x.spd) || (x.side === 'A' ? -1 : 1));
+    queue.forEach(q => {
+      const foeSide = q.side === 'A' ? 'B' : 'A';
+      const foeTeam = teams[foeSide];
+      if (hp[q.side][q.i] <= 0) return;
+      let tgt = q.tgt;
+      if (!foeTeam[tgt] || hp[foeSide][tgt] <= 0) {
+        tgt = hp[foeSide].findIndex(h => h > 0);
+        if (tgt < 0) return;
+      }
+      const me = teams[q.side][q.i], foe = foeTeam[tgt];
+      const meNm = (SPECIES[me.id] && SPECIES[me.id].name) || me.name || '몬스터';
+      const foeNm = (SPECIES[foe.id] && SPECIES[foe.id].name) || foe.name || '몬스터';
+      const base = MOVES[q.mv.id] || { name: '기술', power: 50, type: 'normal', acc: 100 };
+      dblPPSet(st, q.side, q.i, q.mvi, Math.max(0, dblPPGet(st, q.side, q.i, q.mvi) - 1));
+      if (base.kind === 'heal') {
+        const heal = Math.min(me.maxhp - hp[q.side][q.i], Math.floor(me.maxhp * (base.heal || 0.5)));
+        hp[q.side][q.i] += Math.max(0, heal);
+        logs.push(meNm + '의 ' + base.name + ' · HP ' + Math.max(0, heal) + ' 회복');
+        return;
+      }
+      if (base.kind === 'stat') {
+        logs.push(meNm + '의 ' + base.name + '!');
+        return;
+      }
+      const acc = (base.acc || 100) / 100;
+      if (R() > acc) { logs.push(meNm + '의 ' + base.name + ' · 빗나갔다!'); return; }
+      const mult = effMult(base.type, monTypes(foe));
+      let dmg = Math.floor(((2 * q.lv / 5 + 2) * (base.power || 40) * (me.atk || 50) / Math.max(1, foe.def || 50)) / 50) + 2;
+      dmg = Math.max(1, Math.floor(dmg * mult * (0.85 + R() * 0.15)));
+      hp[foeSide][tgt] = Math.max(0, hp[foeSide][tgt] - dmg);
+      logs.push(meNm + '의 ' + base.name + ' → ' + foeNm + ' ' + dmg + ' 피해' + (mult >= 1.5 ? ' (효과 굉장!)' : (mult <= 0.5 && mult > 0 ? ' (효과 별로)' : '')));
+      if (hp[foeSide][tgt] <= 0) logs.push(foeNm + ' 기절!');
+    });
+    const aAlive = hp.A.some(h => h > 0), bAlive = hp.B.some(h => h > 0);
+    st.ahp = hp.A; st.bhp = hp.B;
+    if (!aAlive || !bAlive) {
+      st.winner = (!bAlive && aAlive) ? 'A' : (!aAlive && bAlive) ? 'B' : 'A';
+      st.log = logs.join('\n');
+      return st;
+    }
+    st.turn = (st.turn || 1) + 1;
+    st.log = logs.join('\n');
+    return st;
+  }
+
+  function dblAlive(team, hp) {
+    return team.map((m, i) => ({ m: m, i: i, hp: hp[i] })).filter(x => x.hp > 0);
+  }
+
+  function renderDbl(finished) {
+    const ui = $('ui');
+    if (!ui || !Dbl.on) return;
+    let p = $('dblPanel');
+    if (!p) {
+      p = el('div', 'dblPanel');
+      p.id = 'dblPanel';
+      ui.appendChild(p);
+      p.addEventListener('click', function (ev) {
+        const t = ev.target;
+        if (t.closest('[data-quit]')) { dblQuit(); return; }
+        const mvBtn = t.closest('[data-mv]');
+        if (mvBtn) { dblPickMove(parseInt(mvBtn.getAttribute('data-mv'), 10)); return; }
+        const tgBtn = t.closest('[data-tgt]');
+        if (tgBtn) { dblPickTarget(parseInt(tgBtn.getAttribute('data-tgt'), 10)); return; }
+        if (t.closest('[data-again]')) { dblClose(true); return; }
+      });
+    }
+    Dbl.panel = p;
+    const st = Dbl.st;
+    if (!st) { p.remove(); return; }
+    const my = dblMyTeam(), foe = dblFoeTeam();
+    const myHp = dblMyHp(), foeHp = dblFoeHp();
+    const myName = Pvp.role === 'A' ? (Pvp.nameA || '나') : (Pvp.nameB || '나');
+    const foeName = Pvp.role === 'A' ? (Pvp.nameB || '상대') : (Pvp.nameA || '상대');
+    function cards(team, hp, mine) {
+      let h = '';
+      team.forEach(function (m, i) {
+        const pct = Math.max(0, Math.round((hp[i] / m.maxhp) * 100));
+        h += '<div class="dblCard' + (hp[i] <= 0 ? ' ko' : '') + (mine && Dbl.picks && Dbl.picks.idx === i ? ' act' : '') + '">' +
+          '<div class="dblIco" data-ico="' + (mine ? 'm' : 'f') + i + '"></div>' +
+          '<div class="dblInfo"><b>' + escHud((SPECIES[m.id] && SPECIES[m.id].name) || m.name || '몬스터') + '</b><span>Lv.' + m.level + '</span>' +
+          '<div class="dblHp"><i style="width:' + pct + '%"></i></div>' +
+          '<div class="dblHpTx">' + Math.max(0, hp[i]) + ' / ' + m.maxhp + '</div></div></div>';
+      });
+      return h;
+    }
+    let cmd = '';
+    if (st.winner) {
+      const win = st.winner === Dbl.role;
+      cmd = '<div class="dblResult">' + (win ? '🏆 승리! 상대의 몬스터가 모두 쓰러졌다.' : '패배… 내 몬스터가 모두 쓰러졌다.') + '</div>' +
+        '<button type="button" class="fpBtn pri" data-again="1">닫기</button>';
+    } else if (Dbl.myActs && Dbl.myActs.turn === st.turn) {
+      cmd = '<div class="dblWait">상대의 선택을 기다리는 중…</div>';
+    } else if (Dbl.picks) {
+      const me = my[Dbl.picks.idx];
+      if (Dbl.picks.stage === 'move') {
+        cmd = '<div class="dblPrompt">' + escHud(me ? me.name : '') + ' · 기술 선택</div><div class="dblMoves">';
+        (me ? me.moves : []).forEach(function (mv, k) {
+          const base = MOVES[mv.id] || { name: '기술', type: 'normal' };
+          const ty = TYPES[base.type] || { color: '#888', name: '' };
+          const left = dblPPGet(st, Dbl.role, Dbl.picks.idx, k);
+          cmd += '<button type="button" class="dblMove" data-mv="' + k + '"' + (left <= 0 ? ' disabled' : '') + '>' +
+            '<i style="background:' + ty.color + '"></i>' + escHud(base.name) + '<span>PP ' + (left || 0) + '</span></button>';
+        });
+        cmd += '</div>';
+      } else {
+        cmd = '<div class="dblPrompt">' + escHud(me ? me.name : '') + ' · 대상 선택</div><div class="dblMoves">';
+        foe.forEach(function (m, k) {
+          if (foeHp[k] <= 0) return;
+          cmd += '<button type="button" class="dblMove tgt" data-tgt="' + k + '">' + escHud(m.name) + '<span>HP ' + Math.max(0, foeHp[k]) + '</span></button>';
+        });
+        cmd += '</div>';
+      }
+    } else {
+      cmd = '<div class="dblPrompt">내 몬스터 두 마리의 기술과 대상을 고르세요.</div>' +
+        '<button type="button" class="fpBtn pri" data-start="1">행동 고르기</button>';
+      /* start 버튼은 click 위임에서 처리 */
+    }
+    p.innerHTML =
+      '<div class="fpHead"><b>⚔️ 2대2 더블 배틀</b><span class="fpCode">턴 ' + st.turn + '</span>' +
+      '<button type="button" class="fpClose" data-quit="1">기권</button></div>' +
+      '<div class="dblFoe"><div class="dblSideName">' + escHud(foeName) + '</div>' + cards(foe, foeHp, false) + '</div>' +
+      '<div class="dblLog">' + escHud((st.log || '').split('\n').slice(-3).join(' · ')).slice(0, 160) + '</div>' +
+      '<div class="dblMine"><div class="dblSideName">' + escHud(myName) + '</div>' + cards(my, myHp, true) + '</div>' +
+      '<div class="dblCmd">' + cmd + '</div>';
+    /* sprite icons */
+    try {
+      p.querySelectorAll('[data-ico]').forEach(function (box) {
+        const mine = box.getAttribute('data-ico').charAt(0) === 'm';
+        const i = parseInt(box.getAttribute('data-ico').slice(1), 10);
+        const team = mine ? my : foe;
+        if (!team[i]) return;
+        const cv = monsterSprite(team[i].id);
+        const c2 = document.createElement('canvas'); c2.width = 40; c2.height = 40;
+        const g2 = c2.getContext('2d');
+        g2.imageSmoothingEnabled = false;
+        g2.drawImage(cv, 0, 0, 40, 40);
+        box.appendChild(c2);
+      });
+    } catch (e) {}
+    /* start 버튼 */
+    const sb = p.querySelector('[data-start]');
+    if (sb) sb.addEventListener('click', function (ev) { ev.preventDefault(); dblBeginPick(); });
+    if (st.winner && !finished) p.classList.add('win');
+  }
+
+  Dbl.resolve = dblResolve;
+
+  function dblBeginPick() {
+    if (!Dbl.st || Dbl.st.winner) return;
+    const my = dblMyTeam();
+    const alive = dblAlive(my, dblMyHp());
+    if (!alive.length) return;
+    Dbl.picks = { idx: alive[0].i, stage: 'move', list: [] };
+    renderDbl();
+  }
+  function dblPickMove(mvIdx) {
+    if (!Dbl.picks) return;
+    Dbl.picks.move = mvIdx;
+    Dbl.picks.stage = 'target';
+    renderDbl();
+  }
+  function dblPickTarget(tgt) {
+    if (!Dbl.picks) return;
+    Dbl.picks.list.push({ mv: Dbl.picks.move, tgt: tgt });
+    const my = dblMyTeam();
+    const done = Dbl.picks.list.length;
+    const alive = dblAlive(my, dblMyHp());
+    if (done < alive.length) {
+      Dbl.picks.idx = alive[done].i;
+      Dbl.picks.stage = 'move';
+      renderDbl();
+      return;
+    }
+    /* 내 두 마리(살아있는 만큼) 행동 제출 — 없는 몬스터는 빈 행동 */
+    const list = [];
+    my.forEach(function (m, i) {
+      if (dblMyHp()[i] <= 0) list.push(null);
+    });
+    const final = [];
+    for (let i = 0; i < my.length; i++) final.push(null);
+    alive.forEach(function (a, k) { final[a.i] = Dbl.picks.list[k]; });
+    dblSubmit(final);
+  }
+  function dblQuit() {
+    if (!Dbl.ref) { dblClose(true); return; }
+    try { Dbl.ref.update({ status: 'done', forfeit: Dbl.role, doneAt: Date.now() }); } catch (e) {}
+    dblClose(true, true);   /* 상대가 결과를 볼 수 있게 방은 잠시 남긴다 */
+    toast('2대2 배틀에서 기권했어요');
+  }
+  function dblClose(silent, keepRoom) {
+    if (Dbl.ref && !keepRoom) { try { Dbl.ref.remove(); } catch (e) {} }
+    Dbl.on = false; Dbl.ref = null; Dbl.room = null; Dbl.st = null; Dbl.teams = { A: [], B: [] };
+    Dbl.myActs = null; Dbl.picks = null; Dbl.done = false;
+    const p = $('dblPanel');
+    if (p) p.remove();
+    try { Pvp.battleOn = false; Pvp.room = null; Pvp.code = ''; Pvp.stage = 'lobby'; } catch (e) {}
+    if (!silent) toast('2대2 배틀을 마쳤어요');
+  }
+
+  window.__MA_FRIEND = {
+    trade: { invite: tradeInvite, accept: tradeAccept, close: tradeClose, open: tradeOpen, state: function () { return { code: Trade.code, role: Trade.role, room: Trade.room }; } },
+    party: { invite: partyInvite, accept: partyAccept, leave: partyLeave, add: partyAdd, choose: partyChoose, state: function () { return { code: PartyQ.code, role: PartyQ.role, room: PartyQ.room, seen: PartyQ.seen }; } },
+    PARTY_QUESTS: PARTY_QUESTS
+  };
+
   const PVP_CHARS = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
   const PVP_TURN_MS = 30000;
 
@@ -24938,6 +25896,27 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       return;
     }
 
+    /* v21 : 대전 방식 (1대1 / 2대2) */
+    const sm = el('div', 'fsec');
+    sm.appendChild(el('div', 'h', '<span class="n">⚔</span>대전 방식'));
+    const mrow = el('div', 'frow');
+    [['single', '1대1'], ['double', '2대2 더블']].forEach(function (mm) {
+      const b = el('button', 'fbtn' + ((Pvp.mode || 'single') === mm[0] ? ' pri' : ''), mm[1]);
+      b.type = 'button';
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        Pvp.mode = mm[0];
+        Sound.blip();
+        renderPvpLobby();
+      });
+      mrow.appendChild(b);
+    });
+    sm.appendChild(mrow);
+    sm.appendChild(el('div', 'd', (Pvp.mode || 'single') === 'double'
+      ? '2대2는 양쪽 두 마리가 함께 나와 각자 기술과 대상을 고릅니다.'
+      : '1대1은 선두 몬스터끼리 겨룹니다.'));
+    body.appendChild(sm);
+
     /* 기본 로비 */
     const s1 = el('div', 'fsec');
     s1.appendChild(el('div', 'h', '<span class="n">1</span>방 만들기'));
@@ -24980,7 +25959,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
 
   /* ---------------- 방 만들기 / 입장 ---------------- */
-  function pvpCreate(targetSid) {
+  function pvpCreate(targetSid, mode) {
+    Pvp.mode = (mode === 'double') ? 'double' : 'single';
     const db = pvpDb();
     if (!db) { Pvp.msg = '인터넷 연결이 필요해요. 잠시 뒤 다시 시도해 주세요.'; Pvp.err = true; renderPvpLobby(); return; }
     const party = pvpPartyPayload();
@@ -24996,7 +25976,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     Pvp.msg = ''; Pvp.err = false;
     const now0 = Date.now();
     ref.set({
-      joinedAt: now0, area: 'PvP 방', starter: '-', v: 20,
+      joinedAt: now0, area: 'PvP 방', starter: '-', v: 21,
+      mode: Pvp.mode,
       code: Pvp.code, createdAt: now0, status: 'waiting',
       host: { side: 'A', name: pvpMyName(), party: party, at: Date.now() },
       guest: null,
@@ -25060,14 +26041,38 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
 
   /* v20 : 같은 지역에서 만나 '배틀 신청' → 방 코드 없이 바로 대전 */
-  function pvpInviteFromTalk(sid) {
+  function pvpInviteFromTalk(sid, mode) {
     if (!sid) return;
     try { if (window.__MA_MULTI && window.__MA_MULTI.closeTalk) window.__MA_MULTI.closeTalk(); } catch (e) {}
     if (!Game.started) { toast('먼저 모험을 시작해 주세요'); Sound.cancel(); return; }
     const party = pvpPartyPayload();
     if (!party) { toast('대전할 몬스터가 없어요'); Sound.cancel(); return; }
     openPvpLobby();
-    pvpCreate(sid);
+    pvpCreate(sid, mode || 'single');
+  }
+  function pvpChooseMode(sid) {
+    const ui = $('ui');
+    if (!ui) return;
+    let p = $('pvpModePick');
+    if (p) p.remove();
+    p = el('div', 'friendPanel');
+    p.id = 'pvpModePick';
+    p.innerHTML = '<div class="fpHead"><b>⚔️ 친구 대전</b><button type="button" class="fpClose">닫기</button></div>' +
+      '<div class="fpNote">대전 방식을 고르면 상대에게 배틀 신청이 갑니다.</div>' +
+      '<div class="ppList">' +
+      '<button type="button" class="ppQuest" data-mode="single"><b>1대1 싱글 배틀</b><span>내 선두 몬스터와 상대 선두로 겨룹니다</span></button>' +
+      '<button type="button" class="ppQuest" data-mode="double"><b>2대2 더블 배틀</b><span>양쪽 두 마리가 함께 나와 기술·대상을 고릅니다</span></button>' +
+      '</div>';
+    ui.appendChild(p);
+    p.querySelector('.fpClose').addEventListener('click', function (ev) { ev.preventDefault(); p.remove(); });
+    p.querySelectorAll('[data-mode]').forEach(function (b) {
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        const mode = b.getAttribute('data-mode');
+        p.remove();
+        pvpInviteFromTalk(sid, mode);
+      });
+    });
   }
   function pvpJoinFromInvite(code) {
     hidePvpLobby();
@@ -25142,6 +26147,10 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (v.guest) Pvp.nameB = String(v.guest.name || '손님');
     if (Pvp.stage === 'host' && v.guest && v.status === 'waiting') {
       try { Pvp.ref.update({ status: 'battle', startedAt: Date.now() }); } catch (e) {}
+    }
+    if (v.mode === 'double') {
+      if ((v.status === 'battle' || v.status === 'done' || v.forfeit) && v.host && v.guest && v.host.party && v.guest.party) dblAdoptRoom(v);
+      return;
     }
     if (!Pvp.battleOn && v.status === 'battle' && v.host && v.guest && v.host.party && v.guest.party) {
       pvpStartBattle();
@@ -25669,7 +26678,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       '<button class="tbtn" id="btnFriend">친구 대전<small>방 코드로 만나는 온라인 대전</small></button>' +
       '<button class="tbtn code" id="btnCode">세이브 코드로 시작</button>' +
       '</div>' +
-      '<div class="ver">PROTOTYPE v21.0 · 여명 대륙 개방 · 지도 화면 가득 · 신규 몬스터 16종 · 전설 6종</div>' +
+      '<div class="ver">PROTOTYPE v21.1 · 여명 대륙 · 지도 화면 가득 · 몬스터 16종 · 채팅·교환·파티·2대2·오토바이</div>' +
       '<div class="hintline">소리를 켜면 더 즐거워요 · 카드 우측 상단 SOUND</div>';
     let armed = false;
     $('btnNew').addEventListener('click', () => {
@@ -26616,7 +27625,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '21.0';
+  const APP_VERSION = '21.1';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -26742,7 +27751,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     Music, Sound, ENC, START_POOL, areaEncPool, SPECIES_ALIAS, migrateSpeciesId, isStarterLine, starterBoostOf,
     openShop, shopConfirm, buyItem, STARTERS, TYPE_ORDER, CHART, typeMult, SPECIES_IDS, recalcStats,
     openPvpLobby, hidePvpLobby, pvpCreate, pvpJoin, pvpCancel, Pvp,
-    pvpInviteFromTalk, pvpJoinFromInvite, pvpInviteResult, pvpInviteTimeout, startPracticeBattle,
+    pvpInviteFromTalk, pvpChooseMode, pvpJoinFromInvite, pvpInviteResult, pvpInviteTimeout, startPracticeBattle, Dbl,
     setNick: (v, save) => nickApply(v, { save: !!save }), pvpResolve: (st, a, b, seed) => pvpResolve(st, a, b, seed), pvpSeed,
     expNeeded, expTierOf, EXP_TIER_MULT, EXP_BOOST,
     finalEvoStep, stoneIdFor, stoneCount, applyEvolution, evolveWithStone, openStoneUse, EVO_STONE_TYPES,
@@ -26757,7 +27766,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     wildScaleOf, EXP_BOOST, TRAINER_EXP_MULT, drawLandmark, awardExp, winBattle, beginBattle,
     playSkillFx, MOVE_FX, FX_LIB, fxHome, HEAVY_FX, wildHpScaleOf, Nav,
     follower, followerMon, talkToFollower, lampsOf, bigTree, treeKindOf, fieldLightMood,
-    version: '21.0',
+    version: '21.1',
     /* v17 : 검증용 노출 */
     battleBiomeFor, battleMoodOf, trainerPortrait, drawHuman32, spawnDmgPopup, drawDamagePopups,
     endBattle: () => { try { endBattle(); } catch (e) {} },
@@ -26834,7 +27843,12 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     /* v20 : 배틀 신청 */
     sentInvite: null,
     incomingInvite: null,
-    answered: {}
+    answered: {},
+    /* v21 : 지역 실시간 채팅 */
+    chat: { mapId: '', ref: null, list: [], unread: 0, open: false, lastSend: 0, lastPrune: 0 },
+    /* v21 : 교환·파티 신청 */
+    ask: null,
+    askedCodes: {}
   };
   window.__MA_LIVE = Live;
 
@@ -26870,7 +27884,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     var st = {
       area: '', starter: '', mapId: '', x: 0, y: 0, dir: 'down',
       gender: 'm', badges: 0, leadMon: '', leadName: '', mode: 'title', inField: false,
-      party: []
+      ride: '', party: []
     };
     try {
       var MA = window.__MONSTER_ADV;
@@ -26898,6 +27912,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
           var pm = party[pi];
           if (pm && pm.id) plist.push({ id: String(pm.id), level: pm.level || 5 });
         }
+        st.ride = String(MA.Game.ride || '');
         st.party = plist;
         if (st.inField) {
           st.mapId = String(MA.Game.map || '');
@@ -26955,7 +27970,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
 
   /* v20 : presence/roomXXXX 는 친구 대전 방이다 — 접속자로 세지 않는다 */
-  function isPvpRoomKey(k) { return String(k || '').indexOf('room') === 0; }
+  function isPvpRoomKey(k) { return String(k || '').indexOf('room') === 0 || k === 'chat'; }
 
   /* ---------- 접속자 추적 ---------- */
   function pushMine() {
@@ -26971,9 +27986,21 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       y: st.inField ? st.y : 0,
       dir: st.inField ? st.dir : 'down',
       leadMon: st.leadMon, leadName: st.leadName,
+      ride: st.ride || '',
       party: st.party
     };
     if (Live.lastMsg && now - Live.lastMsg.at < 8000) patch.msg = Live.lastMsg;
+    /* v21 : 최근 채팅 12초치를 presence 에 함께 실어 보낸다 (연속 발송도 유실 없이) */
+    if (Live.chat && Live.chat.out) {
+      var msgs = {}, out = Live.chat.out;
+      Object.keys(out).forEach(function (k) {
+        var v = out[k];
+        if (!v || typeof v.at !== 'number') { delete out[k]; return; }
+        if (now - v.at > 12000) { delete out[k]; return; }
+        msgs[k] = { t: String(v.t || '').slice(0, 80), at: v.at };
+      });
+      patch.msgs = msgs;
+    }
     Live.area = st.area;
     Live.starter = st.starter;
     Live.mapId = st.mapId;
@@ -27083,6 +28110,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         av.leadMon = p.leadMon ? String(p.leadMon) : '';
         av.leadName = p.leadName ? String(p.leadName) : '';
         av.badges = typeof p.badges === 'number' ? p.badges : 0;
+        av.ride = (p.ride === 'moto' || p.ride === 'bike' || p.ride === 'boat') ? p.ride : '';
         av.area = p.area ? String(p.area) : '';
         av.ts = ts;
         av.label = av.name + (av.badges > 0 ? ' ★' + av.badges : '');
@@ -27093,6 +28121,18 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
             av.bubble = String(p.msg.t).slice(0, 24);
             av.bubbleUntil = now + 3800;
           }
+        }
+        /* v21 : 채팅 — presence 에 실린 최근 메시지를 받아 채팅창·말풍선에 */
+        if (p.msgs) {
+          if (!av.seenMsgs) av.seenMsgs = {};
+          Object.keys(p.msgs).forEach(function (mid) {
+            var cm = p.msgs[mid] || {};
+            if (!cm || typeof cm.at !== 'number' || !cm.t) return;
+            if (now - cm.at > 15000) return;
+            if (av.seenMsgs[mid]) return;
+            av.seenMsgs[mid] = 1;
+            chatPush({ key: k + ':' + mid, sid: k, name: av.name, t: String(cm.t).slice(0, 80), at: cm.at });
+          });
         }
         list.push(av);
       }
@@ -27116,7 +28156,18 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       var MA = window.__MONSTER_ADV;
       if (MA && MA.player) { Live.x = MA.player.x; Live.y = MA.player.y; }
     } catch (e) {}
-    if (!Live.lastRebuild || now - Live.lastRebuild > 200) { rebuild(now); scanInvites(now); }
+    if (!Live.lastRebuild || now - Live.lastRebuild > 200) { rebuild(now); scanInvites(now); scanAsks(now); }
+    /* v21 : 채팅방을 현재 지역에 맞춘다 */
+    var midNow = '';
+    try {
+      var MAc = window.__MONSTER_ADV;
+      if (MAc && MAc.Game && MAc.Game.mode === 'field' && MAc.Game.started) midNow = String(MAc.Game.map || '');
+    } catch (e) {}
+    if (Live.chatBound === undefined || Live.chatBound !== midNow) {
+      Live.chatBound = midNow;
+      chatBind(midNow);
+    }
+    if (now - (Live.chatUiAt || 0) > 500) { Live.chatUiAt = now; updateChatBtn(); }
     var k = 1 - Math.exp(-Math.max(0, Math.min(0.12, dt || 0.016)) * 13);
     for (var i = 0; i < Live.list.length; i++) {
       var av = Live.list[i];
@@ -27282,9 +28333,12 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     var tail = '</div>' +
       '<div class="talkActions">' +
         '<button type="button" class="fbtn pri" data-act="battle">⚔️ 배틀 신청</button>' +
+        '<button type="button" class="fbtn" data-act="chat">💬 채팅</button>' +
+        '<button type="button" class="fbtn" data-act="trade">🤝 아이템 교환</button>' +
+        '<button type="button" class="fbtn" data-act="party">🚩 파티 퀘스트</button>' +
         '<button type="button" class="fbtn" data-act="practice">🤖 연습전</button>' +
       '</div>' +
-      '<div class="talkNote">배틀 신청을 누르면 상대에게 바로 수락/거절 창이 떠요</div>' +
+      '<div class="talkNote">배틀·채팅·교환·파티를 신청하면 상대에게 바로 수락/거절 창이 떠요</div>' +
       '<button type="button" class="liveClose">닫기</button>' +
       '</div>';
     wrap.innerHTML = head + btns + tail;
@@ -27311,7 +28365,10 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         var sid2 = Live.talkedSid;
         closeTalk();
         try {
-          if (act === 'battle' && window.__MONSTER_ADV && window.__MONSTER_ADV.pvpInviteFromTalk) window.__MONSTER_ADV.pvpInviteFromTalk(sid2);
+          if (act === 'battle' && window.__MONSTER_ADV && window.__MONSTER_ADV.pvpChooseMode) window.__MONSTER_ADV.pvpChooseMode(sid2);
+          else if (act === 'chat') chatOpen();
+          else if (act === 'trade' && window.__MA_FRIEND) window.__MA_FRIEND.trade.invite(sid2);
+          else if (act === 'party' && window.__MA_FRIEND) window.__MA_FRIEND.party.choose(sid2);
           else if (act === 'practice' && window.__MONSTER_ADV && window.__MONSTER_ADV.startPracticeBattle) window.__MONSTER_ADV.startPracticeBattle(sid2);
         } catch (e) {}
         return;
@@ -27330,12 +28387,264 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     return true;
   }
 
+  /* v21 : 교환·파티 신청 팝업 */
+  function scanAsks(now) {
+    var found = null;
+    for (var k in Live.players) {
+      if (k === Live.sid || isPvpRoomKey(k)) continue;
+      var p = Live.players[k] || {};
+      var kinds = ['tradeInvite', 'partyInvite'];
+      for (var ki = 0; ki < kinds.length && !found; ki++) {
+        var kind = kinds[ki];
+        var it = p[kind];
+        if (!it || String(it.target) !== Live.sid) continue;
+        if (typeof it.at === 'number' && now - it.at > 30000) continue;
+        if (Live.askedCodes[kind + String(it.code)]) continue;
+        found = {
+          kind: kind === 'tradeInvite' ? 'trade' : 'party',
+          key: kind + String(it.code),
+          code: String(it.code),
+          from: k,
+          name: String(it.name || p.name || '모험가'),
+          quest: it.quest || 'hunt',
+          at: it.at || now
+        };
+      }
+      if (found) break;
+    }
+    var prev = Live.ask;
+    var changed = (!!found !== !!prev) || (found && prev && (found.key !== prev.key));
+    Live.ask = found;
+    if (changed) renderAsk();
+  }
+  function renderAsk() {
+    var ui = document.getElementById('ui');
+    if (!ui) return;
+    var el2 = document.getElementById('liveAsk');
+    var ask = Live.ask;
+    if (!ask) { if (el2) { el2.className = ''; el2.innerHTML = ''; } return; }
+    if (!el2) {
+      el2 = document.createElement('div');
+      el2.id = 'liveAsk';
+      ui.appendChild(el2);
+      el2.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-ask');
+        if (!a || !Live.ask) return;
+        var cur = Live.ask;
+        Live.askedCodes[cur.key] = true;
+        Live.ask = null;
+        renderAsk();
+        try {
+          if (a === 'accept') {
+            if (cur.kind === 'trade' && window.__MA_FRIEND) window.__MA_FRIEND.trade.accept(cur.code);
+            else if (cur.kind === 'party' && window.__MA_FRIEND) window.__MA_FRIEND.party.accept(cur.code);
+          } else {
+            showToast(cur.kind === 'trade' ? '아이템 교환 신청을 거절했어요' : '파티 신청을 거절했어요');
+          }
+        } catch (e) {}
+      });
+    }
+    var questName = '';
+    try {
+      var qs = window.__MA_PARTY_QUESTS || {};
+      if (ask.kind === 'party' && qs[ask.quest]) questName = qs[ask.quest].name;
+    } catch (e) {}
+    el2.className = 'show';
+    el2.innerHTML = '<div class="liveCard inviteCard">' +
+      '<div class="invTitle">' + (ask.kind === 'trade' ? '🤝 아이템 교환 신청' : '🚩 파티 협동 퀘스트 신청') + '</div>' +
+      '<div class="invFrom"><b>' + esc(ask.name) + '</b> 님이 신청했어요!' +
+      (questName ? '<div class="invLead">' + esc(questName) + '</div>' : '') + '</div>' +
+      '<div class="invBtns">' +
+      '<button type="button" class="fbtn pri" data-ask="accept">수락</button>' +
+      '<button type="button" class="fbtn" data-ask="reject">거절</button>' +
+      '</div></div>';
+  }
+
   function sendGreet(text) {
     if (!text) return;
     Live.lastMsg = { t: String(text).slice(0, 24), at: Date.now(), id: 'g' + Math.random().toString(36).slice(2, 7) };
     pushMine();
     var note = document.querySelector('#liveTalk .talkNote');
     if (note) note.innerHTML = '보냈어요! <b>' + esc(text) + '</b>';
+  }
+
+  /* ============================================================
+     v21 : 같은 지역 실시간 채팅 (Firebase chat/{mapId})
+     - 텍스트를 보내면 같은 마을·길에 있는 모험가의 채팅창과
+       캐릭터 머리 위 말풍선에 바로 뜬다.
+     ============================================================ */
+  function chatNow() { return Date.now(); }
+  function chatFmt(at) {
+    try {
+      var d = new Date(at);
+      var hh = d.getHours(), mm = d.getMinutes();
+      return (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
+    } catch (e) { return ''; }
+  }
+
+  function chatEls() {
+    var ui = document.getElementById('ui');
+    if (!ui) return null;
+    var btn = document.getElementById('liveChatBtn');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.id = 'liveChatBtn';
+      btn.type = 'button';
+      btn.innerHTML = '<span class="ico">💬</span><span class="lbl">채팅</span><span class="unread" hidden>0</span>';
+      btn.addEventListener('click', function () { chatToggle(); });
+      ui.appendChild(btn);
+    }
+    var panel = document.getElementById('liveChat');
+    if (!panel) {
+      panel = document.createElement('div');
+      panel.id = 'liveChat';
+      panel.innerHTML =
+        '<div class="chatHead"><span class="chatTitle">지역 채팅</span><span class="chatArea"></span>' +
+        '<button type="button" class="chatClose" aria-label="채팅 닫기">닫기</button></div>' +
+        '<div class="chatList" role="log" aria-live="polite"></div>' +
+        '<form class="chatForm"><input type="text" class="chatInput" maxlength="80" placeholder="메시지를 입력하세요" enterkeyhint="send" autocomplete="off">' +
+        '<button type="submit" class="chatSend">전송</button></form>';
+      ui.appendChild(panel);
+      panel.querySelector('.chatClose').addEventListener('click', function () { chatClose(); });
+      var form = panel.querySelector('.chatForm');
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var inp = panel.querySelector('.chatInput');
+        if (inp) chatSend(inp.value);
+      });
+      var inp2 = panel.querySelector('.chatInput');
+      inp2.addEventListener('focus', function () {
+        setTimeout(function () { try { inp2.scrollIntoView({ block: 'nearest' }); } catch (e) {} }, 240);
+      });
+    }
+    return { btn: btn, panel: panel, list: panel.querySelector('.chatList'), input: panel.querySelector('.chatInput'), area: panel.querySelector('.chatArea') };
+  }
+
+  function chatBind(mapId) {
+    var ch = Live.chat;
+    ch.mapId = mapId || '';
+    ch.list = [];
+    ch.unread = 0;
+    renderChat();
+    updateChatBtn();
+  }
+
+  function chatPush(msg) {
+    if (!msg || !msg.t) return;
+    var ch = Live.chat;
+    for (var i = 0; i < ch.list.length; i++) {
+      var m0 = ch.list[i];
+      if (m0.key && m0.key === msg.key) return;
+      /* 내가 보낸 메시지가 서버에서 되돌아오는 경우 중복 방지 */
+      if (m0.sid === msg.sid && m0.t === msg.t && Math.abs((m0.at || 0) - (msg.at || 0)) < 5000) return;
+    }
+    ch.list.push(msg);
+    if (ch.list.length > 40) ch.list.splice(0, ch.list.length - 40);
+    if (msg.sid && msg.sid !== Live.sid) {
+      if (!ch.open) ch.unread = Math.min(99, (ch.unread || 0) + 1);
+      var av = findAvatar(msg.sid);
+      if (av) {
+        av.bubble = String(msg.t).slice(0, 30);
+        av.bubbleUntil = chatNow() + 5200;
+      }
+      /* 채팅이 열려 있지 않아도 새 소식을 알린다 */
+      if (!ch.open) showToast(msg.name + ': ' + String(msg.t).slice(0, 24));
+    }
+    renderChat();
+    updateChatBtn();
+  }
+
+  function chatDrop(key) {
+    var ch = Live.chat;
+    for (var i = 0; i < ch.list.length; i++) {
+      if (ch.list[i].key === key) { ch.list.splice(i, 1); break; }
+    }
+    renderChat();
+  }
+
+  function renderChat() {
+    var els = chatEls();
+    if (!els) return;
+    var ch = Live.chat;
+    if (els.area) els.area.textContent = ch.mapId ? ((gameState().area) || ch.mapId) : '같은 지역';
+    if (!ch.open) { els.panel.className = ''; return; }
+    els.panel.className = 'show';
+    var html = '';
+    if (!ch.list.length) html = '<div class="chatEmpty">아직 대화가 없어요. 같은 지역에 있는 모험가에게 먼저 말을 걸어 보세요.</div>';
+    ch.list.forEach(function (m) {
+      var mine = m.sid === Live.sid;
+      html += '<div class="chatMsg' + (mine ? ' mine' : '') + '">' +
+        '<b>' + (mine ? '나' : esc(m.name)) + '</b>' +
+        '<span class="txt">' + esc(m.t) + '</span>' +
+        '<span class="time">' + chatFmt(m.at) + '</span></div>';
+    });
+    var list = els.list;
+    var atBottom = true;
+    try { atBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 28; } catch (e) {}
+    list.innerHTML = html;
+    if (atBottom) { try { list.scrollTop = list.scrollHeight; } catch (e) {} }
+  }
+
+  function updateChatBtn() {
+    var els = chatEls();
+    if (!els) return;
+    var ch = Live.chat;
+    var show = !!(Live.online && Live.mapId);
+    try { show = show && window.__MONSTER_ADV && window.__MONSTER_ADV.Game.mode === 'field'; } catch (e) {}
+    els.btn.className = show ? 'show' : '';
+    var u = els.btn.querySelector('.unread');
+    if (u) {
+      u.hidden = !ch.unread;
+      u.textContent = ch.unread > 9 ? '9+' : String(ch.unread || '');
+    }
+    if (!show && ch.open) chatClose();
+  }
+
+  function chatOpen() {
+    var els = chatEls();
+    if (!els) return;
+    Live.chat.open = true;
+    Live.chat.unread = 0;
+    renderChat();
+    updateChatBtn();
+    try { els.panel.querySelector('.chatInput').focus(); } catch (e) {}
+    try { if (window.__MONSTER_ADV && window.__MONSTER_ADV.Sound) window.__MONSTER_ADV.Sound.blip(); } catch (e) {}
+  }
+
+  function chatClose() {
+    Live.chat.open = false;
+    var els = chatEls();
+    if (els) {
+      els.panel.className = '';
+      try { els.input.blur(); } catch (e) {}
+    }
+    updateChatBtn();
+  }
+
+  function chatToggle() {
+    if (Live.chat.open) chatClose(); else chatOpen();
+  }
+
+  function chatSend(text) {
+    var t = String(text == null ? '' : text).replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var els = chatEls();
+    if (!t) {
+      if (els) { try { els.input.focus(); } catch (e) {} }
+      return false;
+    }
+    if (!Live.db || !Live.online || !Live.mapId) { showToast('지금은 채팅을 보낼 수 없어요 (연결 확인 중)'); return false; }
+    var now = chatNow();
+    if (now - (Live.chat.lastSend || 0) < 700) return false;
+    Live.chat.lastSend = now;
+    var mid = 'c' + now.toString(36) + Math.random().toString(36).slice(2, 5);
+    if (!Live.chat.out) Live.chat.out = {};
+    Live.chat.out[mid] = { t: t, at: now };
+    /* 내 화면에는 바로 */
+    chatPush({ key: Live.sid + ':' + mid, sid: Live.sid, name: Live.name || '모험가', t: t, at: now });
+    Live.lastMsg = { t: t.slice(0, 24), at: now, id: mid };
+    pushMine();
+    if (els) { els.input.value = ''; }
+    return true;
   }
 
   /* 캔버스 탭 : 가까운 모험가를 누르면 말 걸기 */
@@ -27641,6 +28950,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
   /* 게임 쪽에서 쓰는 훅 */
   window.__MA_MULTI = {
+    push: pushMine,
+    chat: { open: chatOpen, close: chatClose, send: chatSend, push: chatPush, list: function () { return Live.chat.list.slice(); }, state: function () { return { mapId: Live.chat.mapId, open: Live.chat.open, unread: Live.chat.unread }; } },
     setName: setName,
     invite: { send: sendInvite, clear: clearInvite, answer: sendAnswer },
     incomingInvite: function () { return Live.incomingInvite; },
