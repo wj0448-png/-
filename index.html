@@ -1162,6 +1162,91 @@ body.battle-fit #battleCmds.moves{max-height:var(--ctrl-h,96px);}
 body.battle-fit #battleMsg{min-height:0;padding:.4em .55em;font-size:.94em;}
 body.battle-fit #battleCmds .cmd{font-size:.88em;min-height:2em;padding:.28em .3em;}
 body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
+
+/* ============================================================
+   v20 : 상점 수량 선택 (− / +) · 같은 지역 모험가 · 대화 창
+   ============================================================ */
+.qtyRow{display:flex;align-items:center;justify-content:center;gap:.26em;margin-top:.55em;flex-wrap:wrap;}
+.qtyBtn{
+  font:inherit;font-weight:800;font-size:.92em;line-height:1;
+  min-width:2.3em;padding:.36em .3em;cursor:pointer;
+  color:var(--ink);background:linear-gradient(180deg,#fffdf4,#f2e7cb);
+  border:2px solid var(--ink);border-radius:.5em;
+  box-shadow:0 .14em 0 rgba(34,50,44,.26);
+}
+.qtyBtn:active{transform:translateY(.1em);box-shadow:0 .04em 0 rgba(34,50,44,.26);}
+.qtyBtn:disabled{opacity:.38;box-shadow:none;cursor:default;}
+.qtyNum{
+  min-width:2.9em;text-align:center;font-weight:900;font-size:1.1em;
+  color:#12352f;background:#fffdf3;border:2px solid #22322c;border-radius:.45em;
+  padding:.14em .2em;box-shadow:inset 0 0 0 2px #f0e4c4;
+}
+.qtyMax{
+  font:inherit;font-size:.72em;font-weight:700;padding:.44em .42em;cursor:pointer;
+  color:#5b452c;background:linear-gradient(180deg,#fff8e2,#eddfbb);
+  border:2px solid #7a6142;border-radius:.45em;box-shadow:0 .12em 0 rgba(34,50,44,.2);
+}
+.qtyMax:active{transform:translateY(.08em);}
+.qtyMax:disabled{opacity:.38;box-shadow:none;cursor:default;}
+.qtyHint{font-size:.9em;color:#7a7054;}
+
+/* 같은 지역 접속자 */
+#livePop .liveHere{font-size:.86em;font-weight:700;color:#22684a;margin-top:.18em;}
+#livePop .liveHere b{color:#0f6b3f;}
+#livePop .liveMates{margin-top:.55em;padding-top:.45em;border-top:1px dashed #cbbd97;font-size:.84em;}
+#livePop .liveMates > b{display:block;margin-bottom:.28em;color:#3a5548;}
+#livePop .liveMates .mate{display:flex;align-items:center;gap:.34em;padding:.1em 0;color:#1e3a33;}
+#livePop .liveMates .mate .dot{width:.5em;height:.5em;border-radius:50%;background:#3fb87a;box-shadow:0 0 4px #57e0a0;flex:0 0 auto;}
+#livePop .liveMates .mate em{font-style:normal;color:#9a7b22;font-weight:700;margin-left:auto;}
+#livePop .nickRow{display:flex;gap:.28em;margin-top:.6em;}
+#livePop .nickRow input{
+  flex:1 1 auto;min-width:0;font:inherit;font-size:.86em;color:#12352f;
+  background:#fffdf3;border:2px solid #22322c;border-radius:.5em;padding:.28em .45em;
+}
+#livePop .nickRow .nickSave{
+  flex:0 0 auto;font:inherit;font-size:.78em;font-weight:700;color:var(--ink);cursor:pointer;
+  background:linear-gradient(#fffdf4,#f2e7cb);border:2px solid var(--ink);
+  border-radius:.5em;padding:.3em .5em;box-shadow:0 .12em 0 rgba(0,0,0,.25);
+}
+
+/* 다른 모험가와 대화 */
+#liveTalk{
+  position:absolute;inset:0;z-index:32;display:none;
+  align-items:center;justify-content:center;
+  background:rgba(6,16,14,.58);pointer-events:auto;
+}
+#liveTalk.show{display:flex;}
+#liveTalk .liveCard{
+  width:min(88%,320px);max-height:86%;overflow:auto;
+  background:linear-gradient(180deg,#fffdf3,#f2e7cb);
+  border:2.5px solid var(--ink);border-radius:.9em;
+  box-shadow:0 .4em 0 rgba(0,0,0,.35);
+  padding:.7em .8em;font-size:.85em;color:var(--ink);
+}
+#liveTalk h3{margin:0 0 .1em;font-size:1.08em;letter-spacing:.02em;}
+#liveTalk .talkArea{font-size:.82em;color:#22684a;font-weight:700;}
+#liveTalk .talkRow{display:flex;align-items:center;gap:.5em;margin-top:.55em;background:#fff;border:1.5px solid #cbbd97;border-radius:.55em;padding:.3em .45em;}
+#liveTalk .talkIco{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:2.6em;height:2.6em;}
+#liveTalk .talkIco:empty{display:none;}
+#liveTalk .talkIco canvas{width:100%;height:100%;image-rendering:pixelated;}
+#liveTalk .talkWho{display:flex;flex-direction:column;min-width:0;}
+#liveTalk .talkWho b{font-size:.98em;color:#16342c;}
+#liveTalk .talkWho i{font-style:normal;font-size:.74em;color:#6b6a5c;}
+#liveTalk .talkBadge{margin-top:.4em;font-size:.84em;font-weight:700;color:#8a6a12;}
+#liveTalk .talkEmo{display:flex;flex-wrap:wrap;gap:.3em;margin-top:.6em;}
+#liveTalk .emoBtn{
+  font:inherit;font-size:.84em;font-weight:700;color:var(--ink);cursor:pointer;
+  background:linear-gradient(#fffdf4,#f2e7cb);border:2px solid var(--ink);
+  border-radius:.55em;padding:.42em .5em;box-shadow:0 .14em 0 rgba(0,0,0,.25);
+}
+#liveTalk .emoBtn:active{transform:translateY(.1em);box-shadow:0 .04em 0 rgba(0,0,0,.25);}
+#liveTalk .talkNote{margin-top:.5em;font-size:.76em;color:#6b6a5c;min-height:1em;}
+#liveTalk .liveClose{
+  margin-top:.6em;width:100%;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;
+  background:linear-gradient(#fffdf4,#f2e7cb);border:2px solid var(--ink);
+  border-radius:.55em;padding:.38em;box-shadow:0 .16em 0 rgba(0,0,0,.3);
+}
+#liveTalk .liveClose:active{transform:translateY(.1em);}
 </style>
 </head>
 <body>
@@ -1213,6 +1298,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       <div id="updBanner" role="button" tabindex="0" aria-label="새 업데이트 적용">✨ 새 업데이트가 있어요! <b>눌러서 적용</b></div>
       <div id="liveBadge" role="button" tabindex="0" aria-label="실시간 접속자 보기">🟢 현재 <b>0</b>명 접속 중</div>
       <div id="livePop" role="dialog" aria-label="실시간 접속자"></div>
+      <div id="liveTalk" role="dialog" aria-label="모험가와 대화"></div>
     </div>
   </div>
   <div id="controls">
@@ -2238,12 +2324,19 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     function ensure() {
       if (muted) return null;
       try {
+        if (ctx && ctx.state === 'closed') ctx = null;
         if (!ctx) {
           const AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return null;
           ctx = new AC();
         }
-        if (ctx.state === 'suspended') ctx.resume();
+        /* v20 : iOS 는 suspended / interrupted 에서 시작 — running 이 아니면 매번 재개 시도 */
+        if (ctx.state !== 'running') {
+          try {
+            const p = ctx.resume();
+            if (p && p.catch) p.catch(function () {});
+          } catch (e) { /* noop */ }
+        }
         return ctx;
       } catch (e) { return null; }
     }
@@ -2310,9 +2403,11 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       },
       setMuted(m) { muted = m; },
       isMuted() { return muted; },
+      hasCtx() { return !!ctx && ctx.state !== 'closed'; },
       /* v10 : BGM 이 같은 AudioContext 를 함께 쓰도록 노출 (음소거와 무관하게 컨텍스트 확보) */
       rawCtx() {
         try {
+          if (ctx && ctx.state === 'closed') ctx = null;
           if (!ctx) {
             const AC = window.AudioContext || window.webkitAudioContext;
             if (!AC) return null;
@@ -2323,7 +2418,13 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       },
       resumeCtx() {
         const c = this.rawCtx();
-        if (c && c.state === 'suspended') { try { c.resume(); } catch (e) { /* noop */ } }
+        /* v20 : suspended · interrupted · closed 들은 모두 재개 대상 */
+        if (c && c.state !== 'running') {
+          try {
+            const p = c.resume();
+            if (p && p.catch) p.catch(function () {});
+          } catch (e) { /* noop */ }
+        }
         return c;
       }
     };
@@ -2759,7 +2860,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     function tick() {
       const c = ctx();
       if (!c || !curKey) return;
-      if (c.state === 'suspended') { try { c.resume(); } catch (e) { /* noop */ } return; }
+      /* v20 : suspended · interrupted 모두 재개 대상 (iOS) */
+      if (c.state !== 'running') { try { c.resume(); } catch (e) { /* noop */ } return; }
       const tr = TRACKS[curKey];
       if (!tr) return;
       const bpm = tr.bpm * ((curVar && curVar.tempoMul) || 1);
@@ -2790,7 +2892,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       if (!ensureMaster()) return;
       const c = ctx();
       if (!c) return;
-      if (c.state === 'suspended') { try { c.resume(); } catch (e) { /* noop */ } }
+      if (c.state !== 'running') { try { c.resume(); } catch (e) { /* noop */ } }
       step = 0;
       nextTime = c.currentTime + 0.07;
       playing = true;
@@ -2906,7 +3008,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     function resume() {
       const c = ctx();
       if (!c) return;
-      if (c.state === 'suspended') { try { c.resume(); } catch (e) { /* noop */ } }
+      if (c.state !== 'running') { try { c.resume(); } catch (e) { /* noop */ } }
       if (curKey && !playing) restart();
     }
 
@@ -2921,6 +3023,124 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
     return { play, playArea, playBattle, setDanger, leaveBattle, setMuted, resume, state, fanfare, TRACKS, THEME_TRACK };
   })();
+
+  /* ============================================================
+     v20 : iOS Safari · 카톡 인앱(WKWebView) 오디오 잠금 해제
+     · iOS 는 AudioContext 가 suspended 또는 interrupted 로 시작한다.
+     · 실제 제스처 핸들러 안에서 '동기적으로' resume() + 1샘플 무음 재생을 해야 풀린다.
+     · state !== running 이면 다음 터치마다 다시 시도하고,
+       visibilitychange / pageshow / focus 복귀 때도 재개한다.
+     · 잠금이 풀리면 그 순간 현재 씬의 BGM 을 실제로 시작시킨다.
+     ============================================================ */
+  const AudioUnlock = (function () {
+    let started = false, lastTry = 0, unlocked = false;
+
+    function silentPing(c) {
+      try {
+        const buf = c.createBuffer(1, 1, 22050);
+        const src = c.createBufferSource();
+        src.buffer = buf;
+        const g = c.createGain();
+        g.gain.value = 0.00001;
+        src.connect(g);
+        g.connect(c.destination);
+        src.start(0);
+        try { src.stop(0.02); } catch (e) { /* noop */ }
+        src.onended = function () { try { src.disconnect(); g.disconnect(); } catch (e) { /* noop */ } };
+      } catch (e) { /* noop */ }
+    }
+
+    /* 잠금이 풀렸으니 지금 씬의 BGM 이 실제로 돌게 한다 */
+    function kickMusic() {
+      const c = Sound.rawCtx();
+      if (!c || c.state !== 'running') return;
+      try {
+        const st = Music.state();
+        if (Game.mode === 'battle') { if (!st.playing) Music.resume(); }
+        else if (Game.mode === 'field' && Game.started) {
+          if (!st.playing || !st.area) Music.playArea(Game.map, true);
+          else Music.resume();
+        }
+      } catch (e) { /* noop */ }
+    }
+
+    function check() {
+      const c = Sound.rawCtx();
+      if (!c) return false;
+      if (c.state === 'running') {
+        unlocked = true;
+        kickMusic();
+        return true;
+      }
+      return false;
+    }
+
+    /* 컨텍스트가 interrupted → running 으로 돌아오면 BGM 을 다시 살린다 */
+    let hooked = false;
+    function hookState() {
+      if (hooked) return;
+      const c = Sound.rawCtx();
+      if (!c) return;
+      hooked = true;
+      if (c.addEventListener) {
+        try {
+          c.addEventListener('statechange', function () {
+            if (c.state === 'running') { unlocked = true; kickMusic(); }
+          });
+        } catch (e) { /* noop */ }
+      }
+    }
+
+    /* 제스처 핸들러에서 동기적으로 불러야 한다 (await · setTimeout 뒤에 부르면 iOS 에서 실패) */
+    function prime() {
+      lastTry = Date.now();
+      const c = Sound.resumeCtx();
+      if (!c) return false;
+      hookState();
+      if (c.state !== 'running') silentPing(c);
+      const p = c.resume ? c.resume() : null;
+      if (p && p.then) p.then(check, function () {});
+      check();
+      setTimeout(check, 60);
+      setTimeout(check, 300);
+      return c.state === 'running';
+    }
+
+    function onVisible() {
+      if (document.hidden) return;
+      prime();
+      setTimeout(prime, 250);
+    }
+
+    function init() {
+      if (started) return;
+      started = true;
+      const opts = { passive: true };
+      ['touchstart', 'touchend', 'pointerdown', 'pointerup', 'mousedown', 'click', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, prime, opts);
+      });
+      document.addEventListener('visibilitychange', onVisible);
+      window.addEventListener('pageshow', prime);
+      window.addEventListener('focus', prime);
+      /* 5초마다 상태 점검 — 아직 안 풀렸으면 조용히 다시 시도 (다음 터치가 없어도 복구) */
+      setInterval(function () {
+        if (!Sound.hasCtx() || document.hidden) return;
+        const c = Sound.rawCtx();
+        if (!c) return;
+        if (c.state !== 'running' && Date.now() - lastTry > 4000) {
+          try {
+            const p = c.resume();
+            if (p && p.then) p.then(check, function () {});
+          } catch (e) { /* noop */ }
+        } else if (c.state === 'running' && !unlocked) {
+          check();
+        }
+      }, 5000);
+    }
+
+    return { init, prime, check, state: function () { const c = Sound.rawCtx(); return c ? c.state : 'none'; } };
+  })();
+
 /* ============================================================
    ART — 모든 그래픽은 코드로 그린 픽셀아트 (외부 이미지 없음)
    ============================================================ */
@@ -5644,8 +5864,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     humanSpriteCache[key] = res;
     return res;
   }
-  function drawHumanEx(g, x, y, dir, frame, who) {
-    const sp = humanSprite(who, dir, frame);
+  function drawHumanEx(g, x, y, dir, frame, who, genderOverride) {
+    const sp = humanSprite(who, dir, frame, genderOverride);
     const px = (sp.padX === undefined) ? sp.pad : sp.padX;
     const py = (sp.padY === undefined) ? sp.pad : sp.padY;
     g.drawImage(sp.src, Math.round(x) - px, Math.round(y) - py);
@@ -10420,6 +10640,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     } else if (stepLock > 0) {
       stepLock -= dt;
     }
+    /* v20 : 같은 지역 다른 모험가 위치 보간 · 근접 판정 */
+    if (window.__MA_MULTI) { try { window.__MA_MULTI.tick(dt); } catch (e) {} }
     updateFollower(dt);
     updateGrassBits(dt);
   }
@@ -10579,6 +10801,13 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     const m = mapOf(Game.map);
     // v18 : 선두 몬스터에게 말 걸기
     if (follower.ready && follower.x === tx && follower.y === ty) { talkToFollower(); return true; }
+    // v20 : 같은 지역 다른 모험가에게 말 걸기 (바라보는 칸 또는 내가 서 있는 칸)
+    if (window.__MA_MULTI && window.__MA_MULTI.openTalk) {
+      try {
+        const other = window.__MA_MULTI.atTile(tx, ty) || window.__MA_MULTI.atTile(player.x, player.y);
+        if (other && window.__MA_MULTI.openTalk(other.sid)) return true;
+      } catch (e) { /* noop */ }
+    }
     // NPC
     let npc = m.npcs.find(n => n.x === tx && n.y === ty);
     if (npc) { talkTo(npc); return true; }
@@ -13111,6 +13340,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     }
     /* v18 : 선두 몬스터 (나룻배를 탈 때는 물 위라 보이지 않는다) */
     if (follower.ready && Game.ride !== 'boat') list.push({ y: follower.py + TS, draw: () => drawFollower(g) });
+    /* v20 : 같은 지역에 접속한 다른 모험가 — 이름표 · 선두 몬스터와 함께 Y-sort */
+    if (window.__MA_MULTI) { try { pushRemoteAvatars(g, list); } catch (e) {} }
     // 플레이어
     list.push({
       y: player.py + TS, draw: () => {
@@ -13122,6 +13353,98 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     });
     list.sort((a, b) => a.y - b.y);
     for (const it of list) it.draw();
+  }
+
+  /* ============================================================
+     v20 : 같은 지역에 접속한 다른 모험가 (실시간 멀티)
+     · 위치는 __MA_MULTI 가 보간해 둔 sx·sy(타일 단위)를 그대로 쓴다
+     · 이름표 · (있다면) 선두 몬스터 · 말풍선 · 가까울 때 A 표시
+     ============================================================ */
+  function drawRemoteNameTag(g, cx, topY, text) {
+    if (!text) return;
+    g.save();
+    g.font = 'bold 7px "Galmuri11","DungGeunMo","Apple SD Gothic Neo",sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    const tw = Math.ceil(g.measureText(text).width);
+    const w = Math.max(16, tw + 8), h = 10;
+    const x = Math.round(cx - w / 2), y = Math.round(topY - h);
+    g.fillStyle = 'rgba(10,22,18,.55)';
+    g.fillRect(x + 1, y + 1, w, h);
+    g.fillStyle = '#fffdf3';
+    g.fillRect(x, y, w, h);
+    g.fillStyle = '#1e4a41';
+    g.fillRect(x, y, w, 1); g.fillRect(x, y + h - 1, w, 1);
+    g.fillRect(x, y, 1, h); g.fillRect(x + w - 1, y, 1, h);
+    g.fillStyle = '#16342c';
+    g.fillText(text, cx, y + h / 2 + 0.5);
+    g.restore();
+  }
+  function drawRemoteTalkMark(g, dx, dy) {
+    const bob = Math.round(Math.sin(tNow / 240) * 1.2);
+    const bx = dx + 17, by = dy - 24 + bob;
+    g.fillStyle = 'rgba(10,22,18,.45)'; g.fillRect(bx + 1, by + 1, 9, 9);
+    g.fillStyle = '#ffe9a8'; g.fillRect(bx, by, 9, 9);
+    g.fillStyle = '#6b4a04'; g.fillRect(bx, by, 9, 1); g.fillRect(bx, by + 8, 9, 1);
+    g.fillRect(bx, by, 1, 9); g.fillRect(bx + 8, by, 1, 9);
+    g.font = 'bold 7px "Galmuri11","DungGeunMo",sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('A', bx + 4.5, by + 4.7);
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  }
+  function drawRemoteBubble(g, cx, topY, text) {
+    g.save();
+    g.font = 'bold 8px "Galmuri11","DungGeunMo","Apple SD Gothic Neo",sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    const tw = Math.ceil(g.measureText(text).width);
+    const w = Math.max(18, tw + 9), h = 12;
+    const x = Math.round(cx - w / 2), y = Math.round(topY - h);
+    g.fillStyle = 'rgba(10,22,18,.28)';
+    g.fillRect(x + 1, y + 2, w, h);
+    g.fillStyle = '#fffdf2'; g.fillRect(x, y, w, h);
+    g.fillStyle = '#2b2440';
+    g.fillRect(x, y, w, 1); g.fillRect(x, y + h - 1, w, 1);
+    g.fillRect(x, y, 1, h); g.fillRect(x + w - 1, y, 1, h);
+    g.fillRect(cx - 1, y + h, 3, 1); g.fillRect(cx, y + h + 1, 1, 1);
+    g.fillStyle = '#1e3a33';
+    g.fillText(text, cx, y + h / 2 + 0.5);
+    g.restore();
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  }
+  function pushRemoteAvatars(g, list) {
+    const MP = window.__MA_MULTI;
+    if (!MP || !MP.avatars) return;
+    const avs = MP.avatars() || [];
+    for (let i = 0; i < avs.length; i++) {
+      const av = avs[i];
+      const px = av.sx * TS, py = av.sy * TS;
+      const dx = Math.round(px - cam.x), dy = Math.round(py - cam.y);
+      if (dx < -80 || dy < -100 || dx > viewW + 80 || dy > viewH + 100) continue;
+      const dir = av.dir || 'down';
+      list.push({
+        y: py + TS,
+        draw: () => {
+          const frame = av.moving ? (Math.floor(tNow / 130) % 2) : 0;
+          /* 발밑 그림자 */
+          g.fillStyle = 'rgba(14,28,20,.14)'; g.fillRect(dx + 4, dy + 14, 15, 3);
+          g.fillStyle = 'rgba(14,28,20,.20)'; g.fillRect(dx + 6, dy + 15, 11, 2);
+          /* 선두 몬스터 */
+          if (av.leadMon) {
+            try {
+              const sp = followerSprite(av.leadMon, dir);
+              const side = (dir === 'right') ? -13 : (dir === 'left' ? 13 : (i % 2 ? -13 : 13));
+              const bob = av.moving ? Math.round(Math.sin(tNow / 120) * 1) : Math.round(Math.sin(tNow / 700 + i) * 0.6);
+              g.drawImage(sp, dx + 8 + side - Math.round(sp.width / 2), dy + 14 - sp.height + bob);
+            } catch (e) { /* noop */ }
+          }
+          /* 다른 트레이너 캐릭터 */
+          drawHumanEx(g, dx, dy, dir, frame, 'player', av.gender === 'f' ? 'f' : 'm');
+          /* 머리 위 이름표 */
+          drawRemoteNameTag(g, dx + 8, dy - 22, av.label || av.name || '모험가');
+          if (av.near) drawRemoteTalkMark(g, dx, dy);
+          if (av.bubble && Date.now() < (av.bubbleUntil || 0)) drawRemoteBubble(g, dx + 8, dy - 34, av.bubble);
+        }
+      });
+    }
   }
 
   /* v16 : 의뢰 표시 (수락 전 !, 보고 가능 ?) */
@@ -20483,6 +20806,11 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       if (cf && cf.parentNode) {
         return { root: cf, back: () => { const c = $('shopConfirmCancel'); if (c) c.click(); } };
       }
+      /* v20 : 다른 모험가와의 대화 창 */
+      const talk = $('liveTalk');
+      if (talk && talk.classList.contains('show')) {
+        return { root: talk, back: () => { const c = talk.querySelector('.liveClose'); if (c) c.click(); } };
+      }
       const sl = $('skillLearn');
       if (sl && sl.classList.contains('show')) {
         return { root: sl, back: () => { if (SkillLearn.skipFn) SkillLearn.skipFn(); } };
@@ -22934,7 +23262,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   function openShop() {
     hideSheets();
     const { body } = openSheet('별빛 상점 · 코인 ' + Game.coins);
-    body.appendChild(el('div', 'emptyNote', '필요한 도구를 골라 주세요. 한 번 누를 때마다 1개씩 사요.'));
+    body.appendChild(el('div', 'emptyNote', '필요한 도구를 골라 주세요. 누르면 수량을 골라 한 번에 살 수 있어요.'));
     ITEM_ORDER.forEach(id => {
       const it = ITEMS[id];
       if (!it || !(it.price > 0)) return;   // v11 : 마스터볼·수정 파편은 상점에서 팔지 않는다
@@ -22964,30 +23292,82 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     body.appendChild(back);
   }
 
-  /* ---------------- v10 : 상점 구매 확인 ---------------- */
-  function shopConfirm(itemId) {
+  /* ---------------- v10 : 상점 구매 확인 — v20 : 수량(− / +) 선택 ---------------- */
+  function shopMaxQty(itemId) {
+    const it = ITEMS[itemId];
+    if (!it || !(it.price > 0)) return 0;
+    return Math.max(0, Math.min(99, Math.floor(Game.coins / it.price)));
+  }
+  function shopConfirm(itemId, qty0) {
     const it = ITEMS[itemId];
     const sheet = $('sheet');
     if (!it || !sheet) return false;
     const prev = $('shopConfirm');
     if (prev) prev.remove();
+    const maxQty = shopMaxQty(itemId);
+    let qty = Math.max(1, Math.min(qty0 || 1, maxQty || 1));
     const wrap = el('div', '');
     wrap.id = 'shopConfirm';
-    const canBuy = Game.coins >= it.price;
-    const left = Game.coins - it.price;
     wrap.innerHTML =
       '<div class="confirmCard" role="dialog" aria-modal="true" aria-label="구매 확인">' +
         '<div class="confirmTitle">구매하시겠습니까?</div>' +
         '<div class="confirmItem">' + it.name + '</div>' +
         '<div class="confirmDesc">' + it.desc + '</div>' +
-        '<div class="confirmCalc">가격 <b>' + it.price + ' C</b> · 보유 코인 ' + Game.coins + ' C<br>' +
-          (canBuy
-            ? '구매 후 <b>' + left + ' C</b> · ' + it.name + ' ' + ((Game.bag[itemId] || 0) + 1) + '개 보유'
-            : '<b>코인이 ' + (it.price - Game.coins) + ' C 부족해요</b>') +
+        '<div class="qtyRow">' +
+          '<button type="button" class="qtyBtn" data-d="-10" aria-label="10개 빼기">−10</button>' +
+          '<button type="button" class="qtyBtn" data-d="-1" aria-label="1개 빼기">−</button>' +
+          '<span class="qtyNum" id="shopQty">' + qty + '</span>' +
+          '<button type="button" class="qtyBtn" data-d="1" aria-label="1개 더하기">+</button>' +
+          '<button type="button" class="qtyBtn" data-d="10" aria-label="10개 더하기">+10</button>' +
+          '<button type="button" class="qtyMax" id="shopQtyMax">최대</button>' +
         '</div>' +
+        '<div class="confirmCalc" id="shopCalc"></div>' +
       '</div>';
     const card = wrap.querySelector('.confirmCard');
+    const qtyEl = wrap.querySelector('#shopQty');
+    const calcEl = wrap.querySelector('#shopCalc');
+    const maxBtn = wrap.querySelector('#shopQtyMax');
     const btns = el('div', 'confirmBtns');
+    const okBtn = el('button', 'menuBtn ok', '구매');
+    const quantBtns = Array.prototype.slice.call(wrap.querySelectorAll('.qtyBtn'));
+
+    function paint() {
+      const total = it.price * qty;
+      const left = Game.coins - total;
+      const canBuy = maxQty >= 1;
+      qtyEl.textContent = String(qty);
+      calcEl.innerHTML = canBuy
+        ? '가격 <b>' + it.price + ' C</b> × <b>' + qty + '개</b> = <b>' + total + ' C</b><br>' +
+          '보유 코인 ' + Game.coins + ' C → 구매 후 <b>' + left + ' C</b> · ' + it.name + ' ' +
+          ((Game.bag[itemId] || 0) + qty) + '개 보유<br><span class="qtyHint">최대 ' + maxQty + '개까지 살 수 있어요</span>'
+        : '<b>코인이 ' + (it.price - Game.coins) + ' C 부족해요</b> · 최대 0개';
+      quantBtns.forEach(b => {
+        const d = parseInt(b.getAttribute('data-d'), 10) || 0;
+        b.disabled = !canBuy || (d < 0 && qty <= 1) || (d > 0 && qty >= maxQty);
+      });
+      maxBtn.disabled = !canBuy || qty >= maxQty;
+      okBtn.disabled = !canBuy;
+      okBtn.textContent = canBuy ? '구매 · ' + (it.price * qty) + ' C' : '코인 부족';
+    }
+    quantBtns.forEach(b => {
+      b.addEventListener('click', (ev) => {
+        ev.preventDefault(); ev.stopPropagation();
+        const d = parseInt(b.getAttribute('data-d'), 10) || 0;
+        const next = Math.max(1, Math.min(maxQty || 1, qty + d));
+        if (next === qty) { Sound.cancel(); return; }
+        qty = next;
+        Sound.blip();
+        paint();
+      });
+    });
+    maxBtn.addEventListener('click', (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      if (maxQty < 1) { Sound.cancel(); return; }
+      qty = maxQty;
+      Sound.blip();
+      paint();
+    });
+
     const cancel = el('button', 'menuBtn', '취소');
     cancel.type = 'button';
     cancel.id = 'shopConfirmCancel';
@@ -22996,30 +23376,33 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       wrap.remove();
       Sound.cancel();
     });
-    const okBtn = el('button', 'menuBtn ok', '구매');
     okBtn.type = 'button';
     okBtn.id = 'shopConfirmOk';
-    okBtn.disabled = !canBuy;
     okBtn.addEventListener('click', (ev) => {
       ev.preventDefault(); ev.stopPropagation();
+      if (okBtn.disabled) return;
       wrap.remove();
-      buyItem(itemId);
+      buyItem(itemId, qty);
     });
     btns.appendChild(cancel);
     btns.appendChild(okBtn);
     card.appendChild(btns);
     sheet.appendChild(wrap);
+    paint();
     return true;
   }
 
-  function buyItem(itemId) {
+  function buyItem(itemId, qty) {
     const it = ITEMS[itemId];
     if (!it) return false;
-    if (Game.coins < it.price) { toast('코인이 부족해요'); Sound.cancel(); return false; }
-    Game.coins -= it.price;
-    Game.bag[itemId] = (Game.bag[itemId] || 0) + 1;
+    let n = Math.max(1, Math.floor(qty || 1));
+    const maxQty = shopMaxQty(itemId);
+    if (maxQty < 1) { toast('코인이 부족해요'); Sound.cancel(); return false; }
+    if (n > maxQty) n = maxQty;
+    Game.coins -= it.price * n;
+    Game.bag[itemId] = (Game.bag[itemId] || 0) + n;
     Sound.ok();
-    toast(it.name + '을(를) 샀어요 · 보유 ' + Game.bag[itemId] + '개');
+    toast(it.name + ' ' + n + '개를 샀어요 · 보유 ' + Game.bag[itemId] + '개' + (n > 1 ? ' · ' + (it.price * n) + ' C' : ''));
     updateHud();
     openShop();
     return true;
@@ -23344,7 +23727,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       '<button class="tbtn" id="btnFriend">친구 대전<small>같은 기기 2P · 파티 코드로 겨루기</small></button>' +
       '<button class="tbtn code" id="btnCode">세이브 코드로 시작</button>' +
       '</div>' +
-      '<div class="ver">PROTOTYPE v19.1 · 타이틀에서 세이브 코드로 바로 시작 · 로드 직후 이동 멈춤 수정 · 아이폰·카톡 배틀 화면 레이아웃 · 하트골드풍 필드 · 파티 순서 바꾸기</div>' +
+      '<div class="ver">PROTOTYPE v20.0 · 같은 지역 동시접속 만남 · 아이폰·카톡 소리 수정 · 상점 수량 구매</div>' +
       '<div class="hintline">소리를 켜면 더 즐거워요 · 카드 우측 상단 SOUND</div>';
     let armed = false;
     $('btnNew').addEventListener('click', () => {
@@ -23973,6 +24356,23 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       ev.preventDefault();
       advanceDialog();
     });
+    /* v20 : 필드 캔버스에서 다른 모험가를 콕 누르면 말 걸기 */
+    const cv = $('screen');
+    if (cv) {
+      cv.addEventListener('pointerdown', (ev) => {
+        if (Game.mode !== 'field' || isDialogOpen() || sheetOpen() || Game.introLock) return;
+        if (!window.__MA_MULTI || !window.__MA_MULTI.tapAt) return;
+        try {
+          const r = cv.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          const sx = (ev.clientX - r.left) / r.width * W;
+          const sy = (ev.clientY - r.top) / r.height * H;
+          const tx = Math.floor((cam.x + sx / FIELD_ZOOM) / TS);
+          const ty = Math.floor((cam.y + sy / FIELD_ZOOM) / TS);
+          if (window.__MA_MULTI.tapAt(tx, ty)) ev.preventDefault();
+        } catch (e) { /* noop */ }
+      });
+    }
     // 음소거
     $('muteBtn').addEventListener('click', () => {
       const m = !Sound.isMuted();
@@ -24201,7 +24601,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '19.1';
+  const APP_VERSION = '20.0';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -24257,7 +24657,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     ControlPref.apply();
     Stick.init();
     /* v10 : iOS Safari·Android Chrome 은 첫 터치/클릭 뒤에야 오디오가 열린다 */
-    const unlockAudio = () => { Sound.resumeCtx(); Music.resume(); };
+    /* v20 : iOS · 카톡 인앱 오디오 잠금 해제 (제스처 · 복귀 · 주기 재시도) */
+    AudioUnlock.init();
     const ub = $('updBanner');
     if (ub) {
       ub.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); applyUpdate(); });
@@ -24266,9 +24667,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     checkVersion();
     setInterval(checkVersion, 5 * 60 * 1000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(); });
-    window.addEventListener('pointerdown', unlockAudio, { passive: true });
-    window.addEventListener('touchstart', unlockAudio, { passive: true });
-    window.addEventListener('keydown', unlockAudio);
+    /* v20 : AudioUnlock.init() 이 위 이벤트들을 대신 잡는다 */
     boot();
     updateHud();
     requestAnimationFrame(loop);
@@ -24335,7 +24734,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     wildScaleOf, EXP_BOOST, TRAINER_EXP_MULT, drawLandmark, awardExp, winBattle, beginBattle,
     playSkillFx, MOVE_FX, FX_LIB, fxHome, HEAVY_FX, wildHpScaleOf, Nav,
     follower, followerMon, talkToFollower, lampsOf, bigTree, treeKindOf, fieldLightMood,
-    version: '19.1',
+    version: '20.0',
     /* v17 : 검증용 노출 */
     battleBiomeFor, battleMoodOf, trainerPortrait, drawHuman32, spawnDmgPopup, drawDamagePopups,
     endBattle: () => { try { endBattle(); } catch (e) {} },
@@ -24347,9 +24746,13 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 </script>
 <script>
 /* ============================================================
-   v15 : 실시간 접속자 · 누적 방문자 (Firebase Realtime Database)
-   - 게임 본체와 분리된 별도 스크립트. SDK(CDN) 로드가 실패하거나
-     file:// 로 열어 오프라인이어도 게임은 그대로 동작한다.
+   v20 : 실시간 접속자 · 같은 지역 동시접속(멀티) · 누적 방문자
+   - Firebase Realtime Database (monster-adventure-live)
+   - 게임 본체와 분리된 별도 스크립트.
+     SDK(CDN) 로드가 실패하거나 file:// 로 열어 오프라인이어도 게임은 그대로 동작한다.
+   - 트래픽 : 이동 시 250ms 쓰로틀 · 8초 하트비트 · 25초 미갱신 만료
+   - 같은 mapId 에 있는 다른 모험가의 x·y·dir·name·leadMon·badges 를 받아
+     게임 필드 캔버스에 이름표·선두 몬스터와 함께 그린다 (그리기는 게임 쪽 drawEntities).
    ============================================================ */
 (function () {
   'use strict';
@@ -24376,6 +24779,10 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     ]
   };
 
+  var MOVE_MS = 250;        /* 이동 위치 전송 최소 간격 */
+  var BEAT_MS = 8000;       /* 하트비트 */
+  var EXPIRE_MS = 25000;    /* 25초 넘게 갱신이 없으면 그 자리에서 사라진다 */
+
   var Live = {
     status: 'loading',   // loading | online | reconnect | offline
     everOnline: false,
@@ -24389,7 +24796,18 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     players: {},
     area: '',
     starter: '',
-    error: ''
+    error: '',
+    /* v20 : 내 위치·모습 */
+    name: '',
+    mapId: '',
+    x: 0, y: 0, dir: 'down',
+    lastSentAt: 0,
+    lastMsg: null,
+    /* v20 : 같은 지역 다른 모험가 */
+    list: [],
+    bySid: {},
+    lastRebuild: 0,
+    talkedSid: ''
   };
   window.__MA_LIVE = Live;
 
@@ -24399,26 +24817,70 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     Live.sid = 'p' + new Date().getTime();
   }
 
+  /* ---------- 저장소 · 문자열 ---------- */
+  function store(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function nickNow() {
+    var n = load('ma_nick_v1');
+    if (!n || !String(n).replace(/\s+/g, '')) {
+      n = '모험가' + (100 + Math.floor(Math.random() * 900));
+      store('ma_nick_v1', n);
+    }
+    n = String(n).replace(/[\r\n\t]/g, ' ').trim().slice(0, 10);
+    return n || '모험가';
+  }
+  Live.name = nickNow();
+
   /* ---------- 게임 상태 읽기 (게임 내부에 의존하지 않도록 방어적으로) ---------- */
   function gameState() {
-    var area = '', starter = '';
+    var st = {
+      area: '', starter: '', mapId: '', x: 0, y: 0, dir: 'down',
+      gender: 'm', badges: 0, leadMon: '', leadName: '', mode: 'title', inField: false
+    };
     try {
       var MA = window.__MONSTER_ADV;
       if (MA && MA.Game) {
+        st.mode = MA.Game.mode || 'title';
+        st.gender = MA.Game.gender === 'f' ? 'f' : 'm';
+        st.badges = (MA.Game.badges && MA.Game.badges.length) || 0;
+        st.inField = st.mode === 'field' && !!MA.Game.started;
         var m = MA.MAPS && MA.MAPS[MA.Game.map];
-        if (m && m.name) area = String(m.name);
-        var p = MA.Game.party && MA.Game.party[0];
-        if (p && p.id) starter = String(p.id);
+        if (m && m.name) st.area = String(m.name);
+        var party = MA.Game.party || [];
+        var lead = null;
+        for (var i = 0; i < party.length; i++) {
+          if (party[i] && party[i].id && party[i].hp > 0) { lead = party[i]; break; }
+        }
+        if (!lead && party[0] && party[0].id) lead = party[0];
+        if (lead) {
+          st.leadMon = String(lead.id);
+          st.starter = st.leadMon;
+          var sp = MA.SPECIES && MA.SPECIES[lead.id];
+          if (sp) st.leadName = String(sp.name || '');
+        }
+        if (st.inField) {
+          st.mapId = String(MA.Game.map || '');
+          if (MA.player) {
+            st.x = Math.round(MA.player.x * 100) / 100;
+            st.y = Math.round(MA.player.y * 100) / 100;
+            st.dir = MA.player.dir || 'down';
+          }
+        }
       }
     } catch (e) {}
-    if (!area) {
+    if (!st.area) {
       var chip = document.querySelector('#hud .loc');
-      if (chip && chip.textContent) area = chip.textContent.replace(/\s+/g, ' ').trim();
+      if (chip && chip.textContent) st.area = chip.textContent.replace(/\s+/g, ' ').trim();
     }
-    if (area.length > 40) area = area.slice(0, 40);
-    if (!area) area = '모험 준비 중';
-    if (!starter) starter = '미선택';
-    return { area: area, starter: starter };
+    if (st.area.length > 40) st.area = st.area.slice(0, 40);
+    if (!st.area) st.area = '모험 준비 중';
+    if (!st.starter) st.starter = '미선택';
+    return st;
   }
   function gameMode() {
     try {
@@ -24427,13 +24889,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     } catch (e) {}
     return 'title';
   }
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
 
-  /* ---------- SDK 로더 (CDN 실패 시 대체 CDN, 그래도 실패하면 조용히 오프라인) ---------- */
+  /* ---------- SDK 로더 ---------- */
   function loadOne(url, ms) {
     return new Promise(function (ok, bad) {
       var s = document.createElement('script');
@@ -24462,14 +24919,34 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
 
   /* ---------- 접속자 추적 ---------- */
-  function pushMine(patch) {
-    if (!Live.db || !Live.online) return;
+  function pushMine() {
+    if (!Live.db || !Live.online) return null;
+    var st = gameState();
+    var now = Date.now();
+    var patch = {
+      joinedAt: Live.joinedAt || now,
+      area: st.area, starter: st.starter, v: 20, ts: now,
+      name: Live.name, gender: st.gender, badges: st.badges,
+      mapId: st.inField ? st.mapId : '',
+      x: st.inField ? st.x : 0,
+      y: st.inField ? st.y : 0,
+      dir: st.inField ? st.dir : 'down',
+      leadMon: st.leadMon, leadName: st.leadName
+    };
+    if (Live.lastMsg && now - Live.lastMsg.at < 8000) patch.msg = Live.lastMsg;
+    Live.area = st.area;
+    Live.starter = st.starter;
+    Live.mapId = st.mapId;
+    Live.x = st.x; Live.y = st.y; Live.dir = st.dir;
+    Live.lastSentAt = now;
     try {
       Live.db.ref('presence/' + Live.sid).update(patch).then(null, function (e) {
         Live.error = 'write:' + ((e && e.message) || '');
       });
     } catch (e) {}
+    return patch;
   }
+
   function countVisit() {
     if (!Live.db) return;
     var key = 'ma_live_visit_v1';
@@ -24488,27 +24965,22 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     Live.db = db;
     var me = db.ref('presence/' + Live.sid);
 
-    /* .info/connected : 연결될 때마다 접속 표시를 (다시) 남기고, 끊기면 서버가 지운다 */
     db.ref('.info/connected').on('value', function (snap) {
       var on = snap.val() === true;
       Live.online = on;
       if (!on) {
-        /* .info/connected 는 첫 연결 전에도 false 를 한 번 보낸다 —
-           한 번도 붙은 적이 없으면 '확인 중'을 유지하고, 끊긴 경우만 재연결 표시 */
         Live.status = Live.everOnline ? 'reconnect' : 'loading';
         render();
         return;
       }
       Live.everOnline = true;
       me.onDisconnect().remove().then(function () {
-        var st = gameState();
         Live.joinedAt = Date.now();
-        Live.area = st.area;
-        Live.starter = st.starter;
         Live.status = 'online';
         render();
         countVisit();
-        return me.update({ joinedAt: Live.joinedAt, area: st.area, starter: st.starter, v: 15 });
+        pushMine();
+        return null;
       }).then(null, function (e) {
         Live.status = 'offline';
         Live.error = 'presence:' + ((e && e.message) || '');
@@ -24518,7 +24990,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       if (Live.status !== 'online') { Live.status = 'offline'; render(); }
     });
 
-    /* 접속자 목록 실시간 구독 */
+    /* 접속자 목록 실시간 구독 — 목록이 바뀌면 곧바로 같은 지역 목록을 다시 만든다 */
     db.ref('presence').on('value', function (snap) {
       var v = snap.val() || {};
       var n = 0;
@@ -24526,12 +24998,13 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       Live.players = v;
       Live.count = n;
       if (Live.online) Live.status = 'online';
+      Live.lastRebuild = 0;
+      rebuild(Date.now());
       render();
     }, function () {
       if (Live.status !== 'online') { Live.status = 'offline'; render(); }
     });
 
-    /* 누적 방문자 */
     db.ref('stats/visits').on('value', function (snap) {
       var v = snap.val();
       Live.visits = (typeof v === 'number') ? v : null;
@@ -24539,11 +25012,212 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     }, function () {});
   }
 
+  /* ============================================================
+     v20 : 같은 지역 다른 모험가 — 위치 보간 · 말풍선 · 근접 판정
+     ============================================================ */
+  function rebuild(now) {
+    Live.lastRebuild = now;
+    var myMap = Live.mapId;
+    var seen = {};
+    var list = [];
+    if (myMap) {
+      for (var k in Live.players) {
+        if (!Object.prototype.hasOwnProperty.call(Live.players, k)) continue;
+        if (k === Live.sid) continue;
+        var p = Live.players[k] || {};
+        if (!p.mapId || String(p.mapId) !== myMap) continue;
+        if (typeof p.x !== 'number' || typeof p.y !== 'number') continue;
+        var ts = typeof p.ts === 'number' ? p.ts : 0;
+        if (!ts || now - ts > EXPIRE_MS) continue;
+        seen[k] = 1;
+        var av = Live.bySid[k];
+        if (!av) {
+          av = { sid: k, sx: p.x, sy: p.y, tx: p.x, ty: p.y };
+          Live.bySid[k] = av;
+        }
+        if (av.tx !== p.x || av.ty !== p.y) av.moveAt = now;
+        av.tx = p.x; av.ty = p.y;
+        av.dir = (p.dir === 'up' || p.dir === 'left' || p.dir === 'right') ? p.dir : 'down';
+        av.name = String(p.name || '모험가').slice(0, 10);
+        av.gender = p.gender === 'f' ? 'f' : 'm';
+        av.leadMon = p.leadMon ? String(p.leadMon) : '';
+        av.leadName = p.leadName ? String(p.leadName) : '';
+        av.badges = typeof p.badges === 'number' ? p.badges : 0;
+        av.area = p.area ? String(p.area) : '';
+        av.ts = ts;
+        av.label = av.name + (av.badges > 0 ? ' ★' + av.badges : '');
+        /* 인사말 말풍선 — 새 메시지만 3.8초 동안 */
+        if (p.msg && p.msg.t && typeof p.msg.at === 'number') {
+          if (p.msg.at > (av.msgAt || 0) && now - p.msg.at < 6000) {
+            av.msgAt = p.msg.at;
+            av.bubble = String(p.msg.t).slice(0, 24);
+            av.bubbleUntil = now + 3800;
+          }
+        }
+        list.push(av);
+      }
+    }
+    for (var s in Live.bySid) {
+      if (!seen[s]) delete Live.bySid[s];
+    }
+    /* 가까운 순으로 정렬 (말 걸기 대상 고르기 편하게) */
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i];
+      a.dist = Math.abs(a.tx - Live.x) + Math.abs(a.ty - Live.y);
+      a.near = a.dist <= 1.01;
+    }
+    list.sort(function (x, y) { return x.dist - y.dist; });
+    Live.list = list;
+  }
+
+  function tick(dt) {
+    var now = Date.now();
+    try {
+      var MA = window.__MONSTER_ADV;
+      if (MA && MA.player) { Live.x = MA.player.x; Live.y = MA.player.y; }
+    } catch (e) {}
+    if (!Live.lastRebuild || now - Live.lastRebuild > 200) rebuild(now);
+    var k = 1 - Math.exp(-Math.max(0, Math.min(0.12, dt || 0.016)) * 13);
+    for (var i = 0; i < Live.list.length; i++) {
+      var av = Live.list[i];
+      var dx = av.tx - av.sx, dy = av.ty - av.sy;
+      if (Math.abs(dx) > 12 || Math.abs(dy) > 12) { av.sx = av.tx; av.sy = av.ty; }
+      else if (Math.abs(dx) > 0.002 || Math.abs(dy) > 0.002) {
+        av.sx += dx * k; av.sy += dy * k;
+        if (Math.abs(av.tx - av.sx) < 0.004) av.sx = av.tx;
+        if (Math.abs(av.ty - av.sy) < 0.004) av.sy = av.ty;
+      }
+      av.moving = now < (av.moveAt || 0) + 200;
+    }
+  }
+
+  function avatars() { return Live.list; }
+  function findAvatar(sid) {
+    for (var i = 0; i < Live.list.length; i++) if (Live.list[i].sid === sid) return Live.list[i];
+    return null;
+  }
+  function atTile(x, y) {
+    for (var i = 0; i < Live.list.length; i++) {
+      var av = Live.list[i];
+      if (Math.round(av.sx) === x && Math.round(av.sy) === y) return av;
+    }
+    return null;
+  }
+
+  /* ---------- v20 : 말 걸기 창 ---------- */
+  var GREETS = [
+    { t: '안녕!', l: '안녕!' },
+    { t: '화이팅!', l: '화이팅!' },
+    { t: '같이 모험하자!', l: '같이 모험하자!' },
+    { t: '👍', l: '👍 좋아요' },
+    { t: '✨', l: '✨ 멋져요' }
+  ];
+
+  function closeTalk() {
+    var el = document.getElementById('liveTalk');
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+    Live.talkedSid = '';
+  }
+
+  function openTalk(sid) {
+    var av = findAvatar(sid);
+    if (!av) return false;
+    closeTalk();
+    Live.talkedSid = sid;
+    var ui = document.getElementById('ui');
+    if (!ui) return false;
+    var wrap = document.createElement('div');
+    wrap.id = 'liveTalk';
+    wrap.className = 'show';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-label', av.name + ' 님과 대화');
+    var head = '<div class="talkCard liveCard">' +
+      '<h3>' + esc(av.name) + '</h3>' +
+      '<div class="talkArea">' + esc(av.area || Live.mapId) + '</div>' +
+      '<div class="talkRow"><span class="talkIco"></span>' +
+        '<span class="talkWho"><b>' + esc(av.leadName || '아직 몬스터 없음') + '</b>' +
+        '<i>대표 몬스터</i></span></div>' +
+      '<div class="talkBadge">★ 배지 ' + av.badges + '/8</div>' +
+      '<div class="talkEmo">';
+    var btns = GREETS.map(function (g, i) {
+      return '<button type="button" class="emoBtn" data-t="' + esc(g.t) + '">' + esc(g.l) + '</button>';
+    }).join('');
+    var tail = '</div>' +
+      '<div class="talkNote">인사말을 보내면 상대 머리 위에 말풍선이 떠요</div>' +
+      '<button type="button" class="liveClose">닫기</button>' +
+      '</div>';
+    wrap.innerHTML = head + btns + tail;
+
+    /* 대표 몬스터 아이콘 */
+    try {
+      var ico = wrap.querySelector('.talkIco');
+      var MA = window.__MONSTER_ADV;
+      if (ico && av.leadMon && MA && MA.monsterSprite) {
+        var cv = document.createElement('canvas');
+        cv.width = 40; cv.height = 40;
+        var g = cv.getContext('2d');
+        g.imageSmoothingEnabled = false;
+        g.drawImage(MA.monsterSprite(av.leadMon), 0, 0, 40, 40);
+        ico.appendChild(cv);
+      }
+    } catch (e) {}
+
+    wrap.addEventListener('click', function (ev) {
+      var el = ev.target;
+      if (el && el.className && String(el.className).indexOf('liveClose') >= 0) {
+        closeTalk();
+        try { if (window.__MONSTER_ADV && window.__MONSTER_ADV.Sound) window.__MONSTER_ADV.Sound.cancel(); } catch (e) {}
+        return;
+      }
+      if (el && el.getAttribute && el.getAttribute('data-t')) {
+        sendGreet(el.getAttribute('data-t'));
+      }
+    });
+    ui.appendChild(wrap);
+    try { if (window.__MONSTER_ADV && window.__MONSTER_ADV.Sound) window.__MONSTER_ADV.Sound.ok(); } catch (e) {}
+    return true;
+  }
+
+  function sendGreet(text) {
+    if (!text) return;
+    Live.lastMsg = { t: String(text).slice(0, 24), at: Date.now(), id: 'g' + Math.random().toString(36).slice(2, 7) };
+    pushMine();
+    var note = document.querySelector('#liveTalk .talkNote');
+    if (note) note.innerHTML = '보냈어요! <b>' + esc(text) + '</b>';
+  }
+
+  /* 캔버스 탭 : 가까운 모험가를 누르면 말 걸기 */
+  function tapAt(x, y) {
+    var av = atTile(x, y);
+    if (!av) return false;
+    if (av.dist > 2.2) {
+      showToast('조금 더 가까이 가서 말을 걸어 보세요');
+      return true;
+    }
+    return openTalk(av.sid);
+  }
+
+  function showToast(msg) {
+    try {
+      var t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(function () { t.classList.remove('show'); }, 1600);
+    } catch (e) {}
+  }
+
   /* ---------- 화면 표시 ---------- */
   var badgeEl = null, popEl = null;
 
+  function nearCount() { return (Live.list && Live.list.length) || 0; }
+
   function stateText() {
-    if (Live.status === 'online') return '🟢 현재 <b>' + Live.count + '</b>명 접속 중';
+    if (Live.status === 'online') {
+      return '🟢 현재 <b>' + Live.count + '</b>명' +
+        (Live.mapId ? ' · 이 지역 <b>' + (nearCount() + 1) + '</b>명' : ' 접속 중');
+    }
     if (Live.status === 'reconnect') return '⚫ 연결 끊김 · 재연결 중…';
     if (Live.status === 'loading') return '⚪ 접속자 확인 중…';
     return '⚫ 오프라인';
@@ -24557,6 +25231,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (Live.status === 'loading') return '⚪ 접속자 정보를 불러오는 중…';
     return '⚫ 오프라인 모드 · 접속자 정보를 불러오지 못했어요';
   }
+
   function popHtml() {
     var groups = {}, order = [];
     for (var k in Live.players) {
@@ -24569,7 +25244,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       if (k === Live.sid) groups[a].me = 1;
     }
     order.sort(function (x, y) {
-      return (groups[y].n - groups[x].n) || (groups[y].me - groups[x].me) || x.localeCompare(y);
+      return (groups[y].me - groups[x].me) || (groups[y].n - groups[x].n) || x.localeCompare(y);
     });
     var lis = order.length ? order.map(function (a) {
       var g = groups[a];
@@ -24585,11 +25260,26 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
           ? '<div class="liveTot">⚫ 연결이 끊겼어요 · 다시 연결하는 중…</div>'
           : '<div class="liveTot">⚫ 오프라인 · 지금은 접속자 수를 볼 수 없어요</div>'));
 
+    var here = Live.mapId
+      ? '<div class="liveHere">같은 지역에 <b>' + (nearCount() + 1) + '</b>명 · ' + esc((Live.area || '').slice(0, 24)) + '</div>'
+      : '<div class="liveHere">필드에 들어가면 같은 지역 모험가가 보여요</div>';
+
+    var mates = (Live.list && Live.list.length)
+      ? '<div class="liveMates"><b>같은 지역 모험가</b>' + Live.list.map(function (av) {
+          return '<span class="mate"><i class="dot"></i>' + esc(av.name) +
+            (av.leadName ? ' · ' + esc(av.leadName) : '') + ' <em>★' + av.badges + '</em></span>';
+        }).join('') + '</div>'
+      : '';
+
     return '<div class="liveCard">' +
       '<h3>실시간 접속자</h3>' +
       head +
+      here +
       '<div class="liveVisits">누적 방문 ' + (Live.visits === null ? '–' : Live.visits) + '회</div>' +
       '<ul>' + lis + '</ul>' +
+      mates +
+      '<div class="nickRow"><input id="liveNick" type="text" maxlength="10" value="' + esc(Live.name) + '" aria-label="내 이름표">' +
+      '<button type="button" class="nickSave">이름표 저장</button></div>' +
       '<button type="button" class="liveClose">닫기</button>' +
       '</div>';
   }
@@ -24617,10 +25307,18 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         }
       }
       if (popEl && popEl.classList.contains('show')) {
+        var fresh = Live.name;
+        var nickEl = popEl.querySelector('#liveNick');
+        if (nickEl && document.activeElement === nickEl) fresh = nickEl.value;
         var ph = popHtml();
         if (popEl.getAttribute('data-t') !== ph) {
           popEl.innerHTML = ph;
           popEl.setAttribute('data-t', ph);
+          var inp = popEl.querySelector('#liveNick');
+          if (inp) {
+            inp.value = fresh;
+            inp.addEventListener('input', function () { popEl.setAttribute('data-t', ''); });
+          }
         }
       }
     } catch (e) {}
@@ -24720,6 +25418,19 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (popEl) {
       popEl.addEventListener('click', function (e) {
         var el = e.target;
+        if (el && el.className && String(el.className).indexOf('nickSave') >= 0) {
+          var inp = document.getElementById('liveNick');
+          var v = inp ? String(inp.value || '').replace(/[\r\n\t]/g, ' ').trim().slice(0, 10) : '';
+          if (v) {
+            Live.name = v;
+            store('ma_nick_v1', v);
+            pushMine();
+            popEl.setAttribute('data-t', '');
+            render();
+            showToast('이름표를 "' + v + '"(으)로 바꿨어요');
+          }
+          return;
+        }
         if (el && el.className && String(el.className).indexOf('liveClose') >= 0) { closePop(); return; }
         if (el === popEl) closePop();
       });
@@ -24728,14 +25439,18 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     hookMenu();
   }
 
-  /* 지역이 바뀌면 접속 표시의 지역도 따라 갱신 */
-  function pushArea() {
+  /* ---------- 250ms 펄스 : 이동 위치 전송 · 하트비트 ---------- */
+  function pulse() {
     if (!Live.db || !Live.online) return;
     var st = gameState();
-    if (st.area === Live.area && st.starter === Live.starter) return;
-    Live.area = st.area;
-    Live.starter = st.starter;
-    pushMine({ joinedAt: Live.joinedAt || Date.now(), area: st.area, starter: st.starter, v: 15 });
+    var now = Date.now();
+    var moved = st.mapId !== Live.mapId || st.x !== Live.x || st.y !== Live.y ||
+      st.dir !== Live.dir || st.area !== Live.area;
+    if (moved) {
+      if (now - Live.lastSentAt >= MOVE_MS) pushMine();
+    } else if (now - Live.lastSentAt >= BEAT_MS) {
+      pushMine();
+    }
   }
 
   function start() {
@@ -24743,9 +25458,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     Live.bootAt = Date.now();
     setInterval(function () {
       if (Live.status === 'loading' && Live.bootAt && Date.now() - Live.bootAt > 15000) Live.status = 'offline';
+      try { pulse(); } catch (e) {}
       render();
-      pushArea();
-    }, 1500);
+    }, MOVE_MS);
     if (!window.Promise) { giveUp('no-promise'); return; }
     if (!window.fetch) { giveUp('no-fetch'); return; }
     loadDual(SRC.app)
@@ -24761,13 +25476,26 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       .catch(function (e) { giveUp((e && e.message) || 'sdk'); });
   }
 
+  /* 게임 쪽에서 쓰는 훅 */
+  window.__MA_MULTI = {
+    tick: tick,
+    avatars: avatars,
+    atTile: atTile,
+    tapAt: tapAt,
+    openTalk: openTalk,
+    closeTalk: closeTalk,
+    sendGreet: sendGreet,
+    nearCount: nearCount,
+    me: function () { return { sid: Live.sid, name: Live.name, mapId: Live.mapId, x: Live.x, y: Live.y, status: Live.status }; },
+    vad: Live
+  };
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', start);
   } else {
     start();
   }
 })();
-
 </script>
 </body>
 </html>
