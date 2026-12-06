@@ -24198,8 +24198,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     mk.addEventListener('click', ev => { ev.preventDefault(); pvpCreate(); });
     row1.appendChild(mk);
     s1.appendChild(row1);
-    if (!myTeam.length) s1.appendChild(el('div', 'fmsg err', '대전하려면 몬스터가 필요해요. 먼저 모험을 시작해 주세요.'));
-    s1.appendChild(friendTeamGrid(myTeam, '내 파티가 비어 있어요'));
+    if (myTeam.length) s1.appendChild(friendTeamGrid(myTeam, ''));
+    else s1.appendChild(el('div', 'fmsg err', '대전하려면 몬스터가 필요해요. 먼저 모험을 시작해 주세요.'));
     body.appendChild(s1);
 
     const s2 = el('div', 'fsec');
