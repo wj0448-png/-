@@ -1063,7 +1063,7 @@ body.mode-stick #stickBase{display:block;}
 }
 /* ---------- v15 : 실시간 접속자 (Firebase Realtime Database) ---------- *//* ---------- v16 : 새 버전 알림 배너 ---------- */
 #updBanner{
-  position:fixed;z-index:9999;left:50%;top:6px;transform:translateX(-50%) translateY(-260%);
+  position:fixed;z-index:19;left:50%;top:6px;transform:translateX(-50%) translateY(-260%);
   display:none;align-items:center;gap:.3em;white-space:nowrap;
   font-size:.74em;font-weight:700;letter-spacing:.01em;
   color:#3a2a04;background:linear-gradient(180deg,#fff6d6,#f4dfa2);
@@ -1246,6 +1246,13 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   flex:0 0 auto;font:inherit;font-size:.78em;font-weight:700;color:var(--ink);cursor:pointer;
   background:linear-gradient(#fffdf4,#f2e7cb);border:2px solid var(--ink);
   border-radius:.5em;padding:.3em .5em;box-shadow:0 .12em 0 rgba(0,0,0,.25);
+}
+
+/* v20 : 타이틀 복귀 확인 */
+#titleConfirm{
+  position:absolute;inset:0;z-index:33;display:flex;align-items:center;justify-content:center;
+  padding:1em;background:rgba(10,20,18,.58);pointer-events:auto;
+  animation:cfFade .12s ease-out;
 }
 
 /* v20 : 말 걸기 창의 배틀 버튼 · 배틀 신청 팝업 */
@@ -11075,12 +11082,17 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         return;
       }
       if (Game.flags.hallOfFame) {
-        say(npc.name, ['이미 명예의 전당에 이름을 올리셨습니다. 다시 도전해 보시겠어요?', '전당 기록은 그대로 남아 있습니다.'], () => {
+        say(npc.name, ['이미 명예의 전당에 이름을 올리셨습니다. 다시 도전해 보시겠어요?', '전당 기록은 그대로 남아 있습니다.',
+          '― ' + questBonusText()], () => {
           say(npc.name, ['몬스터를 회복해 드렸습니다. 사천왕 4연전, 시작합니다!'], null, { onClose: () => startEliteChain(0) });
         });
         return;
       }
-      say(npc.name, npc.lines, () => {
+      const qb0 = questBonusPct();
+      const qline = qb0.n
+        ? '퀘스트 ' + qb0.n + '/' + qb0.total + ' 완료 — 공격 +' + qb0.atk + '% · 방어 +' + qb0.def + '% · HP +' + qb0.hp + '% · 연전 회복 ' + qb0.heal + '% 보너스를 받습니다.'
+        : '서브 의뢰를 하나라도 완료하면 사천왕전에서 공격·방어·HP 보너스를 받습니다. (지금 0/' + qb0.total + ')';
+      say(npc.name, npc.lines.concat(['― ' + qline]), () => {
         Game.party.forEach(m => { m.hp = m.maxhp; m.moves.forEach(mv => mv.pp = mv.maxpp); });
         Sound.heal();
         updateHud();
@@ -14547,11 +14559,25 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   function startEliteChain(fromIdx) {
     Battle.chain = eliteChainList();
     Battle.chainIdx = fromIdx || 0;
+    /* v20 : 완료한 서브 의뢰 수만큼 사천왕전 보너스 */
+    const qb = applyEliteQuestBuff();
+    if (!fromIdx && qb && qb.n) {
+      setTimeout(() => { try { toast('퀘스트 보너스 적용 · 공격 +' + qb.atk + '% · HP +' + qb.hp + '%'); } catch (e) {} }, 120);
+    }
     startChainBattle(Battle.chainIdx);
   }
   function startChainBattle(i) {
     const list = Battle.chain || eliteChainList();
     if (i >= list.length) return;
+    /* v20 : 사천왕 연전 사이 회복 — 퀘스트를 많이 깰수록 회복량이 크다 */
+    if (i > 0) {
+      const qb = questBonusPct();
+      Game.party.forEach(m => {
+        if (!m) return;
+        m.hp = Math.min(m.maxhp, Math.max(1, (m.hp || 0) + Math.round(m.maxhp * qb.heal / 100)));
+        (m.moves || []).forEach(mv => { mv.pp = mv.maxpp; });
+      });
+    }
     const e = list[i];
     const team = e.team.map(t2 => makeMonster(t2[0], t2[1]));
     beginBattle({
@@ -14561,6 +14587,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
 
   function beginBattle(cfg) {
+    /* v20 : 사천왕전이 아닌 전투로 넘어가면 임시 강화를 반드시 되돌린다 */
+    if (cfg.kind !== 'elite' && Game.party.some(m => m && m.eliteBase)) { try { clearEliteQuestBuff(); } catch (e) {} }
     Game.mode = 'battle';
     Battle.active = true;
     Battle.kind = cfg.kind;
@@ -14666,6 +14694,10 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (Battle.cut) {
       await tween(520, p => { if (Battle.cut) Battle.cut.t = p; });
       await sleep(620);
+    }
+    if (Battle.kind === 'elite' && Battle.eliteQuest && Battle.eliteQuest.n) {
+      await sayBattle('퀘스트 보너스 발동! (의뢰 ' + Battle.eliteQuest.n + '/' + Battle.eliteQuest.total +
+        ' 완료 · 공격 +' + Battle.eliteQuest.atk + '% · HP +' + Battle.eliteQuest.hp + '%)');
     }
     if (Battle.friend) {
       await sayBattle('친구 대전! ' + Battle.p1Name + ' VS ' + Battle.p2Name);
@@ -20380,6 +20412,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         }, 320);
       } else {
         Game.flags.hallOfFame = true;
+        clearEliteQuestBuff();
         saveGame(true);
         setTimeout(() => {
           say('챔피언 루나', CHAMPION.win, null, { onClose: () => showHallOfFame() });
@@ -20418,6 +20451,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     Battle.over = true;
     Battle.phase = 'over';
     clearCommands();
+    if (Battle.kind === 'elite') { try { clearEliteQuestBuff(); } catch (e) {} }
     if (Battle.friend) {
       await sayBattle('눈앞이 캄캄해졌다...');
       await sayBattle(Battle.p2Name + ' 승리!');
@@ -21011,8 +21045,16 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (wasOpen) { try { markScreenFit(); } catch (e) {} }
   }
   function sheetOpen() { return UI.sheetType !== null; }
+  function sheetClickGuard(ev) {
+    const s = $('sheet');
+    if (!s) return;
+    if (UI.sheetOpenedAt && (Date.now() - UI.sheetOpenedAt) < 320) {
+      ev.preventDefault(); ev.stopPropagation();
+    }
+  }
   function openSheet(title, onClose) {
     UI.sheetType = title;
+    UI.sheetOpenedAt = Date.now();
     const s = $('sheet');
     s.innerHTML = '';
     s.classList.add('show');
@@ -21052,6 +21094,11 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     /* 지금 조작할 레이어(가장 위) */
     layer() {
       if (UI.sheetNav) return null;              /* v14 기술 세팅은 기존 키 처리 */
+      /* v20 : 타이틀 복귀 확인 */
+      const tc = $('titleConfirm');
+      if (tc && tc.parentNode) {
+        return { root: tc, back: () => { const c = $('titleConfirmCancel'); if (c) c.click(); } };
+      }
       /* v20 : 방 코드 PvP 로비 */
       const pvp = $('pvp');
       if (pvp && pvp.classList.contains('show')) {
@@ -22464,12 +22511,57 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     body.appendChild(el('div', 'emptyNote', '이중 속성은 두 배율을 곱해 적용됩니다. (예: 풀·바위 ← 불 = 0.5 × 0.5 = 0.25배)'));
   }
 
+  /* v20 : 타이틀 복귀 확인 — 취소가 기본이고, 한 번 탭으로 꺼지지 않는다 */
   function confirmTitle() {
     hideSheets();
-    say('', ['저장하지 않은 내용은 사라진다.', '타이틀로 돌아갈까?', '▶ A: 돌아가기   B: 취소'], null, {
-      plain: true, onClose: () => { showTitle(); }
+    closeTitleConfirm();
+    const ui = $('ui');
+    if (!ui) return;
+    const wrap = el('div', '');
+    wrap.id = 'titleConfirm';
+    wrap.innerHTML =
+      '<div class="confirmCard" role="dialog" aria-modal="true" aria-label="타이틀로 돌아가기 확인">' +
+        '<div class="confirmTitle">타이틀로 돌아갈까요?</div>' +
+        '<div class="confirmDesc">지금까지의 모험을 <b>저장한 뒤</b> 타이틀로 돌아갑니다.<br>이어하기로 언제든 계속할 수 있어요.</div>' +
+      '</div>';
+    const card = wrap.querySelector('.confirmCard');
+    const btns = el('div', 'confirmBtns');
+    const cancel = el('button', 'menuBtn', '취소');
+    cancel.type = 'button';
+    cancel.id = 'titleConfirmCancel';
+    const ok = el('button', 'menuBtn ok', '저장하고 타이틀');
+    ok.type = 'button';
+    ok.id = 'titleConfirmOk';
+    cancel.addEventListener('click', (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      Sound.cancel();
+      closeTitleConfirm();
     });
+    ok.addEventListener('click', (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      Sound.ok();
+      try { saveGame(true); } catch (e) {}
+      closeTitleConfirm();
+      showTitle();
+    });
+    btns.appendChild(cancel);
+    btns.appendChild(ok);
+    card.appendChild(btns);
+    ui.appendChild(wrap);
+    /* 열린 직후의 같은 연타가 버튼을 누르지 않게 */
+    wrap._t = Date.now();
+    wrap.addEventListener('pointerdown', function (ev) {
+      if (Date.now() - (wrap._t || 0) < 320) { ev.preventDefault(); ev.stopPropagation(); }
+    }, true);
+    wrap.addEventListener('click', function (ev) {
+      if (Date.now() - (wrap._t || 0) < 320) { ev.preventDefault(); ev.stopPropagation(); }
+    }, true);
   }
+  function closeTitleConfirm() {
+    const w = $('titleConfirm');
+    if (w && w.parentNode) w.parentNode.removeChild(w);
+  }
+  function isTitleConfirmOpen() { return !!$('titleConfirm'); }
 
   function fmtTime(sec) {
     sec = Math.floor(sec);
@@ -22916,6 +23008,64 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       }
     });
   }
+  /* ============================================================
+     v20 : 서브 의뢰를 깰수록 사천왕·챔피언 공략이 쉬워진다
+     · 완료 1건마다 공격·방어·스피드 +3.5%, 최대 HP +4%
+     · 사천왕 연전 사이 회복량 = 15% + 완료 1건당 +5%
+     ============================================================ */
+  function questBonusCount() {
+    let n = 0;
+    SIDE_QUEST_LIST.forEach(q => {
+      if (questDone('side_' + q.id) || questDone(q.id)) n++;
+    });
+    return n;
+  }
+  function questBonusPct(n) {
+    n = (n === undefined) ? questBonusCount() : n;
+    return {
+      n: n,
+      total: SIDE_QUEST_LIST.length,
+      atk: Math.round(n * 3.5),
+      def: Math.round(n * 3.5),
+      spd: Math.round(n * 3.5),
+      hp: n * 4,
+      heal: 15 + n * 5
+    };
+  }
+  function questBonusText(n) {
+    const b = questBonusPct(n);
+    if (!b.n) return '서브 의뢰를 완료하면 사천왕전 보너스가 쌓여요 (0/' + b.total + ')';
+    return '퀘스트 ' + b.n + '/' + b.total + ' 완료 — 사천왕전 공격 +' + b.atk + '% · 방어 +' + b.def +
+      '% · 스피드 +' + b.spd + '% · HP +' + b.hp + '% · 연전 회복 ' + b.heal + '%';
+  }
+  /* 사천왕 연전 시작 시 파티에 퀘스트 보너스를 건다 (세이브에는 저장되지 않는 임시 강화) */
+  function applyEliteQuestBuff() {
+    const b = questBonusPct();
+    Battle.eliteQuest = b;
+    if (!b.n) return b;
+    const k = 1 + b.atk / 100, hk = 1 + b.hp / 100;
+    Game.party.forEach(m => {
+      if (!m) return;
+      if (m.eliteBase) return;
+      m.eliteBase = { atk: m.atk, def: m.def, spd: m.spd, maxhp: m.maxhp };
+      m.atk = Math.max(1, Math.round(m.atk * k));
+      m.def = Math.max(1, Math.round(m.def * k));
+      m.spd = Math.max(1, Math.round(m.spd * k));
+      m.maxhp = Math.max(1, Math.round(m.maxhp * hk));
+      m.hp = m.maxhp;
+    });
+    return b;
+  }
+  function clearEliteQuestBuff() {
+    Game.party.forEach(m => {
+      if (!m || !m.eliteBase) return;
+      delete m.eliteBase;
+      try { recalcStats(m); } catch (e) {}
+      m.hp = Math.max(1, Math.min(m.maxhp, m.hp > 0 ? m.hp : 1));
+    });
+    Battle.eliteQuest = null;
+  }
+
   function questStage(id) { const q = Game.quests[id]; return q ? (q.stage | 0) : 0; }
   function questDone(id) { const q = Game.quests[id]; return !!(q && q.done); }
   function setQuest(id, stage, done) {
@@ -23017,6 +23167,14 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   function openQuests() {
     hideSheets();
     const { body } = openSheet('의뢰');
+    /* v20 : 사천왕 공략 보너스 안내 */
+    const qb = questBonusPct();
+    const bonusCard = el('div', 'infoCard',
+      '<b>사천왕 공략 보너스</b>' +
+      '<div class="slotNote">서브 의뢰를 완료할수록 사천왕·챔피언 4연전이 쉬워집니다.</div>' +
+      '<div class="slotNote" style="color:#2f6b5e;font-weight:700">' + questBonusText() + '</div>' +
+      '<div class="slotNote">보너스 · 공격·방어·스피드 +3.5%씩 · HP +4%씩 (완료 1건마다)<br>연전 회복 · 15% + 완료 1건당 +5%</div>');
+    body.appendChild(bonusCard);
     Object.keys(QUESTS).forEach(id => {
       const q = QUESTS[id];
       const done = questDone(id), st = questStage(id);
@@ -24918,7 +25076,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       '<button class="tbtn" id="btnFriend">친구 대전<small>방 코드로 만나는 온라인 대전</small></button>' +
       '<button class="tbtn code" id="btnCode">세이브 코드로 시작</button>' +
       '</div>' +
-      '<div class="ver">PROTOTYPE v20.0 · 같은 지역 동시접속 만남 · 아이폰·카톡 소리 수정 · 상점 수량 구매</div>' +
+      '<div class="ver">PROTOTYPE v20.1 · 메뉴 종료 버그 수정 · 퀘스트 보너스로 사천왕 공략 · 방 코드 PvP · 같은 지역 만남 · 아이폰 소리</div>' +
       '<div class="hintline">소리를 켜면 더 즐거워요 · 카드 우측 상단 SOUND</div>';
     let armed = false;
     $('btnNew').addEventListener('click', () => {
@@ -25585,6 +25743,12 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         } catch (e) { /* noop */ }
       });
     }
+    /* v20 : 메뉴를 연 그 탭(더블탭)이 시트 안 버튼까지 누르지 않게 — 열린 뒤 320ms 무시 */
+    const sheetEl = $('sheet');
+    if (sheetEl) sheetEl.addEventListener('click', sheetClickGuard, true);
+    const tcEl = $('titleConfirm');
+    if (tcEl) tcEl.addEventListener('click', sheetClickGuard, true);
+
     // 음소거
     $('muteBtn').addEventListener('click', () => {
       const m = !Sound.isMuted();
@@ -25596,6 +25760,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
   /* ---------------- 키보드 ---------------- */
   function bindKeyboard() {
+    /* v20 : 폼 submit 으로 페이지가 넘어가는 경로를 원천 차단 */
+    document.addEventListener('submit', (ev) => { ev.preventDefault(); }, true);
     const dirKeys = {
       ArrowUp: 'UP', ArrowDown: 'DOWN', ArrowLeft: 'LEFT', ArrowRight: 'RIGHT',
       w: 'UP', W: 'UP', s: 'DOWN', S: 'DOWN', a: 'LEFT', A: 'LEFT', d: 'RIGHT', D: 'RIGHT'
@@ -25813,7 +25979,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '20.0';
+  const APP_VERSION = '20.1';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -25845,6 +26011,11 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     } catch (e) {}
   }
   function applyUpdate() {
+    /* v20 : 메뉴·시트가 열려 있으면 실수로 눌린 것이므로 무시하고, 적용 전에 저장한다 */
+    try {
+      if (sheetOpen() || isDialogOpen() || isStarterOpen() || isGenderOpen() || isTitleConfirmOpen()) return;
+    } catch (e) {}
+    try { if (Game.started) saveGame(true); } catch (e) {}
     try {
       const u = location.pathname + '?v=' + Date.now().toString(36);
       location.replace(u);
@@ -25949,7 +26120,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     wildScaleOf, EXP_BOOST, TRAINER_EXP_MULT, drawLandmark, awardExp, winBattle, beginBattle,
     playSkillFx, MOVE_FX, FX_LIB, fxHome, HEAVY_FX, wildHpScaleOf, Nav,
     follower, followerMon, talkToFollower, lampsOf, bigTree, treeKindOf, fieldLightMood,
-    version: '20.0',
+    version: '20.1',
     /* v17 : 검증용 노출 */
     battleBiomeFor, battleMoodOf, trainerPortrait, drawHuman32, spawnDmgPopup, drawDamagePopups,
     endBattle: () => { try { endBattle(); } catch (e) {} },
