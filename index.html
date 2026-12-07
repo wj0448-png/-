@@ -1767,6 +1767,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     icebeam:     { name: '얼음빔',      type: 'ice',      power: 54, acc: 100, pp: 25, kind: 'attack', desc: '차가운 광선을 발사한다.' },
     frostfang:   { name: '서리이빨',    type: 'ice',      power: 60, acc: 95,  pp: 15, kind: 'attack', desc: '얼어붙은 이빨로 물어뜯는다.' },
     blizzard:    { name: '눈보라',      type: 'ice',      power: 80, acc: 90,  pp: 10, kind: 'attack', desc: '거대한 눈보라를 일으킨다.' },
+    /* v21.2 : 봉식 전용 — 서리 갈기를 세우고 들이받는 강타 */
+    frostrush:   { name: '서리돌진',    type: 'ice',      power: 92, acc: 95,  pp: 10, kind: 'attack', desc: '얼어붙은 갈기를 세우고 눈보라처럼 들이받는다.' },
 
     magmafall:   { name: '용암방울',    type: 'magma',    power: 54, acc: 100, pp: 25, kind: 'attack', desc: '녹은 암석을 튀긴다.' },
     lavaburst:   { name: '용암분출',    type: 'magma',    power: 62, acc: 95,  pp: 15, kind: 'attack', desc: '땅에서 용암을 뿜어 올린다.' },
@@ -2349,8 +2351,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     /* ---------- v10 신규 : 오리지널 동물 몬스터 3종 (봉식·코코·미쯔) ---------- */
     bongsik: {
       no: 66, name: '봉식', type: 'ice', types: ['ice', 'normal'], rarity: 'high', kind: '동물',
-      base: { hp: 76, atk: 80, def: 74, spd: 68 }, catchRate: 40, expYield: 132,
-      learn: [[1, 'bite'], [1, 'frostfang'], [8, 'quickattack'], [14, 'icebeam'], [20, 'harden'], [26, 'blizzard']],
+      base: { hp: 108, atk: 118, def: 106, spd: 96 }, catchRate: 40, expYield: 148,
+      learn: [[1, 'bite'], [1, 'frostfang'], [8, 'quickattack'], [12, 'icebeam'], [18, 'frostrush'], [26, 'blizzard'], [32, 'harden']],
       desc: '눈보라가 몰아치는 산길을 지키는 허스키 몬스터. 푸른 서리 갈기를 세우고 얼어붙은 발톱으로 달려든다.',
       art: { style: 'wolf', body: '#8e9aa8', light: '#eef4fc', dark: '#46536a', belly: '#ffffff', accent: '#8fe8ff', horn: '#dff4ff', eye: '#4fd0ff', mane: '#eef4fc', blush: '#9fb0c8', pixel: true }
     },
@@ -2634,6 +2636,10 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     hyperball:   { name: '하이퍼볼',   price: 1200, ball: 3.0, desc: '최고급 볼. 거의 대부분의 몬스터를 담아낸다.', icon: 'hyperball' },
     potion:      { name: '상처약',     price: 300, heal: 30,  desc: '몬스터의 HP를 30 회복한다.', icon: 'potion' },
     superpotion: { name: '큰 상처약',  price: 700, heal: 70,  desc: '몬스터의 HP를 70 회복한다.', icon: 'superpotion' },
+    /* ---------- v21.2 : 기술 PP 회복·최대 PP 증가 물약 ---------- */
+    ppaid:       { name: 'PP에이드',    price: 600,  ppRestore: 10, ppRestoreAll: 5, desc: '기술 하나의 PP를 10 회복하거나, 모든 기술의 PP를 5씩 회복한다.', icon: 'ppaid' },
+    ppaidmax:    { name: '고급 PP에이드', price: 2400, ppFull: true, desc: '그 몬스터의 모든 기술 PP를 최대까지 회복한다.', icon: 'ppaidmax' },
+    ppup:        { name: 'PP업 물약',  price: 3600, ppUp: true,  desc: '기술 하나의 최대 PP를 영구히 늘리고(최대 기본의 160%) 현재 PP도 회복한다.', icon: 'ppup' },
     /* v11 : 상점에서 팔지 않는 볼 — 오직 어려운 의뢰의 보상으로만 얻는다 */
     masterball:  { name: '마스터볼',   price: 0,   ball: 9, sure: true, desc: '어떤 등급의 몬스터든 반드시 담아내는 전설의 볼. 상점에서는 팔지 않는다.', icon: 'masterball' },
     headbag:     { name: '최상급 가방', price: 9000, keyitem: true, desc: '파티에 몬스터를 8마리까지 데리고 다닐 수 있는 큰 가방. 사면 바로 효과가 적용된다.' },
@@ -2657,7 +2663,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     stone_normal:   { name: '보통의 돌', price: 3600, stone: 'normal',   desc: '평범하지만 든든한 돌. 노말 속성 최종 진화에 쓴다.' },
     stone_dragon:   { name: '용의 돌',   price: 3600, stone: 'dragon',   desc: '용의 비늘이 박힌 돌. 드래곤 속성 최종 진화에 쓴다.' }
   };
-  const ITEM_ORDER = ['monsterball', 'superball', 'hyperball', 'potion', 'superpotion', 'headbag', 'bicycle', 'boat', 'masterball', 'crystalpiece',
+  const ITEM_ORDER = ['monsterball', 'superball', 'hyperball', 'potion', 'superpotion', 'ppaid', 'ppaidmax', 'ppup', 'headbag', 'bicycle', 'boat', 'masterball', 'crystalpiece',
     'stone_fire', 'stone_water', 'stone_electric', 'stone_grass', 'stone_rock', 'stone_wind', 'stone_ice', 'stone_steel',
     'stone_light', 'stone_dark', 'stone_magma', 'stone_psychic', 'stone_bug', 'stone_normal', 'stone_dragon'];
   const BALL_ORDER = ['monsterball', 'superball', 'hyperball', 'masterball'];
@@ -2671,6 +2677,78 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       out[key] = (out[key] || 0) + (raw[k] || 0);
     });
     return out;
+  }
+
+  /* ============================================================
+     v21.2 : 기술 PP(기술 횟수) — 회복 물약 · 최대 PP 영구 증가
+     - 기술 하나는 기본 PP(base.pp)에서 최대 기본의 160% 까지만 는다.
+     - 세이브·MAV16 코드에 maxpp 를 함께 저장하고, 예전 세이브에는 기본값을 채운다.
+     ============================================================ */
+  const PP_UP_LIMIT = 1.6;
+  function ppBase(mv) { const b = mv && MOVES[mv.id]; return Math.max(1, (b && b.pp) || 1); }
+  function ppCap(mv) { return Math.max(1, Math.round(ppBase(mv) * PP_UP_LIMIT)); }
+  function ppMax(mv) {
+    if (!mv) return 1;
+    return clamp(Math.round((typeof mv.maxpp === 'number' ? mv.maxpp : ppBase(mv)) || ppBase(mv)), ppBase(mv), ppCap(mv));
+  }
+  function ppNow(mv) { return clamp(Math.round(mv && typeof mv.pp === 'number' ? mv.pp : ppMax(mv)), 0, ppMax(mv)); }
+  /* 세이브·코드에서 읽은 기술을 v21.2 기준으로 정리 (예전 세이브는 maxpp 가 없다) */
+  function ppNormMove(mv) {
+    const base = MOVES[mv && mv.id];
+    if (!base) return null;
+    const cap = Math.max(1, Math.round(base.pp * PP_UP_LIMIT));
+    const maxpp = clamp(Math.round((mv.maxpp | 0) || base.pp), base.pp, cap);
+    const ppRaw = (typeof mv.pp === 'number' && isFinite(mv.pp)) ? mv.pp : maxpp;
+    return { id: mv.id, pp: clamp(Math.round(ppRaw), 0, maxpp), maxpp };
+  }
+  function ppUpStep(mv) { return Math.max(1, Math.round(ppBase(mv) * (PP_UP_LIMIT - 1) / 3)); }
+  function ppRoomLeft(mon) { return !!mon && (mon.moves || []).some(mv => ppNow(mv) < ppMax(mv)); }
+  function ppUpRoomLeft(mon) { return !!mon && (mon.moves || []).some(mv => ppMax(mv) < ppCap(mv)); }
+  /* 아이템 효과 적용 — mvIdx 가 null 이면 전체 기술 */
+  function applyPPItem(itemId, mon, mvIdx) {
+    const it = ITEMS[itemId];
+    if (!it || !mon || !(mon.moves || []).length) return { ok: false, gain: 0, msg: '대상을 찾을 수 없어요' };
+    const moves = mon.moves;
+    if (it.ppFull) {
+      let gain = 0;
+      moves.forEach(mv => { const mx = ppMax(mv); mv.maxpp = mx; gain += Math.max(0, mx - ppNow(mv)); mv.pp = mx; });
+      if (gain <= 0) return { ok: false, gain: 0, msg: 'PP가 이미 가득해요' };
+      return { ok: true, gain, msg: '모든 기술의 PP를 가득 채웠다! (총 +' + gain + ')' };
+    }
+    if (it.ppUp) {
+      const mv = moves[mvIdx];
+      if (!mv) return { ok: false, gain: 0, msg: '기술을 고르세요' };
+      const mx = ppMax(mv);
+      if (mx >= ppCap(mv)) return { ok: false, gain: 0, msg: '이 기술은 이미 최대 PP예요' };
+      const next = clamp(mx + ppUpStep(mv), mx, ppCap(mv));
+      const up = next - mx;
+      mv.maxpp = next;
+      const before = ppNow(mv);
+      mv.pp = Math.min(next, before + up);
+      return { ok: true, gain: mv.pp - before, up, before: mx, after: next, move: mv.id, msg: '최대 PP가 ' + mx + ' → ' + next + ' 로 늘었다!' };
+    }
+    if (mvIdx === null || mvIdx === undefined) {
+      const add = it.ppRestoreAll || 5;
+      let gain = 0;
+      moves.forEach(mv => { const mx = ppMax(mv); mv.maxpp = mx; const before = ppNow(mv); mv.pp = Math.min(mx, before + add); gain += mv.pp - before; });
+      if (gain <= 0) return { ok: false, gain: 0, msg: 'PP가 이미 가득해요' };
+      return { ok: true, gain, msg: '모든 기술의 PP를 ' + add + '씩 회복했다! (총 +' + gain + ')' };
+    }
+    const mv = moves[mvIdx];
+    if (!mv) return { ok: false, gain: 0, msg: '기술을 고르세요' };
+    const mx = ppMax(mv);
+    mv.maxpp = mx;
+    const before = ppNow(mv);
+    mv.pp = Math.min(mx, before + (it.ppRestore || 10));
+    if (mv.pp <= before) return { ok: false, gain: 0, msg: '이 기술의 PP가 이미 가득해요' };
+    return { ok: true, gain: mv.pp - before, move: mv.id, msg: (MOVES[mv.id] ? MOVES[mv.id].name : '기술') + ' PP를 ' + (mv.pp - before) + ' 회복했다!' };
+  }
+  function consumeBag(id) {
+    if ((Game.bag[id] || 0) <= 0) return false;
+    Game.bag[id]--;
+    if (Game.bag[id] <= 0) delete Game.bag[id];
+    updateHud();
+    return true;
   }
 
   /* ---------------- 야생 조우 테이블 ---------------- */
@@ -6469,6 +6547,21 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       g.fillStyle = '#8fe8ff';
       g.beginPath(); g.moveTo(10, 4); g.lineTo(14, 10); g.lineTo(10, 16); g.lineTo(6, 10); g.closePath(); g.fill();
       g.fillStyle = '#e8ffff'; g.fillRect(8, 6, 2, 5); g.fillRect(11, 9, 1, 3);
+    } else if (name === 'ppaid' || name === 'ppaidmax' || name === 'ppup') {
+      /* v21.2 : PP 물약 — 병에 PP 표시 · 색으로 구분 (에이드=하늘, 고급=보라, 업=금) */
+      const liquid = name === 'ppaidmax' ? '#8a7bff' : (name === 'ppup' ? '#ffcf4a' : '#5fd0ff');
+      const glass = name === 'ppaidmax' ? '#efeaff' : (name === 'ppup' ? '#fff6d8' : '#eafaff');
+      g.fillStyle = '#f7f3e3'; g.fillRect(7, 2, 6, 2);
+      g.fillStyle = '#22272a'; g.fillRect(6, 2, 8, 3);
+      g.fillStyle = '#22272a'; g.fillRect(4, 5, 12, 13);
+      g.fillStyle = glass; g.fillRect(5, 6, 10, 11);
+      g.fillStyle = liquid; g.fillRect(5, 9, 10, 7);
+      g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(6, 6, 2, 8);
+      /* 병 안의 PP 글자 */
+      g.fillStyle = '#20303a'; g.fillRect(7, 11, 1, 4); g.fillRect(8, 11, 2, 1); g.fillRect(8, 12, 1, 1);
+      g.fillRect(10, 11, 1, 4); g.fillRect(11, 11, 2, 1); g.fillRect(11, 12, 1, 1);
+      if (name === 'ppaidmax') { g.fillStyle = '#fff'; g.fillRect(9, 8, 2, 1); g.fillRect(10, 7, 1, 3); }
+      if (name === 'ppup') { g.fillStyle = '#fff4c0'; g.fillRect(14, 6, 2, 4); g.fillRect(15, 5, 1, 6); }
     } else {
       const liquid = name === 'superpotion' ? '#e2684f' : '#7fc4e8';
       g.fillStyle = '#f7f3e3'; g.fillRect(7, 3, 6, 2);
@@ -8663,7 +8756,17 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     sky:     [['gureumbiri', 62, 68, 2], ['pokpungbiri', 68, 71, 1]]
   };
 
+  /* v21.2 : 거점(안전지대) 판정 — 마을·항구·명예의 전당에서는 야생 조우가 없다 */
+  function isSafeArea(def) {
+    if (!def) return false;
+    if (def.safe === true) return true;
+    const kind = def.kind || '';
+    if (kind === 'village' || kind === 'town' || kind === 'hall') return true;
+    if (def.home || def.heal || def.shop || def.gym) return true;   // 회복소·상점·체육관이 있는 거점
+    return false;
+  }
   function areaEncPool(def) {
+    if (isSafeArea(def)) return null;   // v21.2 : 마을에서는 몬스터가 나오지 않는다
     const dawnBase = (def.prov === 'dawn' && DAWN_POOL[def.theme]) ? DAWN_POOL[def.theme] : null;
     const base = dawnBase || (def.encPool === 'start' ? START_POOL : ENC[def.theme]);
     if (!base) return null;
@@ -9380,6 +9483,155 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   SIDE_QUEST_LIST.forEach(q => { SIDE_QUEST_MAP[q.id] = q; });
 
   /* ============================================================
+     v21.2 : 전설 포획 의뢰 — 성소·비경에 잠든 전설을 찾아 잡아 오는 의뢰
+     · 의뢰를 수락하면 월드맵 길안내가 그 성소로 바로 걸린다.
+     · 이미 그 전설을 잡아 둔 세이브는 자동으로 수락(보고 가능) 상태가 된다.
+     ============================================================ */
+  const LEGEND_QUESTS = [
+    {
+      id: 'lg_chrono', area: 'bulkkotmaeul', at: 'east', giver: '유적지기 시안', who: 'seer',
+      title: '시계문 너머의 목격자', site: 'gogohak', siteName: '고대유적', mons: ['chronoesper'],
+      offer: ['화산자락 남쪽 바위 틈에 옛 시계 문양이 숨었다는 이야기, 들어 봤나?',
+              '그 틈을 조사하면 고대유적이 열리고, 안쪽 제단엔 시간의 틈을 걷는 전설이 잠들어 있지.',
+              '크로노에스퍼를 한 번만 만나게 해 주게. 내 연구가 그것으로 완성돼.'],
+      hint: ['고대유적은 화산자락 남쪽 비경이다. 화산자락에서 뜨거운 바위 틈을 조사해 보게.',
+             '제단 앞에서는 전설이 아주 낮은 확률로 모습을 드러내지. 하이퍼볼을 넉넉히 챙기게.'],
+      done: ['이 기록… 시간의 틈이 정말 있었구나!', '자네 덕분에 평생의 숙제를 풀었네.'],
+      reward: { coins: 6000, items: { hyperball: 3, ppup: 1 } }
+    },
+    {
+      id: 'lg_abis', area: 'seorimauel', at: 'center', giver: '설원지기 백야', who: 'granny',
+      title: '동굴 아래 잠든 밤날개', site: 'bibidangul', siteName: '비밀동굴', mons: ['abisnight'],
+      offer: ['얼음골짜기 동쪽 벽에 눈보라가 그친 뒤에만 드러나는 틈이 있단다.',
+              '그 아래 비밀동굴 바닥에서는 아직 열기가 올라오지. 그곳에 밤과 용암의 전설이 잠들어 있어.',
+              '아비스나이트를 만나면 꼭 알려 다오.'],
+      hint: ['비밀동굴은 얼음골짜기 동쪽 벽의 얼음 틈을 조사하면 열린다.',
+             '동굴 안에서는 야생이 강하니 상처약과 PP 물약을 챙겨 가거라.'],
+      done: ['밤날개의 날개를 직접 보았다니…', '이 늙은이도 오늘 밤은 잠이 오지 않겠구나.'],
+      reward: { coins: 6000, items: { hyperball: 3, ppaidmax: 2 } }
+    },
+    {
+      id: 'lg_solar', area: 'sujeongmaeul', at: 'center', giver: '제단지기 월하', who: 'seer',
+      title: '두 용이 잠든 제단', site: 'jeonseoljedan', siteName: '전설의제단', mons: ['soladragon', 'seolbingryong'],
+      offer: ['수정마을 호수 남쪽, 큰 수정에 달빛이 맺히면 제단으로 가는 길이 열린다.',
+              '그 제단에는 태양의 용과 얼음의 용이 함께 잠들었지. 둘 다는 아니어도, 하나만 만나도 좋아.',
+              '제단의 주인을 만나고 돌아온다면 내가 아끼는 것을 주겠네.'],
+      hint: ['호수 남쪽 수정 그늘을 조사하면 전설의제단이 열린다.',
+             '솔라드래곤과 설빙룡 중 하나라도 잡으면 보고할 수 있네. 마스터볼이 있다면 확실하지.'],
+      done: ['제단의 용이 자네를 알아보았다니!', '수정마을의 오랜 전설이 사실이었구나.'],
+      reward: { coins: 12000, items: { masterball: 1, stone_light: 1 } }
+    },
+    {
+      id: 'lg_dawnstar', area: 'hwanggeummaeul', at: 'east', giver: '성소지기 여명', who: 'granny',
+      title: '별이 내리는 성소', site: 'byeolbitseongso', siteName: '별빛성소', mons: ['seonghwirin', 'cheonrang'],
+      offer: ['여명 대륙의 별빛들판 북쪽, 별빛이 눈처럼 내리는 성소가 있단다.',
+              '그곳에 성휘린과 천랑이 잠들어 있어. 대륙의 수호자 오벨을 이겨야 문이 열리지.',
+              '둘 중 하나만 만나도 좋으니, 꼭 다녀와 다오.'],
+      hint: ['별빛성소는 별빛들판 북쪽 길 끝에 있다. 오벨을 이기지 못하면 문이 열리지 않는다.',
+             '여명 대륙은 사천왕과 챔피언을 넘은 자만 건널 수 있네.'],
+      done: ['별빛이 내리는 성소의 주인을 만났구나.', '이 대륙의 밤이 한결 밝아진 것 같다.'],
+      reward: { coins: 15000, items: { hyperball: 5, ppup: 2 } }
+    },
+    {
+      id: 'lg_abyss', area: 'yeomyeonghang', at: 'east', giver: '심해연구가 파랑', who: 'seer',
+      title: '가라앉은 신전의 두 용', site: 'simhaesinjeon', siteName: '심해신전', mons: ['abisalryong', 'euniryong'],
+      offer: ['산맥고개 동쪽 아래 바다로 내려가면 물속에 잠긴 신전이 있어요.',
+              '그곳에 아비살룡과 은익룡이 물빛을 두르고 잠들어 있죠.',
+              '둘 중 하나라도 만나면 제 연구를 마칠 수 있어요. 오벨을 먼저 이겨야 문이 열립니다.'],
+      hint: ['심해신전은 산맥고개 동쪽 끝에서 바다로 이어져요.',
+             '물 속을 지나야 하니 나룻배가 필요할 거예요.'],
+      done: ['심해의 용을 만났다니… 바닷속 기록이 다시 쓰이는군요!', '약속한 보상을 드릴게요.'],
+      reward: { coins: 15000, items: { masterball: 1, stone_water: 1 } }
+    },
+    {
+      id: 'lg_time', area: 'sanmaekgogae', at: 'east', giver: '제단감시자 시공', who: 'granny',
+      title: '시간이 멈춘 제단', site: 'sigongjedan', siteName: '시공제단', mons: ['kronika', 'teragon'],
+      offer: ['폭풍산 너머에 시간이 멈춘 고대 제단이 있다.',
+              '그곳에 크로니카와 테라곤이 봉인되어 있지. 여명 대륙에서 가장 위험한 자들이야.',
+              '둘 중 하나라도 이겨서 증명해 보게. 오벨을 이겨야 제단 문이 열린다.'],
+      hint: ['시공제단은 폭풍산 동쪽 끝, 구름이 걷힌 자리에 있다.',
+             'Lv.75의 전설이다. 파티를 최대로 키우고 PP 물약을 넉넉히 챙기게.'],
+      done: ['시공의 봉인을 직접 확인했군!', '자네는 여명 대륙 최고의 수호자다.'],
+      reward: { coins: 20000, items: { masterball: 1, ppup: 3 } }
+    }
+  ];
+  const LEGEND_MAP = {};
+  LEGEND_QUESTS.forEach(q => { LEGEND_MAP[q.id] = q; });
+  function legendQid(q) { return q && q.id ? q.id : ''; }   /* v21.2 : 의뢰 id 는 이미 lg_ 접두어를 가진다 */
+  function legendCaught(id) {
+    return !!(Game.flags['legend_caught_' + id] || (Game.dex && Game.dex.caught && Game.dex.caught[id]));
+  }
+  function legendQuestReady(q) { return !!q && (q.mons || []).some(id => legendCaught(id)); }
+  function legendQuestGoal(q) {
+    const names = (q.mons || []).map(id => (SPECIES[id] ? SPECIES[id].name : id));
+    const who = names.length > 1 ? names.join(' 또는 ') : (names[0] || '전설');
+    return who + ' 포획하기 (' + q.siteName + ')';
+  }
+  function legendQuestRewardText(q) {
+    const r = q.reward || {}, parts = [];
+    if (r.coins) parts.push('코인 ' + r.coins);
+    if (r.items) Object.keys(r.items).forEach(k => parts.push((ITEMS[k] ? ITEMS[k].name : k) + ' ×' + r.items[k]));
+    return parts.join(' + ') || '보상 없음';
+  }
+  function legendQuestProgress(q) {
+    const qid = legendQid(q);
+    if (questDone(qid)) return '완료';
+    if (legendQuestReady(q)) return '포획 완료 · 보고하기 (보상 수령 가능)';
+    if (questStage(qid) === 0) return '시작 전 · 말을 걸어 수락';
+    return '추적 중 · ' + q.siteName + ' 탐색';
+  }
+  function legendQuestClaim(q) {
+    const r = q.reward || {};
+    if (r.items) Object.keys(r.items).forEach(k => { Game.bag[k] = (Game.bag[k] || 0) + r.items[k]; });
+    if (r.coins) Game.coins += r.coins;
+    setQuest(legendQid(q), 2, true);
+    updateHud();
+    Sound.ok();
+  }
+  /* 이미 그 전설을 잡아 둔 세이브는 자동으로 수락 상태 — 바로 보고해 보상을 받을 수 있다 */
+  function syncLegendQuests() {
+    let changed = false;
+    LEGEND_QUESTS.forEach(q => {
+      const qid = legendQid(q);
+      if (questDone(qid)) return;
+      if (legendQuestReady(q) && questStage(qid) === 0) { Game.quests[qid] = { stage: 1 }; changed = true; }
+    });
+    return changed;
+  }
+  function talkLegendQuest(npc) {
+    const q = LEGEND_MAP[npc.qid];
+    if (!q) return;
+    const qid = legendQid(q);
+    if (questDone(qid)) {
+      say(npc.name, ['그 전설은 이제 자네의 동료지.', '성소의 공기가 한결 가벼워졌어. 고맙네.'], null);
+      return;
+    }
+    const ready = legendQuestReady(q);
+    if (ready) {
+      if (questStage(qid) === 0) Game.quests[qid] = { stage: 1 };
+      say(npc.name, q.done, null, {
+        onClose: () => {
+          legendQuestClaim(q);
+          say(npc.name, ['보상으로 ' + legendQuestRewardText(q) + '을 받았네.', '다음 전설도 부탁하겠네!'], null, { plain: true });
+        }
+      });
+      return;
+    }
+    if (questStage(qid) === 0) {
+      say(npc.name, q.offer, null, {
+        onClose: () => {
+          setQuest(qid, 1);
+          toast('전설 의뢰를 수락했어요 · MENU › 의뢰');
+          if (AREA_BY_ID[q.site] && Game.map !== q.site) startNav(q.site);
+          say(npc.name, ['길안내를 켜 두었네. 월드맵에도 그 성소가 표시될 거야.', '행운을 빈다!'], null, { plain: true });
+        }
+      });
+      return;
+    }
+    say(npc.name, (q.hint || []).concat(['지금 상태 · ' + legendQuestProgress(q)]), null);
+  }
+
+  /* ============================================================
      v16 : 지역별 지형 · 갈림길 생성
      - 마을·길마다 넓이가 다르고, 강·호수·숲미로·산길·바위우회로·꽃밭·부두 같은
        서로 다른 지형을 깐다. 길은 여러 갈래(본길 + 우회로 + 숨은 샛길)로 나뉜다.
@@ -9402,26 +9654,27 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     saebyeokhang:    { w: 31, h: 22, layout: 'harbor' },
     championhall:    { w: 35, h: 23, layout: 'hall' },
     /* --- 길 : 긴 강길 · 미로 · 고개 · 절벽 · 호수 --- */
-    byeolbitgil:     { w: 41, h: 18, layout: 'river' },
-    saesakgil:       { w: 34, h: 27, layout: 'field' },
-    mulgyeolhosu:    { w: 37, h: 22, layout: 'lake' },
-    mulbitgil:       { w: 30, h: 29, layout: 'reed' },
-    noeuneoldok:     { w: 28, h: 31, layout: 'climb' },
-    jaesbitgogae:    { w: 35, h: 24, layout: 'pass' },
-    doldamgogae:     { w: 39, h: 22, layout: 'pass' },
-    hwasanjarye:     { w: 26, h: 31, layout: 'magma' },
-    nunbaramgil:     { w: 31, h: 27, layout: 'cliff' },
-    baramgogae:      { w: 24, h: 31, layout: 'cliff' },
-    eoreumgol:       { w: 29, h: 28, layout: 'ice' },
-    gureumdari:      { w: 39, h: 18, layout: 'ridge' },
-    noeulgureum:     { w: 26, h: 27, layout: 'ridge' },
-    cheongnyeong:    { w: 37, h: 24, layout: 'ruin' },
-    baramsupgil:     { w: 33, h: 20, layout: 'maze' },
-    jaeaesup:        { w: 31, h: 24, layout: 'grove' },
-    seonggwangpyeong:{ w: 35, h: 26, layout: 'plain' },
-    eodumgogae:      { w: 29, h: 26, layout: 'maze' },
-    saebyeoksup:     { w: 33, h: 24, layout: 'marsh' },
-    jeonseolsup:     { w: 31, h: 23, layout: 'grove' },
+    /* v21.2 : 마을과 마을 사이 길을 1.7~1.9배 넓혀 걷고 달리는 체감 텀을 늘렸다 */
+    byeolbitgil:     { w: 72, h: 26, layout: 'river' },
+    saesakgil:       { w: 60, h: 38, layout: 'field' },
+    mulgyeolhosu:    { w: 66, h: 30, layout: 'lake' },
+    mulbitgil:       { w: 54, h: 40, layout: 'reed' },
+    noeuneoldok:     { w: 50, h: 44, layout: 'climb' },
+    jaesbitgogae:    { w: 62, h: 34, layout: 'pass' },
+    doldamgogae:     { w: 70, h: 30, layout: 'pass' },
+    hwasanjarye:     { w: 46, h: 44, layout: 'magma' },
+    nunbaramgil:     { w: 56, h: 38, layout: 'cliff' },
+    baramgogae:      { w: 44, h: 44, layout: 'cliff' },
+    eoreumgol:       { w: 52, h: 40, layout: 'ice' },
+    gureumdari:      { w: 70, h: 26, layout: 'ridge' },
+    noeulgureum:     { w: 46, h: 38, layout: 'ridge' },
+    cheongnyeong:    { w: 66, h: 34, layout: 'ruin' },
+    baramsupgil:     { w: 60, h: 28, layout: 'maze' },
+    jaeaesup:        { w: 56, h: 34, layout: 'grove' },
+    seonggwangpyeong:{ w: 62, h: 36, layout: 'plain' },
+    eodumgogae:      { w: 52, h: 36, layout: 'maze' },
+    saebyeoksup:     { w: 60, h: 34, layout: 'marsh' },
+    jeonseolsup:     { w: 56, h: 32, layout: 'grove' },
     /* --- 비경 --- */
     gogohak:         { w: 25, h: 21, layout: 'ruin' },
     bibidangul:      { w: 23, h: 23, layout: 'cave' },
@@ -9429,12 +9682,12 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     jeonseolsinjeon: { w: 25, h: 23, layout: 'cave' },
     /* --- v21 : 여명 대륙 --- */
     yeomyeonghang:   { w: 33, h: 22, layout: 'harbor' },
-    yeomyeonggil:    { w: 38, h: 19, layout: 'climb' },
-    byeolbitdeul:    { w: 34, h: 25, layout: 'plain' },
+    yeomyeonggil:    { w: 68, h: 28, layout: 'climb' },
+    byeolbitdeul:    { w: 62, h: 36, layout: 'plain' },
     byeolbitseongso: { w: 25, h: 22, layout: 'sanctum' },
     hwanggeummaeul:  { w: 30, h: 24, layout: 'garden' },
-    sanmaekgogae:    { w: 36, h: 23, layout: 'pass' },
-    pokpungsan:      { w: 27, h: 28, layout: 'cliff' },
+    sanmaekgogae:    { w: 64, h: 32, layout: 'pass' },
+    pokpungsan:      { w: 48, h: 40, layout: 'cliff' },
     simhaesinjeon:   { w: 26, h: 22, layout: 'sanctum' },
     sigongjedan:     { w: 27, h: 22, layout: 'ruin' }
   };
@@ -9788,18 +10041,43 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       }
       return c;
     };
+    /* v21.2 : 넓어진 맵에서도 A*가 중간에 끊기지 않도록 open 목록을 이진 힙으로 바꿨다 */
     function findRoad(sx, sy, tx, ty) {
       if (!inside(sx, sy) || !inside(tx, ty)) return null;
       const key = (x, y) => y * w + x;
-      const open = [{ x: sx, y: sy, g: 0, f: Math.abs(sx - tx) + Math.abs(sy - ty) }];
+      const open = [];
+      const pushOpen = (node) => {
+        open.push(node);
+        let i = open.length - 1;
+        while (i > 0) {
+          const p = (i - 1) >> 1;
+          if (open[p].f <= open[i].f) break;
+          const t = open[p]; open[p] = open[i]; open[i] = t; i = p;
+        }
+      };
+      const popOpen = () => {
+        const top = open[0], last = open.pop();
+        if (open.length) {
+          open[0] = last;
+          let i = 0;
+          for (;;) {
+            const l = i * 2 + 1, r = l + 1;
+            let m = i;
+            if (l < open.length && open[l].f < open[m].f) m = l;
+            if (r < open.length && open[r].f < open[m].f) m = r;
+            if (m === i) break;
+            const t = open[m]; open[m] = open[i]; open[i] = t; i = m;
+          }
+        }
+        return top;
+      };
+      pushOpen({ x: sx, y: sy, g: 0, f: Math.abs(sx - tx) + Math.abs(sy - ty) });
       const gs = new Map([[key(sx, sy), 0]]);
       const from = new Map();
       const closed = new Set();
       let guard = 0;
-      while (open.length && guard++ < 12000) {
-        let bi = 0;
-        for (let i = 1; i < open.length; i++) if (open[i].f < open[bi].f) bi = i;
-        const cur = open.splice(bi, 1)[0];
+      while (open.length && guard++ < w * h * 8 + 2000) {
+        const cur = popOpen();
         const ck = key(cur.x, cur.y);
         if (closed.has(ck)) continue;
         closed.add(ck);
@@ -9822,7 +10100,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
           if (gs.has(nk) && gs.get(nk) <= ng) continue;
           gs.set(nk, ng);
           from.set(nk, [cur.x, cur.y]);
-          open.push({ x: nx, y: ny, g: ng, f: ng + Math.abs(nx - tx) + Math.abs(ny - ty) });
+          pushOpen({ x: nx, y: ny, g: ng, f: ng + Math.abs(nx - tx) + Math.abs(ny - ty) });
         }
       }
       return null;
@@ -10255,6 +10533,19 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       });
     });
 
+    /* ---- 14-b. v21.2 : 전설 포획 의뢰 NPC ---- */
+    LEGEND_QUESTS.filter(q => q.area === def.id).forEach(q => {
+      const sp = q.at === 'west' ? spotNear(4, cy + 3, 10)
+              : q.at === 'east' ? spotNear(w - 5, cy - 3, 10)
+              : q.at === 'north' ? spotNear(cx + 4, 4, 10)
+              : spotNear(cx - 3, cy + 5, 11);
+      if (!sp) return;
+      m.npcs.push({
+        id: 'legend_' + q.id, x: sp.x, y: sp.y, dir: 'down', who: q.who || 'seer',
+        name: q.giver, kind: 'legend', qid: q.id
+      });
+    });
+
     /* ---- 15. 숨겨진 비경 입구 : 막다른 길 끝 ---- */
     if (def.secret) {
       const free = pockets.filter(p => !m.items.some(it => it.x === p.x && it.y === p.y));
@@ -10358,7 +10649,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     m.npcs = m.npcs.filter(n => walkNow(n.x, n.y) && reachAdj(n.x, n.y));
 
     m.tiles = g.map(r => r.join(''));
-    m.enc = areaEncPool(def);
+    /* v21.2 : 마을·전당 같은 거점 지역에서는 야생 몬스터가 절대 나오지 않는다 */
+    m.safe = isSafeArea(def);
+    m.enc = m.safe ? null : areaEncPool(def);
     m.legend = def.legend || null;
     m.legend2 = def.legend2 || null;
     m.mythic = def.mythic || null;
@@ -10641,7 +10934,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     flags: { starterChosen: false, introDone: false, hallOfFame: false },
     defeatedTrainers: {},   // v7 : 길목·마을 트레이너 승리 기록
     dex: { seen: {}, caught: {} },
-    bag: { monsterball: 5, superball: 0, hyperball: 0, potion: 2, superpotion: 0 },
+    bag: { monsterball: 5, superball: 0, hyperball: 0, potion: 2, superpotion: 0, ppaid: 0, ppaidmax: 0, ppup: 0 },
     quests: {},
     party: [],
     box: [],              // v13 : 센터 보관함 (파티가 가득 찼을 때 맡겨지는 몬스터)
@@ -10836,10 +11129,43 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   let viewW = W, viewH = H;
 
   /* v16 : 지도 크기·지형이 바뀌어도 세이브 좌표가 벽에 끼지 않게 안전한 칸을 찾는다 */
+  const D4 = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+  /* v21.2 : 지도 중심과 이어진 '본 영역' — 나무·바위에 둘러싸인 작은 빈칸에 스폰되지 않게 */
+  function mainReachSet(m) {
+    if (!m) return null;
+    if (m._mainReach !== undefined) return m._mainReach;
+    if (m.indoor) { m._mainReach = null; return null; }
+    const w = m.w, h = m.h;
+    const pass = (x, y) => (x > 0 && y > 0 && x < w - 1 && y < h - 1) &&
+      (!!warpAt(m, x, y) || isWalkable(m, x, y));
+    let bx = -1, by = -1;
+    for (let r = 0; r < Math.max(w, h) && bx < 0; r++) {
+      for (let dy = -r; dy <= r && bx < 0; dy++) for (let dx = -r; dx <= r; dx++) {
+        const x = Math.floor(w / 2) + dx, y = Math.floor(h / 2) + dy;
+        if (pass(x, y)) { bx = x; by = y; break; }
+      }
+    }
+    if (bx < 0) { m._mainReach = null; return null; }
+    const seen = new Set([by * w + bx]);
+    const q = [[bx, by]];
+    while (q.length) {
+      const [x, y] = q.pop();
+      for (let i = 0; i < D4.length; i++) {
+        const nx = x + D4[i][0], ny = y + D4[i][1];
+        if (!pass(nx, ny)) continue;
+        const k = ny * w + nx;
+        if (seen.has(k)) continue;
+        seen.add(k); q.push([nx, ny]);
+      }
+    }
+    m._mainReach = seen;
+    return seen;
+  }
   function safeSpawn(m, x, y) {
     if (!m) return { x: 7, y: 9 };
+    const mr = mainReachSet(m);
     const ok = (nx, ny) => nx >= 1 && ny >= 1 && nx < m.w - 1 && ny < m.h - 1 &&
-      isWalkable(m, nx, ny) && !warpAt(m, nx, ny);
+      isWalkable(m, nx, ny) && !warpAt(m, nx, ny) && (!mr || mr.has(ny * m.w + nx));
     const fx = Math.floor(x), fy = Math.floor(y);
     if (ok(fx, fy)) return { x: fx, y: fy };
     const cx = clamp(isFinite(fx) ? fx : Math.floor(m.w / 2), 1, m.w - 2);
@@ -10967,10 +11293,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     m.sex = mon.sex === 'f' ? 'f' : (mon.sex === 'm' ? 'm' : m.sex);
     m.exp = Math.max(0, Math.min(mon.exp || 0, expNeeded(m.level) - 1));
     if (mon.moves) {
-      m.moves = mon.moves.map(mv => {
-        const base = MOVES[mv.id];
-        return { id: mv.id, pp: clamp(mv.pp, 0, base ? base.pp : 1), maxpp: base ? base.pp : 1 };
-      }).filter(x => MOVES[x.id]);
+      m.moves = mon.moves.map(ppNormMove).filter(Boolean);
       if (!m.moves.length) m.moves = defaultMoves(m.id, m.level);
     }
     mergeLearned(m, mon.learned);
@@ -11140,7 +11463,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
   function serMon(m) {
     return { id: m.id, level: m.level, exp: m.exp, hp: m.hp, sex: m.sex === 'f' ? 'f' : 'm',
-             moves: m.moves.map(x => ({ id: x.id, pp: x.pp })),
+             moves: m.moves.map(x => ({ id: x.id, pp: x.pp, maxpp: ppMax(x) })),   /* v21.2 : 최대 PP 영구 증가 유지 */
              learned: (m.learned || m.moves.map(x => x.id)).slice() };
   }
   function saveGame(silent) {
@@ -11201,7 +11524,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     Object.keys(Game.dex.seen || {}).forEach(k => { if (Game.dex.seen[k]) seenFix[migrateSpeciesId(k)] = true; });
     Object.keys(Game.dex.caught || {}).forEach(k => { if (Game.dex.caught[k]) caughtFix[migrateSpeciesId(k)] = true; });
     Game.dex = { seen: seenFix, caught: caughtFix };
-    Game.bag = Object.assign({ monsterball: 0, superball: 0, hyperball: 0, potion: 0, superpotion: 0 }, migrateBag(d.bag));
+    /* v21.2 : 이미 잡아 둔 전설의 의뢰는 자동으로 수락(보고 가능) 상태로 맞춘다 */
+    try { syncLegendQuests(); } catch (e) {}
+    Game.bag = Object.assign({ monsterball: 0, superball: 0, hyperball: 0, potion: 0, superpotion: 0, ppaid: 0, ppaidmax: 0, ppup: 0 }, migrateBag(d.bag));
     Game.box = (d.box || []).map(deserMon);
     Game.party = (d.party || []).map(mon => {
       const m = makeMonster(migrateSpeciesId(mon.id), mon.level);
@@ -11210,10 +11535,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       m.exp = Math.max(0, Math.min(mon.exp || 0, expNeeded(m.level) - 1));
       m.hp = clamp(mon.hp, 0, m.maxhp);
       if (mon.moves) {
-        m.moves = mon.moves.map(mv => {
-          const base = MOVES[mv.id];
-          return { id: mv.id, pp: clamp(mv.pp, 0, base ? base.pp : 1), maxpp: base ? base.pp : 1 };
-        }).filter(x => MOVES[x.id]);
+        m.moves = mon.moves.map(ppNormMove).filter(Boolean);
         if (!m.moves.length) m.moves = defaultMoves(m.id, m.level);
       }
       /* v11 : learned 목록 복원 (없는 구 세이브는 장착 기술에서 채운다) */
@@ -11347,6 +11669,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (t === 'g') {
       spawnGrassRustle(player.x, player.y, player.dir);
       Game.steps++;
+      /* v21.2 : 마을·전당(안전지대)과 실내에서는 풀숲을 밟아도 야생 조우가 없다 */
+      if (m.safe || m.indoor || m.kind === 'village' || m.kind === 'hall') return;
       // 숨겨진 비경 : 초저확률 전설 조우
       if (m.legend && !Game.flags['legend_caught_' + m.legend.id] && chance(m.legend.rate)) {
         Game.steps = 0;
@@ -11601,6 +11925,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     }
     /* v16 : 서브 퀘스트 의뢰인 */
     if (npc.kind === 'side') { talkSideQuest(npc); return; }
+    if (npc.kind === 'legend') { talkLegendQuest(npc); return; }   /* v21.2 : 전설 포획 의뢰 */
     if (npc.kind === 'secret') {
       const s = SECRETS[npc.secretOf];
       const already = Game.flags['secret_' + npc.secretOf];
@@ -14155,6 +14480,15 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       if (questStage(qid) === 0) return 'offer';
       return sideQuestReady(q) ? 'ready' : null;
     }
+    if (n.kind === 'legend') {   /* v21.2 : 전설 포획 의뢰 */
+      const q = LEGEND_MAP[n.qid];
+      if (!q) return null;
+      const qid = legendQid(q);
+      if (questDone(qid)) return null;
+      if (legendQuestReady(q)) return 'ready';
+      if (questStage(qid) === 0) return 'offer';
+      return null;
+    }
     if (n.kind === 'quest') {
       const id = n.questId;
       if (!id || questDone(id)) return null;
@@ -15634,10 +15968,12 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       if ((Game.bag[id] || 0) <= 0) return;
       const it = ITEMS[id];
       if (noCatch && it.ball) return;   // v7 : 트레이너 배틀에서는 볼 사용 불가
+      if (it.keyitem || it.stone || it.quest) return;   // v21.2 : 탈것·진화의 돌·의뢰 아이템은 배틀 가방에서 쓰지 않는다
       items.push({
         label: it.name + ' ×' + Game.bag[id],
         cls: 'normal',
-        onClick: () => useItemInBattle(id)
+        /* v21.2 : PP 물약은 기술을 고르는 화면을 한 단계 더 거친다 */
+        onClick: () => (it.ppRestore || it.ppFull || it.ppUp) ? showBattlePPMenu(id) : useItemInBattle(id)
       });
     });
     if (!items.length) items.push({ label: '가방이 비었다', cls: 'normal', onClick: showCommandMenu });
@@ -15701,6 +16037,78 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
 
   /* ---------------- 아이템 사용 ---------------- */
+  /* v21.2 : 배틀 중 PP 물약 — 참전 몬스터의 기술을 골라 쓴다 */
+  function showBattlePPMenu(itemId) {
+    if (Battle.phase !== 'bag' && Battle.phase !== 'command') return;
+    if (Battle.actionLock) return;
+    const it = ITEMS[itemId];
+    if (!it) return;
+    Battle.menuGuardUntil = tNow + 150;
+    Battle.phase = 'bag';
+    const p = activePlayer();
+    const items = [];
+    if (it.ppRestore) {
+      items.push({
+        label: '모든 기술 PP +' + (it.ppRestoreAll || 5),
+        sub: ppRoomLeft(p) ? '' : ' 가득',
+        cls: ppRoomLeft(p) ? 'normal' : 'back',
+        onClick: () => usePPItemInBattle(itemId, null)
+      });
+    }
+    (p.moves || []).forEach((mv, i) => {
+      const base = MOVES[mv.id];
+      if (!base) return;
+      const mx = ppMax(mv);
+      const full = it.ppUp ? mx >= ppCap(mv) : ppNow(mv) >= mx;
+      items.push({
+        label: base.name,
+        sub: ' PP ' + ppNow(mv) + '/' + mx + (full ? ' 가득' : ''),
+        cls: base.type,
+        onClick: () => usePPItemInBattle(itemId, i)
+      });
+    });
+    items.push({ label: '뒤로', cls: 'back small', onClick: showBagMenu });
+    renderCommands(items, 'bag');
+  }
+  async function usePPItemInBattle(itemId, mvIdx) {
+    if (Battle.phase !== 'bag' && Battle.phase !== 'command') return;
+    if (Battle.actionLock) return;
+    if (tNow - (Battle.lastActAt || 0) < 220) return;
+    if (Battle.friend) {
+      Battle.lastActAt = tNow;
+      await sayBattle('친구 대전에서는 가방을 쓸 수 없다!');
+      showCommandMenu();
+      return;
+    }
+    const it = ITEMS[itemId];
+    const p = activePlayer();
+    if (!it || !p) return;
+    const mv = (mvIdx === null || mvIdx === undefined) ? null : p.moves[mvIdx];
+    const room = it.ppUp ? (!!mv && ppMax(mv) < ppCap(mv))
+      : it.ppFull ? ppRoomLeft(p)
+      : mv ? ppNow(mv) < ppMax(mv) : ppRoomLeft(p);
+    if (!room) {
+      Battle.lastActAt = tNow;
+      await sayBattle(it.ppUp ? '이 기술은 이미 최대 PP다!' : 'PP가 이미 가득하다!');
+      showCommandMenu();
+      return;
+    }
+    Battle.lastActAt = tNow;
+    const turn = beginActionTurn('player pp item ' + itemId);
+    Battle.phase = 'busy';
+    clearCommands();
+    battleMsgEl.style.display = 'block';
+    Battle.turnHalt = false;
+    consumeBag(itemId);
+    const res = applyPPItem(itemId, p, mvIdx);
+    syncBattleHud();
+    if (res.ok) Sound.heal();
+    await sayBattle(J(it.name, '을', '를') + ' 사용했다! ' + (res && res.msg ? res.msg : 'PP를 회복했다!'));
+    await performAction('enemy', enemyChooseAction(), turn);
+    await endOfTurn(turn);
+    if (turnLive(turn) && Battle.phase === 'busy' && activePlayer().hp > 0) showCommandMenu(turn);
+  }
+
   async function useItemInBattle(id) {
     if (Battle.phase !== 'bag' && Battle.phase !== 'command') return;
     if (Battle.actionLock) return;
@@ -20131,6 +20539,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
     icebeam:     { fx: 'icebeam', dur: 0.95, imp: 0.6 },
     frostfang:   { fx: 'frostbite', dur: 0.95, imp: 0.62 },
+    frostrush:   { fx: 'flamecharge', dur: 1.0, imp: 0.62 },   /* v21.2 : 봉식 서리돌진 — 돌진 계열 연출 */
     blizzard:    { fx: 'blizzard', dur: 1.15, imp: 0.6 },
 
     magmafall:   { fx: 'magma', dur: 0.95, imp: 0.6 },
@@ -21959,18 +22368,39 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     const x = bar.querySelector('[data-navoff]');
     if (x) x.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); stopNav(); });
   }
+  /* v21.2 : 출입구 탐색 — 가장자리에 실제로 뚫린 구멍(테두리 ','/'G')을 먼저 찾는다.
+     예전에는 안쪽 1칸짜리 세로줄을 위에서부터 훑어서, 나무·바위에 둘러싸인
+     안쪽 빈칸을 출구로 오인해 그 자리로 스폰되는 일이 있었다. */
   function navGateTile(m, dir) {
     if (!m || !dir) return null;
     if (!m._gateCache) {
       const out = {};
-      const good = (t) => t === ',' || t === 'G' || t === '.';
+      const good = (t) => t === ',' || t === 'G';
+      const at = (x, y) => (x < 0 || y < 0 || x >= m.w || y >= m.h) ? 'X' : m.tiles[y][x];
+      const scan = (d) => {
+        const list = [];
+        if (d === 'west' || d === 'east') {
+          const x = d === 'west' ? 0 : m.w - 1;
+          for (let y = 1; y < m.h - 1; y++) if (good(at(x, y))) list.push({ x, y, near: good(at(d === 'west' ? x + 1 : x - 1, y)) ? 2 : 1 });
+          list.sort((a, b) => (b.near - a.near) || (a.y - b.y));
+        } else {
+          const y = d === 'north' ? 0 : m.h - 1;
+          for (let x = 1; x < m.w - 1; x++) if (good(at(x, y))) list.push({ x, y, near: good(at(x, d === 'north' ? y + 1 : y - 1)) ? 2 : 1 });
+          list.sort((a, b) => (b.near - a.near) || (a.x - b.x));
+        }
+        return list[0] || null;
+      };
       Object.keys(m.conn || {}).forEach(d => {
+        const g = scan(d);
+        if (g) { out[d] = { x: g.x, y: g.y }; return; }
+        /* 예전 방식 추종 : 가장자리에 구멍이 없으면 안쪽 줄에서 걷는 칸을 찾는다 */
+        const prevGood = (t) => t === ',' || t === 'G' || t === '.';
         if (d === 'west' || d === 'east') {
           const x = d === 'west' ? 1 : m.w - 2;
-          for (let y = 1; y < m.h - 1; y++) if (good(m.tiles[y][x])) { out[d] = { x: x, y: y }; break; }
+          for (let y = 1; y < m.h - 1; y++) if (prevGood(m.tiles[y][x])) { out[d] = { x, y }; break; }
         } else {
           const y = d === 'north' ? 1 : m.h - 2;
-          for (let x = 1; x < m.w - 1; x++) if (good(m.tiles[y][x])) { out[d] = { x: x, y: y }; break; }
+          for (let x = 1; x < m.w - 1; x++) if (prevGood(m.tiles[y][x])) { out[d] = { x, y }; break; }
         }
       });
       m._gateCache = out;
@@ -24031,6 +24461,25 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         '<div class="slotNote" style="color:#2f6b5e;font-weight:700">' + questProgressText(id) + '</div>';
       body.appendChild(card);
     });
+    /* v21.2 : 전설 포획 의뢰 — 여섯 건 모두 목록에 보인다 */
+    const lgHead = el('div', 'infoCard',
+      '<b>전설 포획 의뢰</b>' +
+      '<div class="slotNote">성소·비경에 잠든 전설을 찾아 잡아 오는 의뢰입니다. 수락하면 길안내가 바로 걸리고, 이미 잡아 둔 전설은 그대로 보고할 수 있습니다.</div>');
+    body.appendChild(lgHead);
+    LEGEND_QUESTS.forEach(q => {
+      const qid = legendQid(q);
+      const done = questDone(qid), st = questStage(qid), ready = legendQuestReady(q);
+      const card = el('div', 'infoCard');
+      const tag = done ? '<span class="tag" style="background:#5faa52;font-size:.72em">완료</span>'
+        : ready ? '<span class="tag" style="background:#3ec78a;font-size:.72em">보고 가능</span>'
+        : st ? '<span class="tag" style="background:#e0a326;font-size:.72em">진행 중</span>'
+             : '<span class="tag" style="background:#8a9a90;font-size:.72em">시작 전</span>';
+      card.innerHTML = '<div class="slotHead"><b>' + q.title + '</b> ' + tag + '</div>' +
+        '<div class="slotNote">의뢰인 · ' + q.giver + ' (' + ((AREA_BY_ID[q.area] || {}).name || q.area) + ')<br>' +
+        legendQuestGoal(q) + '<br><b>보상</b> ' + legendQuestRewardText(q) + '</div>' +
+        '<div class="slotNote" style="color:#2f6b5e;font-weight:700">' + legendQuestProgress(q) + '</div>';
+      body.appendChild(card);
+    });
     /* v16 : 서브 퀘스트(아이템·몬스터·소식) */
     const sideOpen = SIDE_QUEST_LIST.filter(q => questStage(sideQuestQid(q)) > 0 || questDone(sideQuestQid(q)));
     const sideAll = SIDE_QUEST_LIST;
@@ -24048,7 +24497,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         '<div class="slotNote" style="color:#2f6b5e;font-weight:700">' + sideQuestProgress(q) + '</div>';
       body.appendChild(card);
     });
-    body.appendChild(el('div', 'emptyNote', '의뢰는 마을·숲에서 만나는 사람에게서 시작됩니다. 마스터볼과 전설은 의뢰로만 얻을 수 있어요.'));
+    body.appendChild(el('div', 'emptyNote', '의뢰는 마을·숲에서 만나는 사람에게서 시작됩니다. 전설과 마스터볼은 의뢰로만 얻을 수 있어요.'));
     if (sideOpen.length === 0) body.appendChild(el('div', 'emptyNote', '이웃의 작은 부탁(서브 의뢰)은 길목과 마을 사람에게 말을 걸면 시작됩니다.'));
     const back = el('button', 'menuBtn', '← 메뉴');
     back.type = 'button';
@@ -24327,14 +24776,16 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         '<div class="nm">' + it.name + ' <span style="font-weight:400;color:#6b6a5c">×' + count + '</span></div>' +
         '<div class="sub">' + it.desc + '</div>'
       ));
-      row.appendChild(el('div', 'right', it.heal ? '사용 ▶' : ''));
+      row.appendChild(el('div', 'right', (it.heal || it.ppRestore || it.ppFull || it.ppUp) ? '사용 ▶' : ''));
       row.addEventListener('click', (ev) => {
         ev.preventDefault(); Sound.blip();
         if (it.ball) { toast('몬스터볼은 야생 몬스터와의 전투에서만 쓸 수 있어요'); return; }
         if (it.stone) { openStoneUse(id); return; }
+        if (it.ppRestore || it.ppFull || it.ppUp) { openPPItemMenu(id); return; }   /* v21.2 : PP 물약 */
         if (it.ride === 'bike') { toggleBike(); return; }
         if (it.ride === 'boat') { toggleBoat(); return; }
         if (it.keyitem) { toast(it.name + '은(는) 메뉴 › 탈것에서 사용해요'); return; }
+        if (!it.heal) { toast(it.name + '은(는) 지금밖에 쓸 곳이 없어요'); return; }
         openBagTarget(id);
       });
       body.appendChild(row);
@@ -24423,6 +24874,127 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     back.style.width = '100%';
     back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); openBag(); });
     body.appendChild(back);
+  }
+
+  /* ---------------- v21.2 : PP 물약 사용 (가방) ---------------- */
+  function ppSummary(m) {
+    const moves = m.moves || [];
+    const now = moves.reduce((a, mv) => a + ppNow(mv), 0);
+    const mx = moves.reduce((a, mv) => a + ppMax(mv), 0);
+    return { now, max: mx };
+  }
+  function openPPItemMenu(itemId) {
+    const it = ITEMS[itemId];
+    if (!it) return;
+    hideSheets();
+    const { body } = openSheet(it.name + ' 사용 · 보유 ' + (Game.bag[itemId] || 0) + '개');
+    body.appendChild(el('div', 'infoCard',
+      '<b>' + it.name + '</b>' +
+      '<div class="slotNote">' + it.desc + '</div>'));
+    let any = false;
+    Game.party.forEach((m, i) => {
+      const usable = it.ppUp ? ppUpRoomLeft(m) : ppRoomLeft(m);
+      if (usable) any = true;
+      const s = ppSummary(m);
+      const row = el('div', 'row');
+      const ico = el('div', 'ico');
+      ico.appendChild(thumbCanvas(m.id, 40));
+      row.appendChild(ico);
+      row.appendChild(el('div', 'main',
+        '<div class="nm">' + SPECIES[m.id].name + ' <span style="font-weight:400;font-size:.78em;color:#6b6a5c">Lv.' + m.level + '</span></div>' +
+        '<div class="sub">총 PP ' + s.now + ' / ' + s.max + (usable ? '' : (it.ppUp ? ' · 최대 PP까지 올렸어요' : ' · PP가 가득해요')) + '</div>'));
+      row.appendChild(el('div', 'right', usable ? '사용 ▶' : '—'));
+      if (!usable) row.style.opacity = '.55';
+      row.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        if (!usable) { toast(it.ppUp ? '더 늘릴 수 있는 기술이 없어요' : 'PP가 이미 가득해요'); Sound.cancel(); return; }
+        Sound.blip();
+        if (it.ppFull) { usePPItemField(itemId, m, null); return; }
+        openPPItemPick(itemId, i);
+      });
+      body.appendChild(row);
+    });
+    if (!any) body.appendChild(el('div', 'emptyNote', '지금 이 물약을 쓸 수 있는 몬스터가 없어요.'));
+    const back = el('button', 'menuBtn', '← 가방');
+    back.type = 'button';
+    back.style.width = '100%';
+    back.style.marginTop = '.3em';
+    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); openBag(); });
+    body.appendChild(back);
+  }
+  function openPPItemPick(itemId, monIdx) {
+    const it = ITEMS[itemId];
+    const m = Game.party[monIdx];
+    if (!it || !m) return;
+    hideSheets();
+    const { body } = openSheet(it.name + ' · ' + SPECIES[m.id].name);
+    body.appendChild(el('div', 'infoCard',
+      '<b>' + (it.ppUp ? '어느 기술의 최대 PP를 올릴까요?' : '어느 기술의 PP를 회복할까요?') + '</b>' +
+      '<div class="slotNote">' + it.desc + '</div>'));
+    if (it.ppRestore) {
+      const allOk = ppRoomLeft(m);
+      const row = el('div', 'row');
+      row.appendChild(el('div', 'ico', '<span style="font-size:1.2em">✦</span>'));
+      row.appendChild(el('div', 'main',
+        '<div class="nm">모든 기술</div><div class="sub">각 기술 PP +' + (it.ppRestoreAll || 5) + '</div>'));
+      row.appendChild(el('div', 'right', allOk ? '사용 ▶' : '—'));
+      if (!allOk) row.style.opacity = '.55';
+      row.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        if (!allOk) { toast('PP가 이미 가득해요'); Sound.cancel(); return; }
+        Sound.blip();
+        usePPItemField(itemId, m, null);
+      });
+      body.appendChild(row);
+    }
+    (m.moves || []).forEach((mv, k) => {
+      const base = MOVES[mv.id];
+      if (!base) return;
+      const mx = ppMax(mv);
+      const usable = it.ppUp ? mx < ppCap(mv) : ppNow(mv) < mx;
+      const row = el('div', 'row');
+      const ico = el('div', 'ico');
+      const ti = TYPES[base.type];
+      const chip = el('div', '');
+      chip.style.cssText = 'width:32px;height:32px;border-radius:8px;color:#fff;font-size:.58em;font-weight:700;' +
+        'display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;' +
+        'background:' + (ti ? ti.color : '#8a9a90') + ';text-shadow:0 1px 0 rgba(0,0,0,.25);';
+      chip.textContent = ti ? ti.name : '';
+      ico.appendChild(chip);
+      row.appendChild(ico);
+      row.appendChild(el('div', 'main',
+        '<div class="nm">' + base.name + '</div>' +
+        '<div class="sub">PP ' + ppNow(mv) + ' / ' + mx +
+        (it.ppUp ? (usable ? ' → 최대 ' + clamp(mx + ppUpStep(mv), mx, ppCap(mv)) + ' (상한 ' + ppCap(mv) + ')' : ' · 최대 (상한 ' + ppCap(mv) + ')') : '') + '</div>'));
+      row.appendChild(el('div', 'right', usable ? '사용 ▶' : '—'));
+      if (!usable) row.style.opacity = '.55';
+      row.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        if (!usable) { toast(it.ppUp ? '이 기술은 이미 최대 PP예요' : 'PP가 이미 가득해요'); Sound.cancel(); return; }
+        Sound.blip();
+        usePPItemField(itemId, m, k);
+      });
+      body.appendChild(row);
+    });
+    const back = el('button', 'menuBtn', '← 몬스터 고르기');
+    back.type = 'button';
+    back.style.width = '100%';
+    back.style.marginTop = '.3em';
+    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); openPPItemMenu(itemId); });
+    body.appendChild(back);
+  }
+  function usePPItemField(itemId, m, mvIdx) {
+    const it = ITEMS[itemId];
+    if (!it || !m) return false;
+    if ((Game.bag[itemId] || 0) <= 0) { toast('도구가 없어요'); Sound.cancel(); return false; }
+    const res = applyPPItem(itemId, m, mvIdx);
+    if (!res.ok) { toast(res.msg); Sound.cancel(); return false; }
+    consumeBag(itemId);
+    Sound.heal();
+    hideSheets();
+    saveGame(true);
+    say('', [SPECIES[m.id].name + ' — ' + res.msg], null, { plain: true });
+    return true;
   }
 
   /* ---------------- 도감 ---------------- */
@@ -26686,14 +27258,14 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     t.classList.remove('hide');
     t.innerHTML =
       '<h1><small>STARLIGHT MONSTER</small>몬스터 어드벤처</h1>' +
-      '<div class="sub">― 별빛 섬의 수호자 · 39개 지역, 새벽 지방까지 ―</div>' +
+      '<div class="sub">― 별빛 섬의 수호자 · 48개 지역, 새벽 지방 · 여명 대륙까지 ―</div>' +
       '<div class="btns">' +
       '<button class="tbtn" id="btnNew">새 모험 시작<small>루나 박사가 기다리고 있어요</small></button>' +
       '<button class="tbtn" id="btnContinue"' + (save ? '' : ' disabled') + '>' + (save ? '이어하기' : '저장된 기록 없음') + '<small>' + (save ? '저장된 모험 불러오기' : '새 모험을 시작하세요') + '</small></button>' +
       '<button class="tbtn" id="btnFriend">친구 대전<small>방 코드로 만나는 온라인 대전</small></button>' +
       '<button class="tbtn code" id="btnCode">세이브 코드로 시작</button>' +
       '</div>' +
-      '<div class="ver">PROTOTYPE v21.1 · 여명 대륙 · 지도 화면 가득 · 몬스터 16종 · 채팅·교환·파티·2대2·오토바이</div>' +
+      '<div class="ver">PROTOTYPE v21.2 · 넓어진 연결 루트 · PP 물약 · 마을 안전지대 · 전설 포획 의뢰 6건 · 봉식 상향</div>' +
       '<div class="hintline">소리를 켜면 더 즐거워요 · 카드 우측 상단 SOUND</div>';
     let armed = false;
     $('btnNew').addEventListener('click', () => {
@@ -26911,7 +27483,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     Game.introLock = true;
     Game.party = [];
     Game.coins = 1000;
-    Game.bag = { monsterball: 5, superball: 0, hyperball: 0, potion: 2, superpotion: 0 };
+    Game.bag = { monsterball: 5, superball: 0, hyperball: 0, potion: 2, superpotion: 0, ppaid: 0, ppaidmax: 0, ppup: 0 };
     Game.dex = { seen: {}, caught: {} };
     Game.quests = {};
     Game.bag.crystalpiece = 0;
@@ -27640,7 +28212,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '21.1';
+  const APP_VERSION = '21.2';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -27767,6 +28339,10 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     openShop, shopConfirm, buyItem, STARTERS, TYPE_ORDER, CHART, typeMult, SPECIES_IDS, recalcStats,
     openPvpLobby, hidePvpLobby, pvpCreate, pvpJoin, pvpCancel, Pvp,
     pvpInviteFromTalk, pvpChooseMode, pvpJoinFromInvite, pvpInviteResult, pvpInviteTimeout, startPracticeBattle, Dbl,
+    /* v21.2 : 검증용 — PP 물약 · 전설 의뢰 · 안전지대 */
+    ppMax, ppCap, ppNow, ppBase, ppUpStep, ppNormMove, applyPPItem, consumeBag, isSafeArea,
+    openPPItemMenu, openPPItemPick, usePPItemField, showBattlePPMenu, usePPItemInBattle,
+    LEGEND_QUESTS, LEGEND_MAP, legendQuestReady, legendQuestClaim, syncLegendQuests, talkLegendQuest,
     setNick: (v, save) => nickApply(v, { save: !!save }), pvpResolve: (st, a, b, seed) => pvpResolve(st, a, b, seed), pvpSeed,
     expNeeded, expTierOf, EXP_TIER_MULT, EXP_BOOST,
     finalEvoStep, stoneIdFor, stoneCount, applyEvolution, evolveWithStone, openStoneUse, EVO_STONE_TYPES,
@@ -27781,7 +28357,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     wildScaleOf, EXP_BOOST, TRAINER_EXP_MULT, drawLandmark, awardExp, winBattle, beginBattle,
     playSkillFx, MOVE_FX, FX_LIB, fxHome, HEAVY_FX, wildHpScaleOf, Nav,
     follower, followerMon, talkToFollower, lampsOf, bigTree, treeKindOf, fieldLightMood,
-    version: '21.1',
+    version: '21.2',
     /* v17 : 검증용 노출 */
     battleBiomeFor, battleMoodOf, trainerPortrait, drawHuman32, spawnDmgPopup, drawDamagePopups,
     endBattle: () => { try { endBattle(); } catch (e) {} },
