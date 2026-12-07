@@ -30102,8 +30102,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     [['A', Sim.A], ['B', Sim.B]].forEach(function (pair) {
       pair[1].forEach(function (s) {
         if (s.hp <= 0 || !s.st) return;
-        if (s.st === 'burn') { const d = Math.max(1, Math.floor(s.maxhp / 16)); s.hp = Math.max(0, s.hp - d); logs.push(simName(s) + '는 화상으로 ' + d + ' 피해'); }
-        if (s.st === 'poison') { const d = Math.max(1, Math.floor(s.maxhp / 8)); s.hp = Math.max(0, s.hp - d); logs.push(simName(s) + '는 독으로 ' + d + ' 피해'); }
+        if (s.st === 'burn') { const d = Math.max(1, Math.floor(s.maxhp / 16)); s.hp = Math.max(0, s.hp - d); logs.push(J(simName(s), '은', '는') + ' 화상으로 ' + d + ' 피해'); }
+        if (s.st === 'poison') { const d = Math.max(1, Math.floor(s.maxhp / 8)); s.hp = Math.max(0, s.hp - d); logs.push(J(simName(s), '은', '는') + ' 독으로 ' + d + ' 피해'); }
         if (s.st === 'sleep' && s.stT > 0) s.stT--;
         if (s.hp <= 0) logs.push(simName(s) + ' 기절!');
       });
@@ -30127,20 +30127,20 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   function simAct(a, logs) {
     const s = a.s, act = a.act;
     if (s.hp <= 0) return;
-    if (!act) { logs.push(simName(s) + '는 가만히 있다'); return; }
-    if (act.pass || !act.mvId) { logs.push(simName(s) + '는 숨을 고른다'); return; }
+    if (!act) { logs.push(J(simName(s), '은', '는') + ' 가만히 있다'); return; }
+    if (act.pass || !act.mvId) { logs.push(J(simName(s), '은', '는') + ' 숨을 고른다'); return; }
     /* 상태이상 판정 */
     if (s.st === 'sleep') {
-      if (s.stT > 0) { s.stT--; logs.push(simName(s) + '는 잠들어 있다'); return; }
-      s.st = null; logs.push(simName(s) + '가 깨어났다!');
+      if (s.stT > 0) { s.stT--; logs.push(J(simName(s), '은', '는') + ' 잠들어 있다'); return; }
+      s.st = null; logs.push(J(simName(s), '이', '가') + ' 깨어났다!');
     }
     if (s.st === 'freeze') {
       if (Math.random() < 0.3) { s.st = null; logs.push(simName(s) + '의 얼음이 녹았다'); }
-      else { logs.push(simName(s) + '는 얼어붙어 움직일 수 없다'); return; }
+      else { logs.push(J(simName(s), '은', '는') + ' 얼어붙어 움직일 수 없다'); return; }
     }
-    if (s.st === 'para' && Math.random() < 0.25) { logs.push(simName(s) + '는 몸이 저려 움직이지 못했다'); return; }
+    if (s.st === 'para' && Math.random() < 0.25) { logs.push(J(simName(s), '은', '는') + ' 몸이 저려 움직이지 못했다'); return; }
     const k = s.m.moves.findIndex(function (mv) { return mv && mv.id === act.mvId; });
-    if (k < 0 || (s.pp[k] || 0) <= 0) { logs.push(simName(s) + '는 기술을 쓸 수 없다'); return; }
+    if (k < 0 || (s.pp[k] || 0) <= 0) { logs.push(J(simName(s), '은', '는') + ' 기술을 쓸 수 없다'); return; }
     s.pp[k]--;
     const base = MOVES[act.mvId];
     const stage = masteryStageOf(s.m, act.mvId);
@@ -30157,7 +30157,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (base.kind === 'transform' || base.kind === 'reflect') {
       s.stg.atk = clamp(s.stg.atk + 1, -2, 2);
       s.stg.def = clamp(s.stg.def + 1, -2, 2);
-      logs.push(simName(s) + '는 기세를 끌어올렸다 · 공격·방어 +1');
+      logs.push(J(simName(s), '은', '는') + ' 기세를 끌어올렸다 · 공격·방어 +1');
       return;
     }
     const foeSide = a.side === 'A' ? 'B' : 'A';
@@ -30206,7 +30206,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       if (se && tg.hp > 0 && !tg.st && Math.random() < se[1]) {
         tg.st = se[0];
         if (se[0] === 'sleep') tg.stT = 1 + rnd(2);
-        logs.push(simName(tg) + '는 ' + TRI_STATUS_NAME[se[0]] + ' 상태가 되었다!');
+        logs.push(J(simName(tg), '은', '는') + ' ' + TRI_STATUS_NAME[se[0]] + ' 상태가 되었다!');
       }
       if (tg.hp <= 0) logs.push(simName(tg) + ' 기절!');
     });
