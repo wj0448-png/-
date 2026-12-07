@@ -154,6 +154,20 @@ body{
   letter-spacing:.02em;
 }
 #dialogName.hidden{display:none;}
+#dialogName .dnRole{font-style:normal;font-weight:400;font-size:.82em;opacity:.86;margin-left:.3em;letter-spacing:0;}
+.duoGrid{display:grid;grid-template-columns:1fr 1fr;gap:.22em;}
+#duoPanel .dblCard{padding:.14em .22em;gap:.25em;}
+#duoPanel .dblIco{width:1.5em;height:1.5em;flex:0 0 1.5em;overflow:hidden;}
+#duoPanel .dblIco canvas{width:100%!important;height:100%!important;image-rendering:pixelated;}
+#duoPanel .dblInfo{font-size:.62em;line-height:1.25;}
+#duoPanel .dblLog{min-height:1.9em;max-height:3.4em;overflow:hidden;font-size:.66em;}
+#duoPanel .dblMove{font-size:.68em;padding:.3em .35em;}
+#duoPanel .fpHead{font-size:.8em;padding:.28em .4em;}
+#duoPanel .dblSideName{font-size:.66em;}
+.v5TalkBox{display:flex;flex-direction:column;gap:.3em;margin:.1em 0 .2em;}
+.v5Talk{background:#fffdf3;border:1.5px solid #cbbfa0;border-radius:.5em;padding:.35em .5em;font-size:.84em;line-height:1.45;color:#22322c;}
+.v5Talk b{display:block;font-size:.92em;color:#1e4a41;margin-bottom:.12em;}
+.v5Talk span{display:block;}
 #dialogText{
   font-size:1.02em;line-height:1.45;min-height:2.9em;
   white-space:pre-wrap;word-break:keep-all;
@@ -3168,6 +3182,34 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       learn: [[1, 'voidabyss'], [1, 'nightmare'], [1, 'dragondive'], [1, 'overdrive']],
       desc: '사천왕의 그림자가 한데 모여 태어난 전설. 사천왕을 넘어선 자의 그림자에서만 모습을 드러낸다.',
       art: { style: 'dragon', body: '#2a2038', light: '#6a5a8a', dark: '#0e0a18', belly: '#8a7aa8', accent: '#c86aff', horn: '#c86aff', eye: '#ff5aa8', horns: 'twin', wings: 'bat', tail: 'thick', star: true, pixel: true }
+    },
+    cosmodragon: {
+      no: 136, name: '성운룡', type: 'light', types: ['light', 'dragon'], rarity: 'legendary', kind: '전설', legend: true,
+      base: { hp: 182, atk: 164, def: 146, spd: 138 }, catchRate: 5, expYield: 520,
+      learn: [[1, 'starstorm'], [1, 'solarflare'], [1, 'rapture'], [1, 'dragondive'], [1, 'dawnsong']],
+      desc: '별의 바다를 헤엄치는 전설의 용. 꼬리 끝에는 아직 태어나지 않은 별이 하나 매달려 있다.',
+      art: { style: 'dragon', body: '#2a3a6a', light: '#9fc8ff', dark: '#0e1a34', belly: '#e8f4ff', accent: '#bff0ff', horn: '#dff4ff', eye: '#9ff0ff', horns: 'twin', wings: 'bat', tail: 'thick', armor: true, star: true, pixel: true }
+    },
+    hwaryong: {
+      no: 137, name: '홍염룡', type: 'magma', types: ['fire', 'dragon'], rarity: 'legendary', kind: '전설', legend: true,
+      base: { hp: 170, atk: 166, def: 140, spd: 132 }, catchRate: 6, expYield: 500,
+      learn: [[1, 'flameburst'], [1, 'magmafall'], [1, 'dragonbreath'], [1, 'overdrive']],
+      desc: '불꽃의 관장이 이끄는 전설의 용. 날개를 펼치면 아레나의 공기가 붉게 타오른다.',
+      art: { style: 'dragon', body: '#7a2418', light: '#ff9a5a', dark: '#3a0a04', belly: '#ffd08a', accent: '#ffd75e', horn: '#ffb060', eye: '#fff0a0', horns: 'twin', wings: 'bat', tail: 'thick', star: true, pixel: true }
+    },
+    seolryong: {
+      no: 138, name: '설빙룡', type: 'ice', types: ['ice', 'dragon'], rarity: 'legendary', kind: '전설', legend: true,
+      base: { hp: 172, atk: 154, def: 158, spd: 118 }, catchRate: 6, expYield: 500,
+      learn: [[1, 'aurorafrost'], [1, 'blizzard'], [1, 'dragondive'], [1, 'frostguard']],
+      desc: '얼음의 관장이 부리는 전설의 용. 숨을 내쉴 때마다 아레나 바닥에 서리가 깔린다.',
+      art: { style: 'dragon', body: '#6aa8d0', light: '#e8fbff', dark: '#2a5a78', belly: '#ffffff', accent: '#bff0ff', horn: '#e8f8ff', eye: '#7ae0ff', horns: 'twin', wings: 'bat', tail: 'thick', armor: true, star: true, pixel: true }
+    },
+    changjohwang: {
+      no: 139, name: '창조황', type: 'psychic', types: ['psychic', 'light'], rarity: 'legend', kind: '신화', legend: true, mythical: true,
+      base: { hp: 190, atk: 180, def: 164, spd: 150 }, catchRate: 3, expYield: 600,
+      learn: [[1, 'judgement'], [1, 'rapture'], [1, 'solarcrown'], [1, 'timespace'], [1, 'overdrive']],
+      desc: '별빛 섬을 빚었다는 전설의 챔피언. 두 사람이 함께 맞설 때에만 그 모습을 드러낸다.',
+      art: { style: 'dragon', body: '#472a7a', light: '#d8c8ff', dark: '#1a0e34', belly: '#fff8dc', accent: '#ffe066', horn: '#fff0b0', eye: '#9ff0ff', horns: 'twin', wings: 'bat', tail: 'thick', star: true, armor: true, pixel: true }
     }
   };
   const SPECIES_IDS = Object.keys(SPECIES);
@@ -12548,7 +12590,10 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     daily: null,          /* 오늘의 일일 의뢰 {key, ids, prog, claimed, visited} */
     weekly: null,         /* 이번 주 주간 의뢰 {key, ids, prog, claimed} */
     title: '',            /* 장착한 칭호 id */
-    guardianSeals: {}     /* 고대 수호자 인장 */
+    guardianSeals: {},    /* 고대 수호자 인장 */
+    /* v22.0 : 멀티플레이 확장 — PvP 전적 · 협동 클리어 기록 */
+    pvpRecord: null,
+    coopRecord: null
   };
   Game.name = nickLoad();
   function hasBadge(id) { return Game.badges.indexOf(id) >= 0; }
@@ -12896,7 +12941,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   const SAVE_KEY = 'monster_adventure_starlight_v1';
   /* v22.0 : 세이브 형식 버전 — 구버전(MAV16 포함)은 migrateSave 가 기본값을 채워 올린다 */
   const SAVE_VERSION = 22;
-  const SAVE_BUILD = '22.0-p4';
+  const SAVE_BUILD = '22.0';
   /* v13 : 파티 정원 — 기본 6마리, 최상급 가방을 사면 8마리 */
   const PARTY_CAP_BASE = 6;
   function partyCap() { return (Game.bag && Game.bag.headbag > 0) ? 8 : PARTY_CAP_BASE; }
@@ -13133,6 +13178,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         weekly: Game.weekly || null,
         title: Game.title || '',
         guardianSeals: Game.guardianSeals || {},
+        pvpRecord: Game.pvpRecord || null,
+        coopRecord: Game.coopRecord || null,
         savedAt: Date.now()
       };
       /* 이전 세이브에만 있는 필드(앞으로 추가될 항목 포함)는 지우지 않고 그대로 보존 */
@@ -13196,6 +13243,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (out.weekly === undefined) out.weekly = null;
     if (typeof out.title !== 'string') out.title = '';
     if (!out.guardianSeals || typeof out.guardianSeals !== 'object') out.guardianSeals = {};
+    /* v22.0 : 멀티플레이 전적 */
+    if (out.pvpRecord === undefined) out.pvpRecord = null;
+    if (out.coopRecord === undefined) out.coopRecord = null;
     return out;
   }
   function loadGame() {
@@ -13236,6 +13286,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     Game.weekly = d.weekly || null;
     Game.title = d.title || '';
     Game.guardianSeals = d.guardianSeals || {};
+    Game.pvpRecord = d.pvpRecord || null;
+    Game.coopRecord = d.coopRecord || null;
     Game.controlMode = (d.controlMode === 'stick') ? 'stick' : 'dpad';
     Game.dex = d.dex || { seen: {}, caught: {} };
     /* v10 : 구버전 세이브(볼트봇 계보) 종족 ID 이관 */
@@ -13757,6 +13809,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         { onClose: () => openTripleMenu(npc) });
       return;
     }
+    if (npc.kind === 'questboard') { say(npc.name, npc.lines, null, { onClose: function () { openQuestReview(); } }); return; }
+    if (npc.kind === 'legendkeeper') { say(npc.name, npc.lines, null, { onClose: function () { openQuests('mission'); } }); return; }
+    if (npc.kind === 'duoaltar') { say(npc.name, npc.lines, null, { onClose: function () { openMultiHub(); } }); return; }
     if (npc.kind === 'nurse') { openNurseDialog(npc); return; }
     if (npc.kind === 'shop') { say(npc.name, npc.lines, () => openShop()); return; }
     if (npc.kind === 'prof') {
@@ -24657,7 +24712,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     };
     const dlg = $('dialog');
     dlg.classList.add('show');
-    $('dialogName').textContent = name || '';
+    const _role = name ? ((window.__MA_NPC_ROLE && window.__MA_NPC_ROLE[name]) || '') : '';
+    $('dialogName').innerHTML = escHud(name || '') + (_role ? ' <i class="dnRole">' + escHud(_role) + '</i>' : '');
     $('dialogName').classList.toggle('hidden', !name);
     $('dialogText').textContent = '';
     $('dialogNext').classList.add('hidden');
@@ -25128,6 +25184,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     add('업적·칭호', () => openAchievements());
     add('상성표', () => openTypeChart());
     add('친구 대전', () => openPvpLobby());
+    add('멀티플레이·전용 아레나', () => openMultiHub(), 'hot');
+    add('길드', () => openGuildPanel());
+    add('전적·승률', () => openRecordPanel());
     add('저장하기', () => {
       hideSheets();
       setTimeout(() => saveGame(false), 60);
@@ -27875,7 +27934,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     const { body } = openSheet('의뢰');
     const key = (tab === 'legend' || tab === 'daily' || tab === 'mission') ? tab : 'main';
     const changed = ensureQuestBoards();
-    const tabs = [['main', '메인·서브'], ['legend', '전설'], ['daily', '일일·주간'], ['mission', '조건부 전설']];
+    const tabs = [['main', '메인·서브'], ['legend', '전설'], ['daily', '일일·주간'], ['mission', '조건부 전설'], ['review', '다시보기']];
     const bar = el('div', 'menuGrid');
     tabs.forEach(function (t) {
       const b = el('button', 'menuBtn', t[1]);
@@ -27892,6 +27951,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     body.appendChild(bar);
     if (changed && key === 'daily') body.appendChild(el('div', 'emptyNote', '새 일일·주간 의뢰가 갱신되었습니다.'));
 
+    if (tab === 'review') { openQuestReview(); return; }
     if (key === 'daily') p4RenderDailyWeekly(body);
     else if (key === 'legend') p4RenderLegendQuests(body);
     else if (key === 'mission') p4RenderLegendMissions(body);
@@ -27924,6 +27984,13 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
                     : '<span class="tag" style="background:#8a9a90;font-size:.72em">시작 전</span>')) + '</div>' +
         '<div class="slotNote">의뢰인 · ' + q.giver + '<br>' + q.goal + '<br><b>보상</b> ' + q.reward + '</div>' +
         '<div class="slotNote" style="color:#2f6b5e;font-weight:700">' + questProgressText(id) + '</div>';
+      try {
+        const _qi = v5QuestById('main:' + id);
+        if (_qi) {
+          card.appendChild(el('div', 'slotNote', '👉 ' + escHud(_qi.summary)));
+          card.appendChild(v5MoreBtn(_qi.id));
+        }
+      } catch (e) {}
       body.appendChild(card);
     });
     /* v16 : 서브 퀘스트(아이템·몬스터·소식) — 수락한 의뢰만 표시 */
@@ -27939,6 +28006,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         '<div class="slotNote">의뢰인 · ' + q.giver + ' (' + ((AREA_BY_ID[q.area] || {}).name || q.area) + ')<br>' +
         sideQuestGoal(q) + '<br><b>보상</b> ' + sideQuestRewardText(q) + '</div>' +
         '<div class="slotNote" style="color:#2f6b5e;font-weight:700">' + sideQuestProgress(q) + '</div>';
+      try { card.appendChild(v5MoreBtn('side:' + q.id)); } catch (e) {}
       body.appendChild(card);
     });
     body.appendChild(el('div', 'emptyNote', '의뢰는 마을·숲에서 만나는 사람에게서 시작됩니다. 서브 의뢰는 길목과 마을 사람에게 말을 걸면 시작됩니다.'));
@@ -27960,6 +28028,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         '<div class="slotNote">의뢰인 · ' + q.giver + ' (' + ((AREA_BY_ID[q.area] || {}).name || q.area) + ')<br>' +
         legendQuestGoal(q) + '<br><b>보상</b> ' + legendQuestRewardText(q) + '</div>' +
         '<div class="slotNote" style="color:#2f6b5e;font-weight:700">' + legendQuestProgress(q) + '</div>';
+      try { card.appendChild(v5MoreBtn('legend:' + q.id)); } catch (e) {}
       body.appendChild(card);
     });
     body.appendChild(el('div', 'emptyNote', '전설이 잠든 성소는 제단을 조사하면 아주 낮은 확률로 모습을 드러냅니다. 마스터볼을 준비하세요.'));
@@ -27992,6 +28061,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         });
         card.appendChild(b);
       }
+      try { card.appendChild(v5MoreBtn('daily:' + id)); } catch (e) {}
       body.appendChild(card);
     });
     body.appendChild(el('div', 'infoCard',
@@ -28019,6 +28089,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         });
         card.appendChild(b);
       }
+      try { card.appendChild(v5MoreBtn('weekly:' + id)); } catch (e) {}
       body.appendChild(card);
     });
   }
@@ -28040,6 +28111,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         '<br><b>진행</b> ' + m.prog() + ' / ' + m.goal + ' (' + m.unit + ')' +
         '<br><b>전설</b> ' + (sp ? sp.name : m.species) + ' Lv.' + m.level +
         ' · ' + (sp ? rarityOf(sp).name : '전설') + '</div>';
+      try { card.appendChild(v5MoreBtn('mission:' + m.id)); } catch (e) {}
       if (ok && !caught) {
         const b = el('button', 'menuBtn', '조우하기 ▶');
         b.type = 'button'; b.style.marginTop = '.25em';
@@ -29617,6 +29689,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       Dbl.st.winner = v.forfeit === 'A' ? 'B' : 'A';
       Dbl.st.log = '상대가 기권했다.';
       Dbl.done = true;
+      try { dblRecordOnce(v); } catch (e) {}
       renderDbl(true);
       return;
     }
@@ -29631,7 +29704,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       Dbl.log = Dbl.st.log;
       if (Dbl.role === 'A') { try { Dbl.ref.update({ st: Dbl.st, turn: 1, acts: null, actsTurn: 0 }); } catch (e) {} }
     }
-    if (Dbl.st && Dbl.st.winner && !Dbl.done) { Dbl.done = true; renderDbl(true); return; }
+    if (Dbl.st && Dbl.st.winner && !Dbl.done) { Dbl.done = true; try { dblRecordOnce(v); } catch (e) {} renderDbl(true); return; }
     if (Dbl.role === 'A' && v.acts && v.acts.A && v.acts.B && Dbl.st && !Dbl.st.winner &&
         v.acts.A.turn === Dbl.st.turn && v.acts.B.turn === Dbl.st.turn) {
       const st2 = dblResolve(v, v.acts);
@@ -29911,11 +29984,12 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     }
     return s;
   }
-  function pvpPartyPayload() {
-    const list = (Game.party || []).filter(m => m && m.id && m.hp > 0).slice(0, 6);
+  function pvpPartyPayload(max) {
+    const lim = Math.max(1, Math.min(6, parseInt(max, 10) || 6));
+    const list = (Game.party || []).filter(m => m && m.id && m.hp > 0).slice(0, lim);
     const use = list.length ? list : (Game.party || []).slice(0, 1);
     if (!use.length) return null;
-    return use.map(m => ({
+    return use.slice(0, lim).map(m => ({
       id: m.id,
       level: clamp(m.level || 5, 1, 50),
       moves: (m.moves || []).slice(0, 4).map(x => x.id).filter(id => MOVES[id])
@@ -30053,7 +30127,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     const sm = el('div', 'fsec');
     sm.appendChild(el('div', 'h', '<span class="n">⚔</span>대전 방식'));
     const mrow = el('div', 'frow');
-    [['single', '1대1'], ['double', '2대2 더블']].forEach(function (mm) {
+    [['single', '1대1'], ['double', '2대2 더블'], ['triple', '3대3']].forEach(function (mm) {
       const b = el('button', 'fbtn' + ((Pvp.mode || 'single') === mm[0] ? ' pri' : ''), mm[1]);
       b.type = 'button';
       b.addEventListener('click', function (ev) {
@@ -30067,7 +30141,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     sm.appendChild(mrow);
     sm.appendChild(el('div', 'd', (Pvp.mode || 'single') === 'double'
       ? '2대2는 양쪽 두 마리가 함께 나와 각자 기술과 대상을 고릅니다.'
-      : '1대1은 선두 몬스터끼리 겨룹니다.'));
+      : (Pvp.mode === 'triple'
+        ? '3대3은 양쪽 세 마리가 차례로 나와 교체하며 겨룹니다(파티 앞 3마리 출전).'
+        : '1대1은 선두 몬스터끼리 겨룹니다.')));
     body.appendChild(sm);
 
     /* 기본 로비 */
@@ -30113,10 +30189,10 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
   /* ---------------- 방 만들기 / 입장 ---------------- */
   function pvpCreate(targetSid, mode) {
-    Pvp.mode = (mode === 'double') ? 'double' : 'single';
+    Pvp.mode = (mode === 'double') ? 'double' : (mode === 'triple' ? 'triple' : 'single');
     const db = pvpDb();
     if (!db) { Pvp.msg = '인터넷 연결이 필요해요. 잠시 뒤 다시 시도해 주세요.'; Pvp.err = true; renderPvpLobby(); return; }
-    const party = pvpPartyPayload();
+    const party = pvpPartyPayload(Pvp.mode === 'triple' ? 3 : 6);
     if (!party) { Pvp.msg = '대전할 몬스터가 없어요. 먼저 모험을 시작해 주세요.'; Pvp.err = true; renderPvpLobby(); return; }
     pvpDetach();
     Pvp.role = 'A';
@@ -30161,8 +30237,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       if (silent) toast(m); else renderPvpLobby();
     };
     if (code.length < 4) { fail('방 코드 4자리를 입력해 주세요.'); return; }
-    const party = pvpPartyPayload();
-    if (!party) { fail('대전할 몬스터가 없어요. 먼저 모험을 시작해 주세요.'); return; }
+    if (!pvpPartyPayload()) { fail('대전할 몬스터가 없어요. 먼저 모험을 시작해 주세요.'); return; }
     Pvp.stage = 'join';
     Pvp.msg = '방을 찾는 중…'; Pvp.err = false;
     if (!silent) renderPvpLobby();
@@ -30173,6 +30248,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       if (v.guest) { fail('이미 상대가 들어온 방이에요.'); return; }
       if (v.status !== 'waiting') { fail('이미 시작된 방이에요.'); return; }
       if (!v.host || !v.host.party) { fail('방 정보가 올바르지 않아요.'); return; }
+      const party = pvpPartyPayload(v.mode === 'triple' ? 3 : 6);
+      if (!party) { fail('대전할 몬스터가 없어요. 먼저 모험을 시작해 주세요.'); return; }
       pvpDetach();
       Pvp.role = 'B';
       Pvp.code = code;
@@ -30215,6 +30292,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       '<div class="ppList">' +
       '<button type="button" class="ppQuest" data-mode="single"><b>1대1 싱글 배틀</b><span>내 선두 몬스터와 상대 선두로 겨룹니다</span></button>' +
       '<button type="button" class="ppQuest" data-mode="double"><b>2대2 더블 배틀</b><span>양쪽 두 마리가 함께 나와 기술·대상을 고릅니다</span></button>' +
+      '<button type="button" class="ppQuest" data-mode="triple"><b>3대3 PvP</b><span>양쪽 세 마리가 차례로 나와 교체하며 겨룹니다</span></button>' +
       '</div>';
     ui.appendChild(p);
     p.querySelector('.fpClose').addEventListener('click', function (ev) { ev.preventDefault(); p.remove(); });
@@ -30608,6 +30686,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       await sayBattle(meWin ? '승리! 친구와의 대전에서 이겼다!' : '패배… 다음엔 꼭 이기자!');
     }
     await sayBattle('대전을 마칩니다. 수고했어요!');
+    try { v5RecordPvp(winner === 'draw' ? 'draw' : (winner === Pvp.role ? 'win' : 'loss'), Pvp.mode, Pvp.role === 'A' ? Pvp.nameB : Pvp.nameA); } catch (e) {}
     pvpCleanupRoom();
     endBattle();
     if (isTitleOpen()) showTitle();
@@ -33108,9 +33187,1551 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
      전설 포획 의뢰 · 조건부 전설 조우는 기존 대화 흐름을 그대로 쓴다
      ============================================================ */
 
+  /* ============================================================
+     v22.0 : 멀티플레이 확장 모듈 (친구 · 2인 파티 · 전설 제단 · 길드 · 전적)
+     ============================================================ */
+  /* ============================================================
+     v22.0 : 멀티플레이 확장 — 친구 · 2인 파티 · 파티 전용 전설 · 길드 · 전적
+     - presence 아래에만 쓸 수 있는 DB 규칙을 그대로 지킨다
+       · 친구 코드 색인   presence/fx<코드>
+       · 길드             presence/guild<코드>
+       · 2인 파티 · 협동  presence/room<코드> (kind: party2 · duo)
+     ============================================================ */
+  const V5_FRIENDS = 'ma_friends_v1';
+  const V5_GUILD = 'ma_guild_v1';
+  const V5_CLAIM = 'ma_v5_claims_v1';
+  const V5_FCODE = 'ma_fcode_v1';
+
+  function v5json(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function v5jsonSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function v5fcode() {
+    const L = window.__MA_LIVE;
+    if (L && L.fcode) return String(L.fcode);
+    let c = '';
+    try { c = localStorage.getItem(V5_FCODE) || ''; } catch (e) {}
+    if (!c) {
+      c = 'F' + Math.random().toString(36).slice(2, 6).toUpperCase();
+      try { localStorage.setItem(V5_FCODE, c); } catch (e) {}
+    }
+    return c;
+  }
+  function v5me() {
+    const L = window.__MA_LIVE;
+    return { sid: (L && L.sid) || '', fcode: v5fcode(), name: pvpMyName() };
+  }
+  function v5isNode(k) {
+    k = String(k || '');
+    return k.indexOf('room') === 0 || k.indexOf('guild') === 0 || k.indexOf('fx') === 0 || k === 'chat';
+  }
+  function v5onlineMap() {
+    const m = {}, L = window.__MA_LIVE;
+    if (!L || !L.players) return m;
+    Object.keys(L.players).forEach(function (k) {
+      if (k === L.sid || v5isNode(k)) return;
+      const p = L.players[k] || {};
+      if (!p.fcode) return;
+      m[String(p.fcode)] = {
+        sid: k, fcode: String(p.fcode), name: String(p.name || '모험가'),
+        area: String(p.area || ''), title: String(p.title || ''), ts: Number(p.ts) || 0
+      };
+    });
+    return m;
+  }
+  function v5claimOnce(key) {
+    const c = v5json(V5_CLAIM, {});
+    if (c[key]) return false;
+    c[key] = Date.now();
+    v5jsonSet(V5_CLAIM, c);
+    return true;
+  }
+
+  /* ---------------- 친구 목록 ---------------- */
+  function v5friendList() {
+    const a = v5json(V5_FRIENDS, []);
+    return Array.isArray(a) ? a : [];
+  }
+  function v5friendSave(a) { v5jsonSet(V5_FRIENDS, a); }
+  function v5friendAdd(fcode, name) {
+    fcode = String(fcode || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+    if (!fcode) return false;
+    const me = v5fcode();
+    if (fcode === me) { toast('내 친구 코드예요'); Sound.cancel(); return false; }
+    const list = v5friendList();
+    if (list.some(function (f) { return f.fcode === fcode; })) {
+      toast('이미 친구 목록에 있어요'); Sound.cancel(); return false;
+    }
+    list.push({ fcode: fcode, name: String(name || '모험가').slice(0, 10), at: Date.now() });
+    v5friendSave(list);
+    Sound.ok();
+    toast('👥 ' + (name || fcode) + ' 님을 친구로 추가했어요');
+    return true;
+  }
+  function v5friendRemove(fcode) {
+    const list = v5friendList().filter(function (f) { return f.fcode !== fcode; });
+    v5friendSave(list);
+    Sound.cancel();
+    toast('친구 목록에서 지웠어요');
+  }
+  function v5friendRows() {
+    const om = v5onlineMap();
+    return v5friendList().map(function (f) {
+      const on = om[f.fcode];
+      return { fcode: f.fcode, name: on ? on.name : f.name, online: !!on, sid: on ? on.sid : '', area: on ? on.area : '', title: on ? on.title : '' };
+    });
+  }
+  function v5lookupCode(code) {
+    const db = friendDb();
+    if (!db) return Promise.resolve(null);
+    return db.ref('presence/fx' + String(code || '').toUpperCase()).once('value').then(function (s) { return s.val(); }, function () { return null; });
+  }
+  function v5addByQuery(raw) {
+    const q = String(raw || '').trim();
+    if (!q) { toast('친구 코드나 닉네임을 넣어 주세요'); Sound.cancel(); return; }
+    const code = q.toUpperCase().replace(/[^0-9A-Z]/g, '');
+    const om = v5onlineMap();
+    if (code.length >= 4) {
+      let hit = null;
+      Object.keys(om).forEach(function (f) { if (om[f].fcode === code) hit = om[f]; });
+      if (hit) { v5friendAdd(hit.fcode, hit.name); return; }
+      v5lookupCode(code).then(function (v) {
+        if (v && v.name) { v5friendAdd(code, v.name); openFriendPanel(); }
+        else {
+          /* 닉네임으로 다시 시도 */
+          v5addByName(q);
+        }
+      });
+      return;
+    }
+    v5addByName(q);
+  }
+  function v5addByName(name) {
+    const om = v5onlineMap(), hits = [];
+    Object.keys(om).forEach(function (f) { if (om[f].name === name) hits.push(om[f]); });
+    if (hits.length) { v5friendAdd(hits[0].fcode, hits[0].name); openFriendPanel(); return; }
+    const db = friendDb();
+    if (!db) { toast('지금은 연결되지 않아 찾을 수 없어요'); Sound.cancel(); return; }
+    toast('모험가를 찾는 중…');
+    db.ref('presence').once('value').then(function (snap) {
+      const v = snap.val() || {};
+      let found = null;
+      Object.keys(v).forEach(function (k) {
+        if (k.indexOf('fx') !== 0 || found) return;
+        const p = v[k] || {};
+        if (String(p.name || '') === name) found = p;
+      });
+      if (found) { v5friendAdd(found.fcode || String(found.fcode), found.name); openFriendPanel(); }
+      else { toast('「' + name + '」 님을 찾지 못했어요 · 친구 코드로 추가해 주세요'); Sound.cancel(); }
+    }, function () { toast('찾지 못했어요'); Sound.cancel(); });
+  }
+
+  /* ---------------- 친구 초대 (방 · 파티 · 대결) ---------------- */
+  function v5sendInvite(targetFcode, kind, payload) {
+    const L = window.__MA_LIVE;
+    if (!L || !L.db || !L.online) { toast('지금은 연결되지 않아 초대를 보낼 수 없어요'); Sound.cancel(); return false; }
+    const body = Object.assign({ target: String(targetFcode || ''), kind: kind, name: pvpMyName(), at: Date.now() }, payload || {});
+    try { L.db.ref('presence/' + L.sid + '/friendInvite').set(body); } catch (e) { return false; }
+    toast('초대를 보냈어요 · 상대가 수락하면 시작합니다');
+    return true;
+  }
+  function v5clearInvite() {
+    const L = window.__MA_LIVE;
+    if (!L || !L.db) return;
+    try { L.db.ref('presence/' + L.sid + '/friendInvite').remove(); } catch (e) {}
+  }
+  const V5Inv = { ask: null, seen: {}, timer: null };
+  function v5scanInvites() {
+    const L = window.__MA_LIVE, me = v5fcode();
+    if (!L || !L.players) { v5renderInvite(null); return; }
+    let found = null;
+    Object.keys(L.players).forEach(function (k) {
+      if (found || k === L.sid || v5isNode(k)) return;
+      const p = L.players[k] || {};
+      const it = p.friendInvite;
+      if (!it || String(it.target) !== me) return;
+      if (typeof it.at === 'number' && Date.now() - it.at > 45000) return;
+      const key = k + ':' + String(it.code || '') + ':' + String(it.at || '');
+      if (V5Inv.seen[key]) return;
+      found = { key: key, kind: String(it.kind || 'duel'), code: String(it.code || ''), name: String(it.name || p.name || '모험가'), sid: k, mode: it.mode || 'single', at: it.at || Date.now() };
+    });
+    v5renderInvite(found);
+  }
+  function v5renderInvite(inv) {
+    const ui = $('ui');
+    if (!ui) return;
+    let box = $('v5Invite');
+    if (!inv) { if (box) { box.className = ''; box.innerHTML = ''; } V5Inv.ask = null; return; }
+    V5Inv.ask = inv;
+    if (!box) {
+      box = el('div');
+      box.id = 'v5Invite';
+      ui.appendChild(box);
+      box.addEventListener('click', function (ev) {
+        const a = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-v5inv');
+        if (!a || !V5Inv.ask) return;
+        const cur = V5Inv.ask;
+        V5Inv.seen[cur.key] = 1;
+        v5renderInvite(null);
+        if (a === 'accept') {
+          if (cur.kind === 'party2') { hideSheets(); groupAccept(cur.code); }
+          else if (cur.kind === 'duel') { pvpJoinFromInvite(cur.code); }
+          else if (cur.kind === 'guild') { openGuildPanel(cur.code); }
+        } else if (a === 'reject') {
+          toast('초대를 거절했어요');
+        }
+      });
+    }
+    const label = inv.kind === 'party2' ? '🚩 파티 초대' : (inv.kind === 'guild' ? '🛡️ 길드 초대' : '⚔️ 대결 초대');
+    const sub = inv.kind === 'duel' ? (inv.mode === 'triple' ? '3대3 PvP' : (inv.mode === 'double' ? '2대2 더블' : '1대1')) : (inv.code ? '코드 ' + inv.code : '');
+    box.className = 'show';
+    box.innerHTML = '<div class="liveCard inviteCard">' +
+      '<div class="invTitle">' + label + '</div>' +
+      '<div class="invFrom"><b>' + escHud(inv.name) + '</b> 님이 초대했어요!' +
+      (sub ? '<div class="invLead">' + escHud(sub) + '</div>' : '') + '</div>' +
+      '<div class="invBtns">' +
+      '<button type="button" class="fbtn pri" data-v5inv="accept">수락</button>' +
+      '<button type="button" class="fbtn" data-v5inv="reject">거절</button>' +
+      '</div></div>';
+  }
+  function v5startInviteWatch() {
+    if (V5Inv.timer) return;
+    V5Inv.timer = setInterval(function () {
+      try { if (window.__MONSTER_ADV && window.__MONSTER_ADV.Game && window.__MONSTER_ADV.Game.started) v5scanInvites(); } catch (e) {}
+    }, 1100);
+  }
+
+  /* ---------------- 친구 화면 ---------------- */
+  function openFriendPanel() {
+    hideSheets();
+    const { body } = openSheet('친구 · 초대');
+    const me = v5me();
+    const rows = v5friendRows();
+    const on = rows.filter(function (r) { return r.online; }).length;
+    body.appendChild(el('div', 'infoCard',
+      '<b>내 친구 코드 · ' + escHud(me.fcode) + '</b>' +
+      '<div class="slotNote">친구에게 이 코드를 알려 주세요. 친구 ' + rows.length + '명 · 지금 접속 ' + on + '명</div>'));
+    const cp = el('button', 'menuBtn', '친구 코드 복사');
+    cp.type = 'button'; cp.style.width = '100%';
+    cp.addEventListener('click', function (ev) { ev.preventDefault(); Sound.ok(); copyText(me.fcode); });
+    body.appendChild(cp);
+
+    const inp = el('input');
+    inp.id = 'v5FriendInput';
+    inp.className = 'pvpCodeInput';
+    inp.type = 'text';
+    inp.autocomplete = 'off';
+    inp.placeholder = '친구 코드(FXXXX) 또는 닉네임';
+    inp.maxLength = 12;
+    inp.style.margin = '.35em 0';
+    body.appendChild(inp);
+    const addB = el('button', 'menuBtn hot', '친구 추가');
+    addB.type = 'button';
+    addB.style.width = '100%';
+    addB.addEventListener('click', function (ev) { ev.preventDefault(); v5addByQuery(inp.value); });
+    body.appendChild(addB);
+
+    body.appendChild(el('div', 'slotHead', '<b>👥 친구 목록</b>'));
+    if (!rows.length) body.appendChild(el('div', 'emptyNote', '아직 친구가 없어요. 위에서 코드나 닉네임으로 추가해 보세요.'));
+    rows.forEach(function (r) {
+      const card = el('div', 'infoCard');
+      card.innerHTML = '<div class="slotHead"><b>' + (r.online ? '🟢 ' : '⚫ ') + escHud(r.name) + '</b>' +
+        (r.title ? ' <span class="tag" style="background:#e0a326;font-size:.7em">「' + escHud(r.title) + '」</span>' : '') +
+        ' <span style="font-size:.78em;color:#6b6a5c">' + escHud(r.fcode) + '</span></div>' +
+        '<div class="slotNote">' + (r.online ? ('접속 중 · ' + escHud(r.area || '필드')) : '오프라인') + '</div>';
+      const row = el('div', 'frow');
+      row.style.marginTop = '.25em';
+      if (r.online) {
+        const b1 = el('button', 'fbtn pri', '⚔️ 대결 초대');
+        b1.type = 'button';
+        b1.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          v5inviteDuel(r.fcode, r.name);
+        });
+        row.appendChild(b1);
+        const b2 = el('button', 'fbtn', '🚩 파티 초대');
+        b2.type = 'button';
+        b2.addEventListener('click', function (ev) { ev.preventDefault(); groupInvite(r.fcode, r.name); });
+        row.appendChild(b2);
+      }
+      const b3 = el('button', 'fbtn', '삭제');
+      b3.type = 'button';
+      b3.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        v5friendRemove(r.fcode);
+        openFriendPanel();
+      });
+      row.appendChild(b3);
+      card.appendChild(row);
+      body.appendChild(card);
+    });
+
+    /* 접속자 목록에서 바로 추가 */
+    const om = v5onlineMap();
+    const known = {};
+    v5friendList().forEach(function (f) { known[f.fcode] = 1; });
+    const online = Object.keys(om).map(function (k) { return om[k]; }).filter(function (p) { return !known[p.fcode]; });
+    body.appendChild(el('div', 'slotHead', '<b>🟢 접속 중인 모험가</b>'));
+    if (!online.length) body.appendChild(el('div', 'emptyNote', '새로 추가할 접속자가 없어요.'));
+    online.slice(0, 12).forEach(function (p) {
+      const row = el('div', 'row');
+      row.appendChild(el('div', 'main', '<div class="nm">' + escHud(p.name) + '</div><div class="sub">' + escHud(p.area || '필드') + ' · ' + escHud(p.fcode) + '</div>'));
+      row.appendChild(el('div', 'right', '친구 추가'));
+      row.addEventListener('click', function (ev) { ev.preventDefault(); v5friendAdd(p.fcode, p.name); openFriendPanel(); });
+      body.appendChild(row);
+    });
+
+    const back = el('button', 'menuBtn', '← 멀티플레이');
+    back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.35em';
+    back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openMultiHub(); });
+    body.appendChild(back);
+  }
+
+  function v5inviteDuel(fcode, name) {
+    const mode = 'triple';
+    const db = friendDb();
+    if (!db) { toast('지금은 연결되지 않아요'); Sound.cancel(); return; }
+    openPvpLobby();
+    pvpCreate('', mode);
+    const wait = setInterval(function () {
+      if (Pvp.code) {
+        clearInterval(wait);
+        v5sendInvite(fcode, 'duel', { code: Pvp.code, mode: mode });
+      }
+    }, 120);
+    setTimeout(function () { clearInterval(wait); }, 4000);
+  }
+
+  /* ---------------- 길드 ---------------- */
+  const Guild = { code: '', ref: null, data: null, onVal: null };
+  function guildMine() {
+    const g = v5json(V5_GUILD, null);
+    return (g && g.code) ? g : null;
+  }
+  function guildSaveMine(code, name) { v5jsonSet(V5_GUILD, { code: code, name: name }); }
+  function guildDetach() {
+    if (Guild.ref && Guild.onVal) { try { Guild.ref.off('value', Guild.onVal); } catch (e) {} }
+    Guild.ref = null; Guild.onVal = null; Guild.data = null;
+  }
+  function guildWatch(code) {
+    const db = friendDb();
+    if (!db || !code) return;
+    guildDetach();
+    Guild.code = code;
+    Guild.ref = db.ref('presence/guild' + code);
+    const cb = function (snap) { Guild.data = snap.val(); if (Guild.panelOpen) openGuildPanel(); };
+    Guild.onVal = cb;
+    Guild.ref.on('value', cb, function () {});
+  }
+  function guildCreate(name) {
+    const db = friendDb();
+    if (!db) { toast('지금은 연결되지 않아 길드를 만들 수 없어요'); Sound.cancel(); return false; }
+    name = String(name || '').trim().slice(0, 10);
+    if (name.length < 2) { toast('길드 이름을 2자 이상 지어 주세요'); Sound.cancel(); return false; }
+    if (guildMine()) { toast('이미 길드에 들어 있어요'); Sound.cancel(); return false; }
+    const code = pvpNewCode();
+    const me = v5me();
+    const node = {
+      kind: 'guild', code: code, name: name, notice: '함께 모험하는 길드입니다.',
+      points: 0, owner: me.fcode, createdAt: Date.now(),
+      members: {}
+    };
+    node.members[me.fcode] = { name: me.name, at: Date.now(), point: 0 };
+    try { db.ref('presence/guild' + code).set(node); } catch (e) { return false; }
+    guildSaveMine(code, name);
+    guildWatch(code);
+    try { if (window.__MA_LIVE && window.__MA_LIVE.db) window.__MA_LIVE.db.ref('presence/' + window.__MA_LIVE.sid + '/guild').set(code); } catch (e) {}
+    Sound.ok();
+    toast('🛡️ 길드 「' + name + '」 창설 · 코드 ' + code);
+    return true;
+  }
+  function guildJoin(code) {
+    const db = friendDb();
+    code = String(code || '').toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 6);
+    if (!db) { toast('지금은 연결되지 않아 길드에 가입할 수 없어요'); Sound.cancel(); return false; }
+    if (!code) { toast('길드 코드를 넣어 주세요'); Sound.cancel(); return false; }
+    return db.ref('presence/guild' + code).once('value').then(function (snap) {
+      const v = snap.val();
+      if (!v || !v.name) { toast('그 코드의 길드가 없어요'); Sound.cancel(); return false; }
+      const me = v5me();
+      const mi = guildMine();
+      if (mi && mi.code !== code) { toast('이미 다른 길드에 있어요 · 먼저 탈퇴해 주세요'); Sound.cancel(); return false; }
+      try { db.ref('presence/guild' + code + '/members/' + me.fcode).set({ name: me.name, at: Date.now(), point: 0 }); } catch (e) { return false; }
+      guildSaveMine(code, v.name);
+      guildWatch(code);
+      try { if (window.__MA_LIVE && window.__MA_LIVE.db) window.__MA_LIVE.db.ref('presence/' + window.__MA_LIVE.sid + '/guild').set(code); } catch (e) {}
+      Sound.ok();
+      toast('🛡️ 길드 「' + v.name + '」 가입 완료');
+      return true;
+    }, function () { toast('길드를 찾지 못했어요'); Sound.cancel(); return false; });
+  }
+  function guildLeave() {
+    const me = guildMine(), db = friendDb();
+    if (!me) return;
+    if (db) {
+      try { db.ref('presence/guild' + me.code + '/members/' + v5fcode()).remove(); } catch (e) {}
+      try { if (window.__MA_LIVE) db.ref('presence/' + window.__MA_LIVE.sid + '/guild').remove(); } catch (e) {}
+    }
+    v5jsonSet(V5_GUILD, null);
+    guildDetach();
+    Sound.cancel();
+    toast('길드에서 나왔어요');
+  }
+  function guildSetNotice(text) {
+    const me = guildMine();
+    if (!me || !Guild.ref) return;
+    text = String(text || '').trim().slice(0, 120);
+    try { Guild.ref.update({ notice: text }); } catch (e) {}
+    toast('길드 공지를 바꿨어요');
+  }
+  function guildAddPoints(n, why) {
+    const me = guildMine();
+    if (!me) return false;
+    const db = friendDb();
+    if (!db) return false;
+    try {
+      db.ref('presence/guild' + me.code + '/points').transaction(function (v) { return (Number(v) || 0) + (n || 1); });
+      db.ref('presence/guild' + me.code + '/members/' + v5fcode() + '/point').transaction(function (v) { return (Number(v) || 0) + (n || 1); });
+    } catch (e) { return false; }
+    return true;
+  }
+  function openGuildPanel(joinCode) {
+    hideSheets();
+    Guild.panelOpen = true;
+    const { body } = openSheet('길드');
+    const me = guildMine();
+    if (me) {
+      if (!Guild.ref || Guild.code !== me.code) guildWatch(me.code);
+      const d = Guild.data || null;
+      const members = (d && d.members) || {};
+      const om = v5onlineMap();
+      let mrows = '';
+      Object.keys(members).forEach(function (f) {
+        const m = members[f] || {};
+        const on = !!om[f];
+        mrows += '<div class="row"><div class="main"><div class="nm">' + (on ? '🟢 ' : '⚫ ') + escHud(m.name || '길드원') +
+          (f === (d && d.owner) ? ' <span class="tag" style="background:#e0a326;font-size:.7em">길드장</span>' : '') +
+          '</div><div class="sub">기여 ' + (Number(m.point) || 0) + '점</div></div></div>';
+      });
+      if (!mrows) mrows = '<div class="emptyNote">길드 정보를 불러오는 중…</div>';
+      body.appendChild(el('div', 'infoCard',
+        '<b>🛡️ ' + escHud(d ? d.name : me.name) + '</b>' +
+        '<div class="slotNote">길드 코드 · <b>' + escHud(me.code) + '</b><br>' +
+        '길드 포인트 <b>' + (Number(d && d.points) || 0) + '</b> · 길드원 ' + Object.keys(members).length + '명<br>' +
+        '공지 · ' + escHud((d && d.notice) || '아직 공지가 없어요') + '</div>'));
+      body.appendChild(el('div', 'slotHead', '<b>길드원</b>'));
+      const wrap = el('div', 'infoCard');
+      wrap.innerHTML = mrows;
+      body.appendChild(wrap);
+      const nb = el('button', 'menuBtn', '길드 공지 바꾸기');
+      nb.type = 'button'; nb.style.width = '100%';
+      nb.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        const t = window.prompt('길드 공지', (d && d.notice) || '');
+        if (t !== null) { guildSetNotice(t); openGuildPanel(); }
+      });
+      body.appendChild(nb);
+      const cb = el('button', 'menuBtn', '길드 코드 복사');
+      cb.type = 'button'; cb.style.width = '100%';
+      cb.addEventListener('click', function (ev) { ev.preventDefault(); copyText(me.code); });
+      body.appendChild(cb);
+      const lb = el('button', 'menuBtn', '길드 탈퇴');
+      lb.type = 'button'; lb.style.width = '100%';
+      lb.addEventListener('click', function (ev) { ev.preventDefault(); guildLeave(); openGuildPanel(); });
+      body.appendChild(lb);
+      body.appendChild(el('div', 'slotNote', '길드 포인트는 파티 전설 레이드·관장·챔피언 격파(+50)와 PvP 승리(+10)로 쌓입니다.'));
+    } else {
+      const inp = el('input');
+      inp.className = 'pvpCodeInput';
+      inp.type = 'text';
+      inp.placeholder = '길드 코드 (예: 7K2M)';
+      inp.maxLength = 6;
+      inp.style.margin = '.3em 0';
+      inp.value = joinCode || '';
+      body.appendChild(inp);
+      const jb = el('button', 'menuBtn hot', '길드 가입');
+      jb.type = 'button'; jb.style.width = '100%';
+      jb.addEventListener('click', function (ev) { ev.preventDefault(); guildJoin(inp.value).then(function (ok) { if (ok) openGuildPanel(); }); });
+      body.appendChild(jb);
+      const ninp = el('input');
+      ninp.className = 'pvpCodeInput';
+      ninp.type = 'text';
+      ninp.placeholder = '새 길드 이름 (2~10자)';
+      ninp.maxLength = 10;
+      ninp.style.margin = '.5em 0 .3em';
+      body.appendChild(ninp);
+      const cb = el('button', 'menuBtn', '길드 만들기 (+1,000 C)');
+      cb.type = 'button'; cb.style.width = '100%';
+      cb.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        if ((Game.coins || 0) < 1000) { toast('코인이 1,000 C 필요해요'); Sound.cancel(); return; }
+        if (guildCreate(ninp.value)) { Game.coins -= 1000; saveGame(true); updateHud(); openGuildPanel(); }
+      });
+      body.appendChild(cb);
+      body.appendChild(el('div', 'slotNote', '길드를 만들면 내가 길드장이 되고, 코드를 알려 준 친구가 가입할 수 있어요.'));
+    }
+    const back = el('button', 'menuBtn', '← 멀티플레이');
+    back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.35em';
+    back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); Guild.panelOpen = false; openMultiHub(); });
+    body.appendChild(back);
+  }
+
+  /* ---------------- 전적 ---------------- */
+  function v5records() {
+    if (!Game.pvpRecord || typeof Game.pvpRecord !== 'object') Game.pvpRecord = { win: 0, loss: 0, draw: 0, recent: [] };
+    if (!Game.coopRecord || typeof Game.coopRecord !== 'object') Game.coopRecord = {};
+    return Game.pvpRecord;
+  }
+  function v5RecordPvp(result, mode, foe) {
+    const r = v5records();
+    if (result === 'win') r.win = (Number(r.win) || 0) + 1;
+    else if (result === 'loss') r.loss = (Number(r.loss) || 0) + 1;
+    else if (result === 'draw') r.draw = (Number(r.draw) || 0) + 1;
+    r.recent = (r.recent || []).concat([{ at: Date.now(), result: result, mode: mode || 'single', foe: String(foe || '친구').slice(0, 10) }]).slice(-10);
+    Game.stats = Game.stats || {};
+    Game.stats.pvp = (Number(Game.stats.pvp) || 0) + 1;
+    try { saveGame(true); } catch (e) {}
+    if (result === 'win') guildAddPoints(10, 'pvp');
+  }
+  function v5RecordCoop(kind, turn, partner) {
+    const c = Game.coopRecord = (Game.coopRecord && typeof Game.coopRecord === 'object') ? Game.coopRecord : {};
+    const cur = c[kind] || { clears: 0, best: 0, last: 0, partner: '' };
+    cur.clears = (Number(cur.clears) || 0) + 1;
+    if (!cur.best || (turn && turn < cur.best)) cur.best = turn || 0;
+    cur.last = Date.now();
+    cur.partner = String(partner || '').slice(0, 10);
+    c[kind] = cur;
+    try { saveGame(true); } catch (e) {}
+    guildAddPoints(50, 'coop');
+  }
+  function v5winRate(r) {
+    const t = (Number(r.win) || 0) + (Number(r.loss) || 0) + (Number(r.draw) || 0);
+    return t ? Math.round((Number(r.win) || 0) / t * 100) : 0;
+  }
+  function openRecordPanel() {
+    hideSheets();
+    const { body } = openSheet('전적 · 승률');
+    const r = v5records();
+    const c = Game.coopRecord || {};
+    body.appendChild(el('div', 'infoCard',
+      '<b>⚔️ PvP 전적</b>' +
+      '<div class="slotNote">' + (Number(r.win) || 0) + '승 ' + (Number(r.loss) || 0) + '패 ' + (Number(r.draw) || 0) + '무 · 승률 <b>' +
+      v5winRate(r) + '%</b><br>총 ' + ((Number(r.win) || 0) + (Number(r.loss) || 0) + (Number(r.draw) || 0)) + '회 대전</div>'));
+    const coop = el('div', 'infoCard');
+    let ch = '<b>🏛️ 협동 클리어 기록</b><div class="slotNote">';
+    Object.keys(DUO_DEFS).forEach(function (k) {
+      const d = DUO_DEFS[k], rec = c[k] || null;
+      ch += d.icon + ' ' + d.name + ' · ' + (rec ? (rec.clears + '회 클리어 · 최단 ' + (rec.best || '–') + '턴 · 마지막 파트너 ' + escHud(rec.partner || '-')) : '기록 없음') + '<br>';
+    });
+    ch += '</div>';
+    coop.innerHTML = ch;
+    body.appendChild(coop);
+    body.appendChild(el('div', 'slotHead', '<b>최근 대전</b>'));
+    const rec = (r.recent || []).slice().reverse();
+    if (!rec.length) body.appendChild(el('div', 'emptyNote', '아직 대전 기록이 없어요. 친구와 3대3 PvP를 해 보세요.'));
+    rec.forEach(function (x) {
+      const dt = new Date(x.at);
+      const row = el('div', 'row');
+      row.appendChild(el('div', 'main', '<div class="nm">' + (x.result === 'win' ? '🏆 승리' : x.result === 'loss' ? '패배' : '무승부') + ' · ' + escHud(x.foe) + '</div>' +
+        '<div class="sub">' + (x.mode === 'triple' ? '3대3' : x.mode === 'double' ? '2대2' : '1대1') + ' · ' + (dt.getMonth() + 1) + '/' + dt.getDate() + ' ' + dt.getHours() + ':' + ('0' + dt.getMinutes()).slice(-2) + '</div>'));
+      body.appendChild(row);
+    });
+    const back = el('button', 'menuBtn', '← 멀티플레이');
+    back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.35em';
+    back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openMultiHub(); });
+    body.appendChild(back);
+  }
+
+  /* ============================================================
+     v22.0 : 2인 파티 · 파티 전용 전설의 제단/아레나
+     · 파티(2인)를 맺어야만 입장할 수 있다
+     · 두 사람이 각자 몬스터 한 마리를 내고 2대2 협동 배틀
+     · 판정은 방장이 하고(시드 고정), 결과 상태를 함께 본다
+     ============================================================ */
+  const Group = { code: '', role: null, ref: null, room: null, onVal: null, panelOpen: false };
+  function groupKey(code) { return 'presence/room' + String(code || ''); }
+  function groupPair() { return !!(Group.room && Group.room.host && Group.room.guest && Group.room.host.fcode !== Group.room.guest.fcode); }
+  function groupPartner() {
+    const r = Group.room;
+    if (!r || !r.host || !r.guest) return null;
+    return Group.role === 'host' ? r.guest : r.host;
+  }
+  function groupDetach() {
+    if (Group.ref && Group.onVal) { try { Group.ref.off('value', Group.onVal); } catch (e) {} }
+    Group.ref = null; Group.onVal = null; Group.room = null;
+  }
+  function groupMine() { return Group.role === 'host' ? (Group.room && Group.room.host) : (Group.room && Group.room.guest); }
+  function groupListen() {
+    if (!Group.ref) return;
+    const cb = function (snap) {
+      const v = snap.val();
+      Group.room = v;
+      if (!v) {
+        if (Group.code) { Group.code = ''; }
+        try { renderDuo(); } catch (e) {}
+        if (Group.panelOpen) openDuoSheet(Duo.type || 'raid');
+        return;
+      }
+      if (v.type && v.st) {
+        Duo.type = v.type;
+        Duo.room = v;
+        Duo.st = v.st;
+        Duo.on = true;
+        if (Duo.role !== Group.role) Duo.role = Group.role;
+        Duo.busy = false;
+        if (!v.st.winner && v.acts && v.acts.A && v.acts.B && Group.role === 'host' &&
+            v.acts.A.turn === v.st.turn && v.acts.B.turn === v.st.turn && Duo.resolvedTurn !== v.st.turn) {
+          Duo.resolvedTurn = v.st.turn;
+          const st2 = duoResolve(v, v.acts);
+          try { Group.ref.update({ st: st2, acts: null }); } catch (e) {}
+        }
+        renderDuo();
+        duoAfterState();
+      } else {
+        Duo.on = false; Duo.st = null; Duo.room = null;
+        try { const p = $('duoPanel'); if (p) p.remove(); } catch (e) {}
+      }
+      if (Group.panelOpen) openDuoSheet(Duo.type || 'raid');
+    };
+    Group.onVal = cb;
+    Group.ref.on('value', cb, function () {});
+  }
+  function groupInvite(targetFcode, targetName) {
+    const L = window.__MA_LIVE;
+    if (!L || !L.db || !L.online) { toast('지금은 연결되지 않아 파티를 만들 수 없어요'); Sound.cancel(); return false; }
+    if (Group.code && groupPair()) { toast('이미 2인 파티를 맺고 있어요'); Sound.cancel(); return false; }
+    const me = v5me();
+    const code = pvpNewCode();
+    const team = (pvpPartyPayload() || []).slice(0, 3);
+    const room = {
+      joinedAt: Date.now(), area: '파티 방', starter: '-', v: 22,
+      kind: 'party2', code: code, createdAt: Date.now(), status: 'open',
+      host: { side: 'A', sid: me.sid, fcode: me.fcode, name: me.name, team: team, at: Date.now() },
+      guest: null, online: { A: true }
+    };
+    try { L.db.ref(groupKey(code)).set(room); } catch (e) { return false; }
+    groupDetach();
+    Group.code = code; Group.role = 'host'; Group.ref = L.db.ref(groupKey(code)); groupListen();
+    v5sendInvite(targetFcode, 'party2', { code: code });
+    toast('🚩 2인 파티를 열었어요 · ' + (targetName || '친구') + ' 님의 수락을 기다립니다');
+    return true;
+  }
+  function groupAccept(code) {
+    const L = window.__MA_LIVE;
+    if (!L || !L.db) { toast('연결되지 않아 파티에 들어갈 수 없어요'); Sound.cancel(); return false; }
+    const me = v5me();
+    const team = (pvpPartyPayload() || []).slice(0, 3);
+    try {
+      L.db.ref(groupKey(code)).update({
+        guest: { side: 'B', sid: me.sid, fcode: me.fcode, name: me.name, team: team, at: Date.now() },
+        'online/B': true,
+        status: 'ready'
+      });
+    } catch (e) { return false; }
+    v5clearInvite();
+    groupDetach();
+    Group.code = String(code); Group.role = 'guest';
+    Group.ref = L.db.ref(groupKey(code)); groupListen();
+    hideSheets();
+    toast('🚩 파티에 들어왔어요 · 이제 파티 전용 콘텐츠에 도전할 수 있어요');
+    setTimeout(function () { openMultiHub(); }, 400);
+    return true;
+  }
+  function groupLeave(silent) {
+    const was = !!Group.code;
+    try { if (Group.ref) Group.ref.remove(); } catch (e) {}
+    groupDetach();
+    Group.code = ''; Duo.on = false; Duo.st = null; Duo.room = null;
+    try { const p = $('duoPanel'); if (p) p.remove(); } catch (e) {}
+    if (was && !silent) toast('파티를 해체했어요');
+  }
+
+  /* ---------------- 파티 전용 전설 콘텐츠 정의 ---------------- */
+  const DUO_DEFS = {
+    raid: {
+      key: 'raid', icon: '🌌', name: '성운룡 레이드', tag: '전설 포획',
+      boss: [['cosmodragon', 70], ['amyeonghwang', 58]],
+      bossHp: 1.2, guardHp: 0.85, bossAtk: 0.28,
+      intro: '성운룡이 별의 바다에서 내려왔다. 두 사람이 힘을 합쳐야 한다.',
+      desc: '파티원 2명이 각자 몬스터를 내어 2대2 협동 배틀로 성운룡을 꺾습니다. 이기면 두 사람 모두 성운룡을 맞이할 수 있어요.',
+      reward: { catch: 'cosmodragon', catchLevel: 60, coins: 12000, bag: { hyperball: 3 }, flag: 'duo_raid_clear' }
+    },
+    gym: {
+      key: 'gym', icon: '🔥', name: '전설의 관장 태그전', tag: '2대2 태그',
+      boss: [['hwaryong', 66], ['seolryong', 66]],
+      bossHp: 1.05, guardHp: 1.05, bossAtk: 0.3,
+      intro: '홍염의 관장과 설빙의 관장이 동시에 자세를 잡는다. 파티로만 맞설 수 있다.',
+      desc: '불꽃과 얼음의 전설 관장 2인이 태그 팀을 이룹니다. 두 사람이 한 턴에 하나씩, 총 두 번 공격할 수 있어요.',
+      reward: { coins: 18000, bag: { masterball: 1, hyperball: 2 }, flag: 'duo_gym_clear' }
+    },
+    champ: {
+      key: 'champ', icon: '👑', name: '전설의 챔피언', tag: '최종 엔드 보스',
+      boss: [['changjohwang', 80], ['taechoseonghwang', 74]],
+      bossHp: 1.2, guardHp: 1.0, bossAtk: 0.34,
+      intro: '창조황이 별빛을 거두고 두 사람 앞에 섰다. 전설의 챔피언, 최후의 관문.',
+      desc: '파티 전용 최종 엔드 보스. 창조황과 태초성황의 태그 팀을 꺾으면 전용 칭호 「전설의 챔피언」과 창조황, 전적 기록을 얻습니다.',
+      reward: { catch: 'changjohwang', catchLevel: 70, coins: 30000, bag: { masterball: 2 }, flag: 'duo_champ_clear', title: 'ach_duo_champ' }
+    }
+  };
+
+  const Duo = {
+    on: false, type: 'raid', role: null, room: null, st: null,
+    sel: null, busy: false, claimed: false, panel: null, mySlot: 0
+  };
+  function duoDef(type) { return DUO_DEFS[type] || DUO_DEFS.raid; }
+  function duoMakeMon(p) {
+    if (!p || !p.id || !SPECIES[p.id]) return null;
+    const m = makeMonster(p.id, clamp(p.level || 50, 1, 90));
+    const ids = (p.moves || []).filter(function (id) { return !!MOVES[id]; }).slice(0, 4);
+    if (ids.length) m.moves = ids.map(function (id) { return { id: id, pp: MOVES[id].pp, maxpp: MOVES[id].pp }; });
+    m.hp = m.maxhp; m.stages = { atk: 0, def: 0, spd: 0 }; m.form = null; m.shield = null;
+    return m;
+  }
+  function duoTeams(room) {
+    const d = duoDef(room && room.type);
+    const A = [
+      duoMakeMon(room && room.host && room.host.team && room.host.team[0]),
+      duoMakeMon(room && room.guest && room.guest.team && room.guest.team[0])
+    ];
+    const B = d.boss.map(function (b) { return duoMakeMon({ id: b[0], level: b[1] }); });
+    return { A: A, B: B, def: d };
+  }
+  function duoInit(room) {
+    const T = duoTeams(room), d = T.def;
+    const hpB = T.B.map(function (m, i) { return m ? Math.round(m.maxhp * (i === 0 ? d.bossHp : d.guardHp)) : 0; });
+    return {
+      turn: 1,
+      maxA: T.A.map(function (m) { return m ? Math.round(m.maxhp * 1.6) : 0; }),
+      maxB: hpB.slice(),
+      hpA: T.A.map(function (m) { return m ? Math.round(m.maxhp * 1.6) : 0; }),
+      hpB: hpB.slice(),
+      ppA: T.A.map(function (m) { return m ? m.moves.map(function (x) { return x.pp; }) : []; }),
+      ppB: T.B.map(function (m) { return m ? m.moves.map(function (x) { return x.pp; }) : []; }),
+      winner: null, tx: '',
+      log: [d.intro]
+    };
+  }
+  function duoActSlot() {
+    const r = Duo.room;
+    if (!r) return 0;
+    return (Group.role === 'guest') ? 1 : 0;
+  }
+  function duoMineAct(room, role) {
+    const a = room && room.acts && room.acts[role === 'guest' ? 'B' : 'A'];
+    return (a && typeof a.turn === 'number') ? a : null;
+  }
+  function duoStart(type) {
+    const d = duoDef(type);
+    if (!Group.code || !groupPair()) {
+      toast('파티를 맺어야만 도전할 수 있어요');
+      Sound.cancel();
+      return false;
+    }
+    if (Group.role !== 'host') { toast('파티장이 도전을 시작할 수 있어요'); Sound.cancel(); return false; }
+    const base = Group.room || {};
+    const next = {
+      kind: 'duo', type: type, code: Group.code, status: 'battle',
+      startedAt: Date.now(), acts: null, winner: null
+    };
+    next.st = duoInit(Object.assign({}, base, next));
+    Duo.type = type; Duo.role = Group.role; Duo.sel = null; Duo.claimed = false; Duo.busy = false;
+    if (Group.ref) { try { Group.ref.update(next); } catch (e) { return false; } }
+    hideSheets();
+    Duo.on = true; Duo.room = Object.assign({}, base, next); Duo.st = next.st;
+    renderDuo();
+    Sound.friend();
+    return true;
+  }
+  function duoSubmit(mv, tgt) {
+    if (!Group.ref || !Duo.st || Duo.st.winner) return;
+    const role = Group.role === 'guest' ? 'B' : 'A';
+    const patch = {};
+    patch['acts/' + role] = { turn: Duo.st.turn, mv: mv, tgt: tgt };
+    try { Group.ref.update(patch); } catch (e) {}
+    Duo.sel = { mv: mv, tgt: tgt, sent: true };
+    Sound.blip();
+    renderDuo();
+  }
+  function duoAfterState() {
+    const r = Group.room;
+    if (!r || !r.st || !r.st.winner) { renderDuo(); return; }
+    if (r.st.winner === 'A') { duoClaim(r); }
+    renderDuo();
+  }
+  function duoCatch(id, lv) {
+    if (!SPECIES[id]) return null;
+    const m = makeMonster(id, lv || 60);
+    m.hp = m.maxhp;
+    if (Game.party.length < partyCap()) Game.party.push(m);
+    else { Game.box = Game.box || []; Game.box.push(m); }
+    try { Game.dex.seen[id] = true; Game.dex.caught[id] = true; } catch (e) {}
+    Game.flags['legend_caught_' + id] = true;
+    return m;
+  }
+  function duoClaim(room) {
+    if (!room || !room.st || room.st.winner !== 'A') return false;
+    const d = duoDef(room.type);
+    const key = 'duo_' + (room.code || '') + '_' + (room.st.tx || 'won');
+    if (!v5claimOnce(key)) return false;
+    const rw = d.reward || {};
+    const got = [];
+    if (rw.coins) { Game.coins += rw.coins; got.push('코인 ' + rw.coins + ' C'); }
+    if (rw.bag) Object.keys(rw.bag).forEach(function (k) { Game.bag[k] = (Game.bag[k] || 0) + rw.bag[k]; got.push((ITEMS[k] ? ITEMS[k].name : k) + ' x' + rw.bag[k]); });
+    if (rw.catch) { const m = duoCatch(rw.catch, rw.catchLevel); if (m) got.push(SPECIES[rw.catch].name + ' Lv.' + m.level + (Game.party.indexOf(m) >= 0 ? ' (파티)' : ' (보관함)')); }
+    if (rw.flag) Game.flags[rw.flag] = true;
+    const partner = groupPartner();
+    v5RecordCoop(d.key, room.st.turn, partner ? partner.name : '');
+    try { saveGame(true); } catch (e) {}
+    try { updateHud(); } catch (e) {}
+    try { achCheckAll(); } catch (e) {}
+    Sound.catchOk();
+    toast('🎉 ' + d.name + ' 클리어 · ' + got.join(' · '));
+    return true;
+  }
+
+  /* ---------------- 협동 판정 (방장이 계산) ---------------- */
+  function duoAI(st, i, R) {
+    const pp = st.ppB[i] || [];
+    let pool = [];
+    pp.forEach(function (v, k) { if (v > 0) pool.push(k); });
+    if (!pool.length) return -1;
+    return pool[Math.floor(R() * pool.length) % pool.length];
+  }
+  function duoResolve(room, acts) {
+    const T = duoTeams(room), d = T.def;
+    const st = JSON.parse(JSON.stringify(room.st || duoInit(room)));
+    const R = pvpRng(pvpSeed(room.code || '', (st.turn || 1) + ':' + JSON.stringify(acts || {})));
+    const A = T.A, B = T.B;
+    const logs = [];
+    const nameOf = function (m) { return (m && SPECIES[m.id]) ? SPECIES[m.id].name : '몬스터'; };
+    const aliveA = function () { let n = 0; st.hpA.forEach(function (h) { if (h > 0) n++; }); return n; };
+    const aliveB = function () { let n = 0; st.hpB.forEach(function (h) { if (h > 0) n++; }); return n; };
+    const queue = [];
+    ['A', 'B'].forEach(function (sideKey) {
+      const list = sideKey === 'A' ? A : B;
+      const hp = sideKey === 'A' ? st.hpA : st.hpB;
+      list.forEach(function (m, i) {
+        if (!m || hp[i] <= 0) return;
+        if (sideKey === 'A') {
+          const act = acts && (i === 0 ? acts.A : acts.B);
+          if (!act || (typeof act.turn === 'number' && act.turn !== st.turn)) return;
+          queue.push({ side: 'A', i: i, m: m, mv: act.mv | 0, tgt: act.tgt === 1 ? 1 : 0 });
+        } else {
+          const pick = duoAI(st, i, R);
+          if (pick < 0) return;
+          queue.push({ side: 'B', i: i, m: m, mv: pick, tgt: -1, boss: true });
+        }
+      });
+    });
+    queue.sort(function (x, y) {
+      const xs = (x.m && x.m.spd) || 50, ys = (y.m && y.m.spd) || 50;
+      if (ys !== xs) return ys - xs;
+      return x.side === 'A' ? -1 : 1;
+    });
+    queue.forEach(function (q) {
+      const isA = q.side === 'A';
+      const hpMine = isA ? st.hpA : st.hpB;
+      const hpFoe = isA ? st.hpB : st.hpA;
+      const teamMine = isA ? A : B;
+      const teamFoe = isA ? B : A;
+      if (hpMine[q.i] <= 0) return;
+      const ppArr = isA ? (st.ppA[q.i] || []) : (st.ppB[q.i] || []);
+      let mi = q.mv;
+      if (!q.m.moves || !q.m.moves[mi] || !(ppArr[mi] > 0)) {
+        mi = -1;
+        for (let k = 0; k < ppArr.length; k++) { if (ppArr[k] > 0) { mi = k; break; } }
+      }
+      if (mi < 0) { logs.push(nameOf(q.m) + '은(는) 쓸 기술이 없다!'); return; }
+      const mv = MOVES[q.m.moves[mi].id];
+      if (!mv) return;
+      ppArr[mi] = Math.max(0, (ppArr[mi] | 0) - 1);
+      let tgt = q.tgt;
+      if (!isA) {
+        /* 보스 AI : HP 비율이 가장 낮은 파티원을 노린다 */
+        let best = -1, bestRatio = 9;
+        st.hpA.forEach(function (h, i2) {
+          if (h <= 0 || !A[i2]) return;
+          const r = h / (st.maxA[i2] || 1);
+          if (r < bestRatio) { bestRatio = r; best = i2; }
+        });
+        tgt = best;
+      } else if (!teamFoe[tgt] || hpFoe[tgt] <= 0) {
+        tgt = hpFoe.findIndex(function (h) { return h > 0; });
+      }
+      if (tgt < 0 || !teamFoe[tgt]) return;
+      const foeMon = teamFoe[tgt];
+      logs.push(nameOf(q.m) + '의 ' + mv.name + '!');
+      if (mv.kind === 'heal') {
+        const heal = Math.floor((q.m.maxhp || 1) * (mv.heal || 0.5));
+        const before = hpMine[q.i];
+        hpMine[q.i] = Math.min(isA ? (st.maxA[q.i] || q.m.maxhp) : (st.maxB[q.i] || q.m.maxhp), before + heal);
+        logs.push('HP가 ' + (hpMine[q.i] - before) + ' 회복되었다');
+        return;
+      }
+      if (mv.kind === 'stat') { logs.push(nameOf(q.m) + '의 ' + mv.name + ' — 기세를 다잡았다'); return; }
+      if ((mv.acc || 100) < 100 && R() * 100 >= mv.acc) { logs.push('하지만 빗나갔다!'); return; }
+      const eff = effMult(mv.type, foeMon);
+      let dmg = Math.floor(((2 * (q.m.level || 50) / 5 + 2) * (mv.power || 40) * (q.m.atk || 50) / Math.max(1, foeMon.def || 50)) / 50) + 2;
+      let mult = isA ? 2.0 : d.bossAtk;
+      dmg = Math.max(1, Math.floor(dmg * eff * mult * (0.85 + R() * 0.15)));
+      const sideTag = isA ? 'B' : 'A';
+      const hArr = isA ? st.hpB : st.hpA;
+      hArr[tgt] = Math.max(0, hArr[tgt] - dmg);
+      logs.push('→ ' + nameOf(foeMon) + ' ' + dmg + ' 피해' + (eff >= 1.5 ? ' (효과 굉장!)' : (eff <= 0.5 && eff > 0 ? ' (효과 별로)' : '')));
+      if (hArr[tgt] <= 0) logs.push(nameOf(foeMon) + ' 기절!');
+    });
+    if (aliveB() <= 0) { st.winner = 'A'; st.tx = String(room.code || '') + '-' + Date.now(); logs.push('🏆 승리! 전설을 함께 꺾었다.'); }
+    else if (aliveA() <= 0) { st.winner = 'B'; logs.push('패배… 파티가 모두 쓰러졌다. 다시 도전할 수 있다.'); }
+    if (!st.winner) st.turn = (st.turn || 1) + 1;
+    st.log = (st.log || []).concat(logs).slice(-8);
+    return st;
+  }
+
+  /* ---------------- 협동 배틀 화면 ---------------- */
+  function duoClick(ev) {
+    const t = ev.target;
+    if (!t || !t.closest) return;
+    const mvB = t.closest('[data-duomv]');
+    if (mvB) { ev.preventDefault(); Duo.sel = { mv: parseInt(mvB.getAttribute('data-duomv'), 10), tgt: null, step: 'target' }; renderDuo(); return; }
+    const tgB = t.closest('[data-duotgt]');
+    if (tgB) {
+      ev.preventDefault();
+      if (!Duo.sel) return;
+      duoSubmit(Duo.sel.mv, parseInt(tgB.getAttribute('data-duotgt'), 10));
+      return;
+    }
+    if (t.closest('[data-duoback]')) { ev.preventDefault(); Duo.sel = { mv: Duo.sel ? Duo.sel.mv : 0, tgt: null, step: 'move' }; renderDuo(); return; }
+    if (t.closest('[data-duoclose]')) { ev.preventDefault(); duoResetRoom(); return; }
+    if (t.closest('[data-duoleave]')) { ev.preventDefault(); groupLeave(); Duo.on = false; const p = $('duoPanel'); if (p) p.remove(); openMultiHub(); return; }
+  }
+  function duoResetRoom() {
+    const p = $('duoPanel'); if (p) p.remove();
+    Duo.on = false; Duo.st = null; Duo.sel = null;
+    if (Group.ref && Group.role === 'host') {
+      try { Group.ref.update({ kind: 'party2', type: null, st: null, acts: null, winner: null, status: 'ready' }); } catch (e) {}
+    }
+    if (Group.room) { Group.room.kind = 'party2'; Group.room.type = null; Group.room.st = null; Group.room.acts = null; }
+    openMultiHub();
+  }
+  function renderDuo() {
+    const ui = $('ui');
+    if (!ui) return;
+    let p = $('duoPanel');
+    const st = Duo.st, room = Duo.room;
+    if (!st || !room || !Duo.on) { if (p) p.remove(); return; }
+    const T = duoTeams(room), d = T.def;
+    if (Duo.role !== Group.role) Duo.role = Group.role;
+    const myA = duoActSlot();
+    const mm = T.A[myA], am = T.A[myA === 0 ? 1 : 0];
+    if (!p) {
+      p = el('div', 'dblPanel');
+      p.id = 'duoPanel';
+      ui.appendChild(p);
+      p.addEventListener('click', duoClick);
+    }
+    Duo.panel = p;
+    const partner = groupPartner();
+    const hpBar = function (hp, max) {
+      const pct = Math.max(0, Math.round(hp / Math.max(1, max) * 100));
+      return '<div class="dblHp"><i style="width:' + pct + '%"></i></div><div class="dblHpTx">' + Math.max(0, hp) + ' / ' + max + '</div>';
+    };
+    function card(m, i, hp, max, mine) {
+      if (!m) return '<div class="dblCard ko"><div class="dblInfo"><b>빈 자리</b></div></div>';
+      return '<div class="dblCard' + (hp <= 0 ? ' ko' : '') + '" data-duocard="' + (mine ? 'm' : 'f') + i + '">' +
+        '<div class="dblIco" data-duoico="' + (mine ? 'm' : 'f') + i + '"></div>' +
+        '<div class="dblInfo"><b>' + escHud(SPECIES[m.id] ? SPECIES[m.id].name : '몬스터') + '</b><span>Lv.' + m.level + '</span>' +
+        (mine ? ' <span style="color:#ffe08a">나</span>' : '') + hpBar(hp, max) + '</div></div>';
+    }
+    let cmd = '';
+    if (st.winner) {
+      const win = st.winner === 'A';
+      cmd = '<div class="dblResult">' + (win
+        ? '🏆 승리! ' + d.name + ' 클리어 · 보상은 두 사람 모두에게 지급됩니다.'
+        : '패배… ' + d.name + '에 다시 도전해 보세요.') + '</div>' +
+        '<div class="dblMoves"><button type="button" class="dblMove" data-duoclose="1">전당으로 돌아가기</button>' +
+        '<button type="button" class="dblMove" data-duoleave="1">파티 해체</button></div>';
+    } else {
+      const mine = duoMineAct(room, Group.role);
+      if (mine && mine.turn === st.turn) {
+        cmd = '<div class="dblPrompt">' + st.turn + '턴 · 파트너의 선택을 기다리는 중…</div>' +
+          '<div class="dblWait">두 사람의 행동이 모이면 방장이 판정합니다</div>';
+      } else if (Duo.sel && Duo.sel.step === 'target') {
+        cmd = '<div class="dblPrompt">' + (mm ? escHud(SPECIES[mm.id].name) : '') + ' · 대상 선택</div><div class="dblMoves">';
+        T.B.forEach(function (b, i) {
+          if (!b || st.hpB[i] <= 0) return;
+          cmd += '<button type="button" class="dblMove tgt" data-duotgt="' + i + '">' + escHud(SPECIES[b.id].name) + '<span>HP ' + Math.max(0, st.hpB[i]) + '</span></button>';
+        });
+        cmd += '<button type="button" class="dblMove" data-duoback="1">← 기술 다시</button></div>';
+      } else {
+        cmd = '<div class="dblPrompt">' + st.turn + '턴 · ' + (mm ? escHud(SPECIES[mm.id].name) : '내 몬스터') + ' 의 기술</div><div class="dblMoves">';
+        (mm ? mm.moves : []).forEach(function (mv, k) {
+          const base = MOVES[mv.id] || { name: '기술', type: 'normal' };
+          const ty = TYPES[base.type] || { color: '#888' };
+          const left = (st.ppA[myA] || [])[k] || 0;
+          cmd += '<button type="button" class="dblMove" data-duomv="' + k + '"' + (left <= 0 ? ' disabled' : '') + '>' +
+            '<i style="background:' + ty.color + '"></i>' + escHud(base.name) + '<span>PP ' + left + '</span></button>';
+        });
+        cmd += '</div>';
+      }
+    }
+    p.innerHTML =
+      '<div class="fpHead"><b>' + d.icon + ' ' + d.name + '</b><span class="fpCode">' + st.turn + '턴 · 파티 2인</span>' +
+      '<button type="button" class="fpClose" data-duoleave="1">나가기</button></div>' +
+      '<div class="dblFoe"><div class="dblSideName">' + d.tag + ' · 상대 태그팀</div><div class="duoGrid">' +
+      T.B.map(function (b, i) { return card(b, i, st.hpB[i], st.maxB[i], false); }).join('') + '</div></div>' +
+      '<div class="dblLog">' + escHud((st.log || []).slice(-3).join(' · ')).slice(0, 180) + '</div>' +
+      '<div class="dblMine"><div class="dblSideName">우리 파티 · ' + escHud(partner ? partner.name : '파트너 대기') + '</div><div class="duoGrid">' +
+      card(mm, 0, st.hpA[myA], st.maxA[myA], true) +
+      card(am, 1, st.hpA[myA === 0 ? 1 : 0], st.maxA[myA === 0 ? 1 : 0], false) + '</div></div>' +
+      '<div class="dblCmd">' + cmd + '</div>';
+    try {
+      p.querySelectorAll('[data-duoico]').forEach(function (box) {
+        const mine = box.getAttribute('data-duoico').charAt(0) === 'm';
+        const i = parseInt(box.getAttribute('data-duoico').slice(1), 10);
+        const m = T.A[mine ? myA : (myA === 0 ? 1 : 0)];
+        if (!m) return;
+        box.appendChild(thumbCanvas(m.id, 40));
+      });
+    } catch (e) {}
+  }
+
+  /* ---------------- 파티 전용 콘텐츠 화면 ---------------- */
+  function openDuoSheet(type) {
+    hideSheets();
+    Group.panelOpen = true;
+    Duo.type = DUO_DEFS[type] ? type : 'raid';
+    const d = duoDef(Duo.type);
+    const { body } = openSheet(d.icon + ' ' + d.name);
+    const paired = groupPair();
+    body.appendChild(el('div', 'infoCard',
+      '<b>' + d.icon + ' ' + d.name + '</b> <span class="tag" style="background:#e0a326;font-size:.72em">' + d.tag + '</span>' +
+      '<div class="slotNote">' + d.desc + '<br>· 파티 보정 · HP +60% · 협동 공격 +100%<br><b>상대</b> ' + d.boss.map(function (b) { return escHud(SPECIES[b[0]] ? SPECIES[b[0]].name : b[0]) + ' Lv.' + b[1]; }).join(' · ') + '</div>'));
+    const p = groupPartner();
+    body.appendChild(el('div', 'infoCard',
+      '<b>🚩 2인 파티</b>' +
+      '<div class="slotNote">' + (paired
+        ? ('결성 완료 · ' + escHud(p ? p.name : '파트너') + ' 님과 함께 · 파티 코드 ' + escHud(Group.code))
+        : '아직 파티가 없어요. 파티를 맺어야만 도전할 수 있어요.') + '</div>'));
+
+    if (!paired) {
+      body.appendChild(el('div', 'slotNote', '⚠️ 혼자서는 입장할 수 없어요. 친구를 초대해 2인 파티를 맺어 주세요.'));
+      const inv = el('button', 'menuBtn hot', '👥 친구 초대해서 파티 맺기');
+      inv.type = 'button'; inv.style.width = '100%';
+      inv.addEventListener('click', function (ev) { ev.preventDefault(); Sound.ok(); openFriendPanel(); });
+      body.appendChild(inv);
+      const mk = el('button', 'menuBtn', '🚩 파티 코드로 입장');
+      mk.type = 'button'; mk.style.width = '100%';
+      mk.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        const c = window.prompt('파티 코드 4자리', '');
+        if (c) groupAccept(String(c).toUpperCase());
+      });
+      body.appendChild(mk);
+    } else {
+      if (Group.role === 'host') {
+        const go = el('button', 'menuBtn hot', '⚔️ ' + d.name + ' 도전');
+        go.type = 'button'; go.style.width = '100%';
+        go.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          if (!groupPair()) { toast('파티를 맺어야만 도전할 수 있어요'); Sound.cancel(); openDuoSheet(Duo.type); return; }
+          if (!SPECIES[d.boss[0][0]]) { toast('콘텐츠 데이터를 불러오지 못했어요'); Sound.cancel(); return; }
+          duoStart(Duo.type);
+        });
+        body.appendChild(go);
+        body.appendChild(el('div', 'slotNote', '파티장이 도전을 시작하면 파트너 화면에도 전투가 열립니다.'));
+      } else {
+        body.appendChild(el('div', 'slotNote', '파티장이 도전을 시작하면 전투가 자동으로 열립니다.'));
+      }
+      const my = groupMine();
+      if (my && my.team && my.team[0] && SPECIES[my.team[0].id]) {
+        body.appendChild(el('div', 'slotNote', '내 출전 · ' + escHud(SPECIES[my.team[0].id].name) + ' Lv.' + my.team[0].level + ' (파티 선두)'));
+      }
+      const out = el('button', 'menuBtn', '파티 해체');
+      out.type = 'button'; out.style.width = '100%';
+      out.addEventListener('click', function (ev) { ev.preventDefault(); groupLeave(); openMultiHub(); });
+      body.appendChild(out);
+    }
+    const back = el('button', 'menuBtn', '← 전용 제단/아레나');
+    back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.35em';
+    back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openMultiHub(); });
+    body.appendChild(back);
+  }
+
+  /* ---------------- 멀티플레이 허브 ---------------- */
+  function openMultiHub() {
+    hideSheets();
+    Group.panelOpen = false;
+    const { body } = openSheet('멀티플레이 · 전용 제단/아레나');
+    const L = window.__MA_LIVE;
+    const onl = v5onlineMap();
+    const paired = groupPair();
+    const p = groupPartner();
+    const g = guildMine();
+    const rec = Game.pvpRecord || {};
+    body.appendChild(el('div', 'infoCard',
+      '<b>' + (L && L.online ? '🟢 온라인' : '⚫ 오프라인') + '</b> · 친구 코드 <b>' + escHud(v5fcode()) + '</b>' +
+      '<div class="slotNote">친구 ' + v5friendList().length + '명 · 접속 ' + Object.keys(onl).length + '명<br>' +
+      '파티 · ' + (paired ? ('2인 결성 (' + escHud(p ? p.name : '파트너') + ')') : '없음') + '<br>' +
+      '길드 · ' + (g ? escHud(g.name + ' · ' + g.code) : '없음') + ' · PvP ' + (Number(rec.win) || 0) + '승 ' + (Number(rec.loss) || 0) + '패</div>'));
+
+    body.appendChild(el('div', 'slotHead', '<b>⚔️ 멀티플레이</b>'));
+    const addBtn = function (label, fn, cls) {
+      const b = el('button', 'menuBtn' + (cls ? ' ' + cls : ''), label);
+      b.type = 'button'; b.style.width = '100%';
+      b.addEventListener('click', function (ev) { ev.preventDefault(); Sound.ok(); fn(); });
+      body.appendChild(b);
+      return b;
+    };
+    addBtn('3대3 PvP · 방 만들기 / 코드 입장', function () { openPvpLobby(); }, 'hot');
+    addBtn('👥 친구 · 추가 / 초대', function () { openFriendPanel(); });
+    addBtn('🚩 2인 파티 · 친구와 결성', function () { openFriendPanel(); });
+    addBtn('🛡️ 길드 · 창설 / 가입 / 공지', function () { openGuildPanel(); });
+    addBtn('📊 전적 · 승률 / 협동 기록', function () { openRecordPanel(); });
+
+    body.appendChild(el('div', 'slotHead', '<b>🏛️ 전용 제단 / 아레나 · 2인 파티 전용</b>'));
+    ['raid', 'gym', 'champ'].forEach(function (k) {
+      const d = DUO_DEFS[k];
+      const cleared = !!Game.flags[d.reward.flag];
+      const b = el('button', 'menuBtn' + (paired ? ' hot' : ''), d.icon + ' ' + d.name +
+        (cleared ? ' ✓' : '') + (paired ? '' : ' 🔒'));
+      b.type = 'button'; b.style.width = '100%';
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        Sound.ok();
+        openDuoSheet(k);
+      });
+      body.appendChild(b);
+    });
+    body.appendChild(el('div', 'slotNote', paired
+      ? '파티가 결성되어 있어요. 파티장이 도전을 시작하면 두 사람 화면에서 동시에 전투가 열립니다.'
+      : '이 콘텐츠들은 파티를 맺어야만 도전할 수 있어요. 친구를 초대해 2인 파티를 맺어 주세요.'));
+
+    const back = el('button', 'menuBtn', '← 메뉴');
+    back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.35em';
+    back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openMenu(); });
+    body.appendChild(back);
+  }
+
+  /* 2대2 PvP 결과를 한 번만 기록한다 */
+  function dblRecordOnce(room) {
+    if (!room) return;
+    const winner = Dbl.st && Dbl.st.winner;
+    if (!winner) return;
+    const key = 'rec_dbl_' + (room.code || '') + '_' + (room.startedAt || room.createdAt || 0);
+    if (!v5claimOnce(key)) return;
+    const foe = Dbl.role === 'A' ? (room.guest && room.guest.name) : (room.host && room.host.name);
+    v5RecordPvp(winner === 'draw' ? 'draw' : (winner === Dbl.role ? 'win' : 'loss'), 'double', foe);
+  }
+
+  /* ---------------- v22.0 : 파티 전용 업적 · 초기화 ---------------- */
+  function v5pushAchievements() {
+    const add = [
+      { id: 'ach_duo_raid', name: '별을 건 파티', desc: '파티 전용 성운룡 레이드를 클리어', title: '성운의 벗',
+        cond: function () { return !!(Game.flags && Game.flags.duo_raid_clear); } },
+      { id: 'ach_duo_gym', name: '두 사람의 관장전', desc: '전설의 관장 태그전을 클리어', title: '태그 마스터',
+        cond: function () { return !!(Game.flags && Game.flags.duo_gym_clear); } },
+      { id: 'ach_duo_champ', name: '전설을 넘은 자', desc: '전설의 챔피언을 파티로 격파', title: '전설의 챔피언',
+        cond: function () { return !!(Game.flags && Game.flags.duo_champ_clear); } }
+    ];
+    add.forEach(function (a) {
+      if (!ACH_LIST.some(function (x) { return x.id === a.id; })) ACH_LIST.push(a);
+    });
+  }
+  function v5Init() {
+    try { v5pushAchievements(); } catch (e) {}
+    try { v5NameNpcs(); v5AddVillageNpcs(); } catch (e) {}
+    try { v5startInviteWatch(); } catch (e) {}
+    try {
+      const g = guildMine();
+      if (g && g.code) guildWatch(g.code);
+    } catch (e) {}
+  }
+  v5Init();
+
+  /* ============================================================
+     v22.0 : 의뢰 안내 모듈 (요약 · NPC 대화 다시보기 · 길안내)
+     ============================================================ */
+  /* ============================================================
+     v22.0 : 의뢰 다시보기 — 누구를 찾아가 무엇을 하면 되는지,
+     의뢰인·위치, NPC 대화 원문, 바로 길안내
+     ============================================================ */
+  const V5_QUEST_MAIN = {
+    masterball: '별빛마을의 수집가 도담을 찾아가세요. 자애의 숲 · 성광평원 · 어둠의 고갯길에서 수정 파편 3개를 모아 오면 마스터볼과 코인 3000을 받습니다.',
+    rarehunt: '새벽항의 연구가 소은을 찾아가세요. 새벽숲 수호자 트레이너 3명을 모두 이기면 루멘드레이크 Lv.48과 슈퍼볼 3개를 받습니다.',
+    legend: '새벽항의 노인 해월을 찾아가세요. 전설의 숲 수호자를 이기고 전설의 신전에서 뇌운룡을 만나면 의뢰가 끝납니다.'
+  };
+  const V5_BOARD_LINES = [
+    '오늘의 의뢰와 이번 주 의뢰는 제가 골라 붙여 둬요.',
+    '어렵게 느껴지면 요약부터 다시 읽어 보세요. 무엇을 몇 개 하면 되는지 한 줄로 적혀 있어요.',
+    '다 끝내면 여기 게시판에서 보상을 받을 수 있어요.'
+  ];
+  const V5_KEEPER_LINES = [
+    '조건부 전설은 조건을 채운 사람만 조우할 수 있어요.',
+    '도감 100종 · 배지 8개 · 사천왕 4명 — 무엇이 얼마나 남았는지 여기서 다시 확인해 보세요.'
+  ];
+  const V5_ALTAR_LINES = [
+    '전설의 제단과 아레나는 혼자서는 열리지 않아요. 친구와 2인 파티를 맺어야 해요.',
+    '파티를 맺고 오면 성운룡 · 전설 관장 · 전설 챔피언에 도전할 수 있어요.',
+    '두 사람이 각자 몬스터를 내고, 한 턴에 하나씩 함께 공격합니다.'
+  ];
+
+  function v5roleOfKind(kind) {
+    const M = {
+      nurse: '회복 센터', shop: '상점', prof: '연구소', trainer: '트레이너', leader: '체육관 관장',
+      eliteGate: '사천왕 문지기', guardian: '고대 수호자', tower: '무한탑', triple: '트리플 아레나',
+      quest: '의뢰인', hint: '마을 안내', talk: '마을 사람', sign: '안내판', rival: '라이벌',
+      questboard: '의뢰 게시판', legendkeeper: '전설 기록관', duoaltar: '전설의 제단'
+    };
+    return M[kind] || '마을 사람';
+  }
+  function v5areaName(id) {
+    const a = AREA_BY_ID[id] || MAPS[id];
+    return (a && a.name) ? a.name : String(id || '');
+  }
+  function v5npcByName(name) {
+    let hit = null;
+    Object.keys(MAPS).forEach(function (k) {
+      if (hit) return;
+      (MAPS[k].npcs || []).forEach(function (n) {
+        if (hit || !n.name) return;
+        if (String(n.name) === String(name)) hit = { npc: n, mapId: k };
+      });
+    });
+    return hit;
+  }
+  function v5flattenLines(list) {
+    const out = [];
+    (list || []).forEach(function (x) {
+      if (Array.isArray(x)) x.forEach(function (y) { if (y) out.push(String(y)); });
+      else if (typeof x === 'string' && x) out.push(x);
+    });
+    return out;
+  }
+
+  /* ---------------- 마을 NPC 정리 · 의뢰 게시판/전설 기록관/제단지기 ----------------
+     · 이름이 비어 있는 NPC 에 역할명을 붙인다 (이미 모두 이름이 있으면 그대로 둔다)
+     · 별빛마을에 의뢰 게시판·전설 기록관·전설의 제단 지기를 세운다 */
+  function v5NameNpcs() {
+    window.__MA_NPC_ROLE = window.__MA_NPC_ROLE || {};
+    Object.keys(MAPS).forEach(function (k) {
+      (MAPS[k].npcs || []).forEach(function (n) {
+        if (!n.name) n.name = v5roleOfKind(n.kind) + (n.kind === 'trainer' ? ' ' + (k.slice(0, 2)) : '');
+        if (n.name) window.__MA_NPC_ROLE[n.name] = v5roleOfKind(n.kind);
+      });
+    });
+  }
+  function v5AddVillageNpcs() {
+    const m = MAPS['starlight'];
+    if (!m) return;
+    m.npcs = m.npcs || [];
+    const exist = {};
+    m.npcs.forEach(function (n) { exist[n.id] = 1; });
+    const wants = [
+      { id: 'v5_quest_board', kind: 'questboard', name: '의뢰 접수원 리나', who: 'seer', dir: 'down',
+        lines: ['의뢰 게시판을 맡고 있어요. 받은 의뢰를 여기서 언제든 다시 읽을 수 있어요.',
+          '누구를 찾아가 무엇을 하면 되는지, 지난 대화까지 그대로 보여 드릴게요.'] },
+      { id: 'v5_legend_keeper', kind: 'legendkeeper', name: '전설 기록관 하람', who: 'granny', dir: 'down',
+        lines: ['조건부 전설은 조건을 채워야 조우할 수 있어요.',
+          '도감 100종 · 배지 8개 · 사천왕 4명 — 무엇이 남았는지 여기서 다시 확인해 보세요.'] },
+      { id: 'v5_duo_altar', kind: 'duoaltar', name: '전설 제단지기 아린', who: 'guard', dir: 'down',
+        lines: ['전설의 제단과 아레나는 혼자서는 열리지 않아요. 친구와 2인 파티를 맺어야 해요.',
+          '파티를 맺고 오면 성운룡 · 전설 관장 · 전설 챔피언에 도전할 수 있어요.'] }
+    ];
+    const occupied = {};
+    m.npcs.forEach(function (n) { occupied[n.x + ',' + n.y] = 1; });
+    function freeTile() {
+      const cx = Math.floor(m.w / 2), cy = Math.floor(m.h / 2) + 3;
+      for (let r = 0; r < 9; r++) {
+        for (let dx = -r; dx <= r; dx++) {
+          for (let dy = -r; dy <= r; dy++) {
+            if (r > 0 && Math.abs(dx) !== r && Math.abs(dy) !== r) continue;
+            const x = cx + dx, y = cy + dy;
+            if (x < 1 || y < 1 || x >= m.w - 1 || y >= m.h - 1) continue;
+            if (occupied[x + ',' + y]) continue;
+            try {
+              if (!isWalkable(m, x, y)) continue;
+              if (warpAt(m, x, y)) continue;
+            } catch (e) { continue; }
+            return { x: x, y: y };
+          }
+        }
+      }
+      return null;
+    }
+    wants.forEach(function (w) {
+      if (exist[w.id]) return;
+      const t = freeTile();
+      if (!t) return;
+      occupied[t.x + ',' + t.y] = 1;
+      m.npcs.push(Object.assign({ x: t.x, y: t.y, who: w.who, dir: w.dir }, w));
+      window.__MA_NPC_ROLE[w.name] = v5roleOfKind(w.kind);
+    });
+  }
+
+  /* ---------------- 의뢰 목록 (모든 종류를 한 형식으로) ---------------- */
+  function v5QuestItems() {
+    const out = [];
+    Object.keys(QUESTS).forEach(function (id) {
+      const q = QUESTS[id], hit = v5npcByName(q.giver);
+      const npc = hit ? hit.npc : null;
+      const lines = npc ? v5flattenLines([npc.lines, npc.offer, npc.accepted, npc.doneLines, npc.after, npc.hintExtra]) : [];
+      out.push({
+        id: 'main:' + id, group: '메인 의뢰', title: q.name, giver: q.giver,
+        areaId: hit ? hit.mapId : 'starlight', who: '의뢰인',
+        summary: V5_QUEST_MAIN[id] || q.goal, goal: q.goal, reward: q.reward,
+        status: questDone(id) ? '완료' : (questStage(id) ? '진행 중' : '시작 전'),
+        lines: lines, navTo: hit ? hit.mapId : 'starlight'
+      });
+    });
+    SIDE_QUEST_LIST.forEach(function (q) {
+      out.push({
+        id: 'side:' + q.id, group: '메인·서브 의뢰', title: q.title, giver: q.giver,
+        areaId: q.area, who: '의뢰인',
+        summary: v5areaName(q.area) + '에서 ' + q.giver + '를 찾아가세요. ' + sideQuestGoal(q) + ' → 보고하면 ' + sideQuestRewardText(q) + '을 받습니다.',
+        goal: sideQuestGoal(q), reward: sideQuestRewardText(q),
+        status: questDone(sideQuestQid(q)) ? '완료' : (sideQuestReady(q) ? '보고 가능' : (questStage(sideQuestQid(q)) ? '진행 중' : '시작 전')),
+        lines: v5flattenLines([q.offer, q.hint, q.done]), navTo: q.area
+      });
+    });
+    LEGEND_QUESTS.forEach(function (q) {
+      const hit = v5npcByName(q.giver);
+      const names = (q.mons || []).map(function (id) { return SPECIES[id] ? SPECIES[id].name : id; }).join(' · ');
+      out.push({
+        id: 'legend:' + q.id, group: '전설 의뢰', title: q.title, giver: q.giver,
+        areaId: q.area, who: '의뢰인',
+        summary: v5areaName(q.area) + '에서 ' + q.giver + '를 찾아가세요. ' + (q.siteName || q.site) + '에 들어가 ' + names + '을(를) 만나면 됩니다.',
+        goal: legendQuestGoal(q), reward: legendQuestRewardText(q),
+        status: questDone(legendQid(q)) ? '완료' : (legendQuestReady(q) ? '보고 가능' : (questStage(legendQid(q)) ? '진행 중' : '시작 전')),
+        lines: v5flattenLines([q.offer, q.hint, q.done]), navTo: q.area
+      });
+    });
+    if (Game.daily && Game.daily.ids) {
+      Game.daily.ids.forEach(function (id) {
+        const def = DQ_DEFS[id];
+        if (!def) return;
+        const prog = p4BoardProg(Game.daily, id), done = prog >= def.goal;
+        const claimed = !!(Game.daily.claimed && Game.daily.claimed[id]);
+        out.push({
+          id: 'daily:' + id, group: '일일 의뢰 (오늘)', title: def.name, giver: '의뢰 접수원 리나',
+          areaId: 'starlight', who: '의뢰 게시판',
+          summary: '별빛마을 의뢰 게시판에서 받은 오늘의 의뢰예요. ' + def.desc + ' → 게시판에서 보상을 받습니다.',
+          goal: def.desc, reward: p4RewardText(def.reward),
+          status: claimed ? '보상 수령 완료' : (done ? '보상 수령 가능' : '진행 중'),
+          lines: V5_BOARD_LINES, navTo: 'starlight'
+        });
+      });
+    }
+    if (Game.weekly && Game.weekly.ids) {
+      Game.weekly.ids.forEach(function (id) {
+        const def = WQ_DEFS[id];
+        if (!def) return;
+        const prog = p4BoardProg(Game.weekly, id), done = prog >= def.goal;
+        const claimed = !!(Game.weekly.claimed && Game.weekly.claimed[id]);
+        out.push({
+          id: 'weekly:' + id, group: '주간 의뢰 (이번 주)', title: def.name, giver: '의뢰 접수원 리나',
+          areaId: 'starlight', who: '의뢰 게시판',
+          summary: '이번 주 동안 하는 주간 의뢰예요. ' + def.desc + ' → 게시판에서 보상을 받습니다.',
+          goal: def.desc, reward: p4RewardText(def.reward),
+          status: claimed ? '보상 수령 완료' : (done ? '보상 수령 가능' : '진행 중'),
+          lines: V5_BOARD_LINES, navTo: 'starlight'
+        });
+      });
+    }
+    LEGEND_MISSIONS.forEach(function (m) {
+      const sp = SPECIES[m.species];
+      out.push({
+        id: 'mission:' + m.id, group: '조건부 전설', title: m.name, giver: '전설 기록관 하람',
+        areaId: 'starlight', who: '전설 기록관',
+        summary: '별빛마을의 전설 기록관 하람을 찾아가세요. ' + m.desc + ' (' + m.unit + ' ' + m.prog() + '/' + m.goal + ') → 조건을 채우면 조우할 수 있습니다.',
+        goal: m.desc + ' · ' + m.unit + ' ' + m.goal, reward: (sp ? sp.name : m.species) + ' Lv.' + m.level + ' 포획 기회',
+        status: legendMissionCaught(m) ? '포획 완료' : (m.cond() ? '조우 가능' : '조건 미달'),
+        lines: V5_KEEPER_LINES, navTo: 'starlight'
+      });
+    });
+    Object.keys(DUO_DEFS).forEach(function (k) {
+      const d = DUO_DEFS[k];
+      out.push({
+        id: 'duo:' + k, group: '파티 전용 (2인)', title: d.name, giver: '전설 제단지기 아린',
+        areaId: 'starlight', who: '전설의 제단',
+        summary: '친구와 2인 파티를 맺고 별빛마을의 전설 제단지기 아린에게 가거나 MENU › 멀티플레이·전용 아레나를 여세요. ' + d.desc,
+        goal: d.desc, reward: v5DuoRewardText(d).replace(/<[^>]+>/g, ''),
+        status: Game.flags[d.reward.flag] ? '클리어' : '도전 가능', lines: V5_ALTAR_LINES, navTo: 'starlight', duoType: k
+      });
+    });
+    return out;
+  }
+  function v5DuoRewardText(d) {
+    const rw = d.reward || {}, p = [];
+    if (rw.catch && SPECIES[rw.catch]) p.push(SPECIES[rw.catch].name + ' Lv.' + (rw.catchLevel || 60));
+    if (rw.coins) p.push('코인 ' + rw.coins + ' C');
+    if (rw.bag) Object.keys(rw.bag).forEach(function (k) { p.push((ITEMS[k] ? ITEMS[k].name : k) + ' x' + rw.bag[k]); });
+    if (rw.title) p.push('칭호 「' + titleName(rw.title) + '」');
+    return p.join(' · ') || '보상 없음';
+  }
+  function v5QuestById(id) {
+    const list = v5QuestItems();
+    return list.filter(function (x) { return x.id === id; })[0] || null;
+  }
+  function v5statusTag(st) {
+    const color = st === '완료' || st === '클리어' || st === '포획 완료' ? '#5faa52'
+      : (st === '보고 가능' || st === '조우 가능' || st === '보상 수령 가능') ? '#3ec78a'
+      : (st === '시작 전' || st === '조건 미달') ? '#8a9a90' : '#e0a326';
+    return '<span class="tag" style="background:' + color + ';font-size:.72em">' + escHud(st) + '</span>';
+  }
+  function v5MoreBtn(itemId) {
+    const b = el('button', 'menuBtn', '📖 누구를 찾아가나 · 대화 다시보기');
+    b.type = 'button';
+    b.style.marginTop = '.25em';
+    b.style.width = '100%';
+    b.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      Sound.blip();
+      openQuestDetail(v5QuestById(itemId));
+    });
+    return b;
+  }
+
+  /* ---------------- 의뢰 상세 (요약 + 대화 원문 + 길안내) ---------------- */
+  function openQuestDetail(item) {
+    if (!item) return;
+    hideSheets();
+    const { body } = openSheet('의뢰 · ' + item.title);
+    body.appendChild(el('div', 'infoCard',
+      '<div class="slotHead"><b>' + escHud(item.title) + '</b> ' + v5statusTag(item.status) + '</div>' +
+      '<div class="slotNote"><b>의뢰인</b> ' + escHud(item.giver) + ' (' + escHud(v5areaName(item.areaId)) + ')' +
+      '<br><b>종류</b> ' + escHud(item.group) + '</div>'));
+    body.appendChild(el('div', 'infoCard',
+      '<b>이렇게 하면 돼요</b>' +
+      '<div class="slotNote" style="color:#1e4a41;font-weight:700">' + escHud(item.summary) + '</div>'));
+    if (item.goal) body.appendChild(el('div', 'infoCard', '<b>해야 할 일</b><div class="slotNote">' + escHud(item.goal) + '</div>'));
+    if (item.reward) body.appendChild(el('div', 'infoCard', '<b>보상</b><div class="slotNote">' + escHud(item.reward) + '</div>'));
+
+    body.appendChild(el('div', 'slotHead', '<b>💬 ' + escHud(item.giver) + ' 의 대화 다시보기</b>'));
+    if (item.lines && item.lines.length) {
+      const box = el('div', 'v5TalkBox');
+      item.lines.forEach(function (l) {
+        box.appendChild(el('div', 'v5Talk', '<b>' + escHud(item.giver) + '</b><span>' + escHud(l) + '</span>'));
+      });
+      body.appendChild(box);
+    } else {
+      body.appendChild(el('div', 'emptyNote', '아직 이 의뢰에서 들은 대화가 없어요. 의뢰인에게 말을 걸면 대화가 쌓입니다.'));
+    }
+
+    if (item.navTo) {
+      const nav = el('button', 'menuBtn hot', '📍 ' + v5areaName(item.navTo) + '(으)로 길안내');
+      nav.type = 'button'; nav.style.width = '100%';
+      nav.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        hideSheets();
+        if (Game.mode !== 'field') {
+          toast('필드로 나가면 길안내를 시작할 수 있어요 · ' + v5areaName(item.navTo));
+          Sound.cancel();
+          return;
+        }
+        startNav(item.navTo);
+      });
+      body.appendChild(nav);
+    }
+    if (item.duoType) {
+      const go = el('button', 'menuBtn hot', '⚔️ 전용 제단/아레나 열기');
+      go.type = 'button'; go.style.width = '100%';
+      go.addEventListener('click', function (ev) { ev.preventDefault(); openDuoSheet(item.duoType); });
+      body.appendChild(go);
+    }
+    const list = el('button', 'menuBtn', '← 의뢰 다시보기 목록');
+    list.type = 'button'; list.style.width = '100%';
+    list.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openQuestReview(); });
+    body.appendChild(list);
+    const back = el('button', 'menuBtn', '← 의뢰');
+    back.type = 'button'; back.style.width = '100%';
+    back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openQuests('main'); });
+    body.appendChild(back);
+  }
+
+  /* ---------------- 의뢰 다시보기 목록 ---------------- */
+  function openQuestReview() {
+    hideSheets();
+    const { body } = openSheet('의뢰 다시보기');
+    body.appendChild(el('div', 'infoCard',
+      '<b>무엇을 해야 하는지 한눈에</b>' +
+      '<div class="slotNote">모든 의뢰를 의뢰인·위치·쉬운 요약과 함께 모았습니다. 카드를 누르면 그 NPC가 했던 대화를 원문으로 다시 읽고, 바로 길안내를 켤 수 있어요.</div>'));
+    const items = v5QuestItems();
+    const order = ['메인 의뢰', '메인·서브 의뢰', '전설 의뢰', '일일 의뢰 (오늘)', '주간 의뢰 (이번 주)', '조건부 전설', '파티 전용 (2인)'];
+    order.forEach(function (g) {
+      const list = items.filter(function (x) { return x.group === g; });
+      if (!list.length) return;
+      body.appendChild(el('div', 'slotHead', '<b>' + escHud(g) + ' · ' + list.length + '</b>'));
+      list.forEach(function (it) {
+        const card = el('div', 'infoCard');
+        card.innerHTML = '<div class="slotHead"><b>' + escHud(it.title) + '</b> ' + v5statusTag(it.status) + '</div>' +
+          '<div class="slotNote">🙋 ' + escHud(it.giver) + ' · 📍 ' + escHud(v5areaName(it.areaId)) + '<br>' +
+          escHud(it.summary) + '</div>';
+        const b = el('button', 'menuBtn', '📖 대화 다시보기 · 길안내');
+        b.type = 'button'; b.style.marginTop = '.25em'; b.style.width = '100%';
+        b.addEventListener('click', function (ev) { ev.preventDefault(); Sound.blip(); openQuestDetail(it); });
+        card.appendChild(b);
+        body.appendChild(card);
+      });
+    });
+    body.appendChild(el('div', 'emptyNote', '일일·주간 의뢰는 날짜가 바뀌면 새로 갱신되고, 지난 대화는 의뢰인에게 다시 말을 걸어 볼 수 있어요.'));
+    const back = el('button', 'menuBtn', '← 의뢰');
+    back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.35em';
+    back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openQuests('main'); });
+    body.appendChild(back);
+  }
+
+  /* 검증용 — 오프라인에서도 협동 배틀을 재현할 수 있게 (실제 파티 흐름은 DB 를 쓴다) */
+  window.__MA_V5 = window.__MA_V5 || {};
+  window.__MA_V5 = {
+    fcode: v5fcode,
+    friends: { list: v5friendList, add: v5friendAdd, remove: v5friendRemove, rows: v5friendRows, panel: openFriendPanel, online: v5onlineMap, addBy: v5addByQuery },
+    group: { state: function () { return { code: Group.code, role: Group.role, room: Group.room, paired: groupPair() }; }, invite: groupInvite, accept: groupAccept, leave: groupLeave },
+    duo: { state: function () { return { on: Duo.on, type: Duo.type, role: Duo.role, st: Duo.st }; }, start: duoStart, resolve: duoResolve, claim: duoClaim, open: openDuoSheet, defs: DUO_DEFS },
+    guild: { mine: guildMine, create: guildCreate, join: guildJoin, leave: guildLeave, notice: guildSetNotice, addPoints: guildAddPoints, panel: openGuildPanel, data: function () { return Guild.data; } },
+    records: { pvp: v5records, recordPvp: v5RecordPvp, recordCoop: v5RecordCoop, panel: openRecordPanel },
+    invite: { send: v5sendInvite, scan: v5scanInvites, render: v5renderInvite },
+    hub: openMultiHub,
+    debug: {
+      pair: function (type) {
+        const me = v5me();
+        const team = (pvpPartyPayload() || []).slice(0, 3);
+        Group.code = 'TEST'; Group.role = 'host'; Group.ref = null;
+        Group.room = {
+          kind: 'party2', code: 'TEST',
+          host: { sid: me.sid, fcode: me.fcode, name: me.name, team: team },
+          guest: { sid: 'guest', fcode: 'FGUEST', name: '파트너', team: team }
+        };
+        return Group.room;
+      },
+      battle: function (type) {
+        window.__MA_V5.debug.pair();
+        const room = Group.room;
+        room.type = type || 'raid';
+        room.st = duoInit(room);
+        Duo.type = room.type; Duo.role = 'host'; Duo.on = true;
+        Duo.room = room; Duo.st = room.st; Duo.sel = null; Duo.resolvedTurn = 0;
+        hideSheets();
+        renderDuo();
+        return room.st;
+      },
+      turn: function (mv, tgt) {
+        const room = Group.room;
+        if (!room || !room.st) return null;
+        const acts = {
+          A: { turn: room.st.turn, mv: mv | 0, tgt: (tgt === 1 ? 1 : 0) },
+          B: { turn: room.st.turn, mv: 0, tgt: 0 }
+        };
+        room.st = duoResolve(room, acts);
+        Duo.st = room.st;
+        if (room.st.winner === 'A') duoClaim(room);
+        renderDuo();
+        return room.st;
+      }
+    }
+  };
+
+
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '22.0-p4';
+  const APP_VERSION = '22.0';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -33275,7 +34896,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     openTripleMenu, openTriplePick, startTripleSwap, startTripleSim, Sim, triRender, simResolve, simPickMove, simPickTarget, simClose, openEliteChoice,
     BoxUI, openBoxMonDetail, openBoxCompare, openTraitPick, tripleEnemyTeam,
     follower, followerMon, talkToFollower, lampsOf, bigTree, treeKindOf, fieldLightMood,
-    version: '22.0-p4',
+    version: '22.0',
     /* v22.0-p4 : 검증용 — 무한탑 · 고대 수호자 · 일일/주간 · 업적/칭호 · 조건부 전설 */
     towerUnlocked, towerUnlockText, towerRuleFor, towerEnemyTeam, towerLevelFor, towerCoinFor,
     startTowerFloor, openTower, openTowerResult, openTowerFail, openTowerShop, towerTimeOut, Tower,
@@ -33284,6 +34905,13 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     p4CaughtCount, p4LegendCount, p4VisitedCount, p4DayKey, p4WeekKey, p4RewardText,
     ACH_LIST, achCheckAll, equipTitle, unequipTitle, openAchievements, titleName, achById,
     LEGEND_MISSIONS, summonLegendMission, legendMissionCaught, openQuests, drawOwnTitleTag, hideSheets,
+    /* v22.0 : 검증용 — 멀티플레이 확장 (친구 · 2인 파티 · 전설 제단 · 길드 · 전적) */
+    V5: window.__MA_V5, openMultiHub, openDuoSheet, duoStart, duoResolve, duoClaim, DUO_DEFS, Duo,
+    groupState: () => ({ code: Group.code, role: Group.role, room: Group.room, paired: groupPair() }),
+    groupInvite, groupAccept, groupLeave, openFriendPanel, openGuildPanel, openRecordPanel,
+    guildCreate, guildJoin, guildLeave, guildMine, v5RecordPvp, v5RecordCoop,
+    v5friendAdd, v5friendList, v5onlineMap, v5fcode, v5claimOnce,
+    openQuestReview, openQuestDetail, v5QuestItems, v5QuestById, v5AddVillageNpcs, v5npcByName, v5areaName,
     /* v17 : 검증용 노출 */
     battleBiomeFor, battleMoodOf, trainerPortrait, drawHuman32, spawnDmgPopup, drawDamagePopups,
     /* v22.0-p3 : 검증용 — 날씨 · 낚시 · 수상 조우 · 비밀 통로 · 보물 상자 · 룬석 */
@@ -33404,6 +35032,18 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
   Live.name = nickNow();
 
+  /* v22.0 : 친구 코드 — 기기마다 고정. 친구 추가·초대에 쓴다 */
+  function fcodeNow() {
+    var c = load('ma_fcode_v1');
+    c = String(c || '').replace(/[^0-9A-Z]/g, '').slice(0, 6);
+    if (!c || c.length < 4) {
+      c = 'F' + Math.random().toString(36).slice(2, 6).toUpperCase();
+      store('ma_fcode_v1', c);
+    }
+    return c;
+  }
+  Live.fcode = fcodeNow();
+
   /* ---------- 게임 상태 읽기 (게임 내부에 의존하지 않도록 방어적으로) ---------- */
   function gameState() {
     var st = {
@@ -33496,7 +35136,11 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
 
   /* v20 : presence/roomXXXX 는 친구 대전 방이다 — 접속자로 세지 않는다 */
-  function isPvpRoomKey(k) { return String(k || '').indexOf('room') === 0 || k === 'chat'; }
+  function isPvpRoomKey(k) {
+    k = String(k || '');
+    /* room… = 대전·파티 방, guild… = 길드, fx… = 친구 코드 색인, chat = 지역 채팅 */
+    return k.indexOf('room') === 0 || k.indexOf('guild') === 0 || k.indexOf('fx') === 0 || k === 'chat';
+  }
 
   /* ---------- 접속자 추적 ---------- */
   function pushMine() {
@@ -33514,7 +35158,14 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       leadMon: st.leadMon, leadName: st.leadName,
       ride: st.ride || '',
       party: st.party,
-      title: st.title || ''
+      title: st.title || '',
+      fcode: Live.fcode,
+      guild: (function () {
+        try {
+          var g = JSON.parse(load('ma_guild_v1') || 'null');
+          return (g && g.code) ? String(g.code) : '';
+        } catch (eG) { return ''; }
+      })()
     };
     if (Live.lastMsg && now - Live.lastMsg.at < 8000) patch.msg = Live.lastMsg;
     /* v21 : 최근 채팅 12초치를 presence 에 함께 실어 보낸다 (연속 발송도 유실 없이) */
@@ -33537,6 +35188,11 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       Live.db.ref('presence/' + Live.sid).update(patch).then(null, function (e) {
         Live.error = 'write:' + ((e && e.message) || '');
       });
+      /* v22.0 : 친구 코드 색인 (1분에 한 번) */
+      if (!Live.fxAt || now - Live.fxAt > 60000) {
+        Live.fxAt = now;
+        Live.db.ref('presence/fx' + Live.fcode).set({ fcode: Live.fcode, name: Live.name, title: st.title || '', at: now });
+      }
     } catch (e) {}
     return patch;
   }
