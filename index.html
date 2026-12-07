@@ -13426,6 +13426,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
   function startFishing() {
     if (Game.mode !== 'field' || isDialogOpen() || sheetOpen()) return false;
+    try { if (AutoMove.on) AutoMove.halt(); } catch (e) {}
     if (!fishSpotAhead()) {
       if (Game.ride === 'boat') toast('배 위에서는 낚시할 수 없어요 · 땅에 올라와 보세요');
       else toast('물가를 바라보고 서서 낚싯줄을 던져야 해요');
