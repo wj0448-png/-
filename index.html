@@ -1219,6 +1219,30 @@ body.mode-stick #padToggle{right:-2px;top:-6px;}
 #motoBtn.show{display:flex;}
 #motoBtn.on{background:linear-gradient(#ffe08a,#e9b949);box-shadow:0 0 0 3px rgba(233,185,73,.45),0 .16em 0 rgba(90,66,10,.35);}
 #motoBtn:active{transform:translateY(.1em);}
+/* ---------- v22.0-p3 : 낚시 버튼 · 입질 연출 ---------- */
+#fishBtn{
+  position:absolute;left:3.6em;bottom:.7em;z-index:8;display:none;align-items:center;justify-content:center;
+  width:2.9em;height:2.9em;font-size:.95em;line-height:1;cursor:pointer;pointer-events:auto;
+  background:rgba(232,248,255,.96);border:2px solid #1e4a5a;border-radius:999px;
+  box-shadow:0 .16em 0 rgba(20,50,60,.32), inset 0 1px 0 #fff;
+}
+#fishBtn.show{display:flex;}
+#fishBtn:active{transform:translateY(.1em);}
+#fishGame{position:absolute;left:0;right:0;bottom:16%;display:none;justify-content:center;z-index:9;pointer-events:none;}
+#fishGame.show{display:flex;}
+#fishGame .fishCard{
+  pointer-events:auto;max-width:82%;text-align:center;padding:.55em .9em .6em;
+  background:rgba(255,253,243,.97);border:2.5px solid #1e4a5a;border-radius:.7em;
+  box-shadow:0 .3em .9em rgba(0,0,0,.35), inset 0 0 0 2px #e4f4fa;
+}
+#fishGame .fishTxt{font-size:.86em;font-weight:800;color:#123d4c;line-height:1.35;}
+#fishGame .fishCue{font-size:1.08em;font-weight:900;color:#c8482f;margin:.12em 0 .2em;letter-spacing:.02em;}
+#fishGame button{
+  font:inherit;font-weight:900;font-size:.95em;color:#fff;cursor:pointer;
+  background:linear-gradient(#5fc0e0,#2f8fb0);border:2px solid #123d4c;border-radius:.6em;
+  padding:.36em 1.1em;box-shadow:0 .16em 0 rgba(10,40,50,.4);
+}
+#fishGame button:active{transform:translateY(.1em);}
 /* ---------- v21 : 지역 실시간 채팅 ---------- */
 #liveChatBtn{
   position:absolute;right:.55em;bottom:.7em;z-index:8;display:none;align-items:center;gap:.24em;pointer-events:auto;
@@ -1587,6 +1611,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       <div id="navBar" role="status" aria-live="polite"></div>
       <div id="areaBanner" class="layer" role="status" aria-live="polite"><span class="ico">✦</span><span class="nm"></span><em class="sub"></em></div>
       <div id="toast" class="layer"></div>
+      <div id="fishGame" role="dialog" aria-label="낚시"></div>
       <div id="skillLearn"></div>
       <div id="dialog" class="layer">
         <div id="dialogName"></div>
@@ -2870,12 +2895,214 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       desc: '해무리처럼 목덜미의 하얀 갈기가 크게 부풀어 오른 햇님이의 진화형. 발을 디딜 때마다 햇살 모양 발자국이 남고, 다친 동료를 보면 먼저 달려간다.',
       art: { style: 'spitz', body: '#fffdf6', light: '#ffffff', dark: '#d9c9a8', belly: '#ffffff', accent: '#ffd75e', horn: '#ffe9a8', mane: '#fff8e0', eye: '#6a4426', blush: '#f3a7b4', star: true, ascend: 'halo', pixel: true }
     },
+
     haenimwang: {
       no: 100, name: '해님왕', type: 'light', types: ['light', 'normal'], rarity: 'top', kind: '동물',
       base: { hp: 154, atk: 160, def: 142, spd: 154 }, catchRate: 12, expYield: 246,
       learn: [[1, 'sunhowl'], [1, 'solarcrown'], [1, 'warmbreeze'], [1, 'sunbask'], [44, 'holyray'], [50, 'judgement']],
       desc: '햇님을 등에 업은 스피츠의 최종 진화형. 목덜미 갈기가 작은 태양처럼 빛나고, 울부짖으면 하늘에 해무리가 크게 열린다. 온 마을이 이 울음소리를 “좋은 날의 시작”이라 부른다.',
       art: { style: 'spitz', body: '#fffdf6', light: '#ffffff', dark: '#d9c08a', belly: '#ffffff', accent: '#ffd75e', horn: '#ffe9a8', mane: '#fff3c8', eye: '#8a5a1a', blush: '#f3a7b4', star: true, ascend: 'sun', pixel: true }
+    },
+
+    /* ---------- v22.0-p3 신규 : 설원의 북부 (도감 101~105번) ---------- */
+    nunseolpi: {
+      no: 101, name: '눈설피', type: 'ice', rarity: 'rare', kind: '동물',
+      base: { hp: 88, atk: 96, def: 74, spd: 108 }, catchRate: 44, expYield: 176,
+      learn: [[1, 'frostfang'], [1, 'quickattack'], [1, 'silverfang'], [54, 'blizzard'], [58, 'frostrush']],
+      desc: '눈발자국을 밟으며 달리는 설원 여우. 꼬리로 눈을 쓸어 자기 둥지를 숨기고, 사냥감을 쫓을 때는 눈보라에 몸을 맡긴다.',
+      art: { style: 'wolf', body: '#e8f4ff', light: '#ffffff', dark: '#9fc0dc', belly: '#ffffff', accent: '#7fd8ff', horn: '#c8f0ff', mane: '#f2fbff', eye: '#2f6f9a', blush: '#c8dcf0', tail: 'thick', pixel: true }
+    },
+    seolgyoryong: {
+      no: 102, name: '설교룡', type: 'ice', types: ['ice', 'dragon'], rarity: 'high', kind: '용',
+      base: { hp: 128, atk: 122, def: 104, spd: 84 }, catchRate: 26, expYield: 198,
+      learn: [[1, 'icebeam'], [1, 'dragonbreath'], [1, 'frostguard'], [58, 'dragondive'], [62, 'blizzard']],
+      desc: '얼어붙은 호수 밑에서 잠들었다 깨어나는 뱀룡. 몸을 감은 자국이 얼음 위에 나선 계단처럼 남는다.',
+      art: { style: 'dragon', body: '#bfe4f8', light: '#f2fbff', dark: '#6a9cc0', belly: '#e8f8ff', accent: '#5fe0ff', horn: '#d8f4ff', eye: '#1e5a7a', horns: 'twin', tail: 'thick', spikes: 'ice', pixel: true }
+    },
+    binggoem: {
+      no: 103, name: '빙괴', type: 'ice', types: ['ice', 'rock'], rarity: 'common', kind: '곰',
+      base: { hp: 120, atk: 92, def: 128, spd: 42 }, catchRate: 90, expYield: 158,
+      learn: [[1, 'rockthrow'], [1, 'harden'], [1, 'icebeam'], [52, 'rockarmor'], [58, 'blizzard']],
+      desc: '빙하를 등에 이고 다니는 곰. 걸을 때마다 발밑에 얼음 결정이 자라고, 화가 나면 숨결이 서리 기둥이 된다.',
+      art: { style: 'bear', body: '#dceefc', light: '#ffffff', dark: '#8aa8c0', belly: '#f8feff', accent: '#5fe0ff', horn: '#c8ecff', eye: '#2a4a62', armor: true, blush: '#b8cfe0', pixel: true }
+    },
+    seoritbal: {
+      no: 104, name: '서릿발', type: 'ice', types: ['ice', 'dark'], rarity: 'high', kind: '동물',
+      base: { hp: 96, atk: 112, def: 82, spd: 118 }, catchRate: 22, expYield: 190,
+      learn: [[1, 'frostfang'], [1, 'shadowsneak'], [1, 'quickattack'], [56, 'nightmare'], [60, 'absolutezero']],
+      desc: '서리 내린 밤에만 모습을 드러내는 삵. 발소리 없이 눈 위를 걸어 지나간 자리에는 검은 발자국만 남는다.',
+      art: { style: 'cat', body: '#c8d8ec', light: '#f0f8ff', dark: '#6a7f9a', belly: '#e8f2ff', accent: '#8a7fff', horn: '#d8e8ff', eye: '#5a2f8a', blush: '#a8b8d0', pixel: true }
+    },
+    seolhwayo: {
+      no: 105, name: '설화요', type: 'ice', types: ['ice', 'light'], rarity: 'top', kind: '동물',
+      base: { hp: 132, atk: 134, def: 118, spd: 126 }, catchRate: 12, expYield: 244,
+      learn: [[1, 'aurorafrost'], [1, 'holyray'], [1, 'silverfang'], [62, 'blizzard'], [66, 'moongoddess']],
+      desc: '얼음 동굴 가장 깊은 곳에서 눈꽃으로 피어난 요괴 여우. 꼬리가 아홉 갈래로 갈라져 오로라를 흩뿌린다.',
+      art: { style: 'wolf', body: '#f2fbff', light: '#ffffff', dark: '#a8c8e0', belly: '#ffffff', accent: '#a8f0ff', horn: '#ffe9a8', mane: '#ffffff', eye: '#3a8ac8', blush: '#d0e8f8', star: true, tail: 'thick', pixel: true }
+    },
+
+    /* ---------- v22.0-p3 신규 : 고대 정글 (도감 106~110번) ---------- */
+    ipkkonori: {
+      no: 106, name: '잎꼬노리', type: 'grass', rarity: 'common', kind: '공룡',
+      base: { hp: 98, atk: 96, def: 92, spd: 74 }, catchRate: 110, expYield: 168,
+      learn: [[1, 'vinewhip'], [1, 'tackle'], [1, 'synthesis'], [60, 'leafblade'], [64, 'forestwrath']],
+      desc: '꼬리 끝에 커다란 잎이 달린 아기 공룡. 잎을 햇빛에 내밀어 스스로 양분을 만들고, 위험하면 잎을 오므려 몸을 숨긴다.',
+      art: { style: 'dino', body: '#7fc060', light: '#c8f0a0', dark: '#3f7a30', belly: '#e8f8c8', accent: '#ffe066', horn: '#d8f0a8', eye: '#2a4a1a', spikes: 'leaf', tail: 'thick', pixel: true }
+    },
+    deongkultur: {
+      no: 107, name: '덩쿨투르', type: 'grass', types: ['grass', 'bug'], rarity: 'rare', kind: '곤충',
+      base: { hp: 94, atk: 108, def: 96, spd: 86 }, catchRate: 46, expYield: 180,
+      learn: [[1, 'bugbite'], [1, 'vinewhip'], [1, 'stringshot'], [58, 'bugbuzz'], [62, 'synthesis']],
+      desc: '덩굴로 몸을 감은 사슴벌레. 밀림의 나무 사이를 그물처럼 오가며, 지나간 자리에 새순이 돋는다.',
+      art: { style: 'bug', body: '#4f8a3a', light: '#a8d878', dark: '#2a5220', belly: '#d8f0a8', accent: '#ffd75e', horn: '#8ac860', eye: '#ffe066', blush: '#6a9a48', pixel: true }
+    },
+    milrimsuryeong: {
+      no: 108, name: '밀림수령', type: 'grass', types: ['grass', 'dark'], rarity: 'high', kind: '정령',
+      base: { hp: 148, atk: 118, def: 126, spd: 62 }, catchRate: 20, expYield: 206,
+      learn: [[1, 'forestwrath'], [1, 'darkpulse'], [1, 'synthesis'], [62, 'shadowbind'], [68, 'worldtree']],
+      desc: '천 년 된 나무가 밀림의 그림자를 빨아들여 깨어난 수령. 뿌리로 땅속의 소리를 듣고, 쓰러진 나무를 다시 세운다.',
+      art: { style: 'bear', body: '#4a6a3a', light: '#8ab868', dark: '#243a1c', belly: '#8a9a60', accent: '#d8ff8a', horn: '#a8c878', eye: '#c8ff6a', armor: true, blush: '#3a5a2a', pixel: true }
+    },
+    hwanggeumsaem: {
+      no: 109, name: '황금샘', type: 'grass', types: ['grass', 'light'], rarity: 'top', kind: '나비',
+      base: { hp: 110, atk: 128, def: 104, spd: 122 }, catchRate: 13, expYield: 238,
+      learn: [[1, 'glimmer'], [1, 'forestwrath'], [1, 'holyray'], [64, 'dawnsong'], [68, 'starwish']],
+      desc: '숨겨진 신전의 샘물을 마시고 빛나는 나비. 날개짓마다 금빛 꽃가루가 떨어져, 그 자리에 새 꽃이 핀다.',
+      art: { style: 'butterfly', body: '#e8c860', light: '#fff3b8', dark: '#9a7a20', belly: '#fff8d8', accent: '#fff0a0', horn: '#ffe9a8', eye: '#6a4a10', star: true, pixel: true }
+    },
+    gogoyujeoksuho: {
+      no: 110, name: '고대유적수호', type: 'rock', types: ['rock', 'psychic'], rarity: 'high', kind: '석상',
+      base: { hp: 140, atk: 120, def: 140, spd: 60 }, catchRate: 18, expYield: 212,
+      learn: [[1, 'rockwave'], [1, 'mindwave'], [1, 'ironwall'], [66, 'geodeburst'], [70, 'psybreak']],
+      desc: '정글 유적을 지키는 돌 수호자. 이끼에 덮인 몸에 고대 문양이 새겨져 있고, 유적에 들어온 자의 마음을 먼저 읽는다.',
+      art: { style: 'dragon', body: '#8a9a78', light: '#c8d8b0', dark: '#4a5a40', belly: '#b8c8a0', accent: '#7fe8d8', horn: '#a8b898', eye: '#7fe8d8', horns: 'twin', tail: 'thick', armor: true, pixel: true }
+    },
+
+    /* ---------- v22.0-p3 신규 : 화산 지대 (도감 111~114번) ---------- */
+    yongamgaksi: {
+      no: 111, name: '용암각시', type: 'fire', types: ['fire', 'bug'], rarity: 'common', kind: '곤충',
+      base: { hp: 92, atk: 108, def: 82, spd: 96 }, catchRate: 96, expYield: 174,
+      learn: [[1, 'ember'], [1, 'bugbuzz'], [1, 'flamecharge'], [64, 'firespin'], [68, 'inferno']],
+      desc: '용암 위를 걷는 불꽃 나방. 날개 가장자리에서 잿불이 떨어져, 밤이면 화산 자락이 별처럼 반짝인다.',
+      art: { style: 'butterfly', body: '#e8683a', light: '#ffb060', dark: '#8a2a10', belly: '#ffd8a0', accent: '#ffe066', horn: '#ff9a50', eye: '#ffe066', pixel: true }
+    },
+    hwayeomseungnyang: {
+      no: 112, name: '화염승냥', type: 'fire', types: ['fire', 'dark'], rarity: 'rare', kind: '동물',
+      base: { hp: 104, atk: 126, def: 84, spd: 118 }, catchRate: 34, expYield: 196,
+      learn: [[1, 'flamecharge'], [1, 'bite'], [1, 'darkpulse'], [66, 'shadowsneak'], [70, 'inferno']],
+      desc: '불꽃 협곡을 지키는 사냥꾼. 갈기가 잿불로 타오르고, 어둠 속에서 눈만 붉게 빛나 사냥감을 얼어붙게 한다.',
+      art: { style: 'wolf', body: '#5a3030', light: '#c86a3a', dark: '#2a1414', belly: '#e89060', accent: '#ff7a3a', horn: '#ffb060', mane: '#ff8a3a', eye: '#ffe066', tail: 'flame', blush: '#8a4030', pixel: true }
+    },
+    yonggolmaek: {
+      no: 113, name: '용골맥', type: 'fire', types: ['fire', 'rock'], rarity: 'high', kind: '공룡',
+      base: { hp: 152, atk: 128, def: 142, spd: 54 }, catchRate: 18, expYield: 210,
+      learn: [[1, 'lavaburst'], [1, 'rockwave'], [1, 'rockarmor'], [68, 'volcano'], [72, 'crater']],
+      desc: '화산 동굴의 용암이 식어 굳은 뼈. 등을 따라 흐르는 용암 맥이 심장처럼 맥동하고, 발을 구르면 천장에서 불티가 쏟아진다.',
+      art: { style: 'dino', body: '#6a4a3a', light: '#b87a4a', dark: '#2a1a14', belly: '#e8a060', accent: '#ff6a2a', horn: '#ffb060', eye: '#ffe066', spikes: 'rock', tail: 'thick', armor: true, pixel: true }
+    },
+    yonguisumgyeol: {
+      no: 114, name: '용의숨결', type: 'fire', types: ['fire', 'dragon'], rarity: 'top', kind: '용',
+      base: { hp: 146, atk: 158, def: 126, spd: 108 }, catchRate: 11, expYield: 250,
+      learn: [[1, 'volcano'], [1, 'dragondive'], [1, 'dragonbreath'], [72, 'inferno'], [76, 'rapture']],
+      desc: '용의 성소에 잠든 불의 용. 숨을 내쉴 때마다 성소의 화로가 함께 타오르고, 그 열기는 차가운 물도 한순간에 끓인다.',
+      art: { style: 'dragon', body: '#c8402a', light: '#ff9a5a', dark: '#6a1a0a', belly: '#ffd090', accent: '#ffe066', horn: '#ffb060', eye: '#fff0a0', horns: 'twin', tail: 'thick', spikes: 'flame', star: true, pixel: true }
+    },
+
+    /* ---------- v22.0-p3 신규 : 천공의 섬 (도감 115~118번) ---------- */
+    gureumtokki: {
+      no: 115, name: '구름토끼', type: 'wind', rarity: 'common', kind: '동물',
+      base: { hp: 86, atk: 92, def: 80, spd: 118 }, catchRate: 104, expYield: 176,
+      learn: [[1, 'gust'], [1, 'quickattack'], [1, 'tailwind'], [70, 'airslash'], [74, 'galewing']],
+      desc: '구름 항구의 부두를 뛰노는 토끼. 귀를 펄럭이면 발밑에 구름이 뭉쳐 잠깐 동안 하늘을 디딘다.',
+      art: { style: 'bunny', body: '#f4f8ff', light: '#ffffff', dark: '#b8c8dc', belly: '#ffffff', accent: '#8fd8ff', horn: '#e0f0ff', eye: '#4a6a9a', blush: '#e8c8d8', pixel: true }
+    },
+    byeolnalgae: {
+      no: 116, name: '별날개', type: 'wind', types: ['wind', 'light'], rarity: 'rare', kind: '나비',
+      base: { hp: 96, atk: 112, def: 88, spd: 130 }, catchRate: 30, expYield: 198,
+      learn: [[1, 'glimmer'], [1, 'airslash'], [1, 'cyclone'], [72, 'dawnsong'], [76, 'tempest']],
+      desc: '별빛을 날개에 담은 나비. 밤이 되면 부유섬 위를 떠다니며, 날갯짓할 때마다 별가루가 바다로 흘러내린다.',
+      art: { style: 'butterfly', body: '#8a8ae8', light: '#d8d8ff', dark: '#4a4a9a', belly: '#f0f0ff', accent: '#ffe066', horn: '#c8c8ff', eye: '#ffe066', star: true, pixel: true }
+    },
+    cheonryong: {
+      no: 117, name: '천룡', type: 'wind', types: ['wind', 'dragon'], rarity: 'top', kind: '용',
+      base: { hp: 158, atk: 164, def: 138, spd: 140 }, catchRate: 8, expYield: 262,
+      learn: [[1, 'tempest'], [1, 'dragondive'], [1, 'galewing'], [76, 'raijin'], [80, 'rapture']],
+      desc: '천공의 섬을 도는 바람의 용. 구름 사이를 유영하고, 날개를 한 번 치면 섬 전체에 새 바람이 분다.',
+      art: { style: 'dragon', body: '#8ac8e8', light: '#e8f8ff', dark: '#3a7a9a', belly: '#f0fbff', accent: '#ffe066', horn: '#d8f4ff', eye: '#ffe066', horns: 'twin', tail: 'thin', star: true, pixel: true }
+    },
+    seongundalso: {
+      no: 118, name: '성운달소', type: 'psychic', types: ['psychic', 'light'], rarity: 'high', kind: '동물',
+      base: { hp: 120, atk: 128, def: 110, spd: 124 }, catchRate: 17, expYield: 214,
+      learn: [[1, 'mindwave'], [1, 'glimmer'], [1, 'telekinesis'], [74, 'psybreak'], [78, 'starwish']],
+      desc: '성운을 털에 담은 달빛 여우. 별빛 신전의 창가에 앉아 별의 움직임을 읽고, 그 운명을 조용히 알려 준다.',
+      art: { style: 'cat', body: '#b8a8e8', light: '#e8e0ff', dark: '#6a5aa0', belly: '#f8f4ff', accent: '#ffe066', horn: '#d8c8ff', eye: '#ffe066', star: true, blush: '#c8b8e8', pixel: true }
+    },
+
+    /* ---------- v22.0-p3 신규 : 나룻배 수상 조우 전용 (도감 119~122번) ---------- */
+    padotter: {
+      no: 119, name: '파도수달', type: 'water', rarity: 'rare', kind: '동물',
+      base: { hp: 104, atk: 108, def: 92, spd: 112 }, catchRate: 40, expYield: 184,
+      learn: [[1, 'watergun'], [1, 'quickattack'], [1, 'aquaring'], [48, 'wavecrash'], [56, 'aquaring']],
+      desc: '나룻배 옆을 따라 헤엄치는 수달. 파도가 칠 때마다 배 위로 올라와 물을 털고, 뱃사공에게 물고기를 건넨다.',
+      art: { style: 'cat', body: '#6a9ac8', light: '#c8e8ff', dark: '#2a5a80', belly: '#e8f8ff', accent: '#7fe8ff', horn: '#a8d8ff', eye: '#1e4a6a', blush: '#8ab8d8', pixel: true }
+    },
+    sanhoryong: {
+      no: 120, name: '산호룡', type: 'water', types: ['water', 'rock'], rarity: 'high', kind: '용',
+      base: { hp: 132, atk: 118, def: 138, spd: 70 }, catchRate: 20, expYield: 208,
+      learn: [[1, 'wavecrash'], [1, 'rockwave'], [1, 'ironwall'], [60, 'tsunami'], [68, 'geodeburst']],
+      desc: '산호초에 몸을 숨기는 바다의 용. 등에 자란 산호가 갑옷이 되어 창을 튕겨 내고, 밤이면 산호 사이로 푸른 빛이 샌다.',
+      art: { style: 'dragon', body: '#4a8aa8', light: '#a8e0f0', dark: '#1e4a5a', belly: '#d8f4ff', accent: '#ff8a8a', horn: '#ffb0a0', eye: '#ffe066', horns: 'twin', tail: 'thick', armor: true, pixel: true }
+    },
+    haeryunabi: {
+      no: 121, name: '해류나비', type: 'water', types: ['water', 'wind'], rarity: 'high', kind: '나비',
+      base: { hp: 98, atk: 116, def: 90, spd: 128 }, catchRate: 24, expYield: 200,
+      learn: [[1, 'bubbleburst'], [1, 'gust'], [1, 'airslash'], [64, 'cyclone'], [72, 'tempest']],
+      desc: '해류를 타고 바다를 건너는 나비. 수면 바로 위를 날아 물보라로 날개를 적시고, 배의 돛을 살며시 밀어 준다.',
+      art: { style: 'butterfly', body: '#5ac8e0', light: '#c8f8ff', dark: '#2a7a9a', belly: '#f0ffff', accent: '#ffffff', horn: '#8fe8ff', eye: '#1e5a7a', pixel: true }
+    },
+    simyeongorae: {
+      no: 122, name: '심연고래', type: 'water', types: ['water', 'psychic'], rarity: 'top', kind: '고래',
+      base: { hp: 176, atk: 132, def: 140, spd: 66 }, catchRate: 10, expYield: 248,
+      learn: [[1, 'tsunami'], [1, 'mindwave'], [1, 'aquaring'], [70, 'abysstide'], [74, 'psybreak']],
+      desc: '심해에서 떠오르는 거대한 고래. 등에 별자리 같은 점등이 박혀 있고, 울음소리는 배의 목재를 통해 뱃사공의 뼈까지 울린다.',
+      art: { style: 'bear', body: '#2a4a7a', light: '#6a9ac8', dark: '#0e2440', belly: '#b8d8f0', accent: '#7fe8ff', horn: '#a8e0ff', eye: '#7fffe0', star: true, blush: '#3a5a8a', pixel: true }
+    },
+
+    /* ---------- v22.0-p3 신규 : 낚시 전용 (도감 123~127번) ---------- */
+    eunbitsongeo: {
+      no: 123, name: '은빛송어', type: 'water', rarity: 'common', kind: '물고기',
+      base: { hp: 82, atk: 88, def: 76, spd: 104 }, catchRate: 120, expYield: 158,
+      learn: [[1, 'watergun'], [1, 'quickattack'], [1, 'bubbleburst'], [44, 'wavecrash'], [52, 'aquaring']],
+      desc: '별빛이 비치는 물가에서만 잡히는 송어. 비늘에 달빛이 맺혀 물 밖으로 나오면 잠시 은빛으로 빛난다.',
+      art: { style: 'fish', body: '#a8c8d8', light: '#f0fbff', dark: '#5a7a90', belly: '#ffffff', accent: '#c8f4ff', horn: '#e8f8ff', eye: '#1e3a4a', pixel: true }
+    },
+    pungnyeobingeoriji: {
+      no: 124, name: '풍년비늘', type: 'water', types: ['water', 'normal'], rarity: 'rare', kind: '물고기',
+      base: { hp: 110, atk: 96, def: 108, spd: 78 }, catchRate: 60, expYield: 178,
+      learn: [[1, 'aquaring'], [1, 'tackle'], [1, 'wavecrash'], [50, 'harden'], [60, 'tsunami']],
+      desc: '수확의 계절에만 물가에 모이는 큰 잉어. 배를 타고 지나가면 따라와 뱃전을 톡톡 두드린다.',
+      art: { style: 'fish', body: '#d8a850', light: '#ffe8a8', dark: '#8a6420', belly: '#fff0c8', accent: '#ffd75e', horn: '#ffe9a8', eye: '#4a2a10', pixel: true }
+    },
+    byeolbitsum: {
+      no: 125, name: '별빛숨', type: 'water', types: ['water', 'light'], rarity: 'high', kind: '물고기',
+      base: { hp: 104, atk: 120, def: 96, spd: 110 }, catchRate: 26, expYield: 204,
+      learn: [[1, 'glimmer'], [1, 'watergun'], [1, 'holyray'], [56, 'aquaring'], [64, 'dawnsong']],
+      desc: '물속에서 숨을 쉬듯 별빛을 들이마시는 물고기. 밤에 낚싯줄을 드리우면 줄 끝에서 작은 별이 반짝인다.',
+      art: { style: 'fish', body: '#6a8ae0', light: '#c8d8ff', dark: '#2a3a8a', belly: '#e8f0ff', accent: '#ffe066', horn: '#d8e0ff', eye: '#ffe066', star: true, pixel: true }
+    },
+    simyeondeungbul: {
+      no: 126, name: '심연등불', type: 'water', types: ['water', 'dark'], rarity: 'top', kind: '물고기',
+      base: { hp: 138, atk: 136, def: 110, spd: 96 }, catchRate: 12, expYield: 236,
+      learn: [[1, 'darkpulse'], [1, 'wavecrash'], [1, 'abysstide'], [66, 'shadowsneak'], [72, 'nightmare']],
+      desc: '심해의 어둠 속에서 등불을 밝히는 물고기. 그 빛에 이끌린 배는 다시 항구로 돌아오지 못한다고 전해진다.',
+      art: { style: 'fish', body: '#2a2a4a', light: '#6a6a9a', dark: '#0e0e20', belly: '#4a4a7a', accent: '#7fffe0', horn: '#a8fff0', eye: '#7fffe0', star: true, pixel: true }
+    },
+    yongbineulchi: {
+      no: 127, name: '용비늘치', type: 'water', types: ['water', 'dragon'], rarity: 'legendary', kind: '물고기',
+      base: { hp: 150, atk: 158, def: 132, spd: 118 }, catchRate: 5, expYield: 268,
+      learn: [[1, 'dragondive'], [1, 'tsunami'], [1, 'dragonbreath'], [74, 'deepcurrent'], [78, 'abysstide']],
+      desc: '용의 비늘을 가진 전설의 물고기. 낚싯줄이 아니라 오직 그 물고기가 스스로 물릴 때만 모습을 드러낸다.',
+      art: { style: 'fish', body: '#5a8a50', light: '#a8e090', dark: '#2a4a24', belly: '#e8f8c8', accent: '#ffd75e', horn: '#d8f0a8', eye: '#ffe066', star: true, pixel: true }
     }
   };
   const SPECIES_IDS = Object.keys(SPECIES);
@@ -6009,6 +6236,52 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       }
       h.restore();
     }
+    /* ============================================================
+       v22.0-p3) 물고기 — 낚시 전용 몬스터
+       ============================================================ */
+    function drawFish() {
+      const big = stage >= 1;
+      const tw = big ? 1.15 : 1.0;
+      /* 꼬리지느러미 */
+      poly([[30, 58], [6, 40], [11, 58], [6, 76]], body, { sw: 1.0, hi: light });
+      poly([[24, 58], [10, 46], [13, 58], [10, 70]], null, { flat: tone(body, 0.28), sw: 0.6, sc: tone(body, 0.5) });
+      /* 등지느러미 */
+      poly([[42, 45], [52, 24], [60, 44]], null, { flat: tone(body, 0.22), sw: 0.8, sc: tone(body, 0.48) });
+      ln(46, 42, 53, 28, 0.5, tone(body, 0.5), 0.7);
+      /* 배지느러미 · 옆지느러미 */
+      poly([[44, 72], [52, 86], [58, 71]], null, { flat: lite(body, 0.2), sw: 0.7, sc: tone(body, 0.42) });
+      poly([[52, 60], [66, 70], [50, 72]], null, { flat: lite(body, 0.38), sw: 0.75, sc: tone(body, 0.45) });
+      /* 몸통 */
+      ell(46, 58, 27 * tw, 17.5, body, { sw: 1.15, hi: light });
+      ell(49, 64.5, 18 * tw, 9.5, belly, { sw: 0.7 });
+      /* 비늘 */
+      for (let i = 0; i < 4; i++) {
+        const sx = 30 + i * 8;
+        cv2(sx, 52, sx + 4, 56.5, sx + 8, 52, 0.55, tone(body, 0.32), 0.55);
+        cv2(sx, 62, sx + 4, 66.5, sx + 8, 62, 0.55, tone(body, 0.26), 0.45);
+      }
+      /* 아가미 */
+      cv2(60, 50, 57, 58, 60, 66, 0.7, tone(body, 0.42), 0.75);
+      /* 입 */
+      ln(71.5, 60.5, 74.5, 59.0, 0.9, tone(body, 0.55));
+      dot(73.6, 60.4, 0.55, tone(body, 0.62));
+      /* 눈 */
+      eye(64.5, 53.4, 3.9, 4.3, { color: accent, pupil: '#1a2430', rim: tone(body, 0.52), rot: 0.08 });
+      h.beginPath();
+      h.moveTo(61.0, 47.6); h.lineTo(67.4, 46.6); h.lineTo(67.8, 48.2); h.closePath();
+      h.fillStyle = tone(body, 0.55); h.fill();
+      /* 광채 · 별 */
+      if (A.star) {
+        star(46, 40, 2.6, 'rgba(255,252,220,0.9)', 0);
+        glow(46, 40, 6.5, 'rgba(255,246,190,0.55)', 'rgba(255,220,120,0)');
+      }
+      for (let i = 0; i < 3; i++) {
+        const bx = 78 + i * 3.5, by = 44 - i * 5.2;
+        h.beginPath(); h.arc(bx, by, 1.1 + (i % 2) * 0.6, 0, Math.PI * 2);
+        h.strokeStyle = 'rgba(210,245,255,0.7)'; h.lineWidth = 0.7; h.stroke();
+      }
+    }
+
     /* ---- 본체 그리기 ---- */
     if (style === 'robot') drawRobot();
     else if (style === 'butterfly') drawButterfly();
@@ -6023,6 +6296,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     else if (style === 'cat') drawCat();
     else if (style === 'minipin') drawMinipin();
     else if (style === 'bug') drawBug();
+    else if (style === 'fish') drawFish();
     else drawBear();
 
     /* ---- 2단(3단 계보 최종) : 이마 보석 장식 ---- */
@@ -9571,6 +9845,78 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     sky:     [['gureumbiri', 62, 68, 2], ['pokpungbiri', 68, 71, 1]]
   };
 
+  /* ============================================================
+     v22.0-p3 : 신비의 땅 조우 풀 · 낮/밤 차별화
+     · 지역 정의의 pool 이름으로 풀을 고르고, 밤에는 NIGHT_POOL 을 더한다.
+     ============================================================ */
+  const POOL_DEFS = {
+    snow_early:  [['nunseolpi', 52, 56, 8], ['binggoem', 52, 57, 10], ['seoritbal', 54, 58, 3]],
+    snow_lake:   [['nunseolpi', 54, 58, 8], ['binggoem', 54, 59, 8], ['seolgyoryong', 56, 60, 2], ['seoritbal', 56, 60, 3]],
+    snow_pass:   [['nunseolpi', 57, 61, 7], ['seolgyoryong', 58, 62, 4], ['seoritbal', 58, 62, 5], ['binggoem', 58, 62, 6]],
+    snow_cave:   [['seolgyoryong', 61, 65, 6], ['binggoem', 61, 65, 8], ['seoritbal', 62, 66, 6], ['seolhwayo', 64, 68, 0.5]],
+    jungle_early:[['ipkkonori', 58, 62, 10], ['deongkultur', 59, 63, 5], ['milrimsuryeong', 60, 64, 2]],
+    jungle_deep: [['deongkultur', 60, 65, 8], ['milrimsuryeong', 62, 66, 4], ['ipkkonori', 60, 64, 6], ['hwanggeumsaem', 64, 68, 0.6]],
+    jungle_ruin: [['gogoyujeoksuho', 66, 70, 6], ['milrimsuryeong', 65, 69, 5], ['hwanggeumsaem', 67, 71, 0.8]],
+    jungle_temple:[['hwanggeumsaem', 70, 74, 3], ['gogoyujeoksuho', 70, 74, 5], ['milrimsuryeong', 70, 74, 5]],
+    volcano_early:[['yongamgaksi', 62, 66, 10], ['hwayeomseungnyang', 63, 67, 5]],
+    volcano_deep:[['yonggolmaek', 65, 69, 6], ['hwayeomseungnyang', 65, 69, 6], ['yongamgaksi', 64, 68, 5]],
+    volcano_sanct:[['yonguisumgyeol', 72, 76, 3], ['yonggolmaek', 72, 76, 5], ['hwayeomseungnyang', 72, 76, 4]],
+    sky_early:   [['gureumtokki', 68, 72, 10], ['byeolnalgae', 69, 73, 4]],
+    sky_island:  [['byeolnalgae', 70, 74, 7], ['seongundalso', 71, 75, 3], ['gureumtokki', 70, 74, 6], ['cheonryong', 74, 78, 0.25]],
+    sky_temple:  [['cheonryong', 74, 78, 2], ['seongundalso', 74, 78, 5], ['byeolnalgae', 74, 78, 5]]
+  };
+  /* 밤에만 더 나오는 몬스터 · 낮에만 더 나오는 몬스터 */
+  const NIGHT_POOL = {
+    snow_early: [['seoritbal', 54, 58, 4]], snow_lake: [['seoritbal', 56, 60, 4]], snow_pass: [['seoritbal', 58, 62, 5]],
+    snow_cave: [['seoritbal', 62, 66, 5], ['seolhwayo', 64, 68, 0.4]],
+    jungle_early: [['milrimsuryeong', 60, 64, 3]], jungle_deep: [['milrimsuryeong', 62, 66, 5]],
+    jungle_ruin: [['gogoyujeoksuho', 66, 70, 3]], jungle_temple: [['hwanggeumsaem', 70, 74, 2]],
+    volcano_early: [['hwayeomseungnyang', 63, 67, 4]], volcano_deep: [['hwayeomseungnyang', 65, 69, 5]],
+    volcano_sanct: [['yonguisumgyeol', 72, 76, 5]],
+    sky_early: [['byeolnalgae', 69, 73, 5]], sky_island: [['seongundalso', 71, 75, 4], ['byeolnalgae', 70, 74, 4]],
+    sky_temple: [['seongundalso', 74, 78, 4]]
+  };
+  const DAY_POOL = {
+    snow_early: [['nunseolpi', 52, 56, 3]], snow_lake: [['binggoem', 54, 59, 3]], snow_pass: [['nunseolpi', 57, 61, 3]],
+    jungle_early: [['ipkkonori', 58, 62, 4]], jungle_deep: [['ipkkonori', 60, 64, 4]],
+    volcano_early: [['yongamgaksi', 62, 66, 3]], volcano_deep: [['yongamgaksi', 64, 68, 3]],
+    sky_early: [['gureumtokki', 68, 72, 4]], sky_island: [['gureumtokki', 70, 74, 4]]
+  };
+  let DEBUG_NIGHT = null;   /* 검증용 낮/밤 강제 (null = 실제 시각) */
+  function isNightHour() {
+    if (DEBUG_NIGHT !== null) return !!DEBUG_NIGHT;
+    try { return (new Date().getHours() >= 19) || (new Date().getHours() < 6); } catch (e) { return false; }
+  }
+
+  /* ============================================================
+     v22.0-p3 : 나룻배 수상 조우 · 낚시 전용 풀
+     · 지역 레벨대(중간값)에 맞춰 레벨을 옮긴다.
+     ============================================================ */
+  const SEA_POOL_BASE = [
+    ['padotter', -3, 1, 9],
+    ['haeryunabi', 0, 4, 4],
+    ['sanhoryong', 1, 5, 3],
+    ['simyeongorae', 4, 8, 0.9]
+  ];
+  const FISH_POOL_BASE = [
+    ['eunbitsongeo', -4, 0, 10],
+    ['pungnyeobingeoriji', -1, 3, 4],
+    ['byeolbitsum', 2, 6, 1.6],
+    ['simyeondeungbul', 5, 9, 0.55],
+    ['yongbineulchi', 8, 12, 0.12]
+  ];
+  function scaledLevelPool(base, def) {
+    const mid = (def && def.lv) ? (def.lv[0] + def.lv[1]) / 2 : 30;
+    const lo0 = def && def.lv ? def.lv[0] : 2, hi0 = def && def.lv ? def.lv[1] : 50;
+    return base.map(function (e) {
+      const a = clamp(Math.round(mid + e[1]), Math.max(2, lo0 - 2), hi0 + 6);
+      const b = clamp(Math.round(mid + e[2]), a, hi0 + 8);
+      return [e[0], a, b, e[3]];
+    });
+  }
+  function seaPoolFor(def) { return scaledLevelPool(SEA_POOL_BASE, def); }
+  function fishPoolFor(def) { return scaledLevelPool(FISH_POOL_BASE, def); }
+
   /* v21.2 : 거점(안전지대) 판정 — 마을·항구·명예의 전당에서는 야생 조우가 없다 */
   function isSafeArea(def) {
     if (!def) return false;
@@ -9583,8 +9929,26 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   function areaEncPool(def) {
     if (isSafeArea(def)) return null;   // v21.2 : 마을에서는 몬스터가 나오지 않는다
     const dawnBase = (def.prov === 'dawn' && DAWN_POOL[def.theme]) ? DAWN_POOL[def.theme] : null;
-    const base = dawnBase || (def.encPool === 'start' ? START_POOL : ENC[def.theme]);
-    if (!base) return null;
+    const custom = def.pool ? POOL_DEFS[def.pool] : null;
+    const base0 = custom || dawnBase || (def.encPool === 'start' ? START_POOL : ENC[def.theme]);
+    if (!base0) return null;
+    /* v22.0-p3 : 같은 테마 안에서도 지역마다 다른 풀 + 낮/밤 출현 차별화 */
+    let base = base0.slice();
+    if (def.pool) {
+      const extra = (isNightHour() ? NIGHT_POOL[def.pool] : DAY_POOL[def.pool]) || null;
+      if (extra) {
+        /* 같은 종이 낮/밤 보너스로 중복되면 가중치만 더한다 */
+        const idx = {};
+        base.forEach(function (e, i) { idx[e[0]] = i; });
+        extra.forEach(function (e) {
+          if (idx[e[0]] !== undefined) {
+            const o = base[idx[e[0]]];
+            base[idx[e[0]]] = [o[0], Math.min(o[1], e[1]), Math.max(o[2], e[2]), (o[3] || 1) + (e[3] || 1)];
+            idx[e[0]] = idx[o[0]];
+          } else { base.push(e.slice()); }
+        });
+      }
+    }
     let pool;
     /* v10 : 첫 사냥터는 지역 선언 레벨 범위(Lv.3~7) 안으로만 나오게 고정한다 */
     if (def.encPool === 'start' && def.lv) {
@@ -9944,7 +10308,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       conn: { west: 'bulkkotmaeul', east: 'yongammaeul' },
       note: '아직 식지 않은 바위가 김을 뿜는 화산 아래 길.' },
     { id: 'yongammaeul', name: '용암마을', kind: 'village', theme: 'magma', lv: [30, 33], heal: true, shop: true,
-      conn: { west: 'hwasanjarye', east: 'dolbarammaeul' },
+      conn: { west: 'hwasanjarye', east: 'dolbarammaeul', north: 'myth_bulkkotgok' },
       note: '용암이 흐르는 계곡 위에 대나무 다리를 놓은 마을.' },
     { id: 'dolbarammaeul', name: '돌바람마을', kind: 'village', theme: 'rock', lv: [32, 35], gym: 'dolbaram', heal: true, shop: true,
       conn: { west: 'yongammaeul', east: 'nunbaramgil' },
@@ -9959,7 +10323,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       conn: { west: 'baramgogae', east: 'eoreumgol' },
       note: '일 년 내내 눈이 그치지 않는 마을. 여섯 번째 체육관이 있다.' },
     { id: 'eoreumgol', name: '얼음골짜기', kind: 'route', theme: 'ice', lv: [39, 42], secret: true, secOf: 'eoreumgol',
-      conn: { west: 'seorimauel', east: 'sujeongmaeul' },
+      conn: { west: 'seorimauel', east: 'sujeongmaeul', north: 'myth_seolsangogae' },
       note: '푸른 얼음 기둥이 늘어선 골짜기. 눈보라가 길을 지운다.' },
     { id: 'sujeongmaeul', name: '수정마을', kind: 'village', theme: 'crystal', lv: [40, 43], secret: true, secOf: 'sujeongmaeul', heal: true, shop: true,
       conn: { west: 'eoreumgol', east: 'angaemaeul' },
@@ -9971,7 +10335,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       conn: { west: 'angaemaeul', east: 'noeulgureum' },
       note: '구름 위 고갯마을. 일곱 번째 체육관이 있다.' },
     { id: 'gureumdari', name: '구름다리', kind: 'route', theme: 'sky', lv: [45, 48],
-      conn: { west: 'noeulgureum', east: 'hwanghonmaeul' },
+      conn: { west: 'noeulgureum', east: 'hwanghonmaeul', north: 'myth_gureumhang' },
       note: '구름 사이로 놓인 다리. 아래는 아득한 바다.' },
     { id: 'noeulgureum', name: '노을구름길', kind: 'route', theme: 'dusk', lv: [45, 48],
       conn: { west: 'byeoljae', east: 'gureumdari' },
@@ -9989,7 +10353,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       conn: { south: 'starlight', east: 'jaeaesup' },
       note: '별빛마을 북쪽 숲길. 풀숲이 유난히 깊다.' },
     { id: 'jaeaesup', name: '자애의숲', kind: 'route', theme: 'spring', lv: [16, 19], heal: false, questItem: 'crystalpiece',
-      conn: { west: 'baramsupgil', east: 'seonggwangpyeong' },
+      conn: { west: 'baramsupgil', east: 'seonggwangpyeong', south: 'myth_gipeunmillim' },
       note: '다친 몬스터가 스스로 찾아온다는 숲. 공기가 달다.' },
     { id: 'seonggwangpyeong', name: '성광평원', kind: 'route', theme: 'light', lv: [24, 27], questItem: 'crystalpiece',
       conn: { west: 'jaeaesup', east: 'eodumgogae' },
@@ -10110,7 +10474,137 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     { id: 'sigongjedan', name: '시공제단', kind: 'sanctum', theme: 'ruin', lv: [74, 76], prov: 'dawn',
       conn: { west: 'pokpungsan' }, need: 'dawnboss',
       legend: { id: 'kronika', level: 75, rate: 0.20 }, legend2: { id: 'teragon', level: 75, rate: 0.16 }, altar: true,
-      note: '폭풍산 너머, 시간이 멈춘 고대 제단. 크로니카와 테라곤이 봉인되어 있다.' }
+      note: '폭풍산 너머, 시간이 멈춘 고대 제단. 크로니카와 테라곤이 봉인되어 있다.' },
+
+    /* ============================================================
+       v22.0-p3 : 신비의 땅 — 설원의 북부 · 고대 정글 · 화산 지대 · 천공의 섬
+       · 기존 월드의 네 길목(얼음골짜기·자애의숲·용암마을·구름다리)에서 이어진다.
+       · 설원의 북부: Lv.52~64 · 고대 정글: Lv.58~74 · 화산 지대: Lv.62~76 · 천공의 섬: Lv.68~78
+       ============================================================ */
+    /* ---------- ① 설원의 북부 ---------- */
+    { id: 'myth_snowmaeul', name: '눈꽃 마을', kind: 'village', theme: 'ice', lv: [52, 56], prov: 'myth', pool: 'snow_early',
+      conn: { east: 'myth_binggyeolhosu', south: 'myth_seolsangogae' }, heal: true, shop: true,
+      note: '눈꽃이 피는 설원의 마을. 지붕마다 눈이 쌓여 집이 눈언덕처럼 보인다.',
+      extraNpcs: [
+        { id: 'myth_snowkeeper', who: 'granny', name: '설원지기 한결', kind: 'hint', dx: -4, dy: 2,
+          hintText: ['이 북쪽은 눈꽃 마을, 동쪽은 빙결 호수, 남쪽은 설산 협곡일세.',
+                     '빙결 호수에서는 나룻배를 띄우면 물 위 몬스터를 만날 수 있고, 물가에서 낚시도 할 수 있지.',
+                     '얼음 동굴은 호숫가의 얼음 틈을 조사하면 열린다네. 아이스 속성 몬스터를 데리고 가 보게.'] },
+        { id: 'myth_snowkid', who: 'kid', name: '눈사람 만드는 아이', kind: 'talk', dx: 4, dy: 3,
+          lines: ['눈사람 눈을 굴리다 보면 가끔 눈설피가 같이 굴러와!', '밤이 되면 서릿발이 마을 근처까지 내려온대. 무서우니까 밤엔 밖에 나가지 마!'] }
+      ] },
+    { id: 'myth_binggyeolhosu', name: '빙결 호수', kind: 'route', theme: 'ice', lv: [54, 58], prov: 'myth', pool: 'snow_lake', water: true, secret: true,
+      conn: { west: 'myth_snowmaeul', east: 'myth_seolsangogae' },
+      note: '얼어붙은 호수 위로 나룻배가 미끄러진다. 물빛 아래로 거대한 그림자가 지나간다.',
+      extraNpcs: [
+        { id: 'myth_fisher', who: 'hiker', name: '낚시꾼 얼음', kind: 'hint', dx: 3, dy: 3,
+          hintText: ['이 호수는 얼음 밑으로 물이 흐르지. 나룻배를 타고 물 위로 나가면 수상 몬스터가 따라온다네.',
+                     '물가에 서서 🎣 낚시 버튼을 누르면 입질이 온다네. 입질이 오면 놓치지 말고 바로 챙기게.',
+                     '호숫가 얼음 틈을 조사해 보게. 아이스 몬스터를 데리고 오면 길이 열린다더군.'] },
+        { id: 'myth_iceelder', who: 'seer', name: '얼음문 지기 서린', kind: 'talk', dx: -4, dy: -2,
+          lines: ['호수 북쪽 얼음벽에 옛 문이 하나 잠들어 있어.', '그 문은 아이스의 숨결을 지닌 자에게만 열린다고 전해져.'] }
+      ] },
+    { id: 'myth_seolsangogae', name: '설산 협곡', kind: 'route', theme: 'ice', lv: [57, 61], prov: 'myth', pool: 'snow_pass',
+      conn: { north: 'myth_snowmaeul', west: 'myth_binggyeolhosu', south: 'eoreumgol' },
+      note: '칼날 같은 얼음 봉우리 사이로 바람이 분다. 남쪽으로 내려가면 얼음골짜기다.',
+      extraNpcs: [
+        { id: 'myth_climber', who: 'hiker', name: '등반가 서릿', kind: 'hint', dx: -3, dy: 2,
+          hintText: ['이 협곡을 넘으면 설원의 북부가 끝이야.', '밤에는 서릿발이 눈 위를 미끄러지듯 달려. 낮에는 눈설피가 무리 지어 다니고.'], }
+      ] },
+    { id: 'myth_eoreumdonggul', name: '얼음 동굴', kind: 'sanctum', theme: 'cave', lv: [60, 64], prov: 'myth', pool: 'snow_cave',
+      conn: {}, note: '얼음벽 아래 숨은 동굴. 천장에서 자란 얼음 종유석이 별처럼 빛난다.',
+      trial: { name: '얼음 동굴의 시련', team: [['seolgyoryong', 62], ['binggoem', 62], ['seoritbal', 63]],
+               reward: { coins: 9000, items: { hyperball: 2, stone_ice: 1 } },
+               intro: ['얼음 동굴의 수호자가 깨어난다.', '이곳의 추위를 견딘 자에게만 길을 보여 주마.'],
+               win: ['추위를 이겼구나.', '동굴 가장 깊은 곳의 얼음이 그대를 기억할 것이다.'] } },
+
+    /* ---------- ② 고대 정글 ---------- */
+    { id: 'myth_jungchakji', name: '초록빛 정착지', kind: 'village', theme: 'spring', lv: [58, 62], prov: 'myth', pool: 'jungle_early',
+      conn: { east: 'myth_gipeunmillim' }, heal: true, shop: true,
+      note: '거대한 나무 위에 지은 정착지. 밧줄다리와 나무집이 이어져 있다.',
+      extraNpcs: [
+        { id: 'myth_jungguide', who: 'hiker', name: '정글 안내인 이파리', kind: 'hint', dx: -4, dy: 2,
+          hintText: ['동쪽 깊은 밀림에는 고대 유적이 숨어 있어.', '밀림 안에 세 개의 룬석이 있어. 표지판에 적힌 순서대로 누르면 유적 문이 열려.',
+                     '남쪽 숲은 자애의 숲으로 이어진다네.'] }
+      ] },
+    { id: 'myth_gipeunmillim', name: '깊은 밀림', kind: 'route', theme: 'spring', lv: [60, 65], prov: 'myth', pool: 'jungle_deep', secret: true,
+      conn: { north: 'jaeaesup', west: 'myth_jungchakji' },
+      note: '해가 들지 않는 깊은 밀림. 나뭇잎 사이로 고대 문양이 새겨진 돌이 보인다.',
+      devices: { id: 'jungle', code: [2, 1, 3], rewardFlag: 'dev_jungle' },
+      extraNpcs: [
+        { id: 'myth_junghunter', who: 'elite', name: '밀림 사냥꾼 카이', kind: 'hint', dx: 3, dy: -3,
+          hintText: ['밀림 세 곳에 룬석이 있어. 표지판에 새겨진 순서를 잘 봐.',
+                     '룬석을 그르치면 처음부터 다시 눌러야 해.', '유적 문이 열리면 동쪽 덩굴벽이 사라진다네.'] },
+        { id: 'myth_jungseer', who: 'seer', name: '유적을 아는 자', kind: 'talk', dx: -3, dy: 2,
+          lines: ['이 밀림 아래에 옛 정글의 유적이 묻혀 있지.', '룬석 세 개의 순서를 맞추면, 덩굴이 스스로 걷히리라.'] }
+      ] },
+    { id: 'myth_junggoyujeok', name: '정글 고대 유적', kind: 'sanctum', theme: 'ruin', lv: [66, 70], prov: 'myth', pool: 'jungle_ruin',
+      conn: { east: 'myth_sumgyeoksinjeon' }, note: '덩굴에 덮인 고대 유적. 사방 벽에 정글의 왕좌가 새겨져 있다.',
+      trial: { name: '유적의 시련', team: [['gogoyujeoksuho', 68], ['milrimsuryeong', 68], ['ipkkonori', 69]],
+               reward: { coins: 10000, items: { hyperball: 3, stone_grass: 1 } },
+               intro: ['유적의 수호석이 일제히 눈을 뜬다.', '이 정글의 기억을 감당할 수 있는지 보여라.'],
+               win: ['...정글의 기억이 그대를 받아들였다.', '더 깊은 신전으로 가는 길이 열릴 것이다.'] } },
+    { id: 'myth_sumgyeoksinjeon', name: '숨겨진 신전', kind: 'sanctum', theme: 'light', lv: [70, 74], prov: 'myth', pool: 'jungle_temple',
+      conn: { west: 'myth_junggoyujeok' }, note: '황금빛 나비가 떠다니는 숨겨진 신전. 샘물에서 빛이 솟는다.',
+      trial: { name: '신전의 시련', team: [['hwanggeumsaem', 72], ['gogoyujeoksuho', 72], ['milrimsuryeong', 73]],
+               reward: { coins: 12000, items: { hyperball: 3, ppup: 1, stone_light: 1 } },
+               intro: ['신전의 샘물이 멈춘다.', '빛을 지닌 자만 이 신전을 나갈 수 있다.'],
+               win: ['샘물이 다시 흐른다.', '황금빛 나비가 그대의 어깨에 내려앉았다.'] } },
+
+    /* ---------- ③ 화산 지대 ---------- */
+    { id: 'myth_yongammauel', name: '용암 마을', kind: 'village', theme: 'magma', lv: [62, 66], prov: 'myth', pool: 'volcano_early',
+      conn: { east: 'myth_bulkkotgok' }, heal: true, shop: true,
+      note: '식지 않은 용암 위에 철제 다리를 놓은 마을. 대장간 불이 밤새 꺼지지 않는다.',
+      extraNpcs: [
+        { id: 'myth_smith', who: 'hiker', name: '용암 대장장이 화철', kind: 'hint', dx: -4, dy: 2,
+          hintText: ['동쪽 불꽃 협곡을 지나면 화산 동굴이 나오지.', '동굴 안쪽 용의 성소는 여덟 배지를 지닌 자만 들어갈 수 있네.',
+                     '이 마을 남쪽으로 내려가면 옛 용암마을이야.'] }
+      ] },
+    { id: 'myth_bulkkotgok', name: '불꽃 협곡', kind: 'route', theme: 'fire', lv: [64, 68], prov: 'myth', pool: 'volcano_deep',
+      conn: { south: 'yongammaeul', west: 'myth_yongammauel', north: 'myth_hwasandonggul' },
+      note: '양쪽 절벽에서 불티가 쏟아지는 협곡. 바닥의 돌이 아직 뜨겁다.',
+      extraNpcs: [
+        { id: 'myth_flamehunter', who: 'elite', name: '불꽃 사냥꾼 열화', kind: 'hint', dx: 3, dy: -2,
+          hintText: ['북쪽 화산 동굴에는 용골맥이 산다. 바위처럼 단단하니 물로 공략하게.',
+                     '밤이 되면 화염승냥이 협곡을 가로질러. 낮보다 사나워.'] }
+      ] },
+    { id: 'myth_hwasandonggul', name: '화산 동굴', kind: 'route', theme: 'cave', lv: [67, 71], prov: 'myth', pool: 'volcano_deep', secret: true,
+      conn: { south: 'myth_bulkkotgok' },
+      note: '용암이 흐르는 화산 동굴. 벽마다 용의 비늘이 화석으로 남아 있다.',
+      extraNpcs: [
+        { id: 'myth_cavekeeper', who: 'granny', name: '동굴지기 잿불', kind: 'hint', dx: -3, dy: 2,
+          hintText: ['동굴 가장 깊은 곳에 용의 성소로 가는 문이 있다.', '그 문은 여덟 배지를 지닌 자에게만 열린다네.'] }
+      ] },
+    { id: 'myth_yongsinso', name: '용의 성소', kind: 'sanctum', theme: 'magma', lv: [72, 76], prov: 'myth', pool: 'volcano_sanct',
+      conn: {}, note: '용암이 폭포처럼 흐르는 성소. 중앙 화로에 용의 불꽃이 잠들어 있다.',
+      trial: { name: '용의 시련', team: [['yonguisumgyeol', 74], ['yonggolmaek', 74], ['hwayeomseungnyang', 75]],
+               reward: { coins: 14000, items: { hyperball: 3, stone_dragon: 1, stone_fire: 1 } },
+               intro: ['성소의 화로가 타오른다.', '용의 불꽃을 감당할 수 있는지 증명하라.'],
+               win: ['불꽃이 그대를 인정했다.', '용의 성소는 이제 그대의 편이다.'] } },
+
+    /* ---------- ④ 천공의 섬 ---------- */
+    { id: 'myth_gureumhang', name: '구름 항구', kind: 'village', theme: 'sky', lv: [68, 72], prov: 'myth', pool: 'sky_early',
+      conn: { south: 'gureumdari', east: 'myth_buyuseom' }, heal: true, shop: true,
+      note: '구름 위에 뜬 항구. 배가 아니라 바람을 타고 섬 사이를 오간다.',
+      extraNpcs: [
+        { id: 'myth_harborkeeper', who: 'guard', name: '구름 항구지기 하늘', kind: 'hint', dx: -4, dy: 2,
+          hintText: ['동쪽 부유섬에는 별빛 신전이 숨어 있지.', '신전 문은 빛 속성 몬스터를 데리고 가면 열린다네.',
+                     '밤에는 별날개가 부유섬 위를 떼 지어 날아.'] }
+      ] },
+    { id: 'myth_buyuseom', name: '부유섬', kind: 'route', theme: 'sky', lv: [70, 74], prov: 'myth', pool: 'sky_island', secret: true,
+      conn: { west: 'myth_gureumhang' },
+      note: '하늘에 떠 있는 작은 섬. 발밑으로 구름 바다가 끝없이 펼쳐진다.',
+      extraNpcs: [
+        { id: 'myth_starwatcher', who: 'seer', name: '별을 읽는 자 미르', kind: 'hint', dx: 3, dy: 2,
+          hintText: ['이 섬 동쪽 끝에 빛나는 문이 하나 있어.', '빛 속성 몬스터가 함께하면 그 문이 열린다더군.',
+                     '밤에는 성운달소가 섬 위를 걷는다. 아주 드물게.'] }
+      ] },
+    { id: 'myth_byeolbitsinjeon', name: '별빛 신전', kind: 'sanctum', theme: 'light', lv: [74, 78], prov: 'myth', pool: 'sky_temple',
+      conn: {}, note: '구름 위에서 별빛을 모으는 신전. 바닥에 은하수가 흐른다.',
+      trial: { name: '별빛의 시련', team: [['cheonryong', 76], ['seongundalso', 76], ['byeolnalgae', 77]],
+               reward: { coins: 16000, items: { hyperball: 5, ppup: 2, masterball: 1 } },
+               intro: ['신전의 별빛이 한 점으로 모인다.', '별을 감당할 그릇인지, 여기서 보이라.'],
+               win: ['별빛이 그대의 이름을 새겼다.', '천공의 섬이 그대를 기억하리라.'] } }
   ];
   /* 오타 방지 : 잘못 적은 연결은 제거 */
   const AREA_BY_ID = {};
@@ -10120,11 +10614,26 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     Object.keys(c).forEach(d => { if (!AREA_BY_ID[c[d]]) delete c[d]; });
   });
 
+  /* v22.0-p3 : 고대 장치(룬석) 레지스트리 */
+  const DEVICES = {};
+  AREA_DEFS.forEach(function (a) {
+    if (a.devices) DEVICES[a.devices.id] = Object.assign({ area: a.id }, a.devices);
+  });
+
   /* 숨겨진 비경 : 부모 지역 → 자식 지역 */
   const SECRETS = {
     hwasanjarye: { to: 'gogohak', label: '고대 유적', hint: '화산자락 남쪽, 식지 않은 바위 틈에 오래된 시계 문양이 숨어 있다고 했어. 뜨거운 바위를 잘 살펴봐.' },
     eoreumgol: { to: 'bibidangul', label: '비밀 동굴', hint: '얼음골짜기 동쪽 벽, 눈보라가 그친 뒤에만 동굴 입구가 드러난다고 들었어. 얼음 틈을 살펴봐.' },
-    sujeongmaeul: { to: 'jeonseoljedan', label: '전설의 제단', hint: '수정마을 호수 남쪽, 큰 수정에 달빛이 맺히면 제단으로 가는 길이 열린다더라. 수정 그늘을 찾아봐.' }
+    sujeongmaeul: { to: 'jeonseoljedan', label: '전설의 제단', hint: '수정마을 호수 남쪽, 큰 수정에 달빛이 맺히면 제단으로 가는 길이 열린다더라. 수정 그늘을 찾아봐.' },
+    /* v22.0-p3 : 신비의 땅 비밀 통로 — 배지 · 몬스터 · 고대 장치로 열린다 */
+    myth_binggyeolhosu: { to: 'myth_eoreumdonggul', label: '얼음 동굴', need: { monType: 'ice' },
+      hint: '빙결 호수 북쪽 얼음벽에 옛 문이 잠들어 있어. 아이스 속성 몬스터를 데리고 얼음 틈을 조사해 봐.' },
+    myth_gipeunmillim: { to: 'myth_junggoyujeok', label: '정글 고대 유적', need: { flag: 'dev_jungle' },
+      hint: '깊은 밀림의 룬석 세 개를 표지판에 적힌 순서대로 누르면 덩굴벽이 걷힌다더군.' },
+    myth_hwasandonggul: { to: 'myth_yongsinso', label: '용의 성소', need: { badge: 8 },
+      hint: '화산 동굴 가장 깊은 곳의 용문은 여덟 배지를 지닌 자에게만 열린다.' },
+    myth_buyuseom: { to: 'myth_byeolbitsinjeon', label: '별빛 신전', need: { monType: 'light' },
+      hint: '부유섬 동쪽 끝의 빛나는 문은 빛 속성 몬스터와 함께해야 열린다.' }
   };
 
   /* ---------------- 지도 생성 도우미 ---------------- */
@@ -10295,7 +10804,32 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
               '새벽숲 물가에서 만날 수 있어요.'],
       hint: ['마린콘은 물가에 잘 나와요. 새벽숲 물가를 살펴보세요.'],
       done: ['와, 이 파도 무늬… 연구가 완성됐어요!', '약속대로 이걸 드릴게요.'],
-      reward: { coins: 3000, items: { stone_water: 1 } } }
+      reward: { coins: 3000, items: { stone_water: 1 } } },
+    /* v22.0-p3 : 신비의 땅 서브 의뢰 4종 */
+    { id: 'sq_mythsnow', area: 'myth_seolsangogae', at: 'center', giver: '설원 조사원 보라', who: 'kid', kind: 'mon', species: 'binggoem',
+      title: '빙괴의 얼음 등껍질',
+      offer: ['빙괴의 얼음 등껍질을 연구하고 있어요.', '한 마리만 잡아서 데려와 주시면, 제 기록이 완성돼요!', '눈꽃 마을 남쪽 협곡에 자주 나와요.'],
+      hint: ['빙괴는 설산 협곡과 얼음 동굴에서 만날 수 있어요. 아이스 속성이라 불로 공략하면 쉬워요.'],
+      done: ['이 얼음 결정… 연구가 완성됐어요!', '약속대로 이걸 드릴게요.'],
+      reward: { coins: 9000, items: { hyperball: 2, stone_ice: 1 } } },
+    { id: 'sq_mythjungle', area: 'myth_jungchakji', at: 'east', giver: '식물학자 덩쿨', who: 'seer', kind: 'visit', area2: 'myth_sumgyeoksinjeon',
+      title: '숨겨진 신전의 빛',
+      offer: ['숨겨진 신전에 사는 황금빛 나비를 직접 보고 싶어요.', '신전까지 다녀와서 어떤 빛이었는지 알려 주세요!', '깊은 밀림의 룬석을 풀면 유적 길이 열려요.'],
+      hint: ['깊은 밀림의 표지판에 룬석 순서가 적혀 있어요. 그 순서대로 세 룬석을 눌러 보세요.'],
+      done: ['정말 황금빛이었다고요? 제 논문이 완성됐어요!', '이건 정글에서 나는 귀한 돌이에요. 받아 주세요.'],
+      reward: { coins: 11000, items: { hyperball: 3, stone_grass: 1 } } },
+    { id: 'sq_mythvolcano', area: 'myth_yongammauel', at: 'center', giver: '화로지기 온돌', who: 'granny', kind: 'mon', species: 'yongamgaksi',
+      title: '꺼져 가는 화로',
+      offer: ['마을 화로에 불을 지피려면 용암각시의 날갯불이 필요해.', '한 마리만 잡아 와 주면, 화로를 다시 살릴 수 있어.'],
+      hint: ['용암각시는 불꽃 협곡 낮에 잘 나온다네. 밤에는 화염승냥이 대신 나와.'],
+      done: ['이 날갯불이면 화로가 다시 타오르겠어.', '고맙네. 이건 대장간에서 만든 보답일세.'],
+      reward: { coins: 12000, items: { hyperball: 3, stone_fire: 1, ppup: 1 } } },
+    { id: 'sq_mythsky', area: 'myth_gureumhang', at: 'east', giver: '별지기 은하수', who: 'seer', kind: 'visit', area2: 'myth_byeolbitsinjeon',
+      title: '별빛 신전의 별자리',
+      offer: ['별빛 신전의 별자리를 직접 확인하고 싶어요.', '신전까지 다녀와서 어떤 별이 보였는지 알려 주세요.'],
+      hint: ['부유섬 동쪽 끝 빛나는 문은 빛 속성 몬스터와 함께해야 열려요.'],
+      done: ['그 별자리… 역대 별지기가 찾던 별이에요!', '이건 천문대의 보물이에요. 챙기세요.'],
+      reward: { coins: 15000, items: { hyperball: 4, ppup: 2 } } }
   ];
   const SIDE_QUEST_MAP = {};
   SIDE_QUEST_LIST.forEach(q => { SIDE_QUEST_MAP[q.id] = q; });
@@ -10507,7 +11041,47 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     sanmaekgogae:    { w: 64, h: 32, layout: 'pass' },
     pokpungsan:      { w: 48, h: 40, layout: 'cliff' },
     simhaesinjeon:   { w: 26, h: 22, layout: 'sanctum' },
-    sigongjedan:     { w: 27, h: 22, layout: 'ruin' }
+    sigongjedan:     { w: 27, h: 22, layout: 'ruin' },
+    /* --- v22.0-p3 : 신비의 땅 --- */
+    myth_snowmaeul:  { w: 27, h: 21, layout: 'snow' },
+    myth_binggyeolhosu:{ w: 58, h: 34, layout: 'ice' },
+    myth_seolsangogae:{ w: 54, h: 38, layout: 'cliff' },
+    myth_eoreumdonggul:{ w: 24, h: 22, layout: 'cave' },
+    myth_jungchakji: { w: 28, h: 22, layout: 'garden' },
+    myth_gipeunmillim:{ w: 62, h: 36, layout: 'maze' },
+    myth_junggoyujeok:{ w: 26, h: 22, layout: 'ruin' },
+    myth_sumgyeoksinjeon:{ w: 26, h: 22, layout: 'sanctum' },
+    myth_yongammauel:{ w: 28, h: 22, layout: 'brazier' },
+    myth_bulkkotgok: { w: 56, h: 36, layout: 'magma' },
+    myth_hwasandonggul:{ w: 50, h: 38, layout: 'cave' },
+    myth_yongsinso:  { w: 25, h: 22, layout: 'sanctum' },
+    myth_gureumhang: { w: 30, h: 22, layout: 'terrace' },
+    myth_buyuseom:   { w: 48, h: 34, layout: 'ridge' },
+    myth_byeolbitsinjeon:{ w: 26, h: 22, layout: 'sanctum' }
+  };
+
+  /* ============================================================
+     v22.0-p3 : 숨겨진 보물 상자 — 신규 지역 + 기존 주요 필드
+     ============================================================ */
+  const CHEST_AREAS = {
+    /* 신규 지역 */
+    myth_binggyeolhosu: [{ coins: 1800, items: { hyperball: 1 }, label: '얼음에 갇힌 상자' }],
+    myth_seolsangogae:  [{ coins: 2200, items: { superpotion: 2 }, label: '눈에 덮인 상자' }],
+    myth_eoreumdonggul: [{ coins: 2600, items: { stone_ice: 1 }, label: '얼음 상자' }],
+    myth_gipeunmillim:  [{ coins: 2400, items: { ppup: 1 }, label: '덩굴에 감긴 상자' }],
+    myth_junggoyujeok:  [{ coins: 3000, items: { hyperball: 2 }, label: '유적의 상자' }],
+    myth_bulkkotgok:    [{ coins: 2600, items: { superpotion: 3 }, label: '불탄 상자' }],
+    myth_hwasandonggul: [{ coins: 3200, items: { stone_fire: 1 }, label: '용암 상자' }],
+    myth_buyuseom:      [{ coins: 3600, items: { ppup: 1 }, label: '구름 상자' }],
+    /* 기존 주요 필드 */
+    baramsupgil:        [{ coins: 320, items: { superball: 2 }, label: '이끼 낀 상자' }],
+    jaeaesup:           [{ coins: 700, items: { superpotion: 1 }, label: '숲의 상자' }],
+    mulgyeolhosu:       [{ coins: 480, items: { superball: 2 }, label: '물가의 상자' }],
+    seonggwangpyeong:   [{ coins: 1100, items: { hyperball: 1 }, label: '빛의 상자' }],
+    eoreumgol:          [{ coins: 1300, items: { stone_ice: 1 }, label: '얼음 틈의 상자' }],
+    hwasanjarye:        [{ coins: 1500, items: { stone_fire: 1 }, label: '잿더미 상자' }],
+    gureumdari:         [{ coins: 1800, items: { hyperball: 1 }, label: '구름 위의 상자' }],
+    bibidangul:         [{ coins: 2400, items: { ppup: 1 }, label: '동굴의 상자' }]
   };
 
   /* ---------------- 야외 지역 생성 ---------------- */
@@ -11202,10 +11776,18 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       const gy = GYMS.filter(q => q.id === def.gym)[0];
       addSign(cx + 2, cy + 3, [gy.name, '관장 ' + gy.leader + ' — ' + TYPES[gy.type].name + ' 속성의 힘을 다룬다.']);
     }
-    if (conn.east && AREA_BY_ID[conn.east]) addSign(w - 5, cy + 3, ['→ ' + AREA_BY_ID[conn.east].name]);
-    if (conn.west && AREA_BY_ID[conn.west]) addSign(3, cy + 3, ['← ' + AREA_BY_ID[conn.west].name]);
-    if (conn.north && AREA_BY_ID[conn.north]) addSign(cx + 3, 4, ['↑ ' + AREA_BY_ID[conn.north].name]);
-    if (conn.south && AREA_BY_ID[conn.south]) addSign(cx - 5, h - 5, ['↓ ' + AREA_BY_ID[conn.south].name]);
+    /* v22.0-p3 : 신비의 땅으로 이어지는 길목은 레벨대·위험을 함께 적는다 */
+    const connSign = (arrow, id) => {
+      const a = AREA_BY_ID[id];
+      if (!a) return [arrow + ' ' + id];
+      const out = [arrow + ' ' + a.name];
+      if (a.lv) out.push('Lv.' + a.lv[0] + '~' + a.lv[1] + (a.prov === 'myth' ? ' · 위험 지역 — 준비하고 갈 것' : ''));
+      return out;
+    };
+    if (conn.east && AREA_BY_ID[conn.east]) addSign(w - 5, cy + 3, connSign('→', conn.east));
+    if (conn.west && AREA_BY_ID[conn.west]) addSign(3, cy + 3, connSign('←', conn.west));
+    if (conn.north && AREA_BY_ID[conn.north]) addSign(cx + 3, 4, connSign('↑', conn.north));
+    if (conn.south && AREA_BY_ID[conn.south]) addSign(cx - 5, h - 5, connSign('↓', conn.south));
 
     /* ---- 11. 아이템 (숨은 샛길 보물 포함) ---- */
     if (!sanctum && !hall) {
@@ -11370,7 +11952,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       const spot = free[free.length - 1] || spotNear(4, h - 5, 10) || spotNear(cx - 7, cy + 5, 10);
       if (spot) {
         g[spot.y][spot.x] = 'o';
-        m.secrets.push({ x: spot.x, y: spot.y, to: null, label: SECRETS[def.id] ? SECRETS[def.id].label : '비경' });
+        m.secrets.push({ x: spot.x, y: spot.y, to: null, label: SECRETS[def.id] ? SECRETS[def.id].label : '비경',
+                         need: (SECRETS[def.id] || {}).need || null });
       }
     }
 
@@ -11378,7 +11961,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (sanctum) {
       for (let x = cx - 3; x <= cx + 3; x++) { if (x !== cx && inside(x, 3)) g[3][x] = 'o'; }
       for (let y = 3; y <= 5; y++) for (let x = cx - 4; x <= cx + 4; x++) if (inside(x, y)) setPath(x, y);
-      m.props.push({ x: cx, y: 3, kind: 'altar', legend: def.legend || null, legend2: def.legend2 || null, mythic: def.mythic || null });
+      m.props.push(def.trial
+        ? { x: cx, y: 3, kind: 'trial', trial: def.trial, trialId: 'trial_' + def.id }
+        : { x: cx, y: 3, kind: 'altar', legend: def.legend || null, legend2: def.legend2 || null, mythic: def.mythic || null });
       /* 입구(아래)에서 제단(위 중앙)까지 성스러운 길 */
       for (let y = 5; y <= h - 3; y++) { setPath(cx - 1, y); setPath(cx, y); }
       m.warps.push({ x: cx, y: h - 4, to: null, tx: 0, ty: 0, dir: 'down', exit: true });
@@ -11391,6 +11976,63 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         if (sp) m.props.push({ x: sp.x, y: sp.y, kind: 'crystal' });
       }
     }
+
+    /* v22.0-p3 : 나무·건물에 가리지 않는 자리 찾기 (장치·상자용) */
+    const spotOpen = (tx, ty, radius) => {
+      const rad = radius || 12;
+      for (let r = 0; r <= rad; r++) {
+        for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+          const x = tx + dx, y = ty + dy;
+          if (x < 2 || y < 2 || x > w - 3 || y > h - 3) continue;
+          if (g[y][x] !== '.') continue;
+          if (occupied(x, y) || buildingAtPt(x, y)) continue;
+          let near = false, blocked = false;
+          for (let ay = -2; ay <= 2; ay++) for (let ax = -2; ax <= 2; ax++) {
+            const tt = gridAt(g, x + ax, y + ay);
+            if (tt === 'T' || tt === 'F') blocked = true;
+            if ((ax >= -1 && ax <= 1 && ay >= -1 && ay <= 1) && (tt === ',' || tt === 'g')) near = true;
+          }
+          if (blocked || !near) continue;
+          return { x: x, y: y };
+        }
+      }
+      return null;
+    };
+
+    /* ---- 16-b. v22.0-p3 : 고대 장치(룬석) 퍼즐 ---- */
+    if (def.devices) {
+      const dv = def.devices;
+      for (let i = 0; i < dv.code.length; i++) {
+        const sp = spotOpen(Math.round(cx + (i - (dv.code.length - 1) / 2) * 7), cy - 4, 12)
+                || spotOpen(cx + (i - 1) * 4, cy + 4, 12)
+                || spotNear(cx + (i - 1) * 4, cy + 4, 12);
+        if (!sp) continue;
+        /* 주변 나무를 베어 작은 공터를 만든다 — 룬석이 가려지지 않게 */
+        for (let yy = -3; yy <= 3; yy++) for (let xx = -3; xx <= 3; xx++) {
+          const tx2 = sp.x + xx, ty2 = sp.y + yy;
+          if (!inside(tx2, ty2) || buildingAtPt(tx2, ty2)) continue;
+          if (g[ty2][tx2] === 'T' || g[ty2][tx2] === 'F') g[ty2][tx2] = '.';
+        }
+        g[sp.y][sp.x] = 'o';
+        m.props.push({ x: sp.x, y: sp.y, kind: 'device', devId: dv.id, devCount: dv.code.length, idx: dv.code[i] });
+      }
+      addSign(cx, cy + 3, [m.name + '의 룬석', '룬석을 ' + dv.code.join(' → ') + ' 순서로 누르면 오래된 덮개가 걷힌다.']);
+    }
+
+    /* ---- 16-c. v22.0-p3 : 숨겨진 보물 상자 ---- */
+    const chestDefs = CHEST_AREAS[def.id] || [];
+    chestDefs.forEach(function (c, i) {
+      const sp = spotOpen(cx + (i ? -7 : 6), cy + (i ? 5 : -4), 14)
+              || spotNear(cx + (i ? -7 : 6), cy + (i ? 5 : -4), 12);
+      if (!sp) return;
+      for (let yy = -3; yy <= 3; yy++) for (let xx = -3; xx <= 3; xx++) {
+        const tx2 = sp.x + xx, ty2 = sp.y + yy;
+        if (!inside(tx2, ty2) || buildingAtPt(tx2, ty2)) continue;
+        if (g[ty2][tx2] === 'T' || g[ty2][tx2] === 'F') g[ty2][tx2] = '.';
+      }
+      m.props.push({ x: sp.x, y: sp.y, kind: 'chest', id: def.id + '_chest' + i,
+                     coins: c.coins || 0, items: c.items || null, label: c.label || '낡은 보물 상자' });
+    });
 
     /* ---- 17. 아이템·NPC 겹침 정리 ---- */
     m.items.forEach(it => {
@@ -12116,7 +12758,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   const SAVE_KEY = 'monster_adventure_starlight_v1';
   /* v22.0 : 세이브 형식 버전 — 구버전(MAV16 포함)은 migrateSave 가 기본값을 채워 올린다 */
   const SAVE_VERSION = 22;
-  const SAVE_BUILD = '22.0-p1';
+  const SAVE_BUILD = '22.0-p3';
   /* v13 : 파티 정원 — 기본 6마리, 최상급 가방을 사면 8마리 */
   const PARTY_CAP_BASE = 6;
   function partyCap() { return (Game.bag && Game.bag.headbag > 0) ? 8 : PARTY_CAP_BASE; }
@@ -12189,7 +12831,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     const { body } = openSheet('탈것');
     body.appendChild(el('div', 'infoCard',
       '<b>지금 상태 · ' + (Game.ride === 'moto' ? '🏍️ 오토바이 탑승 중 (이동 약 2배)' : Game.ride === 'bike' ? '자전거 탑승 중 (이동 1.8배)' : Game.ride === 'boat' ? '나룻배 탑승 중' : '걸어서 이동 중') + '</b>' +
-      '<div class="slotNote">오토바이는 처음부터 언제든 탈 수 있고 지상 이동이 약 2배 빨라집니다. 자전거는 1.8배, 나룻배는 물 타일을 건넙니다. 건물에 들어가면 오토바이에서 자동으로 내립니다.</div>'));
+      '<div class="slotNote">오토바이는 처음부터 언제든 탈 수 있고 지상 이동이 약 2배 빨라집니다. 자전거는 1.8배, 나룻배는 물 타일을 건넙니다. 건물에 들어가면 오토바이에서 자동으로 내립니다.<br>나룻배로 물 위를 지나면 수상 전용 몬스터와 만날 수 있어요.</div>'));
     const mk = (name, owned, label, fn) => {
       const row = el('div', 'row');
       row.appendChild(el('div', 'main', '<div class="nm">' + name + '</div><div class="sub">' + (owned ? '보유 중' : '미보유 · 상점에서 구매') + '</div>'));
@@ -12560,7 +13202,10 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         toast('물 위로는 걸어갈 수 없어요 · 나룻배가 필요합니다');
         return;
       }
-      if (Game.ride !== 'boat') { Game.rideBack = Game.ride; setRide('boat'); toast('나룻배를 띄워 물길을 건넙니다'); }
+      if (Game.ride !== 'boat') {
+        Game.rideBack = Game.ride; setRide('boat'); toast('나룻배를 띄워 물길을 건넙니다');
+        if (!Game.flags.seaHint) { Game.flags.seaHint = true; setTimeout(function () { try { toast('🌊 물 위에서는 해상 몬스터와 만날 수 있어요'); } catch (e) {} }, 1900); }
+      }
     } else if (Game.ride === 'boat' && curT === '~') {
       const back = Game.rideBack;
       Game.rideBack = null;
@@ -12669,6 +13314,18 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         if (chance(SPECIAL_RATE) && startSpecialEncounter(m)) return;
         startWildBattle(m.enc);
       }
+    } else if (t === '~' && Game.ride === 'boat') {
+      /* v22.0-p3 : 나룻배 수상 조우 — 물 위를 지날 때만 만나는 해상 몬스터 */
+      Game.seaSteps = (Game.seaSteps || 0) + 1;
+      if (!m.safe && (Game.seaSteps >= 3 || chance(0.14))) {
+        Game.seaSteps = 0;
+        const def = AREA_BY_ID[m.id] || null;
+        if (def && !m.indoor) {
+          toast('🌊 물 위에서 무언가 따라온다!');
+          startWildBattle(seaPoolFor(def));
+          return;
+        }
+      }
     } else {
       Game.steps = Math.max(0, Game.steps - 1);
     }
@@ -12749,6 +13406,93 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     l: ['초록 잎이 살랑살랑 흔들린다.']
   };
 
+  /* ============================================================
+     v22.0-p3 : 낚시 — 물가에서 🎣 로 입질을 기다려 물고기 몬스터를 만난다
+     ============================================================ */
+  const Fish = { phase: 'idle', t: 0, wait: 0, area: null, pool: null };
+  function fishSpotAhead() {
+    if (Game.mode !== 'field' || !Game.started) return false;
+    const m = mapOf(Game.map);
+    if (!m || m.indoor) return false;
+    const d = DIRV[player.dir];
+    return tileAt(m, player.x + d[0], player.y + d[1]) === '~' && Game.ride !== 'boat';
+  }
+  function fishUi(html) {
+    const box = $('fishGame');
+    if (!box) return;
+    if (html === null) { box.classList.remove('show'); box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="fishCard">' + html + '</div>';
+    box.classList.add('show');
+  }
+  function startFishing() {
+    if (Game.mode !== 'field' || isDialogOpen() || sheetOpen()) return false;
+    if (!fishSpotAhead()) {
+      if (Game.ride === 'boat') toast('배 위에서는 낚시할 수 없어요 · 땅에 올라와 보세요');
+      else toast('물가를 바라보고 서서 낚싯줄을 던져야 해요');
+      Sound.cancel();
+      return false;
+    }
+    const def = AREA_BY_ID[Game.map];
+    Fish.phase = 'wait'; Fish.t = 0; Fish.area = Game.map;
+    Fish.pool = fishPoolFor(def);
+    Fish.wait = 0.7 + Math.random() * 1.3;
+    fishUi('<div class="fishTxt">🎣 낚싯줄을 던졌다...</div><div class="fishTxt" style="font-weight:600;font-size:.78em;color:#4a6a72">물결이 잔잔하다. 입질을 기다려 보자.</div>');
+    try { Sound.water(); } catch (e) {}
+    return true;
+  }
+  function fishBite() {
+    Fish.phase = 'bite'; Fish.t = 0;
+    fishUi('<div class="fishTxt">무언가 물었다!</div><div class="fishCue">입질! 지금 챙긴다!</div>' +
+           '<button type="button" id="fishGrab">🎣 챙긴다!</button>');
+    const b = $('fishGrab');
+    if (b) b.addEventListener('click', function (ev) { ev.preventDefault(); fishCatch(); });
+    try { Sound.ok(); } catch (e) {}
+  }
+  function fishCatch() {
+    if (Fish.phase !== 'bite') return;
+    const area = Fish.area, pool = Fish.pool;
+    Fish.phase = 'idle';
+    fishUi(null);
+    try { Sound.ok(); } catch (e) {}
+    toast('🎣 낚싯대를 힘껏 당겼다!');
+    setTimeout(function () {
+      if (Game.mode !== 'field') return;
+      startWildBattle(pool);
+    }, 260);
+  }
+  function fishFail() {
+    Fish.phase = 'idle';
+    fishUi(null);
+    toast('아쉽다 · 물고기가 미끼만 물고 달아났다');
+    try { Sound.cancel(); } catch (e) {}
+  }
+  function fishTick(dt) {
+    if (Fish.phase === 'idle') return;
+    Fish.t += dt;
+    if (Fish.phase === 'wait' && Fish.t >= Fish.wait) fishBite();
+    else if (Fish.phase === 'bite' && Fish.t > 1.7) fishFail();
+  }
+  function updateFishBtn() {
+    let b = document.getElementById('fishBtn');
+    if (!b) {
+      const ui = document.getElementById('ui');
+      if (!ui) return;
+      b = document.createElement('button');
+      b.id = 'fishBtn'; b.type = 'button';
+      b.setAttribute('aria-label', '낚시하기');
+      b.innerHTML = '<span class="ico">🎣</span>';
+      b.addEventListener('click', function (ev) { ev.preventDefault(); if (!isDialogOpen() && !sheetOpen()) startFishing(); });
+      ui.appendChild(b);
+    }
+    const on = fishSpotAhead() && !sheetOpen() && !isDialogOpen() && Fish.phase === 'idle';
+    if (on && !Game.flags.fishHint) {
+      Game.flags.fishHint = true;
+      setTimeout(function () { try { toast('🎣 물가에서는 낚시를 할 수 있어요 · 버튼을 누르거나 A'); } catch (e) {} }, 300);
+    }
+    b.className = on ? 'show' : '';
+    b.title = '낚시하기 · 물가를 바라보고 누르세요';
+  }
+
   function interact() {
     if (UI.dialog.open || sheetOpen() || Game.mode !== 'field') return false;
     const d = DIRV[player.dir];
@@ -12786,6 +13530,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       const fur = FURNITURE_TALK[tileAt(m, tx, ty)];
       if (fur) { say('', fur, null, { plain: true }); return true; }
     }
+    // v22.0-p3 : 물가 낚시
+    if (tileAt(m, tx, ty) === '~' && Game.ride !== 'boat') { startFishing(); return true; }
     // 건물 문 (문은 건물 타일이라 바로 위를 볼 수 있음)
     const b = buildingAt(m, tx, ty);
     if (b) {
@@ -12932,9 +13678,29 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
 
   /* 숨겨진 비경 입구 조사 */
+  /* v22.0-p3 : 배지 · 몬스터 · 고대 장치 조건을 만족해야 열리는 통로 */
+  function secretNeedOk(need) {
+    if (!need) return true;
+    if (need.badge) return Game.badges.length >= need.badge;
+    if (need.flag) return !!Game.flags[need.flag];
+    if (need.mon) return Game.party.concat(Game.box || []).some(m => m && m.id === need.mon);
+    if (need.monType) return Game.party.concat(Game.box || []).some(m => m && typesOf(m.id).indexOf(need.monType) >= 0);
+    return true;
+  }
+  function secretNeedHint(need, sec) {
+    if (!need) return ['아직은 길이 보이지 않는다.'];
+    if (need.badge) return ['문이 굳게 닫혀 있다.', '배지 ' + Game.badges.length + ' / ' + need.badge + ' — 배지를 더 모아야 한다.'];
+    if (need.flag) return ['문이 굳게 닫혀 있다.', '근처의 고대 장치를 먼저 작동시켜야 한다.'];
+    if (need.monType) return ['문이 굳게 닫혀 있다.', TYPES[need.monType].name + ' 속성 몬스터와 함께하면 열릴 것 같다.'];
+    if (need.mon) return ['문이 굳게 닫혀 있다.', (SPECIES[need.mon] ? SPECIES[need.mon].name : '특정 몬스터') + '와 함께하면 열릴 것 같다.'];
+    return ['아직은 길이 보이지 않는다.'];
+  }
   function trySecret(sec) {
     const pm = mapOf(Game.map);
-    if (!Game.flags['secret_' + pm.id]) {
+    const need = sec.need || (SECRETS[pm.id] || {}).need || null;
+    if (need) {
+      if (!secretNeedOk(need)) { say('', secretNeedHint(need, sec), null, { plain: true }); return; }
+    } else if (!Game.flags['secret_' + pm.id]) {
       say('', [J(sec.label || '뜻밖의 장소', '이', '가') + ' 숨겨져 있는 것 같다.', '누군가에게 단서를 들어야 할 것 같다.'], null, { plain: true });
       return;
     }
@@ -12980,6 +13746,79 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     }
     if (pr.kind === 'crystal') {
       say('', ['수정에서 은은한 빛이 맴돈다.', '손을 대면 차갑고 맑은 기운이 흐른다.'], null, { plain: true });
+      return;
+    }
+    /* v22.0-p3 : 시련의 제단 */
+    if (pr.kind === 'trial') {
+      const td = pr.trial || {};
+      if (isTrainerDefeated(pr.trialId)) {
+        say('', ['제단이 잠잠하다.', '이미 시련을 통과했다. 이곳의 기운이 그대를 기억하고 있다.'], null, { plain: true });
+        return;
+      }
+      const team = (td.team || []).map(function (t) { return { id: t[0], level: t[1] }; });
+      if (!team.length) { say('', ['제단이 조용하다.'], null, { plain: true }); return; }
+      say('', ['제단 위의 빛이 모여든다.', '시련이 시작된다!'], null, {
+        plain: true, onClose: function () {
+          startTrainerBattle({
+            id: pr.trialId, name: td.name || '시련의 수호자', kind: 'trainer',
+            team: team, reward: (td.reward && td.reward.coins) || 5000,
+            trialReward: (td.reward && td.reward.items) || null,
+            lines: td.intro || ['시련이 시작된다!'], after: td.win || ['훌륭하다.']
+          });
+        }
+      });
+      return;
+    }
+    /* v22.0-p3 : 숨겨진 보물 상자 */
+    if (pr.kind === 'chest') {
+      const key = 'chest_' + pr.id;
+      if (Game.flags[key]) {
+        say('', [(pr.label || '보물 상자') + '는 비어 있다.', '이미 안을 확인했다.'], null, { plain: true });
+        return;
+      }
+      Game.flags[key] = true;
+      const got = [];
+      if (pr.coins) { Game.coins += pr.coins; got.push(pr.coins + ' 코인'); }
+      if (pr.items) Object.keys(pr.items).forEach(function (id) {
+        const n = pr.items[id] || 0;
+        if (!n) return;
+        Game.bag[id] = (Game.bag[id] || 0) + n;
+        got.push(ITEMS[id].name + ' ×' + n);
+      });
+      Sound.ok();
+      updateHud();
+      saveGame(true);
+      say('', [(pr.label || '보물 상자') + '를 열었다!'].concat(got.length ? ['획득 : ' + got.join(', ')] : ['안은 비어 있었다.'], null), null, { plain: true });
+      return;
+    }
+    /* v22.0-p3 : 고대 장치(룬석) 퍼즐 */
+    if (pr.kind === 'device') {
+      const devId = pr.devId || 'dev';
+      const dv = DEVICES[devId] || { code: [1, 2, 3], area: mapOf(Game.map).id };
+      const solvedKey = 'dev_' + devId + '_solved';
+      if (Game.flags[solvedKey]) {
+        say('', ['룬석이 잠잠하다.', '이미 장치가 작동했다.'], null, { plain: true });
+        return;
+      }
+      const stepKey = 'dev_' + devId + '_step';
+      const step = Game.flags[stepKey] || 0;
+      if (pr.idx === dv.code[step]) {
+        Game.flags[stepKey] = step + 1;
+        Sound.ok();
+        if (Game.flags[stepKey] >= dv.code.length) {
+          Game.flags[solvedKey] = true;
+          if (dv.rewardFlag) Game.flags[dv.rewardFlag] = true;
+          saveGame(true);
+          say('', ['룬석이 모두 순서대로 빛났다!', '멀리서 돌이 갈라지는 소리가 들린다.', '덮여 있던 길이 열렸다!'], null, { plain: true });
+        } else {
+          say('', ['룬석이 낮게 울렸다. (' + Game.flags[stepKey] + ' / ' + dv.code.length + ')', '다음 룬석을 눌러 보자.'], null, { plain: true });
+        }
+      } else {
+        Game.flags[stepKey] = 0;
+        Sound.cancel();
+        say('', ['룬석이 흔들리다 멈췄다.', '순서가 틀렸다. 처음부터 다시 눌러야 한다.'], null, { plain: true });
+      }
+      return;
     }
   }
 
@@ -15302,7 +16141,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
               g.fillRect(dx + 3 + (i % 3) * 5, dy + 2 - ph * 26, 2, 2);
             }
             g.restore();
-          } else {
+          } else if (pr.kind === 'crystal') {
             g.fillStyle = 'rgba(20,30,40,.2)'; g.fillRect(dx + 2, dy + 12, 12, 3);
             for (let i = 0; i < 3; i++) {
               const cx2 = dx + 3 + i * 4, hh = 8 + (i % 2) * 6;
@@ -15311,6 +16150,96 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
               g.moveTo(cx2, dy + 14); g.lineTo(cx2 + 3, dy + 14 - hh); g.lineTo(cx2 + 6, dy + 14);
               g.closePath(); g.fill();
             }
+          } else if (pr.kind === 'chest') {
+            /* v22.0-p3 : 보물 상자 */
+            const opened = !!Game.flags['chest_' + pr.id];
+            g.fillStyle = 'rgba(20,26,20,.25)'; g.fillRect(dx + 1, dy + 13, 14, 3);
+            g.fillStyle = opened ? '#6a5740' : '#8a6a3a'; g.fillRect(dx + 1, dy + 6, 14, 8);
+            g.fillStyle = opened ? '#8a7458' : '#b08a4a'; g.fillRect(dx + 1, dy + 6, 14, 2);
+            if (!opened) {
+              g.fillStyle = '#a87e42'; g.fillRect(dx + 1, dy + 2, 14, 5);
+              g.fillStyle = '#c8a05a'; g.fillRect(dx + 2, dy + 2, 12, 2);
+              g.fillStyle = '#e0c070'; g.fillRect(dx + 7, dy + 6, 2, 4);
+              const pulse = 0.4 + 0.6 * Math.sin(tNow / 320);
+              g.save(); g.globalCompositeOperation = 'lighter';
+              const grd = g.createRadialGradient(dx + 8, dy + 5, 1, dx + 8, dy + 5, 14);
+              grd.addColorStop(0, 'rgba(255,232,140,' + (0.35 * pulse + 0.1).toFixed(2) + ')');
+              grd.addColorStop(1, 'rgba(255,200,80,0)');
+              g.fillStyle = grd; g.fillRect(dx - 6, dy - 8, 28, 28);
+              g.restore();
+              g.fillStyle = 'rgba(255,250,210,' + (0.6 + 0.4 * pulse).toFixed(2) + ')';
+              g.fillRect(dx + 12, dy - 1, 2, 2);
+              /* 위로 떠오르는 반짝임 — 상자가 가려져도 눈에 띄게 */
+              const cb2 = Math.sin(tNow / 430) * 2;
+              g.save(); g.globalCompositeOperation = 'lighter';
+              g.fillStyle = 'rgba(255,236,150,' + (0.6 + 0.4 * pulse).toFixed(2) + ')';
+              g.beginPath(); g.arc(dx + 8, dy - 9 + cb2, 2.0, 0, Math.PI * 2); g.fill();
+              g.restore();
+            } else {
+              g.fillStyle = '#3a2a1a'; g.fillRect(dx + 2, dy + 4, 12, 3);
+            }
+          } else if (pr.kind === 'device') {
+            /* v22.0-p3 : 룬석 */
+            const dvId = pr.devId || 'dev';
+            const solved = !!Game.flags['dev_' + dvId + '_solved'];
+            const stepN = Game.flags['dev_' + dvId + '_step'] || 0;
+            const lit = solved || pr.idx === stepN + 1;
+            g.fillStyle = 'rgba(20,26,20,.28)'; g.fillRect(dx + 1, dy + 13, 14, 3);
+            g.fillStyle = '#6a6a62'; g.fillRect(dx + 3, dy + 2, 10, 12);
+            g.fillStyle = '#8a8a80'; g.fillRect(dx + 3, dy + 2, 10, 2);
+            g.fillStyle = '#52524c'; g.fillRect(dx + 4, dy + 11, 8, 2);
+            const col = solved ? 'rgba(160,255,190,' : (lit ? 'rgba(255,240,160,' : 'rgba(150,180,190,');
+            const pulse = 0.45 + 0.55 * Math.sin(tNow / 380 + (pr.idx || 0));
+            g.strokeStyle = col + (0.55 + 0.45 * pulse).toFixed(2) + ')';
+            g.lineWidth = 1.2;
+            g.strokeRect(dx + 5.5, dy + 5.5, 5, 5);
+            g.beginPath(); g.arc(dx + 8, dy + 8, 1.6, 0, Math.PI * 2); g.stroke();
+            if (lit) {
+              g.save(); g.globalCompositeOperation = 'lighter';
+              g.fillStyle = col + (0.20 * pulse).toFixed(2) + ')';
+              g.beginPath(); g.arc(dx + 8, dy + 8, 9, 0, Math.PI * 2); g.fill();
+              g.restore();
+            }
+            /* 머리 위에 떠 있는 룬 표시 — 나무·풀에 가려도 보이게 */
+            const bob = Math.sin(tNow / 460 + (pr.idx || 0)) * 2;
+            g.save(); g.globalCompositeOperation = 'lighter';
+            g.fillStyle = solved ? 'rgba(160,255,190,.85)' : 'rgba(255,232,140,.9)';
+            g.beginPath(); g.arc(dx + 8, dy - 8 + bob, 2.2, 0, Math.PI * 2); g.fill();
+            const og = g.createRadialGradient(dx + 8, dy - 8 + bob, 1, dx + 8, dy - 8 + bob, 10);
+            og.addColorStop(0, solved ? 'rgba(160,255,190,.45)' : 'rgba(255,232,140,.5)');
+            og.addColorStop(1, 'rgba(255,220,120,0)');
+            g.fillStyle = og; g.fillRect(dx - 4, dy - 20 + bob, 24, 24);
+            g.restore();
+            /* 룬 숫자 (1~3) */
+            g.fillStyle = solved ? '#dcffe8' : '#e8f4ff';
+            g.font = 'bold 6px "Galmuri11",sans-serif';
+            g.textAlign = 'center'; g.textBaseline = 'middle';
+            g.fillText(String(pr.idx || '?'), dx + 8, dy + 8.5);
+            g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+          } else if (pr.kind === 'trial') {
+            /* v22.0-p3 : 시련의 제단 */
+            const done = !!(pr.trialId && isTrainerDefeated(pr.trialId));
+            const pulse = 0.5 + 0.5 * Math.sin(tNow / 420);
+            g.fillStyle = 'rgba(20,20,30,.25)'; g.fillRect(dx - 6, dy + 14, 30, 4);
+            g.fillStyle = '#5a4a5a'; g.fillRect(dx - 5, dy + 9, 28, 7);
+            g.fillStyle = '#7a6478'; g.fillRect(dx - 4, dy + 8, 26, 4);
+            g.fillStyle = '#9a8498'; g.fillRect(dx - 2, dy + 5, 22, 5);
+            g.fillStyle = done ? '#8ab89a' : '#c8a04a';
+            g.fillRect(dx - 1, dy + 1, 20, 6);
+            g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(dx, dy + 1, 18, 1);
+            for (let i = 0; i < 3; i++) {
+              const ox = dx + 3 + i * 7, oy = dy - 3 + Math.sin(tNow / 520 + i) * 2;
+              g.fillStyle = done ? 'rgba(170,255,200,.9)' : 'rgba(255,220,140,' + (0.55 + 0.45 * pulse).toFixed(2) + ')';
+              g.beginPath(); g.arc(ox, oy, 2.4, 0, Math.PI * 2); g.fill();
+            }
+            g.save(); g.globalCompositeOperation = 'lighter';
+            const grd2 = g.createRadialGradient(dx + 8, dy + 3, 1, dx + 8, dy + 3, 20);
+            grd2.addColorStop(0, (done ? 'rgba(170,255,200,' : 'rgba(255,220,140,') + (0.30 * pulse + 0.08).toFixed(2) + ')');
+            grd2.addColorStop(1, 'rgba(255,200,80,0)');
+            g.fillStyle = grd2; g.fillRect(dx - 12, dy - 16, 42, 40);
+            g.restore();
+          } else {
+            g.fillStyle = 'rgba(20,30,40,.2)'; g.fillRect(dx + 2, dy + 12, 12, 3);
           }
         }
       });
@@ -15708,6 +16637,196 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     }
   }
 
+  /* ============================================================
+     v22.0-p3 : 날씨 6종 — 맑음 · 비 · 눈 · 천둥 · 안개 · 모래바람
+     · 지역 테마와 시간에 따라 바뀌고, 필드에 파티클/오버레이로 그린다.
+     · 날씨에 맞는 속성 몬스터가 더 잘 나오고, 전투 위력도 소폭 오른다.
+     ============================================================ */
+  const WEATHER_INFO = {
+    clear:   { key: 'clear',   name: '맑음',   icon: '☀️', desc: '하늘이 맑다. 특별한 보정은 없다.' },
+    rain:    { key: 'rain',    name: '비',     icon: '🌧️', desc: '물 속성 몬스터가 더 잘 나오고, 물 기술이 조금 강해진다. 불 기술은 약해진다.' },
+    snow:    { key: 'snow',    name: '눈',     icon: '❄️', desc: '아이스 속성 몬스터가 더 잘 나오고, 아이스 기술이 조금 강해진다. 풀 기술은 약해진다.' },
+    thunder: { key: 'thunder', name: '천둥',   icon: '⚡', desc: '전기 속성 몬스터가 더 잘 나오고, 전기 기술이 조금 강해진다.' },
+    fog:     { key: 'fog',     name: '안개',   icon: '🌫️', desc: '에스파다·어둠 속성 몬스터가 더 잘 나오고, 그 기술이 조금 강해진다. 빛 기술은 약해진다.' },
+    sand:    { key: 'sand',    name: '모래바람', icon: '🌪️', desc: '바위 속성 몬스터가 더 잘 나오고, 바위 기술이 조금 강해진다. 바람 기술은 약해진다.' }
+  };
+  const WEATHER_ENCOUNTER = {
+    rain:    { water: 1.7, fire: 0.7, grass: 1.1, electric: 1.1 },
+    snow:    { ice: 1.7, grass: 0.8 },
+    thunder: { electric: 1.8, wind: 1.2, water: 1.05 },
+    fog:     { psychic: 1.6, dark: 1.6, light: 0.8 },
+    sand:    { rock: 1.7, fire: 1.15, wind: 0.75 }
+  };
+  const WEATHER_POWER = {
+    rain:    { water: 1.12, fire: 0.90, grass: 1.04 },
+    snow:    { ice: 1.12, grass: 0.92 },
+    thunder: { electric: 1.12, wind: 1.05 },
+    fog:     { psychic: 1.10, dark: 1.08, light: 0.92 },
+    sand:    { rock: 1.12, fire: 1.05, wind: 0.90 }
+  };
+  const WEATHER_THEME_WEIGHTS = {
+    ice:     { snow: 52, clear: 24, fog: 14, thunder: 6, rain: 4 },
+    crystal: { snow: 40, clear: 30, fog: 15, thunder: 10, rain: 5 },
+    water:   { rain: 42, clear: 34, fog: 10, thunder: 12, sand: 2 },
+    storm:   { thunder: 48, rain: 26, clear: 14, sand: 12 },
+    mist:    { fog: 52, rain: 20, clear: 24, snow: 4 },
+    dark:    { fog: 40, thunder: 20, clear: 20, sand: 10, snow: 10 },
+    rock:    { sand: 38, clear: 40, fog: 10, thunder: 12 },
+    ruin:    { sand: 40, clear: 36, fog: 12, thunder: 12 },
+    fire:    { clear: 44, sand: 30, thunder: 10, rain: 16 },
+    magma:   { clear: 46, sand: 30, thunder: 10, rain: 14 },
+    sky:     { clear: 42, thunder: 20, snow: 14, fog: 24 },
+    spring:  { clear: 46, rain: 30, fog: 10, snow: 8, thunder: 6 },
+    sunset:  { clear: 52, rain: 20, fog: 14, sand: 14 },
+    light:   { clear: 55, rain: 18, fog: 12, thunder: 15 },
+    dusk:    { clear: 48, rain: 22, fog: 16, sand: 14 },
+    night:   { clear: 44, fog: 26, rain: 20, thunder: 10 },
+    wind:    { clear: 40, sand: 30, rain: 18, thunder: 12 },
+    cave:    { fog: 40, clear: 30, sand: 20, thunder: 10 },
+    hall:    { clear: 70, thunder: 15, fog: 15 },
+    default: { clear: 48, rain: 24, fog: 14, snow: 7, thunder: 7 }
+  };
+  const Weather = {
+    kind: 'clear', area: null, next: 0, flash: 0, announced: '',
+    rollFor: function (def) {
+      if (!def || def.kind === 'hall') return 'clear';
+      const tbl = WEATHER_THEME_WEIGHTS[def.theme] || WEATHER_THEME_WEIGHTS.default;
+      let total = 0;
+      Object.keys(tbl).forEach(function (k) { total += tbl[k]; });
+      let r = Math.random() * total;
+      for (const k in tbl) { r -= tbl[k]; if (r <= 0) return WEATHER_INFO[k] ? k : 'clear'; }
+      return 'clear';
+    },
+    set: function (kind, silent) {
+      if (!WEATHER_INFO[kind]) kind = 'clear';
+      const changed = this.kind !== kind;
+      this.kind = kind;
+      this.next = tNow + (150 + Math.random() * 130) * 1000;
+      if (changed) {
+        try { updateHud(); } catch (e) {}
+        if (!silent) {
+          const w = WEATHER_INFO[kind];
+          toast(w.icon + ' 날씨 · ' + w.name);
+        }
+      }
+    },
+    update: function () {
+      if (!Game.started) return;
+      const m = mapOf(Game.map);
+      if (!m || m.indoor) { this.area = Game.map; return; }
+      if (this.area !== Game.map) {
+        this.area = Game.map;
+        const def = AREA_BY_ID[Game.map];
+        const prev = this.kind;
+        this.set(this.rollFor(def), prev === 'clear' && !Game.visited[Game.map]);
+        return;
+      }
+      if (tNow > this.next) this.set(this.rollFor(AREA_BY_ID[Game.map]), false);
+      /* 낮/밤이 바뀌면 야생 조우 풀도 다시 만든다 */
+      const nh = isNightHour() ? 1 : 0;
+      if (this._night !== nh) {
+        this._night = nh;
+        Object.keys(MAPS).forEach(function (id) {
+          const mm = MAPS[id];
+          if (!mm || mm.indoor) return;
+          mm.enc = mm.safe ? null : areaEncPool(mm.def || AREA_BY_ID[id]);
+        });
+      }
+      if (this.flash > 0) this.flash = Math.max(0, this.flash - 0.02);
+      if (this.kind === 'thunder' && Math.random() < 0.0016) this.flash = 1;
+    }
+  };
+  function weatherEncMul(id) {
+    if (!id) return 1;
+    const tbl = WEATHER_ENCOUNTER[Weather.kind];
+    if (!tbl) return 1;
+    const ts = typesOf(id);
+    let mul = 1;
+    ts.forEach(function (t) { if (tbl[t]) mul = Math.max(mul, tbl[t]); });
+    return mul;
+  }
+  function weatherPowerMul(type) {
+    const tbl = WEATHER_POWER[Weather.kind];
+    if (!tbl || !type) return 1;
+    return tbl[type] || 1;
+  }
+  function drawWeatherSystem() {
+    if (!Game.started) return;
+    const k = Weather.kind;
+    if (k === 'clear') return;
+    const t = tNow;
+    if (k === 'rain' || k === 'thunder') {
+      ctx.save();
+      ctx.fillStyle = k === 'thunder' ? 'rgba(40,40,80,0.16)' : 'rgba(50,80,120,0.12)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = k === 'thunder' ? 'rgba(180,200,255,0.55)' : 'rgba(170,210,255,0.5)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 70; i++) {
+        const s = i * 97 + 13;
+        const x = (s * 7 + t * 0.09) % (W + 40) - 20;
+        const y = (s * 13 + t * 0.55) % (H + 40) - 20;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 2.5, y + 9); ctx.stroke();
+      }
+      for (let i = 0; i < 10; i++) {
+        const s = i * 53 + 7;
+        const x = (s * 11 + t * 0.12) % W, y = (s * 17 + t * 0.4) % H;
+        ctx.strokeStyle = 'rgba(200,230,255,0.35)';
+        ctx.beginPath(); ctx.arc(x, y, 2 + (i % 3), 0, Math.PI); ctx.stroke();
+      }
+      if (k === 'thunder' && Weather.flash > 0.02) {
+        ctx.fillStyle = 'rgba(225,235,255,' + (0.28 * Weather.flash).toFixed(3) + ')';
+        ctx.fillRect(0, 0, W, H);
+      }
+      ctx.restore();
+    } else if (k === 'snow') {
+      ctx.save();
+      ctx.fillStyle = 'rgba(210,235,255,0.10)';
+      ctx.fillRect(0, 0, W, H);
+      for (let i = 0; i < 60; i++) {
+        const s = i * 71 + 17;
+        const x = (s * 7 + Math.sin(t * 0.0007 + i) * 14 + t * 0.012) % (W + 20) - 10;
+        const y = (s * 13 + t * 0.05) % (H + 20) - 10;
+        const a = 0.45 + 0.4 * Math.abs(Math.sin(t * 0.001 + i));
+        ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')';
+        ctx.fillRect(x, y, (i % 5 === 0) ? 3 : 2, (i % 5 === 0) ? 3 : 2);
+      }
+      ctx.restore();
+    } else if (k === 'fog') {
+      ctx.save();
+      for (let layer = 0; layer < 3; layer++) {
+        const y0 = 60 + layer * 80;
+        const grd = ctx.createLinearGradient(0, y0 - 40, 0, y0 + 50);
+        grd.addColorStop(0, 'rgba(225,230,240,0)');
+        grd.addColorStop(0.5, 'rgba(225,230,240,' + (0.10 + layer * 0.03).toFixed(2) + ')');
+        grd.addColorStop(1, 'rgba(225,230,240,0)');
+        ctx.fillStyle = grd;
+        const off = Math.sin(t * 0.00018 + layer * 1.7) * 26;
+        ctx.fillRect(off, y0 - 40, W + 40, 90);
+      }
+      for (let i = 0; i < 22; i++) {
+        const s = i * 111 + 5;
+        const x = (s * 9 + Math.sin(t * 0.00025 + i) * 30) % (W + 60) - 30;
+        const y = 70 + (s * 7) % (H - 140);
+        ctx.fillStyle = 'rgba(240,244,252,0.10)';
+        ctx.beginPath(); ctx.ellipse(x, y, 22 + (i % 4) * 6, 5, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    } else if (k === 'sand') {
+      ctx.save();
+      ctx.fillStyle = 'rgba(214,180,120,0.14)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(240,214,160,0.55)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 80; i++) {
+        const s = i * 61 + 3;
+        const x = (s * 11 + t * 0.32) % (W + 60) - 30;
+        const y = (s * 7 + Math.sin(t * 0.001 + i) * 12) % H;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 6, y + 1.5); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
   /* ---------------- 날씨 · 대기 연출 ---------------- */
   function drawWeather(theme) {
     const th = AREA_THEMES[theme];
@@ -15795,6 +16914,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         ctx.fillStyle = 'rgba(200,240,255,0.06)'; ctx.fillRect(0, 0, W, H);
       }
       drawWeather(m.theme);
+      drawWeatherSystem();
       // 밤 비네트
       if (th && th.night) {
         const grd = ctx.createRadialGradient(W / 2, H / 2, 120, W / 2, H / 2, 340);
@@ -16495,8 +17615,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     const raw = (pool && pool.length) ? pool : ENCOUNTERS;
     /* v8 : 등급이 높을수록 야생 출현 확률이 낮아진다 */
     const list = raw.map(e => Array.isArray(e)
-      ? { id: e[0], min: e[1], max: e[2], w: (e[3] || 1) * rarityOf(e[0]).weight }
-      : { id: e.id, min: e.min, max: e.max, w: (e.w || 1) * rarityOf(e.id).weight });
+      ? { id: e[0], min: e[1], max: e[2], w: (e[3] || 1) * rarityOf(e[0]).weight * weatherEncMul(e[0]) }
+      : { id: e.id, min: e.min, max: e.max, w: (e.w || 1) * rarityOf(e.id).weight * weatherEncMul(e.id) });
     const total = list.reduce((s, e) => s + (e.w || 1), 0);
     let r = Math.random() * total;
     for (const e of list) { r -= (e.w || 1); if (r <= 0) return { id: e.id, min: e.min, max: e.max }; }
@@ -17756,7 +18876,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     const crit = chance(1 / 16);
     const mult = effMult(moveType, monTypes(defender));
     /* v22.0-p2 : 집중력 특성 · 기술 숙련도에 따른 소폭 위력 보정 */
-    const pw = base.power * traitPowerMul(actor) * mStage.mul;
+    const pw = base.power * traitPowerMul(actor) * mStage.mul * weatherPowerMul(moveType);
     let dmg = Math.floor(((2 * actor.level / 5 + 2) * pw * atkStat / defStat) / 50) + 2;
     if (crit) dmg = Math.floor(dmg * 1.5);
     dmg = Math.max(1, Math.floor(dmg * mult * (0.85 + Math.random() * 0.15)));
@@ -22686,6 +23806,17 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         markTrainerDefeated(Battle.trainer.id);
         if (Battle.trainer.id === 'dawn_guardian') { try { if (window.__MA_FRIEND) window.__MA_FRIEND.party.add('boss', 1); } catch (e) {} }
         await sayBattle('상금 ' + rew + ' C를 받았다!');
+        /* v22.0-p3 : 시련 보상 아이템 */
+        if (Battle.trainer.trialReward) {
+          const gotT = [];
+          Object.keys(Battle.trainer.trialReward).forEach(function (iid) {
+            const n = Battle.trainer.trialReward[iid] || 0;
+            if (!n || !ITEMS[iid]) return;
+            Game.bag[iid] = (Game.bag[iid] || 0) + n;
+            gotT.push(ITEMS[iid].name + ' ×' + n);
+          });
+          if (gotT.length) { updateHud(); await sayBattle('시련의 보상 : ' + gotT.join(', ')); }
+        }
       }
     }
     updateHud();
@@ -23282,6 +24413,17 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     const m = mapOf(Game.map);
     hud.appendChild(el('span', 'loc', m ? m.name : ''));
     const stats = el('span', 'stats');
+    /* v22.0-p3 : 날씨 칩 — 누르면 설명 (칩이 넘쳐 숨지 않도록 맨 앞에 둔다) */
+    const wi = WEATHER_INFO[Weather.kind] || WEATHER_INFO.clear;
+    const wchip = el('span', 'chip', wi.icon + ' ' + wi.name);
+    wchip.title = wi.desc;
+    wchip.style.cursor = 'pointer';
+    wchip.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      if (isDialogOpen() || sheetOpen()) return;
+      say('', [wi.icon + ' 지금 날씨 · ' + wi.name, wi.desc], null, { plain: true });
+    });
+    stats.appendChild(wchip);
     // 볼 카운트 (몬스터볼 / 슈퍼볼 / 하이퍼볼)
     BALL_ORDER.forEach(id => {
       const n = (Game.bag && Game.bag[id]) || 0;
@@ -24151,6 +25293,29 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     sigongjedan:    { x: 356, y: 108, lx: 12, ly: 3, anchor: 'left' }
   };
 
+  /* v22.0-p3 : 신비의 땅 좌표 (480x300) — 네 기운이 모퉁이에 모여 있다 */
+  const WMAP_POS_MYTH = {
+    /* 설원의 북부 (북서) */
+    myth_snowmaeul:   { x: 96,  y: 72,  ly: 15 },
+    myth_binggyeolhosu:{ x: 146, y: 52,  ly: -12 },
+    myth_seolsangogae:{ x: 76,  y: 116, ly: 15 },
+    myth_eoreumdonggul:{ x: 150, y: 98, ly: 15 },
+    /* 고대 정글 (남서) */
+    myth_jungchakji:  { x: 96,  y: 204, ly: 15 },
+    myth_gipeunmillim:{ x: 150, y: 196, ly: -12 },
+    myth_junggoyujeok:{ x: 172, y: 236, lx: 12, ly: 3, anchor: 'left' },
+    myth_sumgyeoksinjeon:{ x: 118, y: 248, lx: -12, ly: 3, anchor: 'right' },
+    /* 화산 지대 (북동) */
+    myth_yongammauel: { x: 300, y: 92,  ly: 15 },
+    myth_bulkkotgok:  { x: 344, y: 118, ly: 15 },
+    myth_hwasandonggul:{ x: 330, y: 62, ly: -12 },
+    myth_yongsinso:   { x: 374, y: 84,  lx: 12, ly: 3, anchor: 'left' },
+    /* 천공의 섬 (남동) */
+    myth_gureumhang:  { x: 384, y: 188, ly: 15 },
+    myth_buyuseom:    { x: 414, y: 206, ly: -12 },
+    myth_byeolbitsinjeon:{ x: 388, y: 238, lx: -12, ly: 3, anchor: 'right' }
+  };
+
   /* 테마별 지형 색 */
   const WM_THEME = {
     night: '#4a6a9c', spring: '#69b85c', water: '#4fa8d0', sunset: '#e0904a',
@@ -24174,6 +25339,13 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       sea: ['#2b2444', '#191732', '#0b0a16'],
       land: ['#f4e6c2', '#e4cfA2', '#cab389'], edge: '#8a7450', inner: 'rgba(138,116,80,0.45)',
       pos: WMAP_POS_DAWN
+    },
+    myth: {
+      id: 'myth', name: '신비의 땅', sub: 'MYSTIC REALM',
+      vw: 480, vh: 300, cx: 240, cy: 150, rx: 210, ry: 126, exp: 2.1,
+      sea: ['#0f2a30', '#0a1c22', '#061014'],
+      land: ['#eee6c6', '#dcd2ac', '#c6ba94'], edge: '#8a7c58', inner: 'rgba(138,124,88,0.45)',
+      pos: WMAP_POS_MYTH
     }
   };
 
@@ -24944,7 +26116,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         const tp = this.provinceOfArea(Game.nav.to);
         if (tp !== this.prov) {
           const nm = (AREA_BY_ID[Game.nav.to] || {}).name || '';
-          const txt = '목표 ' + nm + ' · ' + (WM_PROV[tp] ? WM_PROV[tp].name : '다른 대륙') + ' · 항구에서 배로';
+          const txt = '목표 ' + nm + ' · ' + (WM_PROV[tp] ? WM_PROV[tp].name : '다른 땅') +
+            (tp === 'myth' ? ' · 워프 길로' : ' · 항구에서 배로');
           g.font = 'bold 11px "Galmuri11","Noto Sans KR",sans-serif';
           const tw = g.measureText(txt).width;
           const bw = tw + 22, bh = 24, bx = (W - bw) / 2, by = 26;
@@ -24977,7 +26150,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     body.appendChild(bar);
 
     const tabs = el('div', 'wmapTabs');
-    [['starlight', '별빛 섬'], ['dawn', '여명 대륙']].forEach(function (p) {
+    [['starlight', '별빛 섬'], ['myth', '신비의 땅'], ['dawn', '여명 대륙']].forEach(function (p) {
       const b = el('button', 'wmapTab', p[1] + (p[0] === 'dawn' && !WorldMap.dawnOpen() ? ' 🔒' : ''));
       b.type = 'button';
       b.setAttribute('data-prov', p[0]);
@@ -29095,6 +30268,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       const crit = rng() < (1 / 16);
       const mult = effMult(base.type, SPECIES[defender.id]);
       let dmg = Math.floor(((2 * actor.level / 5 + 2) * (base.power || 10) * atk / def) / 50) + 2;
+      dmg = Math.max(1, Math.floor(dmg * weatherPowerMul(base.type)));
       if (crit) dmg = Math.floor(dmg * 1.5);
       dmg = Math.max(1, Math.floor(dmg * mult * (0.85 + rng() * 0.15)));
       hp[foe][fi] = Math.max(0, hp[foe][fi] - dmg);
@@ -30196,6 +31370,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       const def = Math.max(1, tg.m.def * statMult(tg.stg.def));
       const pw = (base.power || 40) * traitPowerMul(s.m) * stage.mul * (base.spread ? 0.65 : 1);
       let dmg = Math.floor(((2 * s.m.level / 5 + 2) * pw * atk / def) / 50) + 2;
+      dmg = Math.max(1, Math.floor(dmg * weatherPowerMul(base.type)));
       dmg = Math.max(1, Math.floor(dmg * mult * (0.9 + Math.random() * 0.1)));
       tg.hp = Math.max(0, tg.hp - dmg);
       logs.push(simName(s) + ' → ' + simName(tg) + ' ' + dmg + ' 피해' + (mult >= 1.5 ? ' (효과 굉장!)' : (mult <= 0.5 && mult > 0 ? ' (효과 별로)' : '')));
@@ -30481,6 +31656,11 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (isTitleOpen()) { Nav.dispatch(action); return; }
     // 스타터 선택 중 — v15.5 : 방향키+A 로 카드/시작 버튼 선택
     if (isStarterOpen()) { Nav.dispatch(action); return; }
+    /* v22.0-p3 : 낚시 입질 — A 로 챙기고 B 로 놓아준다 */
+    if (Fish.phase === 'bite') {
+      if (action === 'A') { fishCatch(); return; }
+      if (action === 'B') { fishFail(); return; }
+    } else if (Fish.phase === 'wait' && action === 'B') { fishFail(); return; }
     // 대화
     if (isDialogOpen()) {
       if (action === 'A' || action === 'B') advanceDialog();
@@ -30846,6 +32026,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         introIdleTimer = 0;
       }
       updateWorld(dt);
+      try { Weather.update(); } catch (e) {}
+      try { fishTick(dt); updateFishBtn(); } catch (e) {}
       if (!isDialogOpen() && !sheetOpen() && !isStarterOpen() && !Game.introLock && !player.moving && fade.dir === 0) {
         if (heldDir) tryStep(heldDir.toLowerCase());
         else if (ControlPref.mode === 'stick' && Stick.active) {
@@ -30883,7 +32065,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '22.0-p2';
+  const APP_VERSION = '22.0-p3';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -31048,9 +32230,17 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     openTripleMenu, openTriplePick, startTripleSwap, startTripleSim, Sim, triRender, simResolve, simPickMove, simPickTarget, simClose, openEliteChoice,
     BoxUI, openBoxMonDetail, openBoxCompare, openTraitPick, tripleEnemyTeam,
     follower, followerMon, talkToFollower, lampsOf, bigTree, treeKindOf, fieldLightMood,
-    version: '22.0-p2',
+    version: '22.0-p3',
     /* v17 : 검증용 노출 */
     battleBiomeFor, battleMoodOf, trainerPortrait, drawHuman32, spawnDmgPopup, drawDamagePopups,
+    /* v22.0-p3 : 검증용 — 날씨 · 낚시 · 수상 조우 · 비밀 통로 · 보물 상자 · 룬석 */
+    Weather, WEATHER_INFO, weatherEncMul, weatherPowerMul, isNightHour, POOL_DEFS, NIGHT_POOL, DAY_POOL,
+    Fish, startFishing, fishCatch, fishFail, fishSpotAhead, fishPoolFor, seaPoolFor, SEA_POOL_BASE, FISH_POOL_BASE,
+    secretNeedOk, secretNeedHint, CHEST_AREAS, DEVICES, AREA_BY_ID, touchProp, trySecret, SECRETS,
+    setDebugNight: (v) => { DEBUG_NIGHT = (v === null || v === undefined) ? null : !!v;
+      Object.keys(MAPS).forEach(function (id) { const mm = MAPS[id]; if (!mm || mm.indoor) return; mm.enc = mm.safe ? null : areaEncPool(mm.def || AREA_BY_ID[id]); });
+      if (typeof Weather !== 'undefined') Weather._night = DEBUG_NIGHT ? 1 : 0;
+      return DEBUG_NIGHT; },
     endBattle: () => { try { endBattle(); } catch (e) {} },
   };
 
