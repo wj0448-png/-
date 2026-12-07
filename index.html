@@ -33541,6 +33541,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     const me = v5me();
     let code = pvpNewCode(), tries = 0;
     const node = {
+      /* DB 규칙이 room 노드의 기본 필드를 확인한다 — 방과 같은 형식을 채운다 */
+      joinedAt: Date.now(), area: '길드', starter: '-', v: 22, status: 'open',
       kind: 'guild', code: code, name: name, notice: '함께 모험하는 길드입니다.',
       points: 0, owner: me.fcode, createdAt: Date.now(),
       members: {}
