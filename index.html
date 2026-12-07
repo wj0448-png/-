@@ -16695,6 +16695,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     }
     $('battleUI').classList.add('show');
     $('hud').style.display = 'none';
+    try { updateMotoBtn(); } catch (e) {}   /* v22.0-p2 : 배틀 중 필드 탈것 버튼이 메시지를 가리지 않게 */
     const _ab = $('areaBanner'); if (_ab) _ab.classList.remove('show');   /* v19 */
     const _nb = $('navBar'); if (_nb) _nb.classList.remove('show');       /* v19 */
     hideDialog();
@@ -29831,6 +29832,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     Sim.log = ['3대3 동시 출전 배틀 시작!', '세 마리 모두 전장에 섰다.'];
     Sim.reward = (npc && npc.reward) || 900;
     Game.mode = 'triple';
+    try { updateHud(); } catch (e) {}
     triRender();
     try { markScreenFit(); } catch (e) {}
     setTimeout(function () { try { markScreenFit(); } catch (e) {} }, 60);
