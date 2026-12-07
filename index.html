@@ -33194,8 +33194,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   /* ============================================================
      v22.0 : 멀티플레이 확장 — 친구 · 2인 파티 · 파티 전용 전설 · 길드 · 전적
      - presence 아래에만 쓸 수 있는 DB 규칙을 그대로 지킨다
-       · 친구 코드 색인   presence/fx<코드>
-       · 길드             presence/guild<코드>
+       · 친구 찾기        접속자(presence) 의 fcode 필드
+       · 길드             presence/room<코드> (kind: guild · DB 규칙상 room 노드만 쓰기 허용)
        · 2인 파티 · 협동  presence/room<코드> (kind: party2 · duo)
      ============================================================ */
   const V5_FRIENDS = 'ma_friends_v1';
@@ -33283,7 +33283,16 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   function v5lookupCode(code) {
     const db = friendDb();
     if (!db) return Promise.resolve(null);
-    return db.ref('presence/fx' + String(code || '').toUpperCase()).once('value').then(function (s) { return s.val(); }, function () { return null; });
+    return db.ref('presence').once('value').then(function (snap) {
+      const v = snap.val() || {};
+      let hit = null;
+      Object.keys(v).forEach(function (k) {
+        if (hit || v5isNode(k)) return;
+        const p = v[k] || {};
+        if (String(p.fcode || '') === String(code || '').toUpperCase()) hit = { fcode: p.fcode, name: p.name };
+      });
+      return hit;
+    }, function () { return null; });
   }
   function v5addByQuery(raw) {
     const q = String(raw || '').trim();
@@ -33503,6 +33512,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
   /* ---------------- 길드 ---------------- */
   const Guild = { code: '', ref: null, data: null, onVal: null };
+  function guildKey(code) { return 'presence/room' + String(code || ''); }
   function guildMine() {
     const g = v5json(V5_GUILD, null);
     return (g && g.code) ? g : null;
@@ -33517,7 +33527,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (!db || !code) return;
     guildDetach();
     Guild.code = code;
-    Guild.ref = db.ref('presence/guild' + code);
+    Guild.ref = db.ref(guildKey(code));
     const cb = function (snap) { Guild.data = snap.val(); if (Guild.panelOpen) openGuildPanel(); };
     Guild.onVal = cb;
     Guild.ref.on('value', cb, function () {});
@@ -33528,16 +33538,37 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     name = String(name || '').trim().slice(0, 10);
     if (name.length < 2) { toast('길드 이름을 2자 이상 지어 주세요'); Sound.cancel(); return false; }
     if (guildMine()) { toast('이미 길드에 들어 있어요'); Sound.cancel(); return false; }
-    const code = pvpNewCode();
     const me = v5me();
+    let code = pvpNewCode(), tries = 0;
     const node = {
       kind: 'guild', code: code, name: name, notice: '함께 모험하는 길드입니다.',
       points: 0, owner: me.fcode, createdAt: Date.now(),
       members: {}
     };
     node.members[me.fcode] = { name: me.name, at: Date.now(), point: 0 };
-    try { db.ref('presence/guild' + code).set(node); } catch (e) { return false; }
-    guildSaveMine(code, name);
+    /* room 노드는 대전 방과 같은 자리다 — 비어 있는 코드를 고른다 */
+    function trySet() {
+      return db.ref(guildKey(code)).once('value').then(function (snap) {
+        const v = snap.val();
+        if (v && v.kind !== 'guild') {
+          if (++tries > 6) return false;
+          code = pvpNewCode(); node.code = code;
+          return trySet();
+        }
+        node.createdAt = Date.now();
+        return db.ref(guildKey(code)).set(node).then(function () { return true; }, function () { return false; });
+      }, function () { return false; });
+    }
+    trySet().then(function (ok) {
+      if (!ok) { toast('길드를 만들지 못했어요 · 잠시 뒤 다시 시도해 주세요'); Sound.cancel(); return; }
+      guildSaveMine(code, name);
+      guildWatch(code);
+      if ((Game.coins || 0) >= 1000) { Game.coins -= 1000; try { saveGame(true); updateHud(); } catch (e) {} }
+      Sound.ok();
+      toast('🛡️ 길드 「' + name + '」 창설 · 코드 ' + code);
+      if (Guild.panelOpen) openGuildPanel();
+    });
+    return true;
     guildWatch(code);
     try { if (window.__MA_LIVE && window.__MA_LIVE.db) window.__MA_LIVE.db.ref('presence/' + window.__MA_LIVE.sid + '/guild').set(code); } catch (e) {}
     Sound.ok();
@@ -33549,13 +33580,13 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     code = String(code || '').toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 6);
     if (!db) { toast('지금은 연결되지 않아 길드에 가입할 수 없어요'); Sound.cancel(); return false; }
     if (!code) { toast('길드 코드를 넣어 주세요'); Sound.cancel(); return false; }
-    return db.ref('presence/guild' + code).once('value').then(function (snap) {
+    return db.ref(guildKey(code)).once('value').then(function (snap) {
       const v = snap.val();
-      if (!v || !v.name) { toast('그 코드의 길드가 없어요'); Sound.cancel(); return false; }
+      if (!v || !v.name || v.kind !== 'guild') { toast('그 코드의 길드가 없어요'); Sound.cancel(); return false; }
       const me = v5me();
       const mi = guildMine();
       if (mi && mi.code !== code) { toast('이미 다른 길드에 있어요 · 먼저 탈퇴해 주세요'); Sound.cancel(); return false; }
-      try { db.ref('presence/guild' + code + '/members/' + me.fcode).set({ name: me.name, at: Date.now(), point: 0 }); } catch (e) { return false; }
+      try { db.ref(guildKey(code) + '/members/' + me.fcode).set({ name: me.name, at: Date.now(), point: 0 }).catch(function () {}); } catch (e) { return false; }
       guildSaveMine(code, v.name);
       guildWatch(code);
       try { if (window.__MA_LIVE && window.__MA_LIVE.db) window.__MA_LIVE.db.ref('presence/' + window.__MA_LIVE.sid + '/guild').set(code); } catch (e) {}
@@ -33568,7 +33599,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     const me = guildMine(), db = friendDb();
     if (!me) return;
     if (db) {
-      try { db.ref('presence/guild' + me.code + '/members/' + v5fcode()).remove(); } catch (e) {}
+      try { db.ref(guildKey(me.code) + '/members/' + v5fcode()).remove().catch(function () {}); } catch (e) {}
       try { if (window.__MA_LIVE) db.ref('presence/' + window.__MA_LIVE.sid + '/guild').remove(); } catch (e) {}
     }
     v5jsonSet(V5_GUILD, null);
@@ -33589,8 +33620,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     const db = friendDb();
     if (!db) return false;
     try {
-      db.ref('presence/guild' + me.code + '/points').transaction(function (v) { return (Number(v) || 0) + (n || 1); });
-      db.ref('presence/guild' + me.code + '/members/' + v5fcode() + '/point').transaction(function (v) { return (Number(v) || 0) + (n || 1); });
+      db.ref(guildKey(me.code) + '/points').transaction(function (v) { return (Number(v) || 0) + (n || 1); }).catch(function () {});
+      db.ref(guildKey(me.code) + '/members/' + v5fcode() + '/point').transaction(function (v) { return (Number(v) || 0) + (n || 1); }).catch(function () {});
     } catch (e) { return false; }
     return true;
   }
@@ -33659,12 +33690,12 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       ninp.maxLength = 10;
       ninp.style.margin = '.5em 0 .3em';
       body.appendChild(ninp);
-      const cb = el('button', 'menuBtn', '길드 만들기 (+1,000 C)');
+      const cb = el('button', 'menuBtn', '길드 만들기 (1,000 C)');
       cb.type = 'button'; cb.style.width = '100%';
       cb.addEventListener('click', function (ev) {
         ev.preventDefault();
         if ((Game.coins || 0) < 1000) { toast('코인이 1,000 C 필요해요'); Sound.cancel(); return; }
-        if (guildCreate(ninp.value)) { Game.coins -= 1000; saveGame(true); updateHud(); openGuildPanel(); }
+        guildCreate(ninp.value);
       });
       body.appendChild(cb);
       body.appendChild(el('div', 'slotNote', '길드를 만들면 내가 길드장이 되고, 코드를 알려 준 친구가 가입할 수 있어요.'));
@@ -33978,6 +34009,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (rw.bag) Object.keys(rw.bag).forEach(function (k) { Game.bag[k] = (Game.bag[k] || 0) + rw.bag[k]; got.push((ITEMS[k] ? ITEMS[k].name : k) + ' x' + rw.bag[k]); });
     if (rw.catch) { const m = duoCatch(rw.catch, rw.catchLevel); if (m) got.push(SPECIES[rw.catch].name + ' Lv.' + m.level + (Game.party.indexOf(m) >= 0 ? ' (파티)' : ' (보관함)')); }
     if (rw.flag) Game.flags[rw.flag] = true;
+    if (rw.title && (!Game.title || Game.title === rw.title)) { try { achCheckAll(true); } catch (e) {} Game.title = rw.title; }
     const partner = groupPartner();
     v5RecordCoop(d.key, room.st.turn, partner ? partner.name : '');
     try { saveGame(true); } catch (e) {}
@@ -35189,11 +35221,6 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       Live.db.ref('presence/' + Live.sid).update(patch).then(null, function (e) {
         Live.error = 'write:' + ((e && e.message) || '');
       });
-      /* v22.0 : 친구 코드 색인 (1분에 한 번) */
-      if (!Live.fxAt || now - Live.fxAt > 60000) {
-        Live.fxAt = now;
-        Live.db.ref('presence/fx' + Live.fcode).set({ fcode: Live.fcode, name: Live.name, title: st.title || '', at: now });
-      }
     } catch (e) {}
     return patch;
   }
