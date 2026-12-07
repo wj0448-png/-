@@ -33899,7 +33899,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     champ: {
       key: 'champ', icon: '👑', name: '전설의 챔피언', tag: '최종 엔드 보스',
       boss: [['changjohwang', 78], ['taechoseonghwang', 72]],
-      bossHp: 1.0, guardHp: 0.85, bossAtk: 0.24,
+      bossHp: 0.95, guardHp: 0.8, bossAtk: 0.22,
       intro: '창조황이 별빛을 거두고 두 사람 앞에 섰다. 전설의 챔피언, 최후의 관문.',
       desc: '파티 전용 최종 엔드 보스. 창조황과 태초성황의 태그 팀을 꺾으면 전용 칭호 「전설의 챔피언」과 창조황, 전적 기록을 얻습니다.',
       reward: { catch: 'changjohwang', catchLevel: 70, coins: 30000, bag: { masterball: 2 }, flag: 'duo_champ_clear', title: 'ach_duo_champ' }
@@ -34080,14 +34080,10 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       ppArr[mi] = Math.max(0, (ppArr[mi] | 0) - 1);
       let tgt = q.tgt;
       if (!isA) {
-        /* 보스 AI : HP 비율이 가장 낮은 파티원을 노린다 */
-        let best = -1, bestRatio = 9;
-        st.hpA.forEach(function (h, i2) {
-          if (h <= 0 || !A[i2]) return;
-          const r = h / (st.maxA[i2] || 1);
-          if (r < bestRatio) { bestRatio = r; best = i2; }
-        });
-        tgt = best;
+        /* 보스 AI : 살아 있는 파티원 중 한 명을 노린다 (한쪽만 집중 공격하지 않게) */
+        const alive = [];
+        st.hpA.forEach(function (h, i2) { if (h > 0 && A[i2]) alive.push(i2); });
+        tgt = alive.length ? alive[Math.floor(R() * alive.length) % alive.length] : -1;
       } else if (!teamFoe[tgt] || hpFoe[tgt] <= 0) {
         tgt = hpFoe.findIndex(function (h) { return h > 0; });
       }
