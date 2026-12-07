@@ -1550,7 +1550,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 .starBtn{font:inherit;font-size:1.05em;background:none;border:none;cursor:pointer;color:#c9b97a;padding:0 .15em;line-height:1;}
 .starBtn.on{color:#e0a326;text-shadow:0 0 4px rgba(224,163,38,.5);}
 /* ---------- v22.0-p2 : 3대3 트리플 배틀 ---------- */
-.triPanel{overflow-y:auto;gap:.18em;padding:.25em .3em .3em;}
+.triPanel{overflow-y:auto;gap:.18em;padding:.25em .3em .3em;top:.3em;left:.3em;right:.3em;bottom:auto;max-height:calc(100% - .6em);}
 .triSide{display:flex;flex-direction:column;gap:.1em;flex:0 0 auto;}
 .triRow{display:grid;grid-template-columns:repeat(3,1fr);gap:.18em;}
 .triRow .dblCard{padding:.14em .2em;gap:.18em;max-width:100%;overflow:hidden;}
@@ -1563,7 +1563,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 .triRow .dblHpTx{font-size:.9em;line-height:1.1;}
 .triSt{display:inline-block;font-size:.82em;font-weight:800;color:#fff;border-radius:.35em;padding:0 .22em;margin-left:.1em;}
 .triCard.tgt{outline:2px solid #ffe08a;background:rgba(255,224,138,.16);cursor:pointer;}
-.triLog{font-size:.64em;flex:1 1 auto;min-height:4.4em;max-height:none;overflow:hidden;line-height:1.32;padding:.25em .35em;}
+.triLog{font-size:.64em;flex:0 0 auto;min-height:2.6em;max-height:14em;overflow-y:auto;line-height:1.32;padding:.25em .35em;}
 .triLog div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .triCmd{max-height:none;overflow:visible;gap:.18em;}
 .triPanel .dblMoves{gap:.18em;}
@@ -16511,6 +16511,18 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (mon.var && mon.var !== 'normal') {
       recordVariant(mon.id, mon.var, false);
       const v = VARIANTS[mon.var];
+      /* v22.0-p2 : 희귀 개체 등장 연출 — 섬광 + 오라 색 별가루 */
+      Battle.flash = 0.85;
+      for (let i = 0; i < 26; i++) {
+        const a = Math.random() * Math.PI * 2, sp = 26 + Math.random() * 90;
+        Battle.fx.push({
+          x: 372, y: 100,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 26,
+          life: 0.6 + Math.random() * 0.7, max: 1.3,
+          r: 1.6 + Math.random() * 2.4, color: v.aura || '#ffe9a8',
+          shape: i % 3 === 0 ? 'star' : 'circle'
+        });
+      }
       setTimeout(function () {
         try { toast('✦ ' + v.name + ' 개체 · ' + v.desc + '!'); } catch (er) {}
       }, 420);
