@@ -30252,6 +30252,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       if (!party) { fail('대전할 몬스터가 없어요. 먼저 모험을 시작해 주세요.'); return; }
       pvpDetach();
       Pvp.role = 'B';
+      Pvp.mode = (v.mode === 'double') ? 'double' : (v.mode === 'triple' ? 'triple' : 'single');
       Pvp.code = code;
       Pvp.ref = ref;
       Pvp.battleOn = false;
