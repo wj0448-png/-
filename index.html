@@ -16561,7 +16561,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         drawRideEx(g, dx, dy, player.dir, frame);
         drawHumanEx(g, dx, dy - (Game.ride ? 4 : 0), player.dir, frame, 'player');
         /* v22.0-p4 : 장착 칭호를 캐릭터 머리 위에 표시 */
-        if (Game.title) {
+        if (titleName(Game.title)) {
           try { drawOwnTitleTag(g, dx + 8, dy - (Game.ride ? 4 : 0) - 24, '「' + titleName(Game.title) + '」'); } catch (e) {}
         }
       }
