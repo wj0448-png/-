@@ -9557,7 +9557,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   ];
   const LEGEND_MAP = {};
   LEGEND_QUESTS.forEach(q => { LEGEND_MAP[q.id] = q; });
-  function legendQid(q) { return 'lg_' + q.id; }
+  function legendQid(q) { return q && q.id ? q.id : ''; }   /* v21.2 : 의뢰 id 는 이미 lg_ 접두어를 가진다 */
   function legendCaught(id) {
     return !!(Game.flags['legend_caught_' + id] || (Game.dex && Game.dex.caught && Game.dex.caught[id]));
   }
@@ -24954,7 +24954,13 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       const usable = it.ppUp ? mx < ppCap(mv) : ppNow(mv) < mx;
       const row = el('div', 'row');
       const ico = el('div', 'ico');
-      ico.appendChild(el('div', 'tag', base.type ? (TYPES[base.type] ? TYPES[base.type].name : '') : ''));
+      const ti = TYPES[base.type];
+      const chip = el('div', '');
+      chip.style.cssText = 'width:32px;height:32px;border-radius:8px;color:#fff;font-size:.58em;font-weight:700;' +
+        'display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;' +
+        'background:' + (ti ? ti.color : '#8a9a90') + ';text-shadow:0 1px 0 rgba(0,0,0,.25);';
+      chip.textContent = ti ? ti.name : '';
+      ico.appendChild(chip);
       row.appendChild(ico);
       row.appendChild(el('div', 'main',
         '<div class="nm">' + base.name + '</div>' +
