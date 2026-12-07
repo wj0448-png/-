@@ -11695,6 +11695,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     try { Nav.reset(); } catch (e) {}
     /* 입력·이동 상태 초기화 (조이스틱을 잡은 채였거나, 이동 중·페이드 중이던 상태 포함) */
     try { Stick.end(); } catch (e) {}
+    try { AutoMove.halt(); } catch (e) {}
     try { heldDir = null; } catch (e) {}
     try { stepLock = 0; } catch (e) {}
     try { fade.alpha = 0; fade.dir = 0; fade.after = null; } catch (e) {}
@@ -28816,6 +28817,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       const self = this;
       const onDown = function (x, y, id) {
         if (ControlPref.mode !== 'stick') return;
+        if (self.active) return;   /* 두 번째 손가락은 무시 — 잡은 손가락을 놓칠 때까지 유지 */
         try { AutoMove.cancelByUser(); } catch (e) {}
         self.active = true; self.id = id;
         const r = base.getBoundingClientRect();
