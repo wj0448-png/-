@@ -34243,14 +34243,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         : '아직 파티가 없어요. 파티를 맺어야만 도전할 수 있어요.') + '</div>'));
 
     if (!paired) {
-      const warn = el('div', 'slotNote', '⚠️ 혼자서는 입장할 수 없어요. 친구를 초대해 2인 파티를 맺어 주세요.');
-      warn.style.margin = '.45em 0 .35em';
-      warn.style.padding = '.25em .45em';
-      warn.style.background = '#fff3d0';
-      warn.style.border = '1.5px solid #e0a326';
-      warn.style.borderRadius = '.35em';
-      warn.style.fontWeight = '700';
-      body.appendChild(warn);
+      body.appendChild(el('div', 'infoCard',
+        '<b style="color:#a4571c">⚠️ 혼자서는 입장할 수 없어요</b>' +
+        '<div class="slotNote">친구를 초대해 <b>2인 파티</b>를 맺어야 이 제단에 도전할 수 있어요.</div>'));
       const inv = el('button', 'menuBtn hot', '👥 친구 초대해서 파티 맺기');
       inv.type = 'button'; inv.style.width = '100%';
       inv.addEventListener('click', function (ev) { ev.preventDefault(); Sound.ok(); openFriendPanel(); });
@@ -34342,6 +34337,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       ? '파티가 결성되어 있어요. 파티장이 도전을 시작하면 두 사람 화면에서 동시에 전투가 열립니다.'
       : '이 콘텐츠들은 파티를 맺어야만 도전할 수 있어요. 친구를 초대해 2인 파티를 맺어 주세요.');
     hubNote.style.margin = '.4em 0 .2em';
+    hubNote.style.flex = '0 0 auto';
     body.appendChild(hubNote);
 
     const back = el('button', 'menuBtn', '← 메뉴');
