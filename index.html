@@ -30038,10 +30038,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
 
   /* ---- 전투 판정 ---- */
-  function simAI() {
-    const alive = simAlive(Sim.B);
-    if (!alive.length) return null;
-    const me = alive[rnd(alive.length)];
+  function simAI(me) {
+    if (!me || me.hp <= 0) return null;
     const foes = simAlive(Sim.A);
     if (!foes.length) return null;
     const moves = (me.m.moves || []).map((mv, k) => ({ mv: mv, k: k })).filter(o => o.mv && (me.pp[o.k] || 0) > 0 && MOVES[o.mv.id]);
@@ -30085,7 +30083,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     });
     Sim.B.forEach(function (s, i) {
       if (s.hp <= 0) return;
-      acts.push({ side: 'B', slot: i, s: s, act: simAI() });
+      acts.push({ side: 'B', slot: i, s: s, act: simAI(s) });
     });
     acts.sort(function (x, y) {
       const px = x.act && x.act.mvId ? (MOVES[x.act.mvId].priority || 0) : -1;
