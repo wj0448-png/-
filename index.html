@@ -1563,7 +1563,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 .triRow .dblHpTx{font-size:.9em;line-height:1.1;}
 .triSt{display:inline-block;font-size:.82em;font-weight:800;color:#fff;border-radius:.35em;padding:0 .22em;margin-left:.1em;}
 .triCard.tgt{outline:2px solid #ffe08a;background:rgba(255,224,138,.16);cursor:pointer;}
-.triLog{font-size:.6em;min-height:2.6em;max-height:none;flex:1 1 auto;overflow:hidden;line-height:1.3;padding:.2em .3em;}
+.triLog{font-size:.64em;flex:1 1 auto;min-height:4.4em;max-height:none;overflow:hidden;line-height:1.32;padding:.25em .35em;}
 .triLog div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .triCmd{max-height:none;overflow:visible;gap:.18em;}
 .triPanel .dblMoves{gap:.18em;}
@@ -29860,7 +29860,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     p.appendChild(foeWrap);
 
     const logEl = el('div', 'dblLog triLog');
-    logEl.innerHTML = (Sim.log || []).slice(-6).map(l => '<div>' + escHud(l) + '</div>').join('');
+    logEl.innerHTML = (Sim.log || []).slice(-12).map(l => '<div>' + escHud(l) + '</div>').join('');
     p.appendChild(logEl);
 
     const mineWrap = el('div', 'triSide');
@@ -30207,7 +30207,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       exp += Math.floor(SPECIES[s.m.id].expYield * s.m.level / 7) + 6;
       coins += 24 + s.m.level * 5;
     });
-    Sim.reward = Math.round(coins * (Sim.npc && Sim.npc.rewardMult ? Sim.npc.rewardMult : 1));
+    Sim.reward = Math.round(coins * (Sim.npc && Sim.npc.rewardMult ? Sim.npc.rewardMult : 1)) +
+      (Sim.npc && Sim.npc.reward ? Math.round(Sim.npc.reward * 0.5) : 0);
     if (win) {
       Game.coins += Sim.reward;
       const share = Math.max(1, Math.floor(exp * 1.4 / 3));
