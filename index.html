@@ -15002,6 +15002,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
   function drawBubbleQueue(g) {
     g.save();
+    /* 좌표는 ctx.scale(FIELD_ZOOM) 안쪽의 월드 픽셀 — 화면에 보이는 범위도 그 단위로 계산 */
+    const VW = W / FIELD_ZOOM, VH = H / FIELD_ZOOM;
     for (let i = 0; i < bubbleQueue.length; i++) {
       const b = bubbleQueue[i];
       let text = b.text.length > 28 ? b.text.slice(0, 27) + '…' : b.text;
@@ -15013,10 +15015,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       const h = 13;
       let x = Math.round(b.cx - w / 2);
       let y = Math.round(b.topY - h);
-      x = clamp(x, 3, W - w - 3);
-      /* v22.0 : 화면 위쪽 HUD 에 가리면 머리 위 대신 발밑에 그린다 */
-      if (y < 46) y = Math.round(b.topY + 44);
-      y = clamp(y, 22, H - h - 3);
+      x = clamp(x, 2, VW - w - 2);
+      /* 화면 위로 넘치지 않게만 잡아 둔다 (상단 HUD 아래에서도 잘리지 않는다) */
+      y = clamp(y, 14, VH - h - 2);
       const tailX = clamp(Math.round(b.cx), x + 7, x + w - 7);
       g.fillStyle = b.mine ? 'rgba(30,80,60,.30)' : 'rgba(10,22,18,.30)';
       fillRoundRect(g, x + 1, y + 2, w, h, 5);
@@ -29456,7 +29457,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     travelTo: (id) => { const tm = MAPS[id]; if (!tm) return false; const sp = safeSpawn(tm, Math.floor(tm.w / 2), Math.floor(tm.h / 2) + 2); placePlayer(id, sp.x, sp.y, 'down'); return true; },
     safeSpawn, navRoute, navStatus, navAdjacency, startNav, stopNav, navGateTile, updateNavBar,
     /* v22.0 : 검증용 — 자동 이동·세이브 마이그레이션 */
-    AutoMove, migrateSave, SAVE_VERSION, stepFromVector, tryStepDiag,
+    AutoMove, migrateSave, SAVE_VERSION, stepFromVector, tryStepDiag, bubbleQueue,
     travelToVillage, openWarpList, openSettings, openSaveImport,
     talkTo, talkSideQuest, sideQuestReady, SIDE_QUEST_LIST, THEME_TALK, questMarkOf, press, release,
     ControlPref, Stick, saveCodeMake, saveCodeRead, saveCodeApply, b64encUtf8, b64decUtf8,
