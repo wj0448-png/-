@@ -11129,10 +11129,43 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   let viewW = W, viewH = H;
 
   /* v16 : 지도 크기·지형이 바뀌어도 세이브 좌표가 벽에 끼지 않게 안전한 칸을 찾는다 */
+  const D4 = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+  /* v21.2 : 지도 중심과 이어진 '본 영역' — 나무·바위에 둘러싸인 작은 빈칸에 스폰되지 않게 */
+  function mainReachSet(m) {
+    if (!m) return null;
+    if (m._mainReach !== undefined) return m._mainReach;
+    if (m.indoor) { m._mainReach = null; return null; }
+    const w = m.w, h = m.h;
+    const pass = (x, y) => (x > 0 && y > 0 && x < w - 1 && y < h - 1) &&
+      (!!warpAt(m, x, y) || isWalkable(m, x, y));
+    let bx = -1, by = -1;
+    for (let r = 0; r < Math.max(w, h) && bx < 0; r++) {
+      for (let dy = -r; dy <= r && bx < 0; dy++) for (let dx = -r; dx <= r; dx++) {
+        const x = Math.floor(w / 2) + dx, y = Math.floor(h / 2) + dy;
+        if (pass(x, y)) { bx = x; by = y; break; }
+      }
+    }
+    if (bx < 0) { m._mainReach = null; return null; }
+    const seen = new Set([by * w + bx]);
+    const q = [[bx, by]];
+    while (q.length) {
+      const [x, y] = q.pop();
+      for (let i = 0; i < D4.length; i++) {
+        const nx = x + D4[i][0], ny = y + D4[i][1];
+        if (!pass(nx, ny)) continue;
+        const k = ny * w + nx;
+        if (seen.has(k)) continue;
+        seen.add(k); q.push([nx, ny]);
+      }
+    }
+    m._mainReach = seen;
+    return seen;
+  }
   function safeSpawn(m, x, y) {
     if (!m) return { x: 7, y: 9 };
+    const mr = mainReachSet(m);
     const ok = (nx, ny) => nx >= 1 && ny >= 1 && nx < m.w - 1 && ny < m.h - 1 &&
-      isWalkable(m, nx, ny) && !warpAt(m, nx, ny);
+      isWalkable(m, nx, ny) && !warpAt(m, nx, ny) && (!mr || mr.has(ny * m.w + nx));
     const fx = Math.floor(x), fy = Math.floor(y);
     if (ok(fx, fy)) return { x: fx, y: fy };
     const cx = clamp(isFinite(fx) ? fx : Math.floor(m.w / 2), 1, m.w - 2);
@@ -22335,18 +22368,39 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     const x = bar.querySelector('[data-navoff]');
     if (x) x.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); stopNav(); });
   }
+  /* v21.2 : 출입구 탐색 — 가장자리에 실제로 뚫린 구멍(테두리 ','/'G')을 먼저 찾는다.
+     예전에는 안쪽 1칸짜리 세로줄을 위에서부터 훑어서, 나무·바위에 둘러싸인
+     안쪽 빈칸을 출구로 오인해 그 자리로 스폰되는 일이 있었다. */
   function navGateTile(m, dir) {
     if (!m || !dir) return null;
     if (!m._gateCache) {
       const out = {};
-      const good = (t) => t === ',' || t === 'G' || t === '.';
+      const good = (t) => t === ',' || t === 'G';
+      const at = (x, y) => (x < 0 || y < 0 || x >= m.w || y >= m.h) ? 'X' : m.tiles[y][x];
+      const scan = (d) => {
+        const list = [];
+        if (d === 'west' || d === 'east') {
+          const x = d === 'west' ? 0 : m.w - 1;
+          for (let y = 1; y < m.h - 1; y++) if (good(at(x, y))) list.push({ x, y, near: good(at(d === 'west' ? x + 1 : x - 1, y)) ? 2 : 1 });
+          list.sort((a, b) => (b.near - a.near) || (a.y - b.y));
+        } else {
+          const y = d === 'north' ? 0 : m.h - 1;
+          for (let x = 1; x < m.w - 1; x++) if (good(at(x, y))) list.push({ x, y, near: good(at(x, d === 'north' ? y + 1 : y - 1)) ? 2 : 1 });
+          list.sort((a, b) => (b.near - a.near) || (a.x - b.x));
+        }
+        return list[0] || null;
+      };
       Object.keys(m.conn || {}).forEach(d => {
+        const g = scan(d);
+        if (g) { out[d] = { x: g.x, y: g.y }; return; }
+        /* 예전 방식 추종 : 가장자리에 구멍이 없으면 안쪽 줄에서 걷는 칸을 찾는다 */
+        const prevGood = (t) => t === ',' || t === 'G' || t === '.';
         if (d === 'west' || d === 'east') {
           const x = d === 'west' ? 1 : m.w - 2;
-          for (let y = 1; y < m.h - 1; y++) if (good(m.tiles[y][x])) { out[d] = { x: x, y: y }; break; }
+          for (let y = 1; y < m.h - 1; y++) if (prevGood(m.tiles[y][x])) { out[d] = { x, y }; break; }
         } else {
           const y = d === 'north' ? 1 : m.h - 2;
-          for (let x = 1; x < m.w - 1; x++) if (good(m.tiles[y][x])) { out[d] = { x: x, y: y }; break; }
+          for (let x = 1; x < m.w - 1; x++) if (prevGood(m.tiles[y][x])) { out[d] = { x, y }; break; }
         }
       });
       m._gateCache = out;
@@ -27198,14 +27252,14 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     t.classList.remove('hide');
     t.innerHTML =
       '<h1><small>STARLIGHT MONSTER</small>몬스터 어드벤처</h1>' +
-      '<div class="sub">― 별빛 섬의 수호자 · 39개 지역, 새벽 지방까지 ―</div>' +
+      '<div class="sub">― 별빛 섬의 수호자 · 48개 지역, 새벽 지방 · 여명 대륙까지 ―</div>' +
       '<div class="btns">' +
       '<button class="tbtn" id="btnNew">새 모험 시작<small>루나 박사가 기다리고 있어요</small></button>' +
       '<button class="tbtn" id="btnContinue"' + (save ? '' : ' disabled') + '>' + (save ? '이어하기' : '저장된 기록 없음') + '<small>' + (save ? '저장된 모험 불러오기' : '새 모험을 시작하세요') + '</small></button>' +
       '<button class="tbtn" id="btnFriend">친구 대전<small>방 코드로 만나는 온라인 대전</small></button>' +
       '<button class="tbtn code" id="btnCode">세이브 코드로 시작</button>' +
       '</div>' +
-      '<div class="ver">PROTOTYPE v21.1 · 여명 대륙 · 지도 화면 가득 · 몬스터 16종 · 채팅·교환·파티·2대2·오토바이</div>' +
+      '<div class="ver">PROTOTYPE v21.2 · 넓어진 연결 루트 · PP 물약 · 마을 안전지대 · 전설 포획 의뢰 6건 · 봉식 상향</div>' +
       '<div class="hintline">소리를 켜면 더 즐거워요 · 카드 우측 상단 SOUND</div>';
     let armed = false;
     $('btnNew').addEventListener('click', () => {
