@@ -1659,17 +1659,18 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 #portalUI .pState.lock{background:#e9edf5;color:#5a6480;border:1px solid #c3cce0;}
 #portalUI .pNote{display:none;}
 #portalUI .pEmpty{font-size:.72em;color:#5a6b90;line-height:1.5;background:#fff;border:1.5px dashed #b9c6e2;border-radius:.5em;padding:.7em .6em;text-align:center;}
-#portalUI .pConfirm{display:flex;flex-direction:column;gap:.4em;padding:.15em .6em .6em;overflow-y:auto;min-height:0;}
+#portalUI .pConfirm{display:flex;flex-direction:column;gap:.32em;padding:.12em .55em .45em;overflow:hidden;min-height:0;flex:1 1 auto;}
+#portalUI .pScroll{display:flex;flex-direction:column;gap:.32em;flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;}
 #portalUI .pDst{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2em .4em;font-size:.72em;color:#4a5878;}
-#portalUI .pDst b{font-size:1.55em;color:#14224a;letter-spacing:-.01em;}
+#portalUI .pDst b{font-size:1.32em;color:#14224a;letter-spacing:-.01em;}
 #portalUI .pDst .pTag{font-size:.9em;font-weight:800;background:#e6eeff;border:1px solid #b9c8e6;border-radius:999px;padding:0 .45em;color:#2a3a6a;}
-#portalUI .pDesc{font-size:.72em;line-height:1.45;color:#2a3550;background:#fff;border:1.5px solid #cbd7ee;border-left:.28em solid #7ba7e0;border-radius:.4em;padding:.42em .5em;}
-#portalUI .pInfo{display:flex;justify-content:space-between;gap:.5em;font-size:.68em;padding:.24em .1em;border-bottom:1px dashed #d3ddf0;}
+#portalUI .pDesc{font-size:.68em;line-height:1.38;color:#2a3550;background:#fff;border:1.5px solid #cbd7ee;border-left:.28em solid #7ba7e0;border-radius:.4em;padding:.42em .5em;}
+#portalUI .pInfo{display:flex;justify-content:space-between;gap:.5em;font-size:.64em;padding:.18em .1em;border-bottom:1px dashed #d3ddf0;}
 #portalUI .pInfo span{color:#6a789a;}
 #portalUI .pInfo b{color:#1b2740;}
-#portalUI .pLock{margin-top:.1em;font-size:.66em;line-height:1.4;background:#fff5e8;border:1.5px solid #e3b97c;border-radius:.4em;padding:.4em .48em;color:#6a4310;}
+#portalUI .pLock{margin-top:.02em;font-size:.62em;line-height:1.36;background:#fff5e8;border:1.5px solid #e3b97c;border-radius:.4em;padding:.4em .48em;color:#6a4310;}
 #portalUI .pLock b{display:block;font-size:.95em;color:#8a4a08;margin-bottom:.1em;}
-#portalUI .pFoot{display:flex;gap:.4em;margin-top:.2em;flex:0 0 auto;}
+#portalUI .pFoot{display:flex;gap:.4em;margin-top:.02em;flex:0 0 auto;}
 #portalUI .pBtn{flex:1 1 0;font:inherit;font-size:.8em;font-weight:900;border:2px solid #24345e;border-radius:.55em;padding:.48em .5em;cursor:pointer;background:linear-gradient(#fff,#e7eefb);color:#24345e;box-shadow:0 .12em 0 rgba(36,52,94,.28);}
 #portalUI .pBtn.pri{background:linear-gradient(#9fd8ff,#5aa8e8);color:#08243c;border-color:#1c4a74;}
 #portalUI .pBtn:disabled{opacity:.42;cursor:default;box-shadow:none;}
@@ -12984,11 +12985,13 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       '<div class="pDst"><b>' + portalEsc(p.name) + '</b>' +
       '<span class="pTag">' + portalEsc(portalProvName(portalProvOf(id))) + '</span>' +
       '<span class="pTag">' + portalEsc(portalKindName(d)) + (d.lv ? ' · Lv.' + d.lv[0] + '~' + d.lv[1] : '') + '</span></div>' +
+      '<div class="pScroll">' +
       '<div class="pDesc">' + portalEsc(d.note || '숨은 길이 이어져 있다.') + '</div>' +
       '<div class="pInfo"><span>현재 위치</span><b>' + portalEsc((cd && cd.name) || '') + '</b></div>' +
       '<div class="pInfo"><span>목적지</span><b>' + portalEsc(p.name) + '</b></div>' +
       '<div class="pInfo"><span>이동 가능 여부</span><b style="color:' + statusColor + '">' + status + '</b></div>' +
       (reasons.length ? '<div class="pLock"><b>🔒 잠금 상태 · 해금 조건</b>' + reasons.map(portalEsc).join('<br>') + '</div>' : '') +
+      '</div>' +
       '<div class="pFoot"><button type="button" class="pBtn" data-act="back">← 목록</button>' +
       '<button type="button" class="pBtn pri" data-act="go"' + (locked || isCur ? ' disabled' : '') + '>' + (isCur ? '현재 위치' : '🌀 포탈로 이동') + '</button></div>' +
       '</div></div>';
