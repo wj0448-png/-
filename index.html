@@ -13166,15 +13166,25 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     const dx = Math.round(player.px - cam.x), dy = Math.round(player.py - cam.y);
     g.save(); g.globalCompositeOperation = 'lighter';
     for (let i = 0; i < 3; i++) {
-      const rr = 5 + k * 22 + i * 4;
-      g.strokeStyle = 'rgba(150,220,255,' + (0.5 * (1 - k) * (1 - i * 0.22)).toFixed(2) + ')';
-      g.lineWidth = 1.6;
+      const rr = 5 + k * 24 + i * 4.5;
+      g.strokeStyle = 'rgba(160,230,255,' + (0.85 * (1 - k) * (1 - i * 0.2)).toFixed(2) + ')';
+      g.lineWidth = 2.2;
       g.beginPath(); g.ellipse(dx + 8, dy + 9, rr, rr * 0.45, 0, 0, Math.PI * 2); g.stroke();
     }
-    const glow = g.createRadialGradient(dx + 8, dy + 4, 1, dx + 8, dy + 4, 20 * (1 - k) + 6);
-    glow.addColorStop(0, 'rgba(190,240,255,' + (0.4 * (1 - k)).toFixed(2) + ')');
+    const glow = g.createRadialGradient(dx + 8, dy + 4, 1, dx + 8, dy + 4, 22 * (1 - k) + 6);
+    glow.addColorStop(0, 'rgba(200,244,255,' + (0.6 * (1 - k)).toFixed(2) + ')');
     glow.addColorStop(1, 'rgba(150,220,255,0)');
-    g.fillStyle = glow; g.fillRect(dx - 16, dy - 20, 48, 48);
+    g.fillStyle = glow; g.fillRect(dx - 18, dy - 24, 52, 52);
+    const col = g.createLinearGradient(dx + 8, dy + 10, dx + 8, dy - 34);
+    col.addColorStop(0, 'rgba(190,240,255,' + (0.5 * (1 - k)).toFixed(2) + ')');
+    col.addColorStop(1, 'rgba(190,240,255,0)');
+    g.fillStyle = col; g.fillRect(dx + 2, dy - 34, 12, 46);
+    for (let i = 0; i < 6; i++) {
+      const a2 = i * 1.05 + k * 3;
+      const rr = 8 + 16 * k;
+      g.fillStyle = 'rgba(220,250,255,' + (0.9 * (1 - k)).toFixed(2) + ')';
+      g.fillRect(dx + 8 + Math.cos(a2) * rr, dy + 8 + Math.sin(a2) * rr * 0.5, 1.6, 1.6);
+    }
     g.restore();
   }
   function pushPortalSprites(g, list, m) {
