@@ -1610,6 +1610,71 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 .triPanel .fpHead{font-size:.72em;padding-bottom:.15em;}
 .triPanel .fpBtn{font:inherit;font-weight:800;color:#20302a;background:linear-gradient(#fff3c8,#e9c46a);border:2px solid #8a6a20;border-radius:.5em;padding:.35em .7em;cursor:pointer;}
 @media (max-width:400px){.triRow .dblInfo{font-size:.56em;}.triRow .dblIco{width:1.4em;height:1.4em;}}
+/* ---------- v22.1 STEP 6 : 포탈 버튼 · 목적지 안내 ---------- */
+#portalBtn{
+  position:absolute;left:6.7em;bottom:.7em;z-index:8;display:none;align-items:center;justify-content:center;
+  width:2.9em;height:2.9em;font-size:.95em;line-height:1;cursor:pointer;pointer-events:auto;
+  background:rgba(238,244,255,.96);border:2px solid #2a3a6a;border-radius:999px;
+  box-shadow:0 .16em 0 rgba(30,40,80,.35), inset 0 1px 0 #fff;
+}
+#portalBtn.show{display:flex;}
+#portalBtn.hot{box-shadow:0 .16em 0 rgba(30,40,80,.35), inset 0 1px 0 #fff, 0 0 .8em rgba(120,190,255,.9);}
+#portalBtn:active{transform:translateY(.1em);}
+#portalBtn .ico{font-size:1.15em;line-height:1;filter:drop-shadow(0 0 .12em rgba(80,160,255,.85));}
+#portalUI{
+  position:absolute;inset:0;z-index:16;display:none;align-items:center;justify-content:center;
+  background:rgba(6,10,24,.52);pointer-events:auto;padding:.4em;
+}
+#portalUI.show{display:flex;}
+#portalUI .pCard{
+  width:min(23em,100%);max-height:96%;display:flex;flex-direction:column;overflow:hidden;
+  background:rgba(247,250,255,.99);border:2.5px solid #24345e;border-radius:.8em;
+  box-shadow:0 .4em 1.1em rgba(0,0,0,.5), inset 0 0 0 2px #dbe6ff;color:#1b2740;
+}
+#portalUI .pHead{display:flex;align-items:center;gap:.4em;padding:.3em .5em;background:linear-gradient(#eff5ff,#dbe6fb);border-bottom:2px solid #b9c8e6;flex:0 0 auto;}
+#portalUI .pHead b{font-size:.84em;letter-spacing:.01em;}
+#portalUI .pHead .pProv{font-size:.64em;color:#5a6b90;font-weight:700;}
+#portalUI .pClose{margin-left:auto;font:inherit;font-size:.72em;font-weight:900;border:2px solid #24345e;background:#fff;border-radius:.4em;padding:.02em .42em;cursor:pointer;color:#24345e;}
+#portalUI .pNow{display:flex;flex-wrap:wrap;gap:.1em .35em;align-items:baseline;padding:.28em .55em .04em;font-size:.68em;color:#4a5878;flex:0 0 auto;}
+#portalUI .pNow b{font-size:1.1em;color:#14224a;}
+#portalUI .pNow .pChip{font-size:.88em;font-weight:800;color:#1c5b3f;background:#dff5e6;border:1px solid #8fcf9f;border-radius:999px;padding:0 .4em;}
+#portalUI .pBar{display:flex;align-items:center;gap:.3em;padding:.18em .55em .22em;flex:0 0 auto;}
+#portalUI .pTab{font:inherit;font-size:.68em;font-weight:800;border:1.5px solid #9fb0d4;background:#fff;color:#3a4a70;border-radius:999px;padding:.1em .55em;cursor:pointer;}
+#portalUI .pTab.on{background:#24345e;color:#fff;border-color:#24345e;}
+#portalUI .pCount{margin-left:auto;font-size:.64em;color:#6a789a;}
+#portalUI .pBody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:.06em .45em .4em;display:flex;flex-direction:column;gap:.15em;}
+#portalUI .pGroup{font-size:.62em;font-weight:900;color:#5a6b90;letter-spacing:.05em;padding:.24em .12em .04em;border-bottom:1px dashed #cbd7ee;margin-bottom:.06em;}
+#portalUI .pRow{display:flex;align-items:center;gap:.34em;width:100%;font:inherit;text-align:left;border:1.5px solid #b9c6e2;background:#fff;border-radius:.5em;padding:.22em .4em;cursor:pointer;color:#1b2740;box-shadow:0 .06em 0 rgba(36,52,94,.12);}
+#portalUI .pRow:active{transform:translateY(.04em);}
+#portalUI .pRow.cur{border-color:#2f8f5e;background:#eafaf0;cursor:default;}
+#portalUI .pRow.lock{opacity:.74;background:#f4f6fa;}
+#portalUI .pAro{flex:0 0 auto;width:1.4em;text-align:center;font-size:.9em;font-weight:900;color:#2f6fb8;}
+#portalUI .pRow.lock .pAro{color:#8a94ac;}
+#portalUI .pMain{flex:1 1 auto;min-width:0;}
+#portalUI .pName{display:block;font-size:.78em;font-weight:900;line-height:1.18;}
+#portalUI .pSub{display:block;font-size:.57em;color:#68769a;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#portalUI .pState{flex:0 0 auto;font-size:.58em;font-weight:900;border-radius:.35em;padding:.14em .34em;white-space:nowrap;}
+#portalUI .pState.ok{background:#dff5e6;color:#1c6b45;border:1px solid #8fcf9f;}
+#portalUI .pState.cur{background:#2f8f5e;color:#fff;border:1px solid #1f6b45;}
+#portalUI .pState.lock{background:#e9edf5;color:#5a6480;border:1px solid #c3cce0;}
+#portalUI .pNote{display:none;}
+#portalUI .pEmpty{font-size:.72em;color:#5a6b90;line-height:1.5;background:#fff;border:1.5px dashed #b9c6e2;border-radius:.5em;padding:.7em .6em;text-align:center;}
+#portalUI .pConfirm{display:flex;flex-direction:column;gap:.4em;padding:.15em .6em .6em;overflow-y:auto;min-height:0;}
+#portalUI .pDst{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2em .4em;font-size:.72em;color:#4a5878;}
+#portalUI .pDst b{font-size:1.55em;color:#14224a;letter-spacing:-.01em;}
+#portalUI .pDst .pTag{font-size:.9em;font-weight:800;background:#e6eeff;border:1px solid #b9c8e6;border-radius:999px;padding:0 .45em;color:#2a3a6a;}
+#portalUI .pDesc{font-size:.72em;line-height:1.45;color:#2a3550;background:#fff;border:1.5px solid #cbd7ee;border-left:.28em solid #7ba7e0;border-radius:.4em;padding:.42em .5em;}
+#portalUI .pInfo{display:flex;justify-content:space-between;gap:.5em;font-size:.68em;padding:.24em .1em;border-bottom:1px dashed #d3ddf0;}
+#portalUI .pInfo span{color:#6a789a;}
+#portalUI .pInfo b{color:#1b2740;}
+#portalUI .pLock{margin-top:.1em;font-size:.66em;line-height:1.4;background:#fff5e8;border:1.5px solid #e3b97c;border-radius:.4em;padding:.4em .48em;color:#6a4310;}
+#portalUI .pLock b{display:block;font-size:.95em;color:#8a4a08;margin-bottom:.1em;}
+#portalUI .pFoot{display:flex;gap:.4em;margin-top:.2em;flex:0 0 auto;}
+#portalUI .pBtn{flex:1 1 0;font:inherit;font-size:.8em;font-weight:900;border:2px solid #24345e;border-radius:.55em;padding:.48em .5em;cursor:pointer;background:linear-gradient(#fff,#e7eefb);color:#24345e;box-shadow:0 .12em 0 rgba(36,52,94,.28);}
+#portalUI .pBtn.pri{background:linear-gradient(#9fd8ff,#5aa8e8);color:#08243c;border-color:#1c4a74;}
+#portalUI .pBtn:disabled{opacity:.42;cursor:default;box-shadow:none;}
+#portalUI .pBtn:active:not(:disabled){transform:translateY(.08em);}
+@media (max-width:420px){#portalBtn{left:6.25em;}}
 </style>
 </head>
 <body>
@@ -12513,6 +12578,11 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     for (const wp of m.warps) if (wp.x === x && wp.y === y) return wp;
     return null;
   }
+  /* v22.1 STEP 6 : 포탈이 차지한 칸 — 걷기·BFS 길안내가 이 칸만 피해 간다 */
+  var PORTAL_HIT = {};
+  function portalTileBlocked(m, x, y) {
+    try { return !!(PORTAL_HIT && PORTAL_HIT[m.id] && PORTAL_HIT[m.id][x + ',' + y]); } catch (e) { return false; }
+  }
   function isWalkable(m, x, y, opt) {
     if (x < 0 || y < 0 || x >= m.w || y >= m.h) return false;
     const t = tileAt(m, x, y);
@@ -12528,8 +12598,594 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       return false;
     }
     for (const n of m.npcs) if (n.x === x && n.y === y) return false;
+    if (portalTileBlocked(m, x, y)) return false;
     return true;
   }
+
+  /* ============================================================
+     v22.1 STEP 6 : 포탈 — 마을·길목을 잇는 빠른 이동
+     · 기존 걷기 워프(지역 경계·건물·비경)와 BFS 길안내, 탈것은 그대로 둔다.
+     · 포탈은 걷기로 한 번이라도 도착한 마을·길로만 이어지고, 잠긴 곳은 조건을 보여 준다.
+     ============================================================ */
+  const PORTALS = {};
+  const PORTAL_LIST = [];
+  const PORTAL_PROV_ORDER = ['starlight', 'dawn', 'myth'];
+  const Portal = {
+    open: false, busy: false, near: null, charge: 0, spot: null, focus: null,
+    tab: 'all', lastAt: 0, arrive: null, el: null, btn: null
+  };
+
+  function portalProvOf(id) {
+    const d = AREA_BY_ID[id];
+    return (d && d.prov) || 'starlight';
+  }
+  function portalProvName(p) {
+    if (p === 'dawn') return '여명 대륙';
+    if (p === 'myth') return '신비의 땅';
+    return '별빛 섬';
+  }
+  function portalKindName(d) {
+    if (!d) return '지역';
+    if (d.kind === 'village') return '마을';
+    if (d.kind === 'route') return '길';
+    if (d.kind === 'sanctum') return '성소';
+    if (d.kind === 'hall') return '전당';
+    return '지역';
+  }
+  /* 지역 분위기별 포탈 색 — 일반 푸른색 · 설원 하늘색 · 정글 초록색 · 화산 주황색 · 천공 보라색 */
+  function portalColorOf(theme) {
+    const t = String(theme || '');
+    if (t === 'ice' || t === 'crystal') return { main: '#9fe4ff', deep: '#3a93c8', glow: '170,225,255' };
+    if (t === 'spring' || t === 'wind') return { main: '#9cf0b4', deep: '#3a9a68', glow: '160,240,180' };
+    if (t === 'fire' || t === 'magma') return { main: '#ffc07a', deep: '#c45a26', glow: '255,180,110' };
+    if (t === 'sky' || t === 'dusk') return { main: '#cfb0ff', deep: '#7a55c0', glow: '210,180,255' };
+    return { main: '#9fd0ff', deep: '#3a76b8', glow: '160,210,255' };
+  }
+
+  /* ---------- 배치 : 길을 막지 않는 빈 칸을 찾는다 ---------- */
+  function portalReachSize(m) {
+    const w = m.w, h = m.h;
+    const cx = Math.floor(w / 2), cy = Math.floor(h / 2);
+    let sx = -1, sy = -1;
+    for (let r = 0; r < Math.max(w, h) && sx < 0; r++) {
+      for (let dy = -r; dy <= r && sx < 0; dy++) {
+        for (let dx = -r; dx <= r; dx++) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+          const x = cx + dx, y = cy + dy;
+          if (x < 1 || y < 1 || x >= w - 1 || y >= h - 1) continue;
+          if (!isWalkable(m, x, y) || warpAt(m, x, y)) continue;
+          sx = x; sy = y; break;
+        }
+      }
+    }
+    if (sx < 0) return 0;
+    const D = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+    const seen = new Set([sy * w + sx]);
+    const q = [[sx, sy]];
+    while (q.length) {
+      const p = q.pop();
+      for (let i = 0; i < 4; i++) {
+        const nx = p[0] + D[i][0], ny = p[1] + D[i][1];
+        if (nx < 1 || ny < 1 || nx >= w - 1 || ny >= h - 1) continue;
+        const k = ny * w + nx;
+        if (seen.has(k) || !isWalkable(m, nx, ny) || warpAt(m, nx, ny)) continue;
+        seen.add(k); q.push([nx, ny]);
+      }
+    }
+    return seen.size;
+  }
+  function portalSpotFree(m, x, y) {
+    if (x < 2 || y < 2 || x >= m.w - 2 || y >= m.h - 2) return false;
+    const t = tileAt(m, x, y);
+    if (t !== ',' && t !== '.') return false;
+    if (!isWalkable(m, x, y)) return false;
+    if (warpAt(m, x, y)) return false;
+    if (buildingAt(m, x, y)) return false;
+    if ((m.signs || []).some(function (s) { return s.x === x && s.y === y; })) return false;
+    if ((m.items || []).some(function (s) { return s.x === x && s.y === y; })) return false;
+    if ((m.props || []).some(function (s) { return s.x === x && s.y === y; })) return false;
+    if ((m.secrets || []).some(function (s) { return s.x === x && s.y === y; })) return false;
+    if ((m.landmarks || []).some(function (l) { return x >= l.x && x < l.x + l.w && y >= l.y && y < l.y + l.h; })) return false;
+    if ((m.npcs || []).some(function (n) { return Math.abs(n.x - x) + Math.abs(n.y - y) <= 1; })) return false;
+    if (PORTAL_HIT[m.id] && PORTAL_HIT[m.id][x + ',' + y]) return false;
+    const D = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+    let open = 0;
+    for (let i = 0; i < 4; i++) if (isWalkable(m, x + D[i][0], y + D[i][1])) open++;
+    return open >= 3;
+  }
+  /* 포탈 한 칸을 막아도 나머지 길이 끊기지 않는지 BFS 로 확인한다 */
+  function portalSpotKeepsReach(m, x, y) {
+    const base = portalReachSize(m);
+    if (!base) return false;
+    const key = x + ',' + y;
+    PORTAL_HIT[m.id] = PORTAL_HIT[m.id] || {};
+    PORTAL_HIT[m.id][key] = 1;
+    const after = portalReachSize(m);
+    delete PORTAL_HIT[m.id][key];
+    if (!Object.keys(PORTAL_HIT[m.id]).length) delete PORTAL_HIT[m.id];
+    return after > 0 && after === base - 1;
+  }
+  function portalPadOk(m, x, y) {
+    if (x < 1 || y < 1 || x >= m.w - 1 || y >= m.h - 1) return false;
+    if (!isWalkable(m, x, y)) return false;
+    if (warpAt(m, x, y)) return false;
+    if ((m.signs || []).some(function (s) { return s.x === x && s.y === y; })) return false;
+    return true;
+  }
+  function portalPadFor(m, x, y) {
+    const D = [[0, 1], [0, -1], [-1, 0], [1, 0]];
+    const DIR = ['down', 'up', 'left', 'right'];
+    let best = null, bestS = -1e9;
+    for (let i = 0; i < 4; i++) {
+      const px = x + D[i][0], py = y + D[i][1];
+      if (!portalPadOk(m, px, py)) continue;
+      let open = 0;
+      for (let j = 0; j < 4; j++) if (isWalkable(m, px + D[j][0], py + D[j][1])) open++;
+      const towardCenter = -Math.abs(px - m.w / 2) - Math.abs(py - m.h / 2);
+      const s = open * 10 + towardCenter * 0.5 + (tileAt(m, px, py) === ',' ? 2 : 0);
+      if (s > bestS) { bestS = s; best = { x: px, y: py, dir: DIR[i] }; }
+    }
+    return best;
+  }
+  function portalCandidates(m) {
+    const out = [], seen = {};
+    const push = function (x, y) {
+      const k = x + ',' + y;
+      if (seen[k]) return;
+      seen[k] = 1; out.push([x, y]);
+    };
+    const cx = Math.floor(m.w / 2), cy = Math.floor(m.h / 2);
+    const offs = [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1], [-2, 0], [2, 0], [0, -2], [0, 2], [-1, -1], [1, 1], [-1, 1], [1, -1]];
+    ['east', 'west', 'north', 'south'].forEach(function (d) {
+      if (!m.conn || !m.conn[d]) return;
+      const g = navGateTile(m, d);
+      if (!g) return;
+      const inw = { east: [-1, 0], west: [1, 0], north: [0, 1], south: [0, -1] }[d];
+      for (let k = 3; k <= 6; k++) {
+        const bx = g.x + inw[0] * k, by = g.y + inw[1] * k;
+        offs.forEach(function (o) { push(bx + o[0], by + o[1]); });
+      }
+    });
+    for (let r = 3; r <= 9; r++) {
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        push(Math.round(cx + Math.cos(a) * r), Math.round(cy + Math.sin(a) * r * 0.75));
+      }
+    }
+    offs.forEach(function (o) { push(cx + o[0] * 3, cy + o[1] * 3); });
+    return out;
+  }
+  function portalInit() {
+    AREA_DEFS.forEach(function (def) {
+      if (def.kind !== 'village' && def.kind !== 'route') return;
+      const m = MAPS[def.id];
+      if (!m || m.indoor) return;
+      const cands = portalCandidates(m);
+      let spot = null;
+      for (let i = 0; i < cands.length; i++) {
+        const c = cands[i];
+        if (!portalSpotFree(m, c[0], c[1])) continue;
+        if (!portalSpotKeepsReach(m, c[0], c[1])) continue;
+        spot = { x: c[0], y: c[1] };
+        break;
+      }
+      if (!spot) return;
+      const pad = portalPadFor(m, spot.x, spot.y);
+      if (!pad) return;
+      const p = {
+        area: def.id, x: spot.x, y: spot.y, padX: pad.x, padY: pad.y, padDir: pad.dir,
+        color: portalColorOf(def.theme), name: m.name
+      };
+      PORTALS[def.id] = p;
+      PORTAL_LIST.push(p);
+      PORTAL_HIT[def.id] = PORTAL_HIT[def.id] || {};
+      PORTAL_HIT[def.id][spot.x + ',' + spot.y] = 1;
+    });
+  }
+  portalInit();
+
+  /* ---------- 방향 · 잠금 ---------- */
+  function portalWmPos(id) {
+    try {
+      if (typeof WMAP_POS !== 'undefined' && WMAP_POS[id]) return WMAP_POS[id];
+      if (typeof WMAP_POS_DAWN !== 'undefined' && WMAP_POS_DAWN[id]) return WMAP_POS_DAWN[id];
+      if (typeof WMAP_POS_MYTH !== 'undefined' && WMAP_POS_MYTH[id]) return WMAP_POS_MYTH[id];
+    } catch (e) {}
+    return null;
+  }
+  function portalAngleBetween(fromId, toId) {
+    const a = portalWmPos(fromId), b = portalWmPos(toId);
+    if (!a || !b) return null;
+    return Math.atan2(b.y - a.y, b.x - a.x);
+  }
+  function portalArrowGlyph(fromId, toId) {
+    /* 다른 대륙은 월드맵 좌표계가 달라 방향을 단정하지 않는다 */
+    if (portalProvOf(fromId) !== portalProvOf(toId)) return '↗';
+    const ang = portalAngleBetween(fromId, toId);
+    if (ang === null) return '·';
+    const g = ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'];
+    const i = Math.round(((ang + Math.PI * 2) % (Math.PI * 2)) / (Math.PI / 4)) % 8;
+    return g[i];
+  }
+  function portalDefaultTarget(areaId) {
+    const a = portalWmPos(areaId);
+    if (!a) return null;
+    let best = null, bd = Infinity;
+    PORTAL_LIST.forEach(function (p) {
+      if (p.area === areaId) return;
+      const q = portalWmPos(p.area);
+      if (!q) return;
+      const d = (q.x - a.x) * (q.x - a.x) + (q.y - a.y) * (q.y - a.y);
+      if (d < bd) { bd = d; best = p.area; }
+    });
+    return best;
+  }
+  function portalLockReasons(destId) {
+    const out = [];
+    if (!AREA_BY_ID[destId] || !PORTALS[destId]) out.push('이 지역은 포탈과 연결되어 있지 않습니다.');
+    if (destId !== Game.map && !Game.visited[destId]) {
+      out.push('아직 걸어서 가 본 적이 없는 곳입니다. 한 번이라도 도착하면 이 포탈이 열립니다.');
+    }
+    try {
+      const need = areaNeedBlocked(destId);
+      if (need && need.length) out.push(need.join(' '));
+    } catch (e) {}
+    return out;
+  }
+
+  /* ---------- 목적지 안내 UI ---------- */
+  function portalEsc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
+  function portalBuildUI() {
+    if (Portal.el) return;
+    const ui = document.getElementById('ui');
+    if (!ui) return;
+    if (!Portal.btn) {
+      const b = document.createElement('button');
+      b.id = 'portalBtn'; b.type = 'button';
+      b.setAttribute('aria-label', '포탈 목적지 열기');
+      b.innerHTML = '<span class="ico">🌀</span>';
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        if (!Portal.near || Portal.busy || Portal.open) return;
+        portalOpenUI(Portal.near);
+      });
+      b.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); });
+      ui.appendChild(b);
+      Portal.btn = b;
+    }
+    const el = document.createElement('div');
+    el.id = 'portalUI';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-label', '포탈 목적지');
+    el.addEventListener('click', function (ev) {
+      if (ev.target === el) { ev.preventDefault(); portalCloseUI(); }
+    });
+    ui.appendChild(el);
+    Portal.el = el;
+  }
+  function portalOpenUI(p) {
+    if (Portal.open || Portal.busy) return false;
+    if (!p || !PORTALS[p.area]) return false;
+    if (Game.mode !== 'field' || !Game.started) return false;
+    if (isDialogOpen() || sheetOpen()) return false;
+    portalBuildUI();
+    if (!Portal.el) return false;
+    try { AutoMove.halt(); } catch (e) {}
+    Portal.open = true; Portal.spot = p; Portal.focus = null; Portal.tab = 'all';
+    portalRenderList();
+    Portal.el.classList.add('show');
+    /* 목적지 창이 열리면 직전 안내 토스트가 머리말을 가리지 않게 닫는다 */
+    try { const ts = $('toast'); if (ts) { ts.classList.remove('show'); ts.textContent = ''; } } catch (e) {}
+    if (Portal.btn) Portal.btn.className = '';
+    try { Sound.ok(); } catch (e) {}
+    return true;
+  }
+  function portalCloseUI() {
+    if (!Portal.open) return;
+    Portal.open = false; Portal.spot = null; Portal.focus = null;
+    if (Portal.el) { Portal.el.classList.remove('show'); Portal.el.innerHTML = ''; }
+  }
+  function portalRenderList() {
+    const cur = Game.map;
+    const curDef = AREA_BY_ID[cur];
+    const all = PORTAL_LIST.slice();
+    const lockOf = {};
+    all.forEach(function (q) { lockOf[q.area] = q.area === cur ? [] : portalLockReasons(q.area); });
+    const openCount = all.filter(function (q) { return q.area !== cur && lockOf[q.area].length === 0; }).length;
+    const sortRows = function (a, b) {
+      const da = AREA_BY_ID[a.area] || {}, db = AREA_BY_ID[b.area] || {};
+      const la = da.lv ? da.lv[0] : 0, lb = db.lv ? db.lv[0] : 0;
+      return (la - lb) || String(a.name).localeCompare(String(b.name));
+    };
+    const row = function (q) {
+      const d = AREA_BY_ID[q.area];
+      const locked = lockOf[q.area].length > 0;
+      const state = q.area === cur ? '<span class="pState cur">지금 여기</span>'
+        : locked ? '<span class="pState lock">🔒 잠김</span>'
+        : '<span class="pState ok">이동 가능</span>';
+      const sub = portalKindName(d) + (d && d.lv ? ' · Lv.' + d.lv[0] + '~' + d.lv[1] : '') + ' · ' + portalProvName(portalProvOf(q.area));
+      return '<button type="button" class="pRow' + (q.area === cur ? ' cur' : '') + (locked ? ' lock' : '') + '" data-area="' + q.area + '">' +
+        '<span class="pAro">' + (q.area === cur ? '◉' : portalArrowGlyph(cur, q.area)) + '</span>' +
+        '<span class="pMain"><span class="pName">' + portalEsc(q.name) + '</span><span class="pSub">' + portalEsc(sub) + '</span></span>' +
+        state + '</button>';
+    };
+    let body = '';
+    const curRow = all.filter(function (q) { return q.area === cur; })[0];
+    if (curRow) body += '<div class="pGroup">지금 있는 곳</div>' + row(curRow);
+    PORTAL_PROV_ORDER.forEach(function (prov) {
+      const list = all.filter(function (q) {
+        return q.area !== cur && portalProvOf(q.area) === prov && lockOf[q.area].length === 0;
+      }).sort(sortRows);
+      if (!list.length) return;
+      body += '<div class="pGroup">' + portalProvName(prov) + ' · 이동 가능</div>' + list.map(row).join('');
+    });
+    if (Portal.tab === 'all') {
+      PORTAL_PROV_ORDER.forEach(function (prov) {
+        const list = all.filter(function (q) {
+          return q.area !== cur && portalProvOf(q.area) === prov && lockOf[q.area].length > 0;
+        }).sort(sortRows);
+        if (!list.length) return;
+        body += '<div class="pGroup">🔒 잠긴 포탈 · ' + portalProvName(prov) + '</div>' + list.map(row).join('');
+      });
+    }
+    if (all.length <= 1) {
+      body = '<div class="pEmpty">아직 이어져 있는 다른 포탈이 없어요.<br>마을과 길을 걸어서 한 번 방문하면<br>그곳의 포탈이 이 포탈과 이어집니다.</div>' + body;
+    }
+    const html = '<div class="pCard">' +
+      '<div class="pHead"><span>🌀</span><b>포탈 · ' + portalEsc((curDef && curDef.name) || '') + '</b>' +
+      '<span class="pProv">' + portalProvName(portalProvOf(cur)) + '</span>' +
+      '<button type="button" class="pClose" data-act="close">✕</button></div>' +
+      '<div class="pNow">현재 위치 <b>' + portalEsc((curDef && curDef.name) || '') + '</b>' +
+      '<span class="pChip">' + portalEsc(portalKindName(curDef)) + (curDef && curDef.lv ? ' · Lv.' + curDef.lv[0] + '~' + curDef.lv[1] : '') + '</span></div>' +
+      '<div class="pBar">' +
+      '<button type="button" class="pTab' + (Portal.tab === 'all' ? ' on' : '') + '" data-tab="all">전체 ' + all.length + '</button>' +
+      '<button type="button" class="pTab' + (Portal.tab !== 'all' ? ' on' : '') + '" data-tab="open">이동 가능 ' + openCount + '</button>' +
+      '<span class="pCount">연결 ' + all.length + '곳 · 방문 ' + all.filter(function (q) { return !!Game.visited[q.area]; }).length + '곳</span></div>' +
+      '<div class="pBody">' + body + '</div>' +
+      '<div class="pNote">걸어서 한 번 도착한 마을·길이 포탈로 이어집니다. 잠긴 곳은 눌러서 해금 조건을 확인하세요.</div>' +
+      '</div>';
+    Portal.el.innerHTML = html;
+    Portal.el.querySelectorAll('[data-act="close"]').forEach(function (b) {
+      b.addEventListener('click', function (ev) { ev.preventDefault(); portalCloseUI(); });
+    });
+    Portal.el.querySelectorAll('[data-tab]').forEach(function (b) {
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        Portal.tab = b.getAttribute('data-tab') === 'open' ? 'open' : 'all';
+        portalRenderList();
+      });
+    });
+    Portal.el.querySelectorAll('.pRow').forEach(function (b) {
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        const id = b.getAttribute('data-area');
+        if (!id || id === Game.map) return;
+        Portal.focus = id;
+        portalRenderConfirm(id);
+      });
+    });
+  }
+  function portalRenderConfirm(id) {
+    const p = PORTALS[id], d = AREA_BY_ID[id];
+    const cur = Game.map, cd = AREA_BY_ID[cur];
+    if (!p || !d) { try { toast('이 지역은 포탈과 연결되어 있지 않아요'); } catch (e) {} return; }
+    const reasons = id === cur ? [] : portalLockReasons(id);
+    const locked = reasons.length > 0;
+    const isCur = id === cur;
+    const status = isCur ? '지금 있는 곳' : (locked ? '이동 불가' : '이동 가능');
+    const statusColor = isCur ? '#5a6480' : (locked ? '#b45a08' : '#1c7a4d');
+    const html = '<div class="pCard">' +
+      '<div class="pHead"><span>🌀</span><b>목적지 확인</b><button type="button" class="pClose" data-act="close">✕</button></div>' +
+      '<div class="pConfirm">' +
+      '<div class="pDst"><b>' + portalEsc(p.name) + '</b>' +
+      '<span class="pTag">' + portalEsc(portalProvName(portalProvOf(id))) + '</span>' +
+      '<span class="pTag">' + portalEsc(portalKindName(d)) + (d.lv ? ' · Lv.' + d.lv[0] + '~' + d.lv[1] : '') + '</span></div>' +
+      '<div class="pDesc">' + portalEsc(d.note || '숨은 길이 이어져 있다.') + '</div>' +
+      '<div class="pInfo"><span>현재 위치</span><b>' + portalEsc((cd && cd.name) || '') + '</b></div>' +
+      '<div class="pInfo"><span>목적지</span><b>' + portalEsc(p.name) + '</b></div>' +
+      '<div class="pInfo"><span>이동 가능 여부</span><b style="color:' + statusColor + '">' + status + '</b></div>' +
+      (reasons.length ? '<div class="pLock"><b>🔒 잠금 상태 · 해금 조건</b>' + reasons.map(portalEsc).join('<br>') + '</div>' : '') +
+      '<div class="pFoot"><button type="button" class="pBtn" data-act="back">← 목록</button>' +
+      '<button type="button" class="pBtn pri" data-act="go"' + (locked || isCur ? ' disabled' : '') + '>' + (isCur ? '현재 위치' : '🌀 포탈로 이동') + '</button></div>' +
+      '</div></div>';
+    Portal.el.innerHTML = html;
+    Portal.el.querySelectorAll('[data-act="close"]').forEach(function (b) {
+      b.addEventListener('click', function (ev) { ev.preventDefault(); portalCloseUI(); });
+    });
+    Portal.el.querySelectorAll('[data-act="back"]').forEach(function (b) {
+      b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); portalRenderList(); });
+    });
+    Portal.el.querySelectorAll('[data-act="go"]').forEach(function (b) {
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        if (b.disabled) return;
+        portalGo(id);
+      });
+    });
+  }
+
+  /* ---------- 이동 ---------- */
+  function portalGo(id) {
+    if (Portal.busy || !Portal.open) return false;
+    if (id === Game.map) return false;
+    const reasons = portalLockReasons(id);
+    if (reasons.length) {
+      try { toast('🔒 아직 이 포탈로는 갈 수 없어요'); } catch (e) {}
+      return false;
+    }
+    const destM = MAPS[id], pd = PORTALS[id];
+    if (!destM || !pd) {
+      try { toast('🌀 연결이 끊긴 포탈이에요 · 제자리에 머뭅니다'); } catch (e) {}
+      return false;
+    }
+    if (Date.now() - Portal.lastAt < 700) return false;
+    const from = { map: Game.map, x: player.x, y: player.y, dir: player.dir };
+    Portal.busy = true;
+    Portal.lastAt = Date.now();
+    portalCloseUI();
+    try { Sound.ok(); } catch (e) {}
+    fade.dir = 1; fade.alpha = 0;
+    fade.after = function () {
+      let moved = false;
+      try {
+        const sp = safeSpawn(destM, pd.padX, pd.padY);
+        if (!sp || sp.x === undefined || sp.y === undefined) throw new Error('bad-arrival');
+        if (!isWalkable(destM, sp.x, sp.y)) throw new Error('bad-tile');
+        placePlayer(id, sp.x, sp.y, pd.padDir || 'down');
+        if (Game.map !== id) throw new Error('bad-map');
+        if (!isWalkable(mapOf(id), player.x, player.y)) throw new Error('bad-tile-after');
+        Portal.arrive = { x: player.x, y: player.y, until: tNow + 1500 };
+        moved = true;
+      } catch (e) {
+        try { placePlayer(from.map, from.x, from.y, from.dir); } catch (e2) {}
+        Portal.arrive = null;
+        setTimeout(function () { try { toast('🌀 포탈이 불안정해 원래 자리로 돌아왔어요'); } catch (_) {} }, 120);
+      }
+      if (moved) {
+        try { saveGame(true); } catch (e) {}
+        try { if (window.__MA_MULTI && window.__MA_MULTI.push) window.__MA_MULTI.push(); } catch (e) {}
+        setTimeout(function () { try { toast('🌀 ' + destM.name + '에 도착했어요'); } catch (e) {} }, 170);
+      }
+      setTimeout(function () { Portal.busy = false; }, 560);
+    };
+    return true;
+  }
+
+  /* ---------- 매 프레임 : 근접 판정 · 버튼 ---------- */
+  function portalTick(dt) {
+    if (!Portal.el) portalBuildUI();
+    if (Portal.arrive && tNow > Portal.arrive.until) Portal.arrive = null;
+    const inField = Game.mode === 'field' && Game.started;
+    const m = inField ? mapOf(Game.map) : null;
+    const p = (m && !m.indoor) ? PORTALS[Game.map] : null;
+    if (!p) {
+      Portal.near = null;
+      Portal.charge = Math.max(0, Portal.charge - dt * 3);
+      if (Portal.btn && Portal.btn.className) Portal.btn.className = '';
+      if (Portal.open) portalCloseUI();
+      return;
+    }
+    const d = Math.abs(player.x - p.x) + Math.abs(player.y - p.y);
+    Portal.near = d <= 2 ? p : null;
+    const want = d <= 2 ? 1 : Math.max(0, 1 - (d - 2) / 5);
+    Portal.charge += (want - Portal.charge) * Math.min(1, dt * 6);
+    const show = !!Portal.near && !Portal.busy && !Portal.open && !sheetOpen() && !isDialogOpen() && fade.dir === 0 && !Game.introLock;
+    if (Portal.btn) {
+      const cls = show ? ('show' + (d <= 1 ? ' hot' : '')) : '';
+      if (Portal.btn.className !== cls) Portal.btn.className = cls;
+    }
+    if (show && !Game.flags.portalHint) {
+      Game.flags.portalHint = true;
+      setTimeout(function () { try { toast('🌀 포탈 가까이 왔어요 · 버튼을 눌러 목적지를 골라요'); } catch (e) {} }, 260);
+    }
+    if (Portal.open && Portal.spot && Portal.spot.area !== Game.map) portalCloseUI();
+  }
+
+  /* ---------- 캔버스 연출 ---------- */
+  function drawPortal(g, p) {
+    const dx = Math.round(p.x * TS - cam.x), dy = Math.round(p.y * TS - cam.y);
+    if (dx < -48 || dy < -70 || dx > viewW + 48 || dy > viewH + 48) return;
+    const col = p.color;
+    const t = tNow;
+    const charge = (Portal.near && Portal.near.area === p.area) ? 1 : Portal.charge;
+    const boost = 0.55 + 0.45 * charge;
+    /* 그림자 · 기단 */
+    g.fillStyle = 'rgba(12,20,30,.22)';
+    g.beginPath(); g.ellipse(dx + 8, dy + 14, 9, 3, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#5c6272'; g.fillRect(dx, dy + 10, 16, 4);
+    g.fillStyle = '#8b93a4'; g.fillRect(dx + 1, dy + 9, 14, 3);
+    g.fillStyle = '#4c5262'; g.fillRect(dx + 0.5, dy + 13, 15, 1.5);
+    /* 기둥 */
+    g.fillStyle = '#737c90'; g.fillRect(dx + 1.5, dy - 9, 3.5, 19); g.fillRect(dx + 11, dy - 9, 3.5, 19);
+    g.fillStyle = '#aab4c8'; g.fillRect(dx + 2, dy - 9, 1.2, 19); g.fillRect(dx + 11.5, dy - 9, 1.2, 19);
+    /* 아치 */
+    g.fillStyle = '#8a93a8';
+    g.beginPath();
+    g.moveTo(dx + 0.8, dy - 8.5);
+    g.quadraticCurveTo(dx + 8, dy - 18, dx + 15.2, dy - 8.5);
+    g.lineTo(dx + 15.2, dy - 5.6);
+    g.quadraticCurveTo(dx + 8, dy - 14, dx + 0.8, dy - 5.6);
+    g.closePath(); g.fill();
+    g.fillStyle = 'rgba(20,26,40,.5)'; g.fillRect(dx + 4.5, dy - 8.4, 7, 1.2);
+    /* 어두운 안쪽 — 밝은 바닥(설원·성소)에서도 포탈이 또렷하게 보이도록 */
+    g.fillStyle = 'rgba(18,26,42,.62)';
+    g.beginPath(); g.ellipse(dx + 8, dy + 1, 5.6, 7.2, 0, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = 'rgba(' + col.glow + ',.85)';
+    g.lineWidth = 0.9;
+    g.beginPath(); g.ellipse(dx + 8, dy + 1, 5.6, 7.2, 0, 0, Math.PI * 2); g.stroke();
+    /* 소용돌이 */
+    const pulse = 0.55 + 0.45 * Math.sin(t / 380 + p.x);
+    g.save(); g.globalCompositeOperation = 'lighter';
+    const grd = g.createRadialGradient(dx + 8, dy + 1, 0.5, dx + 8, dy + 1, 9 + 3 * charge);
+    grd.addColorStop(0, 'rgba(255,255,255,' + (0.62 * boost).toFixed(2) + ')');
+    grd.addColorStop(0.38, 'rgba(' + col.glow + ',' + (0.62 * boost * pulse + 0.16).toFixed(2) + ')');
+    grd.addColorStop(1, 'rgba(' + col.glow + ',0)');
+    g.fillStyle = grd;
+    g.beginPath(); g.ellipse(dx + 8, dy + 1, 7.5 + 2 * charge, 8.5 + 2 * charge, 0, 0, Math.PI * 2); g.fill();
+    g.restore();
+    /* 회전 고리 */
+    const ang = t / 950;
+    g.strokeStyle = 'rgba(' + col.glow + ',' + (0.45 + 0.3 * Math.abs(Math.sin(t / 340))).toFixed(2) + ')';
+    g.lineWidth = 1;
+    g.beginPath(); g.ellipse(dx + 8, dy + 1, 6, 7, ang, 0.2, Math.PI * 1.25); g.stroke();
+    g.beginPath(); g.ellipse(dx + 8, dy + 1, 4, 5, -ang * 1.3, 0.6, Math.PI * 1.6); g.stroke();
+    /* 중앙 목적지 방향 화살표 */
+    const target = Portal.focus && PORTALS[Portal.focus] ? Portal.focus : portalDefaultTarget(p.area);
+    const a = target ? portalAngleBetween(p.area, target) : null;
+    if (a !== null) {
+      g.save();
+      g.translate(dx + 8, dy + 0.5);
+      g.rotate(a);
+      g.fillStyle = 'rgba(255,255,255,.95)';
+      g.strokeStyle = 'rgba(24,36,64,.65)';
+      g.lineWidth = 0.5;
+      g.beginPath(); g.moveTo(4.6, 0); g.lineTo(-1.8, -2.7); g.lineTo(-0.7, 0); g.lineTo(-1.8, 2.7); g.closePath();
+      g.fill(); g.stroke();
+      g.restore();
+    } else {
+      g.fillStyle = 'rgba(255,255,255,.9)';
+      g.fillRect(dx + 7.4, dy - 1.4, 1.2, 4); g.fillRect(dx + 5.6, dy + 0.4, 4.8, 1.2);
+    }
+    /* 떠오르는 입자 */
+    for (let i = 0; i < 4; i++) {
+      const ph = (t * 0.00045 + i / 4 + p.y * 0.03) % 1;
+      const px = dx + 4 + ((i * 5 + p.x) % 9) + Math.sin(t / 700 + i) * 1.4;
+      const py = dy + 5 - ph * 20;
+      g.fillStyle = 'rgba(' + col.glow + ',' + (0.75 * (1 - ph) * boost).toFixed(2) + ')';
+      g.fillRect(px, py, 1.6, 1.6);
+    }
+  }
+  function drawPortalArrival(g) {
+    const a = Portal.arrive;
+    if (!a) return;
+    const k = Math.max(0, Math.min(1, 1 - (a.until - tNow) / 1500));
+    const dx = Math.round(player.px - cam.x), dy = Math.round(player.py - cam.y);
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 3; i++) {
+      const rr = 5 + k * 22 + i * 4;
+      g.strokeStyle = 'rgba(150,220,255,' + (0.5 * (1 - k) * (1 - i * 0.22)).toFixed(2) + ')';
+      g.lineWidth = 1.6;
+      g.beginPath(); g.ellipse(dx + 8, dy + 9, rr, rr * 0.45, 0, 0, Math.PI * 2); g.stroke();
+    }
+    const glow = g.createRadialGradient(dx + 8, dy + 4, 1, dx + 8, dy + 4, 20 * (1 - k) + 6);
+    glow.addColorStop(0, 'rgba(190,240,255,' + (0.4 * (1 - k)).toFixed(2) + ')');
+    glow.addColorStop(1, 'rgba(150,220,255,0)');
+    g.fillStyle = glow; g.fillRect(dx - 16, dy - 20, 48, 48);
+    g.restore();
+  }
+  function pushPortalSprites(g, list, m) {
+    const p = PORTALS[m.id];
+    if (!p) return;
+    list.push({ y: p.y * TS + TS, draw: function () { drawPortal(g, p); } });
+    if (Portal.arrive && Game.map === m.id) {
+      list.push({ y: player.py + TS - 1, draw: function () { drawPortalArrival(g); } });
+    }
+  }
+
 
   /* ---------------- 게임 상태 ---------------- */
   /* v20 : 닉네임 — 세이브·localStorage·멀티 이름표·친구 대전이 함께 쓴다 */
@@ -12941,7 +13597,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   const SAVE_KEY = 'monster_adventure_starlight_v1';
   /* v22.0 : 세이브 형식 버전 — 구버전(MAV16 포함)은 migrateSave 가 기본값을 채워 올린다 */
   const SAVE_VERSION = 22;
-  const SAVE_BUILD = '22.0';
+  const SAVE_BUILD = '22.1';
   /* v13 : 파티 정원 — 기본 6마리, 최상급 가방을 사면 8마리 */
   const PARTY_CAP_BASE = 6;
   function partyCap() { return (Game.bag && Game.bag.headbag > 0) ? 8 : PARTY_CAP_BASE; }
@@ -13396,6 +14052,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
 
   function tryStep(dir) {
+    if (Portal.open || Portal.busy) return;
     if (player.moving || fade.dir !== 0) return;
     const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[dir];
     if (!d) return;
@@ -13732,6 +14389,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
 
   function interact() {
+    if (Portal.open || Portal.busy) return false;
     if (UI.dialog.open || sheetOpen() || Game.mode !== 'field') return false;
     const d = DIRV[player.dir];
     let tx = player.x + d[0], ty = player.y + d[1];
@@ -13748,6 +14406,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     // NPC
     let npc = m.npcs.find(n => n.x === tx && n.y === ty);
     if (npc) { talkTo(npc); return true; }
+    // v22.1 : 포탈
+    const portalHere = PORTALS[Game.map];
+    if (portalHere && portalHere.x === tx && portalHere.y === ty) { portalOpenUI(portalHere); return true; }
     // v7 : 마을 랜드마크 설명
     const lm = (m.landmarks || []).find(l => tx >= l.x && tx < l.x + l.w && ty >= l.y && ty < l.y + l.h);
     if (lm) { say(lm.label, lm.text, null, { plain: true }); return true; }
@@ -16496,6 +17157,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         }
       });
     }
+    // v22.1 : 포탈 연출
+    try { pushPortalSprites(g, list, m); } catch (e) { console.error(e); }
     // v7 : 마을 랜드마크
     for (const lm of (m.landmarks || [])) {
       list.push({
@@ -32297,6 +32960,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       return;
     }
     if (Game.mode !== 'field') return;
+    if (Portal.open) { if (action === 'B') { Sound.cancel(); portalCloseUI(); } return; }
     if (Game.introLock) return;
     /* v16 : 화면에 없는 시트가 열린 것으로 남아 입력을 막는 경우 복구 */
     if (sheetOpen() && !$('sheet').classList.contains('show')) hideSheets();
@@ -32587,7 +33251,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       updateWorld(dt);
       try { Weather.update(); } catch (e) {}
       try { fishTick(dt); updateFishBtn(); } catch (e) {}
-      if (!isDialogOpen() && !sheetOpen() && !isStarterOpen() && !Game.introLock && !player.moving && fade.dir === 0) {
+      try { portalTick(dt); } catch (e) { console.error(e); }
+      if (!isDialogOpen() && !sheetOpen() && !isStarterOpen() && !Game.introLock && !player.moving && fade.dir === 0 && !Portal.open && !Portal.busy) {
         if (heldDir) tryStep(heldDir.toLowerCase());
         else if (ControlPref.mode === 'stick' && Stick.active) {
           const v = Stick.vector();
@@ -34767,7 +35432,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '22.0';
+  const APP_VERSION = '22.1';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -34874,6 +35539,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   // 개발/검증용 상태 노출 (게임 플레이에는 영향 없음)
   window.__MONSTER_ADV = {
     Game, player, Battle, MAPS, AREA_DEFS, GYMS, ELITE, CHAMPION, SPECIES, MOVES, TYPES, ITEMS,
+    Portal, PORTALS, PORTAL_LIST, portalOpenUI, portalCloseUI, portalGo, portalLockReasons, portalRenderList, portalRenderConfirm,
     makeMonster, startWildBattle, startTrainerBattle, startLegendBattle, startEliteChain,
     saveGame, loadGame, placePlayer, chooseStarter, showTitle, monsterSprite,
     openWorldMap, openBadges, openTypeChart, showBadge, showHallOfFame, showStarter, openDex, openDexDetail, openMonsterDetail, openParty,
