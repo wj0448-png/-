@@ -11026,7 +11026,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
        · 넷을 모두 이기면 천공의 수호 성소 동쪽, 최종 성소의 문이 열린다.
        ============================================================ */
     { id: 'grd_snow', name: '설원의 수호 성소', kind: 'sanctum', theme: 'ice', lv: [55, 58], prov: 'myth', noWild: true, noAltar: true,
-      conn: { south: 'myth_seolsangogae' },
+      conn: { west: 'myth_seolsangogae' },
       note: '설산 협곡 동쪽, 얼음으로 빚은 성소. 설원의 수호자가 천 년째 이곳을 지키고 있다.',
       extraNpcs: [
         { id: 'guardian_snow', who: 'leader', name: '설원의 수호자 빙아', kind: 'guardian', team: [['binggoem', 56], ['seolgyoryong', 57], ['seolwonsuho', 58]],
@@ -13909,15 +13909,23 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   const SAVE_KEY = 'monster_adventure_starlight_v1';
   /* v22.0 : 세이브 형식 버전 — 구버전(MAV16 포함)은 migrateSave 가 기본값을 채워 올린다 */
   const SAVE_VERSION = 22;
-  const SAVE_BUILD = '22.3';
+  const SAVE_BUILD = '22.4';
   /* v13 : 파티 정원 — 기본 6마리, 최상급 가방을 사면 8마리 */
   const PARTY_CAP_BASE = 6;
   function partyCap() { return (Game.bag && Game.bag.headbag > 0) ? 8 : PARTY_CAP_BASE; }
   function serBoxMon(m) { return serMon(m); }
   function deserMon(mon) {
-    const m = makeMonster(migrateSpeciesId(mon.id), mon.level);
+    /* v22.4 : 손상된 세이브의 몬스터 항목은 건너뛴다 (알 수 없는 종족·잘못된 레벨) */
+    if (!mon || typeof mon !== 'object' || Array.isArray(mon)) return null;
+    const sid = migrateSpeciesId(mon.id);
+    if (!sid || !SPECIES[sid]) return null;
+    const lvRaw = Number(mon.level);
+    const lv = (isFinite(lvRaw) && lvRaw >= 1) ? clamp(Math.floor(lvRaw), 1, 100) : 5;
+    const m = makeMonster(sid, lv);
+    m.level = lv;
     m.sex = mon.sex === 'f' ? 'f' : (mon.sex === 'm' ? 'm' : m.sex);
-    m.exp = Math.max(0, Math.min(mon.exp || 0, expNeeded(m.level) - 1));
+    const exRaw = Number(mon.exp);
+    m.exp = Math.max(0, Math.min(isFinite(exRaw) ? exRaw : 0, expNeeded(m.level) - 1));
     if (mon.moves) {
       m.moves = mon.moves.map(ppNormMove).filter(Boolean);
       if (!m.moves.length) m.moves = defaultMoves(m.id, m.level);
@@ -14281,12 +14289,21 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     /* v21.2 : 이미 잡아 둔 전설의 의뢰는 자동으로 수락(보고 가능) 상태로 맞춘다 */
     try { syncLegendQuests(); } catch (e) {}
     Game.bag = Object.assign({ monsterball: 0, superball: 0, hyperball: 0, potion: 0, superpotion: 0, ppaid: 0, ppaidmax: 0, ppup: 0 }, migrateBag(d.bag));
-    Game.box = (d.box || []).map(deserMon);
-    Game.party = (d.party || []).map(mon => {
-      const m = makeMonster(migrateSpeciesId(mon.id), mon.level);
+    Game.box = (Array.isArray(d.box) ? d.box : []).map(deserMon).filter(Boolean);
+    Game.party = (Array.isArray(d.party) ? d.party : []).map(mon => {
+      /* v22.4 : 손상된 항목(알 수 없는 종족·잘못된 레벨)은 안전하게 건너뛰고,
+         남은 몬스터가 없으면 아래에서 스타터로 복구한다. */
+      if (!mon || typeof mon !== 'object' || Array.isArray(mon)) return null;
+      const sid = migrateSpeciesId(mon.id);
+      if (!sid || !SPECIES[sid]) return null;
+      const lvRaw = Number(mon.level);
+      const lv = (isFinite(lvRaw) && lvRaw >= 1) ? clamp(Math.floor(lvRaw), 1, 100) : 5;
+      const m = makeMonster(sid, lv);
+      m.level = lv;
       m.sex = mon.sex === 'f' ? 'f' : (mon.sex === 'm' ? 'm' : m.sex);
       /* v13 : 곡선이 바뀌어도 세이브가 깨지지 않게 exp 를 새 기준으로 자른다 */
-      m.exp = Math.max(0, Math.min(mon.exp || 0, expNeeded(m.level) - 1));
+      const exRaw = Number(mon.exp);
+      m.exp = Math.max(0, Math.min(isFinite(exRaw) ? exRaw : 0, expNeeded(m.level) - 1));
       if (mon.moves) {
         m.moves = mon.moves.map(ppNormMove).filter(Boolean);
         if (!m.moves.length) m.moves = defaultMoves(m.id, m.level);
@@ -14296,7 +14313,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       /* v22.0-p2 : 개체 특성·희귀도·친밀도·숙련도 복원 (구 세이브는 기본값) */
       applyMonMeta(m, mon);
       return m;
-    });
+    }).filter(Boolean);
     if (!Game.party.length) Game.party = [makeMonster('igniryeong', 5)];
     Game.party.forEach(m => {
       Game.dex.seen[m.id] = true; Game.dex.caught[m.id] = true;
@@ -28369,6 +28386,24 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     return new TextDecoder().decode(bytes);
   }
   const SAVE_CODE_HEAD = 'MAV16';
+  /* v22.4 : 코드 안의 몬스터가 실제 종족·레벨인지 먼저 검사한다.
+     잘못된 코드를 그대로 적용하면 기존 세이브를 덮어쓴 뒤 로드가 깨지므로, 읽기 단계에서 거른다. */
+  function saveCodeMonIssue(d) {
+    const lists = [['파티', Array.isArray(d.party) ? d.party : []], ['보관함', Array.isArray(d.box) ? d.box : []]];
+    for (let li = 0; li < lists.length; li++) {
+      const label = lists[li][0], list = lists[li][1];
+      for (let i = 0; i < list.length; i++) {
+        const m = list[i];
+        if (!m || typeof m !== 'object' || Array.isArray(m)) return label + '의 몬스터 정보가 손상되었어요.';
+        const sid = migrateSpeciesId(m.id);
+        if (!sid || !SPECIES[sid]) return label + '에 알 수 없는 몬스터(' + String(m.id) + ')가 들어 있어요.';
+        const lv = Number(m.level);
+        /* 특별 캐릭터(봉식 Lv.70 등)의 기존 세이브를 막지 않도록 100까지 허용한다 */
+        if (!isFinite(lv) || lv < 1 || lv > 100) return label + '의 몬스터 레벨 정보가 올바르지 않아요.';
+      }
+    }
+    return '';
+  }
   function saveCodeMake() {
     saveGame(true);
     let raw = '{}';
@@ -28399,6 +28434,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     let d;
     try { d = JSON.parse(json); } catch (e) { return { ok: false, msg: '세이브 형식이 아니에요.' }; }
     if (!d || typeof d !== 'object' || !Array.isArray(d.party)) return { ok: false, msg: '몬스터 어드벤처 세이브 코드가 아니에요.' };
+    const monIssue = saveCodeMonIssue(d);
+    if (monIssue) return { ok: false, msg: monIssue + ' 기존 세이브는 그대로 두었어요.' };
     /* v22.0 : MAV16(구버전) 코드도 신규 필드 기본값을 채워 안전하게 올린다 */
     d = migrateSave(d) || d;
     return { ok: true, data: d };
@@ -30665,6 +30702,13 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   function buyItem(itemId, qty) {
     const it = ITEMS[itemId];
     if (!it) return false;
+    /* v22.4 : 한 번 사면 계속 쓰는 물건은 중복 구매로 코인을 낭비하지 않게 막는다 */
+    const uniqueItem = { headbag: 1, bicycle: 1, boat: 1 };
+    if (uniqueItem[itemId] && (Game.bag[itemId] || 0) > 0) {
+      toast('이미 가지고 있어요 · ' + it.name);
+      Sound.cancel();
+      return false;
+    }
     let n = Math.max(1, Math.floor(qty || 1));
     const maxQty = shopMaxQty(itemId);
     if (maxQty < 1) { toast('코인이 부족해요'); Sound.cancel(); return false; }
@@ -31414,7 +31458,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     on: false, role: 'A', ref: null, room: null,
     teams: { A: [], B: [] }, st: null, myActs: null, log: '', done: false,
     panel: null, step: 0, picks: null,
-    resolve: null
+    resolve: null, startedAt: 0, leftTimer: null
   };
 
   function dblInitState(teams) {
@@ -31447,6 +31491,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   function dblAdoptRoom(v) {
     if (!v || v.mode !== 'double' || !v.host || !v.guest) return;
     if (!v.host.party || !v.guest.party) return;
+    if (!Dbl.on) Dbl.startedAt = Date.now();
     Dbl.on = true;
     Dbl.role = Pvp.role || 'A';
     Dbl.ref = Pvp.ref;
@@ -31714,6 +31759,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
   function dblClose(silent, keepRoom) {
     if (Dbl.ref && !keepRoom) { try { Dbl.ref.remove(); } catch (e) {} }
+    if (Dbl.leftTimer) { clearTimeout(Dbl.leftTimer); Dbl.leftTimer = null; }
+    Dbl.startedAt = 0;
     Dbl.on = false; Dbl.ref = null; Dbl.room = null; Dbl.st = null; Dbl.teams = { A: [], B: [] };
     Dbl.myActs = null; Dbl.picks = null; Dbl.done = false;
     const p = $('dblPanel');
@@ -32152,6 +32199,25 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       try { Pvp.ref.update({ status: 'battle', startedAt: Date.now() }); } catch (e) {}
     }
     if (v.mode === 'double') {
+      /* v22.4 : 2대2 더블에서 상대가 나가면 패널이 남지 않게 종료한다 */
+      if (Dbl.on && v.online && v.online[pvpFoeRole()] !== true) {
+        const wait2 = Math.max(0, 5000 - (Date.now() - (Dbl.startedAt || 0)));
+        if (wait2 > 0) {
+          if (!Dbl.leftTimer) {
+            Dbl.leftTimer = setTimeout(function () {
+              Dbl.leftTimer = null;
+              if (Dbl.on && Dbl.room && Dbl.room.online && Dbl.room.online[pvpFoeRole()] !== true) {
+                try { toast('상대가 방을 떠났어요 · 2대2 배틀을 종료합니다'); } catch (e) {}
+                dblClose(true);
+              }
+            }, wait2 + 400);
+          }
+        } else {
+          try { toast('상대가 방을 떠났어요 · 2대2 배틀을 종료합니다'); } catch (e) {}
+          dblClose(true);
+          return;
+        }
+      }
       if ((v.status === 'battle' || v.status === 'done' || v.forfeit) && v.host && v.guest && v.host.party && v.guest.party) dblAdoptRoom(v);
       return;
     }
@@ -32160,12 +32226,29 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       return;
     }
     if (Pvp.battleOn) {
-      if (v.online && Date.now() - Pvp.startedAt > 5000 && v.online[pvpFoeRole()] !== true) {
-        pvpEndBy('left');
-        return;
-      }
+      pvpFoeLeftCheck();
       pvpTryResolve();
     }
+  }
+
+  /* v22.4 : 상대가 방을 떠났는지 — 방 변경 시점에 5초 유예가 안 지났어도
+     주기 점검에서 다시 확인해 배틀이 영원히 멈추지 않게 한다. */
+  function pvpFoeLeftCheck() {
+    if (!Pvp.battleOn || Pvp.ended) return false;
+    const room = Pvp.room;
+    if (!room || !room.online) return false;
+    if (room.online[pvpFoeRole()] === true) return false;
+    /* 시작 직후엔 상대의 online 기록이 늦게 도착할 수 있어 5초 유예를 둔다.
+       유예 중이면 한 번만 타이머를 걸어 두고, 지난 뒤 다시 확인한다. */
+    const wait = Math.max(0, 5000 - (Date.now() - (Pvp.startedAt || 0)));
+    if (wait > 0) {
+      if (!Pvp.leftTimer) {
+        Pvp.leftTimer = setTimeout(function () { Pvp.leftTimer = null; pvpFoeLeftCheck(); }, wait + 400);
+      }
+      return false;
+    }
+    pvpEndBy('left');
+    return true;
   }
 
   function pvpCancel() {
@@ -32358,6 +32441,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     pvpStopTimers();
     Pvp.waitTimer = setInterval(function () {
       if (!Pvp.battleOn) { pvpStopTimers(); return; }
+      if (pvpFoeLeftCheck()) return;
       pvpTickWait();
       pvpTryResolve();
     }, 700);
@@ -32371,6 +32455,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   function pvpStopTimers() {
     if (Pvp.waitTimer) { clearInterval(Pvp.waitTimer); Pvp.waitTimer = null; }
     if (Pvp.timeoutTimer) { clearInterval(Pvp.timeoutTimer); Pvp.timeoutTimer = null; }
+    if (Pvp.leftTimer) { clearTimeout(Pvp.leftTimer); Pvp.leftTimer = null; }
   }
 
   function pvpTryResolve() {
@@ -32676,14 +32761,14 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     t.classList.remove('hide');
     t.innerHTML =
       '<h1><small>STARLIGHT MONSTER</small>몬스터 어드벤처</h1>' +
-      '<div class="sub">― 별빛 섬의 수호자 · 48개 지역, 새벽 지방 · 여명 대륙까지 ―</div>' +
+      '<div class="sub">― 별빛 섬의 수호자 · 68개 지역, 새벽 지방 · 여명 대륙까지 ―</div>' +
       '<div class="btns">' +
       '<button class="tbtn" id="btnNew">새 모험 시작<small>루나 박사가 기다리고 있어요</small></button>' +
       '<button class="tbtn" id="btnContinue"' + (save ? '' : ' disabled') + '>' + (save ? '이어하기' : '저장된 기록 없음') + '<small>' + (save ? '저장된 모험 불러오기' : '새 모험을 시작하세요') + '</small></button>' +
       '<button class="tbtn" id="btnFriend">친구 대전<small>방 코드로 만나는 온라인 대전</small></button>' +
       '<button class="tbtn code" id="btnCode">세이브 코드로 시작</button>' +
       '</div>' +
-      '<div class="ver">PROTOTYPE v22.3 · 스토리 3장 · 지역 이벤트 · 숨은 의뢰 · 전설 기록</div>' +
+      '<div class="ver">PROTOTYPE v22.4 · 스토리 3장 · 지역 이벤트 · 숨은 의뢰 · 전설 기록</div>' +
       '<div class="hintline">소리를 켜면 더 즐거워요 · 카드 우측 상단 SOUND</div>';
     let armed = false;
     $('btnNew').addEventListener('click', () => {
@@ -32870,7 +32955,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     hideTitle();
     Game.mode = 'field';
     Game.started = true;
-    placePlayer('starlight', 6, 9, 'down');
+    /* v22.4 : 시작 좌표가 건물 안이면 가장 가까운 이동 가능 칸으로 — 새 모험 직후 이동 불능 방지 */
+    const startSp = safeStart(MAPS.starlight, 8, 8);
+    placePlayer('starlight', startSp.x, startSp.y, 'down');
     $('hud').style.display = '';
     updateHud();
     saveGame(true);
@@ -32917,6 +33004,12 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     Game.title = ''; Game.achievements = {}; Game.guardianSeals = {};
     Game.traits = {}; Game.rarity = {}; Game.friendship = {}; Game.moveMastery = {};
     Game.story = null; Game.storyLock = false;
+    /* v22.4 : 새 모험은 보관함·탐험 기록·대전 전적·탈것·길안내도 처음부터 */
+    Game.box = [];
+    Game.discoveries = {};
+    Game.pvpRecord = null; Game.coopRecord = null;
+    Game.ride = null; Game.rideBack = null; Game.nav = null;
+    Game.lastExp = 0;
     $('hud').style.display = '';
     placePlayer('lab', 6, 5, 'up');
     updateHud();
@@ -36615,7 +36708,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '22.3';
+  const APP_VERSION = '22.4';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -38838,7 +38931,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     openTripleMenu, openTriplePick, startTripleSwap, startTripleSim, Sim, triRender, simResolve, simPickMove, simPickTarget, simClose, openEliteChoice,
     BoxUI, openBoxMonDetail, openBoxCompare, openTraitPick, tripleEnemyTeam,
     follower, followerMon, talkToFollower, lampsOf, bigTree, treeKindOf, fieldLightMood,
-    version: '22.0',
+    version: APP_VERSION,
     /* v22.0-p4 : 검증용 — 무한탑 · 고대 수호자 · 일일/주간 · 업적/칭호 · 조건부 전설 */
     towerUnlocked, towerUnlockText, towerRuleFor, towerEnemyTeam, towerLevelFor, towerCoinFor,
     startTowerFloor, openTower, openTowerResult, openTowerFail, openTowerShop, towerTimeOut, Tower,
