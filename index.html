@@ -3624,6 +3624,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
   function consumeBag(id) {
     if ((Game.bag[id] || 0) <= 0) return false;
+    try { s10OnItemUse(id); } catch (e) {}
     Game.bag[id]--;
     if (Game.bag[id] <= 0) delete Game.bag[id];
     updateHud();
@@ -13552,7 +13553,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     coopRecord: null,
     /* v22.2 : 소리·연출 설정 · 탐험 기록 (숨은 조각 · 발견한 장소) */
     audio: null,
-    discoveries: {}
+    discoveries: {},
+    /* v22.5 STEP 10 : 시즌·프로필·도감 연구·무한탑 규칙·재도전·협동·랭킹 */
+    s10: null
   };
   Game.name = nickLoad();
   function hasBadge(id) { return Game.badges.indexOf(id) >= 0; }
@@ -13876,6 +13879,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     Game.map = mapId;
     Game.visited[mapId] = true;
     try { questEvent('visit', 1, mapId); } catch (e) {}
+    try { s10OnEnterArea(mapId); } catch (e) {}
     const m = mapOf(mapId);
     player.x = x; player.y = y;
     player.px = x * TS; player.py = y * TS;
@@ -13909,7 +13913,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   const SAVE_KEY = 'monster_adventure_starlight_v1';
   /* v22.0 : 세이브 형식 버전 — 구버전(MAV16 포함)은 migrateSave 가 기본값을 채워 올린다 */
   const SAVE_VERSION = 22;
-  const SAVE_BUILD = '22.4';
+  const SAVE_BUILD = '22.5';
   /* v13 : 파티 정원 — 기본 6마리, 최상급 가방을 사면 8마리 */
   const PARTY_CAP_BASE = 6;
   function partyCap() { return (Game.bag && Game.bag.headbag > 0) ? 8 : PARTY_CAP_BASE; }
@@ -14160,6 +14164,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         audio: (typeof AudioPref !== 'undefined' ? AudioPref.data() : (Game.audio || null)),
         discoveries: Game.discoveries || {},
         story: (typeof Game.story !== 'undefined') ? (Game.story || null) : null,
+        /* v22.5 STEP 10 : 시즌·프로필·도감 연구·무한탑·재도전·협동·랭킹 */
+        s10: Game.s10 || null,
         savedAt: Date.now()
       };
       /* 이전 세이브에만 있는 필드(앞으로 추가될 항목 포함)는 지우지 않고 그대로 보존 */
@@ -14231,6 +14237,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (!out.discoveries || typeof out.discoveries !== 'object' || Array.isArray(out.discoveries)) out.discoveries = {};
     /* v22.3 : 스토리 진행 — 구버전·MAV16 은 null 로 두고 처음부터 시작한다 */
     if (out.story === undefined) out.story = null;
+    /* v22.5 : STEP 10 상태 — 없으면 null (로드 시 기본값을 채운다) */
+    if (out.s10 === undefined) out.s10 = null;
     return out;
   }
   function loadGame() {
@@ -14277,6 +14285,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     Game.discoveries = (d.discoveries && typeof d.discoveries === 'object') ? d.discoveries : {};
     Game.story = (d.story && typeof d.story === 'object' && !Array.isArray(d.story)) ? d.story : null;
     Game.storyLock = false;
+    /* v22.5 : STEP 10 상태 복원 (기존 세이브에는 없으므로 null) */
+    Game.s10 = (d.s10 && typeof d.s10 === 'object' && !Array.isArray(d.s10)) ? d.s10 : null;
     /* v22.2 : 세이브에 담긴 소리·연출 설정을 이 기기에도 적용 */
     if (Game.audio) { try { AudioPref.fromSave(Game.audio); } catch (e) {} }
     Game.controlMode = (d.controlMode === 'stick') ? 'stick' : 'dpad';
@@ -14909,6 +14919,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
 
   function talkTo(npc) {
+    try { s10OnNpcTalk(npc); } catch (e) {}
     if (window.__MA_STORY_TALK) { try { if (window.__MA_STORY_TALK(npc)) return; } catch (e) { console.error(e); } }
     if (npc.kind === 'triple') {
       npcSay(npc, npc.lines || ['3대3로 겨뤄 볼 텐가?', '한 마리씩 차례로 나서는 교체형, 세 마리가 한꺼번에 서는 동시 출전형 — 둘 다 준비돼 있지.'], null,
@@ -14917,6 +14928,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     }
     if (npc.kind === 'questboard') { npcSay(npc, npc.lines, null, { onClose: function () { openQuestReview(); } }); return; }
     if (npc.kind === 'legendkeeper') { npcSay(npc, npc.lines, null, { onClose: function () { openQuests('mission'); } }); return; }
+    /* v22.5 : 시즌 안내인 */
+    if (npc.kind === 'season') { npcSay(npc, npc.lines || s10SeasonDef().intro, null, { onClose: function () { openS10Season(); } }); return; }
     if (npc.kind === 'duoaltar') { npcSay(npc, npc.lines, null, { onClose: function () { openMultiHub(); } }); return; }
     if (npc.kind === 'nurse') { openNurseDialog(npc); return; }
     if (npc.kind === 'shop') { npcSay(npc, npc.lines, () => openShop()); return; }
@@ -15220,6 +15233,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         name: sp.label || '숨은 조각', area: Game.map,
         areaName: (mapOf(Game.map) || {}).name || '', at: Date.now(), lore: sp.lore || ''
       };
+      try { s10OnSpot(); } catch (e) {}
     }
     try { Sound.discover(); } catch (e) { try { Sound.ok(); } catch (e2) {} }
     updateHud();
@@ -19122,12 +19136,14 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
   function markSeen(id) {
     Game.dex.seen[id] = true;
+    try { s10NoteSeen(id); } catch (e) {}
     if (!Game.dex.firstSeen) Game.dex.firstSeen = {};
     if (!Game.dex.firstSeen[id]) Game.dex.firstSeen[id] = Date.now();
   }
   function markCaught(id) {
     Game.dex.seen[id] = true;
     Game.dex.caught[id] = true;
+    try { s10NoteCaught(id); } catch (e) {}
     if (!Game.dex.firstSeen) Game.dex.firstSeen = {};
     if (!Game.dex.firstSeen[id]) Game.dex.firstSeen[id] = Date.now();
     if (!Game.dex.firstCaught) Game.dex.firstCaught = {};
@@ -20255,6 +20271,15 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (Game.bag[id] <= 0) delete Game.bag[id];
     updateHud();
     const item = ITEMS[id];
+    /* v22.5 : 무한탑 회복 봉인 규칙 */
+    if (item && item.heal && Battle.tower && Battle.tower.rule && Battle.tower.rule.noHeal) {
+      Game.bag[id] = (Game.bag[id] || 0) + 1;
+      updateHud();
+      await sayBattle('이 층에서는 회복 아이템을 쓸 수 없다! 회복 봉인 규칙이다.');
+      showCommandMenu();
+      return;
+    }
+    try { s10OnItemUse(id); } catch (e) {}
     if (item.ball) {
       if (Battle.kind !== 'wild' && Battle.kind !== 'legend') {
         await sayBattle('이 상대에게는 볼을 쓸 수 없다!');
@@ -20364,9 +20389,11 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       /* v22.0-p4 : 포획·희귀·전설 기록 (일일/주간 의뢰·업적) */
       try {
         questEvent('catch', 1);
+        try { questEvent('catchtype', 1, monTypes(e)); } catch (eT) {}
         if (e.var && e.var !== 'normal') questEvent('rare', 1);
         if (SPECIES[e.id] && SPECIES[e.id].legend) questEvent('legend', 1);
         achCheckAll();
+        try { s10OnCatch(e); } catch (eS) {}
       } catch (errQ) {}
       // v7 : 야생 완화 배율은 야생일 때만. 동료가 되면 원래 성장치로 되돌린다.
       if (e.wildScale && e.wildScale < 1) {
@@ -20717,6 +20744,12 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     let dmg = Math.floor(((2 * actor.level / 5 + 2) * pw * atkStat / defStat) / 50) + 2;
     if (crit) dmg = Math.floor(dmg * 1.5);
     dmg = Math.max(1, Math.floor(dmg * mult * (0.85 + Math.random() * 0.15)));
+    /* v22.5 : 무한탑 속성 봉인 — 지정 속성이 아닌 기술은 위력 55% */
+    try {
+      if (side === 'player' && Battle.tower && Battle.tower.rule && Battle.tower.rule.onlyType && moveType !== Battle.tower.rule.onlyType) {
+        dmg = Math.max(1, Math.floor(dmg * 0.55));
+      }
+    } catch (e) {}
     /* v15.4 : v7 의 '아군 초반 +12%' 보정은 스타터 초반 공격 보정(+34%)과 겹쳐
        보통 상성 기본기가 야생을 한 방에 쓰러뜨리는 원인이었다. 제거하고
        야생 HP 완화 폭도 줄여 2~3방 리듬으로 맞춘다. */
@@ -25593,6 +25626,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     Music.fanfare('win');
     /* v22.0-p4 : 전투 승리 기록 (업적·일일 의뢰) */
     try { questEvent('win', 1); } catch (e) {}
+    try { s10OnWin(Battle.kind); } catch (e) {}
     /* v22.0-p2 : 함께 싸운 동료와 더 가까워진다 */
     try {
       const roster = Battle.roster || Game.party;
@@ -25678,6 +25712,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       await sayBattle('무한탑 ' + fl + '층 돌파!');
       await sayBattle('무한탑 코인 +' + gain + ' (보유 ' + Game.towerCoins + ')');
       try { questEvent('tower', fl); } catch (e) {}
+      try { s10OnTowerClear(fl, tf.rule); } catch (e) {}
       updateHud();
       saveGame(true);
       endBattle();
@@ -25709,6 +25744,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
           }
         });
       }, 320);
+      return;
+    } else if (kind === 's10') {
+      await s10WinBattle();
       return;
     } else {
       await sayBattle('트레이너 ' + J(Battle.trainer ? Battle.trainer.name : '', '과의', '와의') + ' 승부에서 이겼다!');
@@ -25767,6 +25805,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       const fl = (Battle.tower && Battle.tower.floor) || 1;
       await sayBattle('무한탑의 시험이 끝났다...');
       endBattle();
+      Tower.streak = 0;
       Game.party.forEach(m => { m.hp = m.maxhp; m.moves.forEach(mv => mv.pp = mv.maxpp); });
       updateHud();
       saveGame(true);
@@ -25784,9 +25823,19 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       }, 300);
       return;
     }
+    if (Battle.kind === 's10') {
+      const info = Battle.trainer && Battle.trainer.s10;
+      await sayBattle('눈앞이 캄캄해졌다...');
+      endBattle();
+      Game.party.forEach(m => { m.hp = m.maxhp; m.moves.forEach(mv => mv.pp = m.maxpp); });
+      updateHud();
+      saveGame(true);
+      setTimeout(function () { try { openS10BossFail(info ? info.def : null, info ? info.stage : 0); } catch (e) {} }, 260);
+      return;
+    }
     await sayBattle('눈앞이 캄캄해졌다...');
     endBattle();
-    Game.party.forEach(m => { m.hp = m.maxhp; m.moves.forEach(mv => mv.pp = mv.maxpp); });
+    Game.party.forEach(m => { m.hp = m.maxhp; m.moves.forEach(mv => mv.pp = m.maxpp); });
     placePlayer('heal_starlight', 6, 7, 'up');
     setTimeout(() => {
       say('간호사', ['정신이 들었나요? 몬스터들이 걱정해서 달려왔어요.', '모두 회복시켜 두었답니다. 다시 힘내요!'], null);
@@ -26886,6 +26935,10 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     add('📖 스토리', () => { if (window.__MA_STORY_OPEN) window.__MA_STORY_OPEN('main'); }, 'hot');
     add('무한탑', () => openTower());
     add('업적·칭호', () => openAchievements());
+    add('🌟 시즌', () => openS10Season(), 'hot');
+    add('🪪 프로필', () => openS10Profile());
+    add('🏆 재도전·고난도 보스', () => openS10BossHub());
+    add('📊 랭킹', () => openS10Ranking());
     add('상성표', () => openTypeChart());
     add('친구 대전', () => openPvpLobby());
     add('멀티플레이·전용 아레나', () => openMultiHub(), 'hot');
@@ -29843,6 +29896,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
   function p4RenderDailyWeekly(body) {
     ensureQuestBoards();
+    try { body.appendChild(s10ResetCard()); } catch (e) {}
     body.appendChild(el('div', 'infoCard',
       '<b>오늘의 의뢰 · ' + Game.daily.key + '</b>' +
       '<div class="slotNote">날짜가 바뀌면 새 일일 의뢰 3개가 자동으로 갱신됩니다. 보상은 각 의뢰에서 직접 받습니다.</div>'));
@@ -30453,6 +30507,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         openDex();
       });
     });
+    try { body.appendChild(s10DexSummaryCard()); } catch (e) {}
     body.appendChild(counts);
     const shown = SPECIES_IDS.filter(id => {
       if (DexFilter === 'all') return true;
@@ -30540,6 +30595,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
         : '기록 없음 (야생에서 낮은 확률로 등장)') +
       statLine('개체 특성', '포획한 개체마다 6종 중 하나 — ' + TRAIT_ORDER.map(k => TRAITS[k].name).join(' · '));
     body.appendChild(dexInfo);
+    try { body.appendChild(s10DexInfoCard(id)); } catch (e) {}
     const st = el('div', 'infoCard',
       statLine('HP', sp.base.hp) + statLine('공격', sp.base.atk) + statLine('방어', sp.base.def) + statLine('스피드', sp.base.spd) +
       statLine('등급', rarityOf(id).name + ' · ' + (RARITY_ORDER.indexOf(rarityKeyOf(id)) + 1) + '/6 (야생 출현 가중치 ' + rarityOf(id).weight.toFixed(2) + ')') +
@@ -32768,7 +32824,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       '<button class="tbtn" id="btnFriend">친구 대전<small>방 코드로 만나는 온라인 대전</small></button>' +
       '<button class="tbtn code" id="btnCode">세이브 코드로 시작</button>' +
       '</div>' +
-      '<div class="ver">PROTOTYPE v22.4 · 스토리 3장 · 지역 이벤트 · 숨은 의뢰 · 전설 기록</div>' +
+      '<div class="ver">PROTOTYPE v22.5 · 시즌 5테마 · 업적/프로필 · 도감 연구 · 무한탑 확장 · 재도전 · 랭킹</div>' +
       '<div class="hintline">소리를 켜면 더 즐거워요 · 카드 우측 상단 SOUND</div>';
     let armed = false;
     $('btnNew').addEventListener('click', () => {
@@ -33004,6 +33060,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     Game.title = ''; Game.achievements = {}; Game.guardianSeals = {};
     Game.traits = {}; Game.rarity = {}; Game.friendship = {}; Game.moveMastery = {};
     Game.story = null; Game.storyLock = false;
+    Game.s10 = null;
     /* v22.4 : 새 모험은 보관함·탐험 기록·대전 전적·탈것·길안내도 처음부터 */
     Game.box = [];
     Game.discoveries = {};
@@ -34635,6 +34692,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     return 58 + Math.round((n - 100) * 0.65);
   }
   function towerRuleFor(n) {
+    /* v22.5 : 101층~ 무한 도전 확장 규칙 */
+    if (n > 100) { try { if (window.__MA_S10_TOWER_RULE) { const r = window.__MA_S10_TOWER_RULE(n); if (r) return r; } } catch (e) {} }
     if (n === 100) return { key: 'final', name: '최종 시험', desc: '무한탑의 주인이 직접 나선다. 모든 힘이 15% 강화된다.', mods: { atk: 1.15, def: 1.15, spd: 1.15 } };
     if (n === 50) return { key: 'special', name: '특별 보스 · 각성', desc: '50층의 주인이 피의 계약으로 깨어난다. 공격이 20% 높다.', mods: { atk: 1.20, spd: 1.10 } };
     if (n % 10 === 0) return { key: 'major', name: '주요 보스', desc: '10층마다 기다리는 주인. 공격·방어가 18% 강화된다.', mods: { atk: 1.18, def: 1.18, spd: 1.08 } };
@@ -34643,6 +34702,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     return TOWER_RULES[idx];
   }
   function towerEnemyTeam(n, rule) {
+    if (n > 100) { try { if (window.__MA_S10_TOWER_TEAM) { const t = window.__MA_S10_TOWER_TEAM(n); if (t && t.length) return t; } } catch (e) {} }
     const R = seeded(hashStr('tower|' + n));
     const lv = towerLevelFor(n);
     const pickFrom = function (arr, k) {
@@ -34684,6 +34744,9 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (Game.mode === 'battle' || !Game.party.length) return false;
     n = Math.max(1, n | 0);
     const rule = towerRuleFor(n);
+    /* v22.5 : 무한 도전 규칙 — 속성/지정 몬스터 출전 제한 */
+    const pre = (window.__MA_S10_TOWER_ENTER ? window.__MA_S10_TOWER_ENTER(n, rule) : { ok: true });
+    if (!pre.ok) { toast(pre.msg || '출전 조건을 확인하세요'); Sound.cancel(); return false; }
     const team = towerEnemyTeam(n, rule).map(function (t) { return makeMonster(t.id, t.level); });
     Tower.active = true;
     Tower.floor = n;
@@ -34693,7 +34756,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       kind: 'tower',
       trainer: { id: 'tower_' + n, name: '무한탑 ' + n + '층의 수호자', kind: 'tower' },
       enemyTeam: team,
-      tower: { floor: n, rule: rule, mods: rule.mods || {} }
+      tower: { floor: n, rule: rule, mods: rule.mods || {} },
+      roster: pre.roster || null
     });
     return true;
   }
@@ -34739,6 +34803,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       TOWER_RULES.map(function (r) { return '· <b>' + r.name + '</b> — ' + r.desc; }).join('<br>') +
       '<br>· <b>보스 층</b> — 5·10층 단위 보스, 50층 특별 보스, 100층 최종 보스</div>');
     body.appendChild(rules);
+    try { s10TowerPanel(body); } catch (e) {}
     body.appendChild(el('div', 'emptyNote', '무한탑 코인은 교환소에서 마스터볼·PP업·진화의 돌·최상급 가방으로 바꿀 수 있어요.'));
     const back = el('button', 'menuBtn', '← 메뉴');
     back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
@@ -34797,6 +34862,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     clearCommands();
     try { await sayBattle('무한탑의 시계가 멈췄다! 제한 턴을 넘겼다...'); } catch (e) {}
     endBattle();
+    Tower.streak = 0;
     Game.party.forEach(function (m) { m.hp = m.maxhp; m.moves.forEach(function (mv) { mv.pp = mv.maxpp; }); });
     updateHud();
     saveGame(true);
@@ -34873,11 +34939,11 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     w_evolve3: { name: '성장 주간', type: 'evolve', goal: 3, desc: '몬스터 3마리 진화시키기', reward: { coins: 4500, items: { ppup: 1, treat: 2 } } }
   };
   function p4DayKey(d) {
-    const t = d || new Date();
+    const t = (d instanceof Date) ? d : ((d === undefined || d === null) ? ((typeof s10Date === 'function') ? s10Date() : new Date()) : new Date(d));
     return t.getFullYear() + '-' + pad2(t.getMonth() + 1) + '-' + pad2(t.getDate());
   }
   function p4WeekKey(d) {
-    const t = new Date((d || new Date()).getTime());
+    const t = new Date(((d instanceof Date) ? d : ((d === undefined || d === null) ? ((typeof s10Date === 'function') ? s10Date() : new Date()) : new Date(d))).getTime());
     t.setHours(0, 0, 0, 0);
     t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
     const w1 = new Date(t.getFullYear(), 0, 4);
@@ -34917,7 +34983,19 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (!board) return;
     (board.ids || []).forEach(function (id) {
       const def = p4BoardDef(board, id);
-      if (!def || def.type !== type || (board.claimed && board.claimed[id])) return;
+      if (!def || (board.claimed && board.claimed[id])) return;
+      /* v22.5 : 속성 전투 · 속성 포획 · 지역 탐험 의뢰 매칭 */
+      if (def.type === 'typebattle') {
+        if (type !== 'typebattle_' + def.typeKey) return;
+      } else if (def.type === 'catchtype') {
+        if (type !== 'catchtype' || !extra || extra.indexOf(def.typeKey) < 0) return;
+      } else if (def.type === 'region') {
+        if (type !== 'region' || extra !== def.area) return;
+        board.prog[id] = 1;
+        return;
+      } else if (def.type !== type) {
+        return;
+      }
       if (type === 'visit') {
         if (!board.visited) board.visited = {};
         if (extra) {
@@ -34942,6 +35020,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     Game.stats[type] = (Game.stats[type] || 0) + (n || 1);
     p4BoardAdd(Game.daily, type, n || 1, extra);
     p4BoardAdd(Game.weekly, type, n || 1, extra);
+    try { s10Count(type, n || 1); } catch (e) {}
     achCheckAll();
     const now = Date.now();
     if (now - p4QuestSaveAt > 1400) { p4QuestSaveAt = now; try { saveGame(true); } catch (e) {} }
@@ -35013,6 +35092,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       try { ok = !!a.cond(); } catch (e) { ok = false; }
       if (!ok) return;
       Game.achievements[a.id] = true;
+      try { if (a.reward && typeof s10AchReward === 'function') s10AchReward(a); } catch (eR) {}
       gained.push(a);
     });
     if (gained.length) {
@@ -35045,42 +35125,70 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     toast('칭호를 해제했어요');
     try { if (window.__MA_MULTI && window.__MA_MULTI.push) window.__MA_MULTI.push(); } catch (e) {}
   }
-  function openAchievements() {
+  function openAchievements(cat) {
     hideSheets();
     const { body } = openSheet('업적 · 칭호');
+    const cur = (cat && S10_ACH_CAT[cat]) ? cat : 'all';
     const earned = achEarnedCount();
+    const cats = ['all', 'explore', 'collect', 'battle', 'growth'];
     body.appendChild(el('div', 'infoCard',
       '<b>업적 ' + earned + ' / ' + ACH_LIST.length + '</b>' +
-      '<div class="slotNote">업적을 달성하면 칭호를 얻습니다. 칭호를 장착하면 캐릭터 머리 위와 실시간 접속자 목록에 표시됩니다.<br>' +
+      s10Bar(earned, ACH_LIST.length, '#2f6b5e') +
+      '<div class="slotNote">업적을 달성하면 칭호와 보상을 받습니다. 칭호를 장착하면 캐릭터 머리 위와 접속자 목록에 표시됩니다.<br>' +
       '현재 칭호 · <b>' + (titleEquippedName() ? '「' + titleEquippedName() + '」' : '없음') + '</b></div>'));
     if (Game.title) {
       const off = el('button', 'menuBtn', '칭호 해제');
       off.type = 'button'; off.style.width = '100%';
-      off.addEventListener('click', function (ev) { ev.preventDefault(); unequipTitle(); openAchievements(); });
+      off.addEventListener('click', function (ev) { ev.preventDefault(); unequipTitle(); openAchievements(cur); });
       body.appendChild(off);
     }
-    ACH_LIST.forEach(function (a) {
-      const got = !!(Game.achievements && Game.achievements[a.id]);
-      const cur = Game.title === a.id;
-      const card = el('div', 'infoCard');
-      card.innerHTML = '<div class="slotHead"><b>' + a.name + '</b> ' +
-        (got ? '<span class="tag" style="background:#5faa52;font-size:.72em">달성</span>'
-              : '<span class="tag" style="background:#8a9a90;font-size:.72em">미달성</span>') +
-        (cur ? ' <span class="tag" style="background:#e0a326;font-size:.72em">장착 중</span>' : '') + '</div>' +
-        '<div class="slotNote">' + a.desc + '<br><b>칭호</b> 「' + a.title + '」</div>';
-      if (got && !cur) {
-        const b = el('button', 'menuBtn', '이 칭호 장착');
-        b.type = 'button'; b.style.marginTop = '.25em';
-        b.addEventListener('click', function (ev) { ev.preventDefault(); if (equipTitle(a.id)) openAchievements(); });
-        card.appendChild(b);
-      }
-      body.appendChild(card);
+    const bar = el('div', 'menuGrid');
+    cats.forEach(function (k) {
+      const meta = S10_ACH_CAT[k];
+      const label = k === 'all' ? '전체' : (meta.icon + ' ' + meta.name);
+      const b = el('button', 'menuBtn' + (k === cur ? ' hot' : ''), label);
+      b.type = 'button';
+      b.addEventListener('click', function (ev) { ev.preventDefault(); Sound.blip(); openAchievements(k); });
+      bar.appendChild(b);
     });
+    body.appendChild(bar);
+    const list = ACH_LIST.filter(function (a) { return cur === 'all' || s10AchCategoryOf(a) === cur; });
+    const byCat = {};
+    list.forEach(function (a) { const c = s10AchCategoryOf(a); (byCat[c] = byCat[c] || []).push(a); });
+    cats.slice(1).forEach(function (c) {
+      if (!byCat[c] || !byCat[c].length) return;
+      const meta = S10_ACH_CAT[c];
+      const gotN = byCat[c].filter(function (a) { return Game.achievements && Game.achievements[a.id]; }).length;
+      body.appendChild(el('div', 'slotHead', '<b>' + meta.icon + ' ' + meta.name + '</b> <span style="font-weight:400;font-size:.82em;color:#6b6a5c">' + gotN + ' / ' + byCat[c].length + '</span>'));
+      byCat[c].forEach(function (a) {
+        const got = !!(Game.achievements && Game.achievements[a.id]);
+        const isCur = Game.title === a.id;
+        const card = el('div', 'infoCard');
+        card.innerHTML = '<div class="slotHead"><b>' + a.name + '</b> ' +
+          (got ? '<span class="tag" style="background:#5faa52;font-size:.72em">달성</span>'
+               : '<span class="tag" style="background:#8a9a90;font-size:.72em">🔒 미달성</span>') +
+          (isCur ? ' <span class="tag" style="background:#e0a326;font-size:.72em">장착 중</span>' : '') + '</div>' +
+          '<div class="slotNote">' + a.desc + '<br><b>칭호</b> 「' + a.title + '」' +
+          (a.reward ? '<br><b>보상</b> ' + p4RewardText(a.reward) + (S10().achRewarded[a.id] ? ' · 수령 완료' : '') : '') +
+          (a.goal ? '<br><b>진행</b> ' + s10AchCur(a) + ' / ' + a.goal : '') + '</div>' +
+          (a.goal ? s10Bar(s10AchCur(a), a.goal, got ? '#5faa52' : '#b8860b') : '');
+        if (got && !isCur) {
+          const b = el('button', 'menuBtn', '이 칭호 장착');
+          b.type = 'button'; b.style.marginTop = '.25em';
+          b.addEventListener('click', function (ev) { ev.preventDefault(); if (equipTitle(a.id)) openAchievements(cur); });
+          card.appendChild(b);
+        }
+        body.appendChild(card);
+      });
+    });
+    if (!list.length) body.appendChild(el('div', 'emptyNote', '이 카테고리에는 아직 업적이 없어요.'));
+    body.appendChild(el('div', 'emptyNote', '업적 보상(코인·아이템)은 달성 즉시 한 번만 지급됩니다. 잠긴 칭호는 조건과 진행도가 표시돼요.'));
     const back = el('button', 'menuBtn', '← 메뉴');
     back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
     back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openMenu(); });
     body.appendChild(back);
   }
+
   function drawOwnTitleTag(g, x, topY, text) {
     if (!text) return;
     g.save();
@@ -35944,6 +36052,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   function duoClaim(room) {
     if (!room || !room.st || room.st.winner !== 'A') return false;
     const d = duoDef(room.type);
+    /* v22.5 : 주간 협동 보스는 주 1회만 보상 */
+    try { if (window.__MA_S10_DUO_GATE && !window.__MA_S10_DUO_GATE(room, d)) return false; } catch (eG) {}
     const key = 'duo_' + (room.code || '') + '_' + (room.st.tx || 'won');
     if (!v5claimOnce(key)) return false;
     const rw = d.reward || {};
@@ -36280,6 +36390,13 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     hubNote.style.margin = '.4em 0 .2em';
     hubNote.style.flex = '0 0 auto';
     body.appendChild(hubNote);
+
+    /* v22.5 : 주간 협동 보스 · 파티 탐험 의뢰 · 협동 수집 */
+    body.appendChild(el('div', 'slotHead', '<b>🤝 장기 협동 콘텐츠 · 2인 파티</b>'));
+    const coopBtn = el('button', 'menuBtn' + (paired ? ' hot' : ''), '🌠 주간 협동 보스 · 파티 탐험 · 협동 수집');
+    coopBtn.type = 'button'; coopBtn.style.width = '100%';
+    coopBtn.addEventListener('click', function (ev) { ev.preventDefault(); Sound.ok(); openS10Coop(); });
+    body.appendChild(coopBtn);
 
     const back = el('button', 'menuBtn', '← 메뉴');
     back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.35em';
@@ -36708,7 +36825,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '22.4';
+  const APP_VERSION = '22.5';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -36793,6 +36910,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     setInterval(checkVersion, 5 * 60 * 1000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(); });
     /* v20 : AudioUnlock.init() 이 위 이벤트들을 대신 잡는다 */
+    try { s10Init(); } catch (eS10) {}
     boot();
     updateHud();
     requestAnimationFrame(loop);
@@ -38864,6 +38982,1575 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     } catch (e) {}
   }
 
+  /* ============================================================
+     v22.5 STEP 10 : 장기 플레이 · 엔드게임 확장
+     - 시즌(5테마) · 업적 4카테고리/칭호/프로필 · 도감 완성도
+     - 무한탑 확장 규칙 · 고난도 재도전 · 일일/주간 확장
+     - 멀티 장기 콘텐츠 · 6종 랭킹
+     기존 v22.4 의 데이터·밸런스·도감 139종은 건드리지 않고,
+     새 세이브 필드(Game.s10)와 새 화면만 더한다.
+     ============================================================ */
+  const S10_SEASON_LEN = 28 * 86400000;
+  /* 2026-12-01 00:00 KST = 2026-11-30 15:00 UTC — 첫 시즌(별빛 축제) 시작 */
+  const S10_SEASON_ANCHOR = Date.UTC(2026, 10, 30, 15, 0, 0);
+  const S10_OFFSET_KEY = 'ma_s10_offset_v1';
+
+  /* ---------------- 서버 시간 ---------------- */
+  const S10Clock = { offset: 0, src: 'local', syncedAt: 0 };
+  function s10ServerOffsetSync() {
+    try {
+      const L = window.__MA_LIVE;
+      if (!L || !L.db) return false;
+      L.db.ref('.info/serverTimeOffset').on('value', function (snap) {
+        const v = Number(snap.val());
+        if (isFinite(v) && Math.abs(v) < 86400000) {
+          S10Clock.offset = v;
+          S10Clock.src = 'server';
+          S10Clock.syncedAt = Date.now();
+          try { localStorage.setItem(S10_OFFSET_KEY, String(Math.round(v))); } catch (e) {}
+        }
+      }, function () {});
+      return true;
+    } catch (e) { return false; }
+  }
+  try {
+    const cached = Number(localStorage.getItem(S10_OFFSET_KEY) || '0');
+    if (isFinite(cached) && Math.abs(cached) < 86400000) S10Clock.offset = cached;
+  } catch (e) {}
+  function s10Now() { return Date.now() + (S10Clock.offset || 0); }
+  function s10Date() { return new Date(s10Now()); }
+  function s10ClockLabel() {
+    return S10Clock.src === 'server' ? '서버 시간' : (S10Clock.syncedAt ? '서버 시간(캐시)' : '기기 시간');
+  }
+  function s10Stamp(t) {
+    const d = new Date(t || s10Now());
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) +
+      ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function s10HMS(ms) {
+    ms = Math.max(0, ms | 0);
+    const h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000), s = Math.floor(ms % 60000 / 1000);
+    if (h >= 24) return Math.floor(h / 24) + '일 ' + (h % 24) + '시간';
+    return (h > 0 ? h + '시간 ' : '') + m + '분 ' + s + '초';
+  }
+
+  /* ---------------- 상태 ---------------- */
+  function s10Obj(v) { return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; }
+  function S10() {
+    if (!Game.s10 || typeof Game.s10 !== 'object' || Array.isArray(Game.s10)) Game.s10 = {};
+    const s = Game.s10;
+    s.season = s10Obj(s.season);
+    if (!s.season.cur || typeof s.season.cur !== 'object') s.season.cur = null;
+    if (!Array.isArray(s.season.history)) s.season.history = [];
+    s.profile = s10Obj(s.profile);
+    s.profile.deco = s10Obj(s.profile.deco);
+    if (typeof s.profile.rep !== 'string') s.profile.rep = '';
+    s.dex = s10Obj(s.dex);
+    s.tower = s10Obj(s.tower);
+    s.tower.weekKey = s.tower.weekKey || '';
+    if (typeof s.tower.weekBest !== 'number') s.tower.weekBest = 0;
+    if (typeof s.tower.streakBest !== 'number') s.tower.streakBest = 0;
+    s.boss = s10Obj(s.boss);
+    s.boss.clears = s10Obj(s.boss.clears);
+    s.coop = s10Obj(s.coop);
+    s.coop.collect = s10Obj(s.coop.collect);
+    s.coop.boss = s10Obj(s.coop.boss);
+    s.rank = s10Obj(s.rank);
+    s.achRewarded = s10Obj(s.achRewarded);
+    s.talks = s10Obj(s.talks);
+    return s;
+  }
+  function s10ResetState() {
+    Game.s10 = {
+      season: { cur: null, history: [] },
+      profile: { rep: '', deco: {} },
+      dex: {}, tower: { weekKey: '', weekBest: 0, streakBest: 0 },
+      boss: { clears: {} }, coop: { collect: {}, boss: {} },
+      rank: {}, achRewarded: {}, talks: {}
+    };
+    return Game.s10;
+  }
+
+  /* ---------------- 5개 시즌 ---------------- */
+  const S10_SEASONS = [
+    {
+      key: 'starlight', name: '별빛 축제', icon: '✨', color: '#d9b43a', accent: '#7a5c12',
+      npc: '축제지기 루미', place: 'starlight',
+      tagline: '별이 마을로 내려앉는 28일',
+      intro: ['별빛 축제가 시작됐어요!', '축제 기간에는 포획·전투·탑 도전이 모두 시즌 점수로 쌓여요.',
+        '한정 의뢰를 모두 마치면 축제의 별빛 칭호와 보상을 드려요.'],
+      event: '별빛 쏟아짐 · 포획 성공마다 시즌 점수 +3',
+      feature: ['luminavi', 'stellacon', 'byeolbitsum'],
+      quests: [
+        { id: 'sq_catch', name: '별빛을 담아', metric: 'catch', goal: 8, desc: '축제 기간 몬스터 8마리 포획', reward: { coins: 3000, items: { superball: 5 } } },
+        { id: 'sq_win', name: '축제의 승부', metric: 'win', goal: 10, desc: '전투에서 10번 이기기', reward: { coins: 3500, towerCoins: 5 } },
+        { id: 'sq_tower', name: '축제의 탑', metric: 'tower', goal: 5, desc: '무한탑 5층 이상 돌파', reward: { coins: 4000, items: { ppup: 1 } } }
+      ]
+    },
+    {
+      key: 'snow', name: '눈꽃 겨울 축제', icon: '❄️', color: '#5fb4d8', accent: '#265c73',
+      npc: '눈꽃지기 세라', place: 'myth_snowmaeul',
+      tagline: '눈이 별처럼 내리는 계절',
+      intro: ['눈꽃 겨울 축제에 오신 걸 환영해요.', '설원의 북부에 눈꽃이 피어나고, 얼음 몬스터가 길을 열어요.',
+        '겨울 한정 의뢰는 설원 탐험과 함께 진행돼요.'],
+      event: '눈꽃 피어남 · 설원 지역 방문마다 시즌 점수 +2',
+      feature: ['nunseolpi', 'seolgyoryong', 'seoritbal'],
+      quests: [
+        { id: 'sq_catch', name: '눈송이 포획', metric: 'catch', goal: 6, desc: '축제 기간 몬스터 6마리 포획', reward: { coins: 3000, items: { superball: 4 } } },
+        { id: 'sq_region', name: '설원의 길', metric: 'region', goal: 8, desc: '서로 다른 지역 8곳 방문', reward: { coins: 3200, items: { superpotion: 3 } } },
+        { id: 'sq_evolve', name: '겨울의 성장', metric: 'evolve', goal: 2, desc: '몬스터 2마리 진화', reward: { coins: 4200, items: { stone_ice: 1 } } }
+      ]
+    },
+    {
+      key: 'ruins', name: '고대 유적 탐험', icon: '🏛️', color: '#a3814f', accent: '#5c4526',
+      npc: '유적지기 이안', place: 'gogohak',
+      tagline: '잊힌 문자와 룬이 깨어나는 28일',
+      intro: ['고대 유적의 룬이 다시 빛나기 시작했어요.', '유적 탐험 중 숨은 조각과 보물 상자를 찾으면 시즌 기록이 남아요.',
+        '유물을 지키는 수호자와 겨뤄 보세요.'],
+      event: '룬의 공명 · 숨은 조각 발견마다 시즌 점수 +4',
+      feature: ['gogoyujeoksuho', 'hwanggeumsaem', 'ipkkonori'],
+      quests: [
+        { id: 'sq_collect', name: '유적의 조각', metric: 'collect', goal: 5, desc: '숨은 조각·보물 5개 발견', reward: { coins: 3800, items: { hyperball: 2 } } },
+        { id: 'sq_trainer', name: '유적의 수호자', metric: 'trainer', goal: 4, desc: '트레이너·관장 4명 격파', reward: { coins: 3600, towerCoins: 6 } },
+        { id: 'sq_region', name: '지도 밖의 길', metric: 'region', goal: 12, desc: '서로 다른 지역 12곳 방문', reward: { coins: 4500, items: { ppup: 1 } } }
+      ]
+    },
+    {
+      key: 'volcano', name: '화산의 각성', icon: '🌋', color: '#d9571f', accent: '#7a2c0a',
+      npc: '화산지기 무열', place: 'myth_yongammauel',
+      tagline: '잠든 용암이 숨을 고르는 28일',
+      intro: ['화산이 숨을 고르고 있어요. 용암이 길을 비췄습니다.', '불꽃과 마그마 몬스터가 강해지는 시기예요. 뜨거운 승부로 점수를 쌓으세요.',
+        '각성한 화산의 주인과도 겨룰 수 있어요.'],
+      event: '용암의 열기 · 전투 승리마다 시즌 점수 +2 (불·마그마 포획 +5)',
+      feature: ['yongamgaksi', 'hwayeomseungnyang', 'yonggolmaek'],
+      quests: [
+        { id: 'sq_win', name: '뜨거운 승부', metric: 'win', goal: 12, desc: '전투에서 12번 이기기', reward: { coins: 3800, items: { stone_magma: 1 } } },
+        { id: 'sq_rare', name: '불꽃의 개체', metric: 'rare', goal: 2, desc: '희귀 개체 2마리 포획', reward: { coins: 4200, items: { traitgem: 1 } } },
+        { id: 'sq_coop', name: '화산의 동료', metric: 'coop', goal: 1, desc: '파티 협동 콘텐츠 1회 클리어', reward: { coins: 5000, towerCoins: 10 } }
+      ]
+    },
+    {
+      key: 'sky', name: '천공의 별자리', icon: '🌌', color: '#7d52c9', accent: '#3b2a63',
+      npc: '별자리지기 은하', place: 'myth_gureumhang',
+      tagline: '구름 위에서 별자리가 이어지는 28일',
+      intro: ['구름 위 별자리가 하나로 이어지고 있어요.', '전설과 조우하거나 탑을 오르면 별자리가 밝아져요.',
+        '다섯 시즌의 마지막 — 가장 높은 곳에서 만나요.'],
+      event: '별자리 연결 · 전설 조우 +30, 탑 돌파 +10 점수',
+      feature: ['gureumtokki', 'byeolnalgae', 'cheonryong'],
+      quests: [
+        { id: 'sq_tower', name: '하늘의 탑', metric: 'tower', goal: 10, desc: '무한탑 10층 이상 돌파', reward: { coins: 4800, towerCoins: 12 } },
+        { id: 'sq_legend', name: '전설의 별', metric: 'legend', goal: 1, desc: '전설의 몬스터 1마리 포획', reward: { coins: 6000, items: { masterball: 1 } } },
+        { id: 'sq_catch', name: '별을 모아', metric: 'catch', goal: 10, desc: '축제 기간 몬스터 10마리 포획', reward: { coins: 4200, items: { hyperball: 3 } } }
+      ]
+    }
+  ];
+  const S10_SEASON_BY_KEY = {};
+  S10_SEASONS.forEach(function (x) { S10_SEASON_BY_KEY[x.key] = x; });
+  const S10_SEASON_WEIGHT = { catch: 3, win: 2, tower: 10, evolve: 12, rare: 8, legend: 30, trainer: 4, coop: 20, region: 2, collect: 4, npctalk: 1, itemuse: 1 };
+
+  function s10SeasonFor(t) {
+    const idx = Math.floor(((t || s10Now()) - S10_SEASON_ANCHOR) / S10_SEASON_LEN);
+    const n = ((idx % S10_SEASONS.length) + S10_SEASONS.length) % S10_SEASONS.length;
+    const start = S10_SEASON_ANCHOR + Math.floor(idx / S10_SEASONS.length) * S10_SEASONS.length * S10_SEASON_LEN + n * S10_SEASON_LEN;
+    return { def: S10_SEASONS[n], idx: idx * S10_SEASONS.length + n, start: start, end: start + S10_SEASON_LEN };
+  }
+  function s10SeasonId(meta) { return (meta || s10SeasonFor()).def.key + '#' + Math.floor((meta || s10SeasonFor()).start / 86400000); }
+  function s10SeasonEnsure() {
+    const s = S10();
+    const meta = s10SeasonFor();
+    const id = s10SeasonId(meta);
+    const cur = s.season.cur;
+    if (cur && cur.id === id) return cur;
+    /* 지난 시즌 종료 결과 기록 */
+    if (cur && cur.id) {
+      const def = S10_SEASON_BY_KEY[cur.key] || null;
+      const done = (cur.questsDone | 0);
+      const score = s10SeasonScore(cur);
+      s.season.history.unshift({
+        id: cur.id, key: cur.key, name: def ? def.name : cur.key, icon: def ? def.icon : '✨',
+        startAt: cur.startAt || 0, endedAt: s10Now(), score: score, grade: s10SeasonGrade(score),
+        questsDone: done, claimed: Object.keys(cur.claim || {}).length, catches: (cur.counters && cur.counters.catch) || 0
+      });
+      if (s.season.history.length > 8) s.season.history.length = 8;
+    }
+    s.season.cur = {
+      id: id, key: meta.def.key, startAt: meta.start, endAt: meta.end,
+      counters: {}, questsDone: 0, claim: {}, claimedAt: {}, seen: false, joinedAt: s10Now()
+    };
+    /* 부팅 직후(타이틀)에는 저장하지 않는다 — 기존 세이브를 빈 상태로 덮어쓰지 않기 위해 */
+    if (Game.started) { try { saveGame(true); } catch (e) {} }
+    return s.season.cur;
+  }
+  function s10SeasonDef() { return S10_SEASON_BY_KEY[(S10().season.cur || {}).key] || S10_SEASONS[0]; }
+  function s10SeasonScore(cur) {
+    cur = cur || (S10().season.cur || {});
+    const c = cur.counters || {};
+    let score = 0;
+    Object.keys(S10_SEASON_WEIGHT).forEach(function (k) { score += (c[k] | 0) * S10_SEASON_WEIGHT[k]; });
+    score += (cur.questsDone | 0) * 20;
+    score += Object.keys(cur.claim || {}).length * 40;
+    return score;
+  }
+  function s10SeasonGrade(score) {
+    if (score >= 600) return { key: 'star', name: '별빛', color: '#d9b43a' };
+    if (score >= 300) return { key: 'gold', name: '금빛', color: '#b8860b' };
+    if (score >= 100) return { key: 'silver', name: '은빛', color: '#7f8ba1' };
+    return { key: 'sprout', name: '새싹', color: '#5faa52' };
+  }
+  function s10SeasonMetric(cur, metric) {
+    cur = cur || (S10().season.cur || {});
+    /* 지역·수집은 '서로 다른 곳' 기준 — 같은 곳을 반복해도 늘지 않는다 */
+    if (metric === 'region') return p4VisitedCount();
+    if (metric === 'collect') return Object.keys(Game.discoveries || {}).length;
+    return ((cur.counters || {})[metric] | 0);
+  }
+  function s10SeasonQuestState(q) {
+    const cur = s10SeasonEnsure();
+    const now = Math.min(q.goal, s10SeasonMetric(cur, q.metric));
+    return { prog: now, goal: q.goal, done: now >= q.goal, claimed: !!cur.claim[q.id] };
+  }
+  function s10SeasonClaim(q) {
+    const cur = s10SeasonEnsure();
+    if (cur.claim[q.id]) { toast('이미 받은 시즌 보상이에요'); Sound.cancel(); return false; }
+    if (s10SeasonMetric(cur, q.metric) < q.goal) { toast('아직 조건을 채우지 못했어요 · ' + s10SeasonMetric(cur, q.metric) + '/' + q.goal); Sound.cancel(); return false; }
+    /* 시즌 기간 검증 — 서버 시간이 시즌 밖이면 수령을 막는다 (기기 시간 조작 방어) */
+    const now = s10Now();
+    if (now < (cur.startAt || 0) || now >= (cur.endAt || 0)) {
+      toast('시즌 기간이 아니에요 · ' + s10ClockLabel());
+      Sound.cancel();
+      return false;
+    }
+    cur.claim[q.id] = true;
+    cur.claimedAt[q.id] = now;
+    cur.questsDone = Object.keys(cur.claim).length;
+    try { s10SeasonResearchGrant(); } catch (e) {}
+    const got = p4GrantReward(q.reward || {});
+    Sound.ok();
+    toast('🌟 시즌 의뢰 완료 · ' + got.join(', '));
+    try { saveGame(true); } catch (e) {}
+    try { achCheckAll(); } catch (e) {}
+    return true;
+  }
+  /* 시즌 카운터 — questEvent 등에서 호출 */
+  let s10AchAt = 0;
+  function s10Count(metric, n) {
+    if (!Game.started || !metric) return;
+    const cur = s10SeasonEnsure();
+    const add = (n === undefined) ? 1 : n;
+    if (metric === 'tower') cur.counters.tower = Math.max(cur.counters.tower | 0, add | 0);
+    else cur.counters[metric] = (cur.counters[metric] | 0) + add;
+    const now = Date.now();
+    if (now - s10AchAt > 2500) {
+      s10AchAt = now;
+      try { achCheckAll(); } catch (e) {}
+      try { saveGame(true); } catch (e) {}
+    }
+  }
+
+  /* ---------------- 시즌 화면 ---------------- */
+  function s10Bar(cur, goal, color) {
+    const p = goal > 0 ? Math.max(0, Math.min(1, cur / goal)) : 0;
+    return '<div style="height:7px;border-radius:4px;background:#e6e0cd;overflow:hidden;margin:.28em 0 .15em">' +
+      '<div style="height:100%;width:' + Math.round(p * 100) + '%;background:' + (color || '#2f6b5e') + ';transition:width .3s"></div></div>';
+  }
+  function openS10Season() {
+    hideSheets();
+    const cur = s10SeasonEnsure();
+    const def = s10SeasonDef();
+    const meta = s10SeasonFor();
+    const { body } = openSheet(def.icon + ' 시즌 · ' + def.name);
+    const score = s10SeasonScore(cur);
+    const grade = s10SeasonGrade(score);
+    const now = s10Now();
+    const left = Math.max(0, (cur.endAt || meta.end) - now);
+    const dayNo = Math.max(1, Math.min(28, Math.floor((now - (cur.startAt || meta.start)) / 86400000) + 1));
+    body.appendChild(el('div', 'infoCard',
+      '<div class="slotHead"><b>' + def.icon + ' ' + def.name + '</b> ' +
+      '<span class="tag" style="background:' + def.color + ';color:#fff;font-size:.72em">시즌 ' + dayNo + '일차</span> ' +
+      '<span class="tag" style="background:' + grade.color + ';color:#fff;font-size:.72em">' + grade.name + ' 등급</span></div>' +
+      '<div class="slotNote">' + def.tagline + '<br><b>시즌 점수</b> ' + score + ' · ' + s10ClockLabel() +
+      '<br><b>종료까지</b> ' + s10HMS(left) + ' <span style="color:#7a7563">(' + s10Stamp(cur.endAt) + ')</span></div>' +
+      s10Bar((now - cur.startAt) / (cur.endAt - cur.startAt), 1, def.color) +
+      '<div class="slotNote" style="font-size:.78em">' + def.npc + ' · ' + (((AREA_BY_ID[def.place] || {}).name) || def.place) + '에서 안내를 받을 수 있어요.</div>'));
+    body.appendChild(el('div', 'infoCard', '<b>🎪 시즌 이벤트</b><div class="slotNote">' + def.event +
+      '<br>축제 한정 의뢰 3개를 모두 완료하면 시즌 칭호와 보상을 받습니다. 시즌이 끝나면 결과가 기록에 남아요.</div>'));
+    const qs = el('div', 'infoCard', '<b>🎯 시즌 한정 의뢰 · ' + Object.keys(cur.claim).length + ' / ' + def.quests.length + '</b>');
+    def.quests.forEach(function (q) {
+      const st = s10SeasonQuestState(q);
+      const card = el('div', '', '<div class="kv" style="align-items:flex-start;flex-direction:column"><span style="font-weight:700">' +
+        (st.claimed ? '✅ ' : (st.done ? '🎁 ' : '· ')) + q.name + '</span>' +
+        '<span style="font-size:.82em;color:#5b5a4d">' + q.desc + '</span></div>' +
+        s10Bar(st.prog, st.goal, def.color) +
+        '<div class="slotNote" style="display:flex;justify-content:space-between;gap:.4em"><span>' + st.prog + ' / ' + st.goal + '</span><span>' + p4RewardText(q.reward) + '</span></div>');
+      card.style.padding = '.35em 0';
+      if (st.done && !st.claimed) {
+        const b = el('button', 'menuBtn hot', '시즌 보상 받기');
+        b.type = 'button'; b.style.marginTop = '.2em';
+        b.addEventListener('click', function (ev) { ev.preventDefault(); if (s10SeasonClaim(q)) openS10Season(); });
+        card.appendChild(b);
+      }
+      qs.appendChild(card);
+    });
+    body.appendChild(qs);
+    /* 시즌 전용 업적 */
+    const achIds = ['s10_season_first', 's10_season_3', 's10_season_score'];
+    const achCard = el('div', 'infoCard', '<b>🏅 시즌 업적</b>');
+    achIds.forEach(function (id) {
+      const a = achById(id);
+      if (!a) return;
+      const got = !!(Game.achievements && Game.achievements[id]);
+      achCard.appendChild(el('div', 'slotNote', (got ? '✅ ' : '⬜ ') + '<b>' + a.name + '</b> · ' + a.desc +
+        (got ? '' : ' <span style="color:#8a6d1f">(' + s10AchProgressText(a) + ')</span>')));
+    });
+    body.appendChild(achCard);
+    /* 지난 시즌 기록 */
+    const hist = S10().season.history;
+    if (hist.length) {
+      const hc = el('div', 'infoCard', '<b>📜 지난 시즌 결과</b>');
+      hist.slice(0, 5).forEach(function (h) {
+        hc.appendChild(el('div', 'slotNote', (h.icon || '✨') + ' <b>' + escHud(h.name) + '</b> · ' +
+          s10Stamp(h.endedAt) + ' 종료<br>점수 ' + h.score + ' · ' + escHud(h.grade || '새싹') + ' 등급 · 의뢰 ' + h.questsDone + '/' + 3 +
+          ' · 포획 ' + (h.catches || 0)));
+      });
+      body.appendChild(hc);
+    }
+    body.appendChild(el('div', 'emptyNote', '시즌 보상은 시즌마다 1회만 받을 수 있고, 수령 기록은 세이브에 남습니다. 시간은 ' +
+      s10ClockLabel() + ' 기준으로 계산됩니다.'));
+    const back = el('button', 'menuBtn', '← 메뉴');
+    back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
+    back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openMenu(); });
+    body.appendChild(back);
+  }
+
+  /* ============================================================
+     업적 — 기존 목록 보존 + 4카테고리 확장
+     ============================================================ */
+  function s10DexInfoCount(level) {
+    const d = S10().dex;
+    let n = 0;
+    Object.keys(d).forEach(function (id) { if ((d[id].info | 0) >= level) n++; });
+    return n;
+  }
+  function s10MaxLevelCount(lv) {
+    return (Game.party || []).filter(function (m) { return m && m.level >= lv; }).length;
+  }
+  function s10FriendMaxCount() {
+    return (Game.party || []).filter(function (m) { return m && (m.friend | 0) >= FRIEND_MAX; }).length;
+  }
+  function s10MasteryStageMax() {
+    let best = 0;
+    (Game.party || []).forEach(function (m) {
+      Object.keys((m && m.mastery) || {}).forEach(function (k) {
+        const n = masteryCount(m, k);
+        let idx = 0;
+        for (let i = 0; i < MASTERY_STAGES.length; i++) if (n >= MASTERY_STAGES[i].min) idx = i;
+        best = Math.max(best, idx + 1);
+      });
+    });
+    return best;
+  }
+  function s10BossClearCount(group) {
+    const c = S10().boss.clears;
+    let n = 0;
+    Object.keys(c).forEach(function (k) { if (c[k] && (!group || c[k].group === group)) n++; });
+    return n;
+  }
+  function s10SeasonQuestTotal() {
+    const s = S10();
+    let n = (s.season.cur && s.season.cur.questsDone) || 0;
+    (s.season.history || []).forEach(function (h) { n += (h.questsDone | 0); });
+    return n;
+  }
+  const S10_ACH = [
+    /* 탐험 */
+    { id: 's10_exp20', cat: 'explore', name: '길 위의 스무 곳', desc: '서로 다른 지역 20곳 방문', title: '길 위의 기록자', goal: 20, prog: function () { return p4VisitedCount(); }, reward: { coins: 3500 } },
+    { id: 's10_exp40', cat: 'explore', name: '지도의 절반', desc: '서로 다른 지역 40곳 방문', title: '지도 밖의 사람', goal: 40, prog: function () { return p4VisitedCount(); }, reward: { coins: 5000, items: { hyperball: 2 } } },
+    { id: 's10_exp68', cat: 'explore', name: '별빛 섬 전역', desc: '모든 지역 68곳 방문', title: '별빛 섬의 발자국', goal: 68, prog: function () { return p4VisitedCount(); }, reward: { coins: 9000, items: { masterball: 1 } } },
+    { id: 's10_spot10', cat: 'explore', name: '숨은 조각 수집가', desc: '숨은 조각·보물 10개 발견', title: '숨은 길의 눈', goal: 10, prog: function () { return Object.keys(Game.discoveries || {}).length; }, reward: { coins: 4000, items: { ppup: 1 } } },
+    { id: 's10_season_first', cat: 'explore', name: '첫 시즌의 문', desc: '시즌 한정 의뢰 1개 완료', title: '축제의 시작', goal: 1, prog: s10SeasonQuestTotal, reward: { coins: 2500, towerCoins: 5 } },
+    { id: 's10_season_3', cat: 'explore', name: '세 번의 축제', desc: '시즌 한정 의뢰 3개 완료', title: '축제의 단골', goal: 3, prog: s10SeasonQuestTotal, reward: { coins: 5000, towerCoins: 10 } },
+    /* 수집 */
+    { id: 's10_dex60', cat: 'collect', name: '도감의 두 갈래', desc: '도감 60종 포획', title: '절반의 수집가', goal: 60, prog: p4CaughtCount, reward: { coins: 4000 } },
+    { id: 's10_dex120', cat: 'collect', name: '도감의 끝자락', desc: '도감 120종 포획', title: '도감의 끝자락', goal: 120, prog: p4CaughtCount, reward: { coins: 7500, items: { masterball: 1 } } },
+    { id: 's10_rare10', cat: 'collect', name: '빛나는 열 마리', desc: '희귀 개체 10마리 포획', title: '희귀 수집의 달인', goal: 10, prog: function () { return p4Stat('rare'); }, reward: { coins: 4500, items: { traitgem: 1 } } },
+    { id: 's10_legend5', cat: 'collect', name: '다섯 전설', desc: '전설의 몬스터 5종 포획', title: '전설의 지도', goal: 5, prog: p4LegendCount, reward: { coins: 6000, items: { hyperball: 5 } } },
+    { id: 's10_dexinfo30', cat: 'collect', name: '연구 노트 30', desc: '도감 연구 3단계 30종', title: '현장 연구원', goal: 30, prog: function () { return s10DexInfoCount(3); }, reward: { coins: 5000, items: { ppup: 1 } } },
+    { id: 's10_season_score', cat: 'collect', name: '계절의 별', desc: '시즌 점수 300 달성', title: '계절의 별', goal: 300, prog: function () { return s10SeasonScore(); }, reward: { coins: 6000, items: { masterball: 1 } } },
+    /* 전투 */
+    { id: 's10_tower60', cat: 'battle', name: '탑의 중턱', desc: '무한탑 60층 돌파', title: '탑의 중턱', goal: 60, prog: function () { return Game.towerBest || 0; }, reward: { coins: 5000, towerCoins: 15 } },
+    { id: 's10_tower130', cat: 'battle', name: '무한의 너머', desc: '무한 도전 130층 돌파', title: '무한의 너머', goal: 130, prog: function () { return Game.towerBest || 0; }, reward: { coins: 9000, towerCoins: 30 } },
+    { id: 's10_boss8', cat: 'battle', name: '여덟 번의 재대결', desc: '체육관 관장 재대결 8곳 격파', title: '재대결의 주인', goal: 8, prog: function () { return s10BossClearCount('gym'); }, reward: { coins: 7000, items: { ppup: 2 } } },
+    { id: 's10_boss_elite', cat: 'battle', name: '사천왕 강화전', desc: '사천왕 강화전 4연전 완료', title: '강화된 사천왕', goal: 1, prog: function () { return S10().boss.clears.s10_elite_chain ? 1 : 0; }, reward: { coins: 8000, towerCoins: 20 } },
+    { id: 's10_boss_champ', cat: 'battle', name: '챔피언 특별전', desc: '챔피언 특별전 격파', title: '챔피언을 넘은 자', goal: 1, prog: function () { return S10().boss.clears.s10_champion ? 1 : 0; }, reward: { coins: 9000, items: { masterball: 1 } } },
+    { id: 's10_boss_legend', cat: 'battle', name: '전설 특별전', desc: '전설 관련 특별 전투 3종 격파', title: '전설과 겨룬 자', goal: 3, prog: function () { return s10BossClearCount('legend'); }, reward: { coins: 8000, items: { masterball: 1 } } },
+    /* 육성 */
+    { id: 's10_lv80', cat: 'growth', name: '한 마리의 정점', desc: '파티에 Lv.80 몬스터 보유', title: '정점의 동료', goal: 1, prog: function () { return s10MaxLevelCount(80); }, reward: { coins: 4500 } },
+    { id: 's10_party70', cat: 'growth', name: '함께 자란 파티', desc: '파티 몬스터 4마리 Lv.70 이상', title: '함께 자란 자들', goal: 4, prog: function () { return s10MaxLevelCount(70); }, reward: { coins: 6000, items: { treat: 3 } } },
+    { id: 's10_friend3', cat: 'growth', name: '마음을 연 동료', desc: '친밀도 최대 3마리', title: '마음의 벗', goal: 3, prog: s10FriendMaxCount, reward: { coins: 4000, items: { treat: 2 } } },
+    { id: 's10_evo20', cat: 'growth', name: '스무 번의 진화', desc: '진화 20회', title: '성장의 연금술사', goal: 20, prog: function () { return p4Stat('evolve'); }, reward: { coins: 5000, items: { ppup: 1 } } },
+    { id: 's10_mastery5', cat: 'growth', name: '기술의 경지', desc: '기술 통달(4단계) 달성', title: '기술의 경지', goal: 4, prog: s10MasteryStageMax, reward: { coins: 4000, items: { ppaidmax: 2 } } },
+    { id: 's10_title20', cat: 'growth', name: '칭호 수집가', desc: '칭호 20개 획득', title: '칭호 수집가', goal: 20, prog: achEarnedCount, reward: { coins: 5000 } }
+  ];
+  const S10_ACH_CAT = {
+    explore: { name: '탐험', icon: '🧭', color: '#2f6b5e' },
+    collect: { name: '수집', icon: '📖', color: '#b8860b' },
+    battle: { name: '전투', icon: '⚔️', color: '#a8402f' },
+    growth: { name: '육성', icon: '🌱', color: '#4f8a3d' }
+  };
+  function s10PushAchievements() {
+    S10_ACH.forEach(function (a) {
+      /* 진행도(prog) 기반 업적에 판정 함수를 붙인다 — 기존 achCheckAll 흐름을 그대로 쓴다 */
+      if (!a.cond) a.cond = function () {
+        try { return Number(a.prog ? a.prog() : 0) >= (a.goal || 1); } catch (e) { return false; }
+      };
+      if (!ACH_LIST.some(function (x) { return x.id === a.id; })) ACH_LIST.push(a);
+    });
+  }
+  function s10AchCur(a) {
+    let v = 0;
+    try { v = Number(a.prog ? a.prog() : (a.cond ? (a.cond() ? 1 : 0) : 0)) || 0; } catch (e) { v = 0; }
+    return Math.max(0, Math.min(a.goal || 1, Math.round(v)));
+  }
+  function s10AchProgressText(a) {
+    if (!a || !a.goal) return '';
+    return s10AchCur(a) + ' / ' + a.goal;
+  }
+  function s10AchReward(a) {
+    if (!a || !a.reward) return;
+    const s = S10();
+    if (s.achRewarded[a.id]) return;
+    s.achRewarded[a.id] = s10Now();
+    try {
+      const got = p4GrantReward(a.reward);
+      setTimeout(function () { try { toast('🎁 업적 보상 · ' + a.name + ' · ' + got.join(', ')); } catch (e) {} }, 900);
+    } catch (e) {}
+  }
+  function s10AchCategoryOf(a) {
+    if (a.cat && S10_ACH_CAT[a.cat]) return a.cat;
+    const id = String(a.id || '');
+    if (/tower|win|pvp|boss|champ|duo|guardian|taecho|rival/.test(id)) return 'battle';
+    if (/dex|catch|legend|rare|evo|collect/.test(id)) return 'collect';
+    if (/explore|visit|story|hidden|season|spot/.test(id)) return 'explore';
+    return 'growth';
+  }
+
+  /* ============================================================
+     프로필 · 칭호 · 꾸미기
+     ============================================================ */
+  const S10_DECO = {
+    profile: [
+      { id: 'basic', name: '별빛 테두리', desc: '기본 프로필 테두리', color: '#2f6b5e', need: function () { return true; } },
+      { id: 'festival', name: '축제 테두리', desc: '시즌 점수 150 이상', color: '#d9b43a', need: function () { return s10SeasonScore() >= 150; } },
+      { id: 'legend', name: '전설 테두리', desc: '전설 3종 포획', color: '#a95cc4', need: function () { return p4LegendCount() >= 3; } },
+      { id: 'tower', name: '무한 테두리', desc: '무한탑 50층 돌파', color: '#4f92d6', need: function () { return (Game.towerBest || 0) >= 50; } }
+    ],
+    mon: [
+      { id: 'none', name: '없음', desc: '기본 모습', icon: '', need: function () { return true; } },
+      { id: 'ribbon', name: '별빛 리본', desc: '업적 10개 달성', icon: '🎀', need: function () { return achEarnedCount() >= 10; } },
+      { id: 'spark', name: '별가루', desc: '시즌 의뢰 1개 완료', icon: '✦', need: function () { return s10SeasonQuestTotal() >= 1; } },
+      { id: 'crown', name: '챔피언 왕관', desc: '명예의 전당 등극', icon: '👑', need: function () { return !!Game.flags.hallOfFame; } }
+    ],
+    dex: [
+      { id: 'paper', name: '종이 도감', desc: '기본', color: '#a3814f', need: function () { return true; } },
+      { id: 'gold', name: '금장 도감', desc: '도감 100종 포획', color: '#d9b43a', need: function () { return p4CaughtCount() >= 100; } },
+      { id: 'star', name: '별빛 도감', desc: '도감 130종 포획', color: '#7d52c9', need: function () { return p4CaughtCount() >= 130; } }
+    ],
+    fx: [
+      { id: 'none', name: '없음', desc: '특별 이펙트 없음', need: function () { return true; } },
+      { id: 'stardust', name: '별가루', desc: '시즌 점수 100 이상', need: function () { return s10SeasonScore() >= 100; } },
+      { id: 'flame', name: '불꽃', desc: '불 속성 20마리 포획', need: function () { return s10TypeCaughtCount('fire') >= 20; } },
+      { id: 'aurora', name: '오로라', desc: '전설 5종 포획', need: function () { return p4LegendCount() >= 5; } }
+    ]
+  };
+  function s10TypeCaughtCount(type) {
+    let n = 0;
+    Object.keys((Game.dex && Game.dex.caught) || {}).forEach(function (id) {
+      if (Game.dex.caught[id] && SPECIES[id] && monTypes(makeLite(id)).indexOf(type) >= 0) n++;
+    });
+    return n;
+  }
+  function makeLite(id) { return { id: id }; }
+  function s10DecoList(kind) { return S10_DECO[kind] || []; }
+  function s10DecoOf(kind) {
+    const s = S10();
+    const list = s10DecoList(kind);
+    const want = (s.profile.deco || {})[kind] || (list[0] && list[0].id) || '';
+    const hit = list.filter(function (d) { return d.id === want; })[0];
+    if (hit && hit.need()) return hit;
+    return list[0] || { id: '', name: '없음' };
+  }
+  function s10SetDeco(kind, id) {
+    const d = s10DecoList(kind).filter(function (x) { return x.id === id; })[0];
+    if (!d) return false;
+    if (!d.need()) { toast('아직 해금 조건을 채우지 못했어요 · ' + d.desc); Sound.cancel(); return false; }
+    S10().profile.deco[kind] = id;
+    try { saveGame(true); } catch (e) {}
+    Sound.ok();
+    toast('꾸미기 적용 · ' + d.name);
+    try { s10PublishRank(true); } catch (e) {}
+    return true;
+  }
+  function s10RepMon() {
+    const s = S10();
+    const id = s.profile.rep;
+    if (id && SPECIES[id]) {
+      const all = (Game.party || []).concat(Game.box || []);
+      const mon = all.filter(function (m) { return m && m.id === id; })[0];
+      return { id: id, level: mon ? mon.level : 0, owned: !!mon };
+    }
+    return null;
+  }
+  function s10AdventurePct() {
+    let total = 0, done = 0;
+    try {
+      if (typeof ST_STEPS !== 'undefined' && ST_STEPS.length) {
+        total = ST_STEPS.length;
+        ST_STEPS.forEach(function (s) { if (ST().done[s.id]) done++; });
+      }
+    } catch (e) {}
+    if (!total) {
+      total = 12;
+      done = Math.min(12, Math.round((ST().step || 0)));
+    }
+    return { done: done, total: total, pct: total ? Math.round(done / total * 100) : 0 };
+  }
+  function openS10Profile() {
+    hideSheets();
+    const s = S10();
+    const { body } = openSheet('프로필 · 꾸미기');
+    const rep = s10RepMon();
+    const caught = p4CaughtCount();
+    const dexPct = Math.round(caught / SPECIES_IDS.length * 100);
+    const adv = s10AdventurePct();
+    const profileDeco = s10DecoOf('profile');
+    const monDeco = s10DecoOf('mon');
+    const dexDeco = s10DecoOf('dex');
+    const fx = s10DecoOf('fx');
+    const head = el('div', 'infoCard');
+    head.style.borderColor = profileDeco.color || '#2f6b5e';
+    head.style.borderWidth = '2px';
+    const avatar = el('div');
+    avatar.style.cssText = 'display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto .3em';
+    if (rep) {
+      avatar.appendChild(thumbCanvas(rep.id, 82));
+      avatar.appendChild(el('div', 'slotNote', SPECIES[rep.id].name + ' · Lv.' + rep.level));
+    } else {
+      const circle = el('div', '', '<span style="font-size:.74em;color:#6b6a5c">대표 몬스터<br>아래에서 선택</span>');
+      circle.style.cssText = 'width:82px;height:82px;border-radius:50%;background:#eae4d2;display:flex;align-items:center;justify-content:center;text-align:center';
+      avatar.appendChild(circle);
+    }
+    head.appendChild(avatar);
+    head.appendChild(el('div', '', '<div style="text-align:center"><b style="font-size:1.12em">' + escHud(Game.name || '우진') + '</b>' +
+      (titleEquippedName() ? ' <span class="tag" style="background:#e0a326;color:#fff;font-size:.7em">「' + escHud(titleEquippedName()) + '」</span>' : '') +
+      (monDeco.icon ? ' <span style="font-size:.9em">' + monDeco.icon + '</span>' : '') + '</div>' +
+      '<div class="slotNote" style="text-align:center">프로필 테두리 · ' + escHud(profileDeco.name) + ' · 이펙트 · ' + escHud(fx.name) +
+      '<br>' + s10ClockLabel() + ' 기준 · ' + s10Stamp(s10Now()) + '</div>'));
+    body.appendChild(head);
+    const stats = el('div', 'infoCard',
+      '<b>모험 기록</b>' +
+      statLine('모험 진행', adv.done + ' / ' + adv.total + ' (' + adv.pct + '%)') +
+      statLine('도감 완성률', caught + ' / ' + SPECIES_IDS.length + ' (' + dexPct + '%)') +
+      statLine('배지', Game.badges.length + ' / 8') +
+      statLine('업적', achEarnedCount() + ' / ' + ACH_LIST.length) +
+      statLine('최고 무한탑', (Game.towerBest || 0) + '층 · 주간 최고 ' + s10WeekBest() + '층') +
+      statLine('시즌 점수', s10SeasonScore() + ' (' + s10SeasonGrade(s10SeasonScore()).name + ')') +
+      statLine('PvP', (Number((Game.pvpRecord || {}).win) || 0) + '승 ' + (Number((Game.pvpRecord || {}).loss) || 0) + '패'));
+    body.appendChild(stats);
+    const nameBtn = el('button', 'menuBtn', '닉네임 바꾸기');
+    nameBtn.type = 'button'; nameBtn.style.width = '100%';
+    nameBtn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      const v = window.prompt('닉네임 (최대 10자)', Game.name || '');
+      if (v && String(v).trim()) {
+        try { nickApply(String(v).trim().slice(0, 10), { save: true }); } catch (e) {}
+        saveGame(true); openS10Profile();
+      }
+    });
+    body.appendChild(nameBtn);
+    /* 대표 몬스터 */
+    body.appendChild(el('div', 'slotHead', '<b>대표 몬스터</b>'));
+    const repCard = el('div', 'infoCard', rep
+      ? '<b>' + SPECIES[rep.id].name + '</b> <span class="tag" style="background:#2f6b5e;color:#fff;font-size:.7em">대표</span><div class="slotNote">프로필과 접속자 목록에 이 몬스터가 표시됩니다.</div>'
+      : '<b>아직 없음</b><div class="slotNote">파티·보관함의 몬스터 중 하나를 대표로 세울 수 있어요.</div>');
+    if (rep) {
+      const off = el('button', 'menuBtn', '대표 해제');
+      off.type = 'button'; off.style.marginTop = '.25em';
+      off.addEventListener('click', function (ev) { ev.preventDefault(); S10().profile.rep = ''; saveGame(true); openS10Profile(); });
+      repCard.appendChild(off);
+    }
+    body.appendChild(repCard);
+    const pool = [];
+    (Game.party || []).concat(Game.box || []).forEach(function (m) {
+      if (m && m.id && SPECIES[m.id] && !pool.some(function (x) { return x.id === m.id; })) pool.push({ id: m.id, level: m.level });
+    });
+    pool.slice(0, 10).forEach(function (p) {
+      const row = el('div', 'row');
+      const ico = el('div', 'ico'); ico.appendChild(thumbCanvas(p.id, 34));
+      row.appendChild(ico);
+      row.appendChild(el('div', 'main', '<div class="nm">' + SPECIES[p.id].name + ' <span style="font-weight:400;color:#6b6a5c;font-size:.8em">Lv.' + p.level + '</span></div><div class="sub">대표로 세우기</div>'));
+      row.appendChild(el('div', 'right', S10().profile.rep === p.id ? '선택됨' : '선택 ▶'));
+      row.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        S10().profile.rep = p.id; saveGame(true); Sound.ok(); openS10Profile();
+      });
+      body.appendChild(row);
+    });
+    /* 꾸미기 */
+    [['profile', '프로필 테두리'], ['mon', '몬스터 장식'], ['dex', '도감 장식'], ['fx', '특별 이펙트']].forEach(function (pair) {
+      const kind = pair[0];
+      const card = el('div', 'infoCard', '<b>' + pair[1] + '</b>');
+      const cur = s10DecoOf(kind);
+      card.appendChild(el('div', 'slotNote', '적용 중 · <b>' + cur.name + '</b>'));
+      const grid = el('div', 'menuGrid');
+      s10DecoList(kind).forEach(function (d) {
+        const ok = d.need();
+        const b = el('button', 'menuBtn' + (cur.id === d.id ? ' hot' : ''), d.name + (ok ? '' : ' 🔒'));
+        b.type = 'button'; b.title = d.desc;
+        if (!ok) b.style.opacity = '.55';
+        b.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          if (!ok) { toast('해금 조건 · ' + d.desc); Sound.cancel(); return; }
+          if (s10SetDeco(kind, d.id)) openS10Profile();
+        });
+        grid.appendChild(b);
+      });
+      card.appendChild(grid);
+      card.appendChild(el('div', 'slotNote', s10DecoList(kind).map(function (d) { return d.name + ' — ' + d.desc; }).join('<br>')));
+      body.appendChild(card);
+    });
+    /* 보유 칭호 */
+    const titles = achEarnedCount();
+    const tcard = el('div', 'infoCard', '<b>보유 칭호 · ' + titles + '</b><div class="slotNote">업적 › 칭호에서 장착할 수 있어요. 잠긴 칭호는 조건이 표시됩니다.</div>');
+    const tb = el('button', 'menuBtn', '칭호 목록 열기');
+    tb.type = 'button'; tb.style.width = '100%';
+    tb.addEventListener('click', function (ev) { ev.preventDefault(); openAchievements(); });
+    tcard.appendChild(tb);
+    body.appendChild(tcard);
+    const back = el('button', 'menuBtn', '← 메뉴');
+    back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
+    back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openMenu(); });
+    body.appendChild(back);
+  }
+
+  /* ============================================================
+     도감 완성도 — 포획·진화 단계·희귀/전설 기록·최초 지역/날짜·연구
+     ============================================================ */
+  function s10DexRec(id, create) {
+    const s = S10();
+    if (!s.dex[id] && create) s.dex[id] = {};
+    return s.dex[id] || null;
+  }
+  function s10NoteSeen(id) {
+    if (!id || !SPECIES[id]) return;
+    const r = s10DexRec(id, true);
+    if (!r.firstArea) { r.firstArea = Game.map; r.firstAt = s10Now(); }
+    if (!r.seenAt) r.seenAt = s10Now();
+  }
+  function s10NoteCaught(id, mon) {
+    if (!id || !SPECIES[id]) return;
+    const r = s10DexRec(id, true);
+    if (!r.firstArea) { r.firstArea = Game.map; r.firstAt = s10Now(); }
+    if (!r.caughtAt) r.caughtAt = s10Now();
+    if (!r.caughtArea) r.caughtArea = Game.map;
+    if (mon && mon.var && mon.var !== 'normal') { r.rare = true; r.rareName = (VARIANTS[mon.var] || {}).name || ''; }
+    if (SPECIES[id].legend) r.legend = true;
+    if (mon && mon.trait && TRAITS[mon.trait]) r.trait = mon.trait;
+  }
+  function s10AreaSpotFound(area) {
+    if (!area) return false;
+    try {
+      return Object.keys(Game.discoveries || {}).some(function (k) {
+        const d = Game.discoveries[k] || {};
+        return d.area === area;
+      });
+    } catch (e) { return false; }
+  }
+  function s10DexLevel(id) {
+    if (!Game.dex.seen[id]) return 0;
+    let lv = Game.dex.caught[id] ? 2 : 1;
+    const r = s10DexRec(id, false) || {};
+    if (lv >= 2 && r.firstArea && Game.visited[r.firstArea]) lv = 3;
+    if (lv >= 3 && (r.research || s10AreaSpotFound(r.firstArea))) lv = 4;
+    return lv;
+  }
+  const S10_DEX_LEVEL_NAME = ['미발견', '목격', '포획', '탐험 기록', '연구 완료'];
+  function s10DexInfoLevels() {
+    const out = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0 };
+    SPECIES_IDS.forEach(function (id) { out[s10DexLevel(id)]++; });
+    return out;
+  }
+  function s10DexSummaryCard() {
+    const caught = p4CaughtCount();
+    const total = SPECIES_IDS.length;
+    const lv = s10DexInfoLevels();
+    const research = lv[3] + lv[4];
+    const card = el('div', 'infoCard');
+    card.innerHTML = '<b>도감 완성률</b> <b style="color:#2f6b5e">' + Math.round(caught / total * 100) + '%</b>' +
+      '<div class="slotNote">포획 ' + caught + ' / ' + total + ' · 연구 기록 ' + research + '종</div>' +
+      s10Bar(caught, total, '#2f6b5e') +
+      '<div class="slotNote" style="font-size:.8em">' +
+      '목격 ' + lv[1] + ' · 포획 ' + lv[2] + ' · 탐험 ' + lv[3] + ' · 연구 ' + lv[4] + ' — 종을 눌러 연구 단계와 해금 조건을 확인하세요.</div>';
+    return card;
+  }
+  function s10DexInfoCard(id) {
+    const sp = SPECIES[id];
+    const r = s10DexRec(id, false) || {};
+    const lv = s10DexLevel(id);
+    const habitats = habitatOf(id);
+    const firstArea = r.firstArea ? ((AREA_BY_ID[r.firstArea] || {}).name || r.firstArea) : '기록 없음';
+    const rec = Game.rarity && Game.rarity[id];
+    const card = el('div', 'infoCard');
+    card.innerHTML = '<b>연구 기록 · ' + lv + '/4 · ' + S10_DEX_LEVEL_NAME[lv] + '</b>' +
+      s10Bar(lv, 4, '#b8860b') +
+      statLine('포획 여부', Game.dex.caught[id] ? '포획 완료 ★' : (Game.dex.seen[id] ? '목격만 함' : '미발견')) +
+      statLine('진화 단계', (function () {
+        const st = evoStage(id);
+        if (st <= 0) return '기본형';
+        if (sp.evo) return (st + 1) + '단계';
+        return '최종 진화형';
+      })()) +
+      statLine('희귀 개체', (r.rare ? '발견 · ' + (r.rareName || '희귀') : ((rec && rec.seen > 0) ? '목격 기록' : '발견 기록 없음'))) +
+      statLine('전설 기록', sp.legend ? (r.legend || Game.dex.caught[id] ? '전설 포획 기록 있음' : '전설 · 미포획') : '해당 없음') +
+      statLine('최초 발견 지역', firstArea) +
+      statLine('최초 포획 날짜', (Game.dex.firstCaught && Game.dex.firstCaught[id]) ? dexFirstDate(Game.dex.firstCaught[id]) : '아직 없음') +
+      '<div class="slotNote" style="margin-top:.25em"><b>연구 해금</b><br>' +
+      (lv >= 2 ? '✅ ' : '⬜ ') + '포획 — 능력치·기술 공개<br>' +
+      (lv >= 3 ? '✅ ' : '⬜ ') + '탐험 — 최초 서식 지역(' + (firstArea === '기록 없음' ? '?' : escHud(firstArea)) + ') 방문 시 서식 안내<br>' +
+      (lv >= 4 ? '✅ ' : '⬜ ') + '퀘스트 — 시즌 의뢰 완료 또는 그 지역의 숨은 조각 발견 시 연구 노트</div>' +
+      (lv >= 3 ? '<div class="slotNote"><b>서식 안내</b> ' + (habitats.length ? habitats.slice(0, 6).join(', ') : '야생 출현 없음') + '</div>' : '') +
+      (lv >= 4 ? '<div class="slotNote" style="color:#7a5c12"><b>연구 노트</b> ' + escHud(sp.desc) + '</div>' : '');
+    return card;
+  }
+
+  /* ============================================================
+     무한탑 확장 — 속성 제한 · 회복 제한 · 지정 몬스터 · 연속 승리 · 특별 보스
+     ============================================================ */
+  const S10_TOWER_TYPES = ['fire', 'water', 'grass', 'electric', 'ice', 'rock', 'psychic', 'dark', 'light', 'dragon'];
+  const S10_TOWER_SPECIES = ['infernodragon', 'celesticon', 'seolbingryong', 'cheonryong', 'cosmodragon', 'seonggwangsuho'];
+  const S10_TOWER_BOSS = {
+    110: { name: '특별 보스 · 천공의 주인', ids: ['cheonryong', 'seongundalso', 'seonggwangsuho'], lv: 88 },
+    125: { name: '특별 보스 · 창조의 그림자', ids: ['changjohwang', 'amyeonghwang'], lv: 94 },
+    150: { name: '특별 보스 · 무한의 별', ids: ['changjohwang', 'taechoseonghwang', 'cosmodragon'], lv: 100 }
+  };
+  function s10TowerRuleFor(n) {
+    if (n <= 100) return null;
+    if (S10_TOWER_BOSS[n]) {
+      return { key: 's10special', name: S10_TOWER_BOSS[n].name, desc: '무한 도전의 특별 보스. 모든 힘이 20% 강화된 전용 파티가 기다린다.',
+        mods: { atk: 1.20, def: 1.20, spd: 1.12 }, s10: true };
+    }
+    const i = (n - 101) % 7;
+    const type = S10_TOWER_TYPES[(n - 101) % S10_TOWER_TYPES.length];
+    const tname = TYPES[type] ? TYPES[type].name : type;
+    const species = S10_TOWER_SPECIES[(n - 101) % S10_TOWER_SPECIES.length];
+    const spName = SPECIES[species] ? SPECIES[species].name : species;
+    if (i === 0 || i === 6) {
+      return { key: 's10type', name: '속성 봉인 · ' + tname, onlyType: type,
+        desc: '이 층에서는 ' + tname + ' 속성만 출전할 수 있다. 다른 속성의 기술은 위력이 크게 줄어든다.',
+        mods: i === 6 ? { atk: 1.10 } : {}, s10: true };
+    }
+    if (i === 1) {
+      return { key: 's10noheal', name: '회복 봉인', noHeal: true, desc: '이 층에서는 회복 아이템을 쓸 수 없다. 실력을 시험하는 층이다.', mods: {}, s10: true };
+    }
+    if (i === 2) {
+      return { key: 's10speed', name: '속도전 · 10턴', desc: '10턴 안에 끝내야 한다. 넘기면 층의 시계가 멈춘다.', mods: { spd: 1.08 }, turnLimit: 10, s10: true };
+    }
+    if (i === 3) {
+      return { key: 's10solo', name: '지정 몬스터 · ' + spName, onlySpecies: species,
+        desc: '이 층은 ' + spName + ' 한 종만 출전할 수 있다. 파티에 반드시 데리고 와야 한다.',
+        mods: { def: 1.10 }, s10: true };
+    }
+    if (i === 4) {
+      return { key: 's10swarm', name: '연속 전투 · 3연전', desc: '세 마리가 연달아 나선다. 연속 승리 보너스가 붙는다.', mods: {}, count: 3, s10: true };
+    }
+    return { key: 's10berserk', name: '폭주 · 회복 봉인', noHeal: true, desc: '적의 공격이 30% 높고 회복 아이템을 쓸 수 없다.', mods: { atk: 1.30, def: 0.92 }, s10: true };
+  }
+  function s10TowerTeam(n) {
+    if (n > 100 && S10_TOWER_BOSS[n]) {
+      const b = S10_TOWER_BOSS[n];
+      return b.ids.map(function (id) { return { id: id, level: b.lv }; });
+    }
+    if (n > 100) {
+      const rule = s10TowerRuleFor(n) || {};
+      const lv = towerLevelFor(n);
+      if (rule.onlyType) {
+        const pool = SPECIES_IDS.filter(function (id) {
+          return monTypes({ id: id }).indexOf(rule.onlyType) >= 0 && !SPECIES[id].legend;
+        });
+        const pickN = Math.min(3, rule.count || 1);
+        return pool.slice((n * 3) % Math.max(1, pool.length - pickN), ((n * 3) % Math.max(1, pool.length - pickN)) + pickN)
+          .map(function (id, i) { return { id: id, level: lv - (i > 0 ? 1 : 0) }; });
+      }
+      if (rule.onlySpecies && SPECIES[rule.onlySpecies]) {
+        return [{ id: rule.onlySpecies, level: lv + 2 }];
+      }
+      const pool = n >= 140 ? TOWER_POOL.top : (n >= 120 ? TOWER_POOL.high : TOWER_POOL.mid);
+      const count = Math.min(3, rule.count || 1);
+      return pool.slice((n - 101) % pool.length, ((n - 101) % pool.length) + count)
+        .map(function (id, i) { return { id: id, level: lv - (i > 0 ? 1 : 0) }; });
+    }
+    return null;
+  }
+  function s10TowerEnter(n, rule) {
+    if (!rule || !rule.s10) return { ok: true };
+    if (!Game.party.length) return { ok: false, msg: '출전할 몬스터가 없어요' };
+    if (rule.onlyType) {
+      const roster = Game.party.filter(function (m) { return m && m.hp > 0 && monTypes(m).indexOf(rule.onlyType) >= 0; });
+      if (!roster.length) return { ok: false, msg: rule.name + ' — ' + (TYPES[rule.onlyType] ? TYPES[rule.onlyType].name : rule.onlyType) + ' 속성 몬스터가 파티에 없어요' };
+      return { ok: true, roster: roster, note: '출전 가능 · ' + roster.map(function (m) { return SPECIES[m.id].name; }).join(', ') };
+    }
+    if (rule.onlySpecies) {
+      const roster = Game.party.filter(function (m) { return m && m.hp > 0 && m.id === rule.onlySpecies; });
+      if (!roster.length) return { ok: false, msg: rule.name + ' — 파티에 ' + (SPECIES[rule.onlySpecies] ? SPECIES[rule.onlySpecies].name : rule.onlySpecies) + ' 이(가) 없어요' };
+      return { ok: true, roster: roster };
+    }
+    return { ok: true };
+  }
+  function s10WeekKeyNow() { return p4WeekKey(s10Date()); }
+  function s10WeekBest() {
+    const t = S10().tower;
+    if (t.weekKey !== s10WeekKeyNow()) { t.weekKey = s10WeekKeyNow(); t.weekBest = 0; }
+    return t.weekBest | 0;
+  }
+  function s10OnTowerClear(fl, rule) {
+    const t = S10().tower;
+    if (t.weekKey !== s10WeekKeyNow()) { t.weekKey = s10WeekKeyNow(); t.weekBest = 0; }
+    t.weekBest = Math.max(t.weekBest | 0, fl);
+    Tower.streak = (Tower.streak | 0) + 1;
+    t.streakBest = Math.max(t.streakBest | 0, Tower.streak);
+    let bonus = 0;
+    if (Tower.streak >= 3) {
+      bonus = Math.min(15, Tower.streak * 2);
+      Game.towerCoins = (Game.towerCoins || 0) + bonus;
+      try { toast('🔥 연속 승리 ' + Tower.streak + ' · 무한탑 코인 +' + bonus); } catch (e) {}
+    }
+    if (rule && rule.s10) {
+      const c = S10();
+      c.tower.typeClears = c.tower.typeClears || {};
+      c.tower.typeClears[rule.key] = (c.tower.typeClears[rule.key] | 0) + 1;
+    }
+    try { saveGame(true); } catch (e) {}
+    try { s10PublishRank(); } catch (e) {}
+  }
+  function s10TowerPanel(body) {
+    const best = Game.towerBest || 0;
+    const wb = s10WeekBest();
+    const s = S10();
+    body.appendChild(el('div', 'infoCard',
+      '<b>🏆 주간 기록 · 연속 승리</b>' +
+      statLine('이번 주 최고', wb + '층') +
+      statLine('주간 키', s10WeekKeyNow()) +
+      statLine('연속 승리 최고', (s.tower.streakBest | 0) + '연속') +
+      statLine('무한 도전', best > 100 ? '진행 중 (' + best + '층)' : '100층 돌파 시 해금') +
+      '<div class="slotNote" style="font-size:.8em">주간 최고 기록은 매주 월요일 00:00(' + s10ClockLabel() + ')에 새로 시작합니다. 세이브에는 누적 최고 기록이 남습니다.</div>'));
+    body.appendChild(el('div', 'infoCard',
+      '<b>⚡ 무한 도전 확장 규칙 (101층~)</b><div class="slotNote">' +
+      '· <b>속성 봉인</b> — 지정 속성만 출전, 다른 속성 기술 위력 55%<br>' +
+      '· <b>회복 봉인</b> — 회복 아이템 사용 불가<br>' +
+      '· <b>지정 몬스터</b> — 해당 종만 출전<br>' +
+      '· <b>연속 전투</b> — 3연전, 연속 승리마다 코인 보너스<br>' +
+      '· <b>특별 보스</b> — 110 · 125 · 150층 전용 보스</div>'));
+    if (best >= 100) {
+      const row = el('div', 'menuGrid');
+      [110, 125, 150].forEach(function (f) {
+        const b = el('button', 'menuBtn' + (best + 1 >= f || best >= f ? '' : ''), '특별 보스 · ' + f + '층');
+        b.type = 'button';
+        b.addEventListener('click', function (ev) { ev.preventDefault(); s10TowerChallenge(f); });
+        row.appendChild(b);
+      });
+      body.appendChild(row);
+      body.appendChild(el('div', 'emptyNote', '특별 보스는 해당 층에 도전할 수 있을 때 열립니다. 110층부터는 새 규칙이 적용돼요.'));
+    }
+  }
+  function s10TowerChallenge(f) {
+    const best = Game.towerBest || 0;
+    if (best < 100) { toast('무한 도전은 100층 돌파 후 열립니다'); Sound.cancel(); return; }
+    if (f > best + 1) { toast('먼저 ' + (best + 1) + '층에 도전해야 해요'); Sound.cancel(); return; }
+    hideSheets();
+    startTowerFloor(f);
+  }
+
+  /* ============================================================
+     고난도 보스 · 재도전
+     ============================================================ */
+  function s10Lv(t, add) { return [t[0], clamp(t[1] + (add || 0), 5, 100)]; }
+  const S10_BOSS_DEFS = [];
+  (function () {
+    GYMS.forEach(function (g) {
+      const team = g.team.map(function (t) { return s10Lv(t, 30); });
+      if (team.length < 4) team.push(s10Lv(['seonggwangsuho', 60], 0));
+      S10_BOSS_DEFS.push({
+        id: 's10_gym_' + g.id, group: 'gym', icon: '🏅', name: g.leader + ' 재대결',
+        sub: g.name + ' · ' + (TYPES[g.type] ? TYPES[g.type].name : g.type) + ' 타입 강화',
+        team: team.slice(0, 4), reward: (g.no >= 6 ? { coins: 9000 + g.no * 700, items: { ppup: 1 } } : { coins: 9000 + g.no * 700 }),
+        need: function () { return Game.badges.length >= 8 || !!Game.flags.hallOfFame; },
+        needText: '배지 8개 또는 명예의 전당',
+        tip: '관장의 원래 파티가 30레벨 강화되어 4마리로 나옵니다. 상성 기술을 준비하세요.'
+      });
+    });
+    S10_BOSS_DEFS.push({
+      id: 's10_rival', group: 'rival', icon: '🌠', name: '라이벌 서하 · 최종 재대결',
+      sub: 'Lv.85 · 여섯 번의 대결을 모두 마친 뒤',
+      team: [['cheonryong', 85], ['hwayeomseungnyang', 85], ['seongundalso', 86], ['seolbingryong', 85]],
+      reward: { coins: 16000, items: { masterball: 1 } },
+      need: function () { return stRivalAllBeaten() || ST().end; },
+      needText: '라이벌 6회 대결 완료(또는 엔딩)',
+      tip: '서하의 최종 파티. 드래곤·불·천공이 섞여 있어 얼음과 빛이 유효합니다.'
+    });
+    S10_BOSS_DEFS.push({
+      id: 's10_elite_chain', group: 'battle', icon: '👑', name: '사천왕 강화전 (4연전)',
+      sub: 'Lv.72~80 · 연전 중 회복 없음',
+      stages: [
+        { name: '강화 사천왕 · 빙혼', team: [['seoriwang', 72], ['nunsongi', 71], ['celesticon', 73], ['seolbingryong', 74]] },
+        { name: '강화 사천왕 · 암영', team: [['bamgeurimja', 74], ['geurimjayo', 73], ['lumendreik', 75], ['amyeonghwang', 76]] },
+        { name: '강화 사천왕 · 성광', team: [['seonggwangsuho', 76], ['bitnarae', 75], ['saion', 77], ['seongundalso', 78]] },
+        { name: '강화 사천왕 · 대지', team: [['ambyeokguard', 78], ['steelgolem', 79], ['magmagolem', 79], ['ironcolossus', 80]] }
+      ],
+      reward: { coins: 24000, items: { masterball: 1, ppup: 2 }, towerCoins: 25 },
+      need: function () { return !!Game.flags.hallOfFame; },
+      needText: '명예의 전당 등극',
+      tip: '네 명을 연달아 상대합니다. 층 사이 회복이 없으니 회복 아이템과 PP를 넉넉히 챙기세요.'
+    });
+    S10_BOSS_DEFS.push({
+      id: 's10_champion', group: 'battle', icon: '🏆', name: '챔피언 루나 · 특별전',
+      sub: 'Lv.86 · 6마리 풀파티',
+      team: [['infernodragon', 86], ['celesticon', 86], ['thunderwolf', 86], ['seonggwangsuho', 87], ['lumendreik', 87], ['cheonryong', 88]],
+      reward: { coins: 26000, items: { masterball: 2 }, towerCoins: 30 },
+      need: function () { return !!Game.flags.hallOfFame; },
+      needText: '명예의 전당 등극',
+      tip: '루나의 진짜 파티는 6마리입니다. 드래곤·얼음·전기·빛이 섞여 있어 바위와 불이 버티기 좋아요.'
+    });
+    GUARDIANS.forEach(function (g) {
+      S10_BOSS_DEFS.push({
+        id: 's10_guardian_' + g.key, group: 'guardian', icon: '🗿', name: g.name + ' · 강화 시련',
+        sub: 'Lv.' + Math.min(100, (g.lv || 70) + 18) + ' · 2페이즈 각성',
+        team: [[g.species, Math.min(100, (g.lv || 70) + 18)]],
+        reward: { coins: 15000, items: { masterball: 1 } },
+        need: function () { return guardiansCleared() >= 4; },
+        needText: '고대 수호자 4명 격파',
+        tip: '수호자가 각성하면 능력치가 바뀝니다. 한 번에 몰아치지 말고 버티며 반격하세요.'
+      });
+    });
+    S10_BOSS_DEFS.push({
+      id: 's10_legend_1', group: 'legend', icon: '🌌', name: '전설 특별전 · 성좌의 시련',
+      sub: 'Lv.80 전설 2체',
+      team: [['cosmodragon', 80], ['amyeonghwang', 78]],
+      reward: { coins: 18000, items: { hyperball: 5 } },
+      need: function () { return p4LegendCount() >= 3; },
+      needText: '전설 3종 포획',
+      tip: '성운룡과 암영황의 조합. 어둠에는 빛, 드래곤에는 얼음이 유효합니다.'
+    });
+    S10_BOSS_DEFS.push({
+      id: 's10_legend_2', group: 'legend', icon: '🌋', name: '전설 특별전 · 용의 계보',
+      sub: 'Lv.88 전설 3체',
+      team: [['cheonryong', 88], ['yonguisumgyeol', 86], ['seolbingryong', 86]],
+      reward: { coins: 22000, items: { masterball: 1 } },
+      need: function () { return p4LegendCount() >= 5; },
+      needText: '전설 5종 포획',
+      tip: '세 용이 이어지는 계보. 얼음과 빛으로 흐름을 끊어야 합니다.'
+    });
+    S10_BOSS_DEFS.push({
+      id: 's10_legend_3', group: 'legend', icon: '✨', name: '전설 특별전 · 태초의 별',
+      sub: 'Lv.92 · 태초성황',
+      team: [['taechoseonghwang', 92], ['changjohwang', 90]],
+      reward: { coins: 30000, items: { masterball: 2 }, towerCoins: 40 },
+      need: function () { return !!ST().end; },
+      needText: '메인 스토리 엔딩',
+      tip: '이야기를 끝낸 자만 볼 수 있는 마지막 전투. 모든 속성이 조금씩 통합니다.'
+    });
+  })();
+  const S10_BOSS_BY_ID = {};
+  S10_BOSS_DEFS.forEach(function (d) { S10_BOSS_BY_ID[d.id] = d; });
+  function s10BossUnlocked(d) { try { return d.need(); } catch (e) { return false; } }
+  function s10BossStage(d, idx) {
+    return (d.stages && d.stages[idx]) ? d.stages[idx] : { name: d.name, team: d.team };
+  }
+  function s10StartBoss(d, idx) {
+    if (!d) return false;
+    if (Game.mode === 'battle' || !Game.party.length) return false;
+    if (!s10BossUnlocked(d)) { toast('해금 조건 · ' + d.needText); Sound.cancel(); return false; }
+    idx = idx || 0;
+    const stg = s10BossStage(d, idx);
+    const team = (stg.team || []).map(function (t) { return makeMonster(t[0], t[1]); });
+    beginBattle({
+      kind: 's10',
+      trainer: { id: 's10_' + d.id + (d.stages ? '_' + idx : ''), name: stg.name || d.name, s10: { def: d, stage: idx } },
+      enemyTeam: team
+    });
+    return true;
+  }
+  async function s10WinBattle() {
+    const info = (Battle.trainer && Battle.trainer.s10) || null;
+    const def = info ? info.def : null;
+    if (!def) { endBattle(); return; }
+    const idx = info.stage | 0;
+    const stg = s10BossStage(def, idx);
+    await sayBattle(J(stg.name || def.name, '을', '를') + ' 이겼다!');
+    if (def.stages && idx < def.stages.length - 1) {
+      await sayBattle('다음 상대가 기다린다 — 회복 없이 이어진다!');
+      endBattle();
+      setTimeout(function () { s10StartBoss(def, idx + 1); }, 420);
+      return;
+    }
+    const s = S10();
+    const prev = s.boss.clears[def.id] || null;
+    const first = !prev;
+    s.boss.clears[def.id] = { group: def.group, count: (prev ? prev.count : 0) + 1, at: s10Now(), name: def.name };
+    const rw = Object.assign({}, def.reward || {});
+    if (first && def.reward && def.reward.items) {
+      rw.items = Object.assign({}, def.reward.items);
+      Object.keys(rw.items).forEach(function (k) { if (!rw.items[k]) delete rw.items[k]; });
+    }
+    /* 반복 격파는 코인 30%만 — 경제 밸런스 보호 */
+    if (!first) {
+      rw.coins = Math.round((def.reward && def.reward.coins ? def.reward.coins : 0) * 0.3);
+      delete rw.items;
+      delete rw.towerCoins;
+    }
+    const got = p4GrantReward(rw);
+    try { achCheckAll(); } catch (e) {}
+    try { saveGame(true); } catch (e) {}
+    updateHud();
+    endBattle();
+    setTimeout(function () { openS10BossResult(def, first, got); }, 320);
+  }
+  function openS10BossResult(def, first, got) {
+    hideSheets();
+    const { body } = openSheet('승리 · ' + def.name);
+    const rec = S10().boss.clears[def.id] || { count: 1 };
+    body.appendChild(el('div', 'infoCard',
+      '<b>🏆 ' + escHud(def.name) + ' 격파!</b>' +
+      '<div class="slotNote">' + (first ? '<b style="color:#2f6b5e">첫 격파 보상</b> · ' : '') + (got && got.length ? got.join(' · ') : '보상 없음') +
+      '<br>격파 기록 · ' + rec.count + '회 · ' + s10Stamp(rec.at) +
+      '<br>해금 조건 · ' + escHud(def.needText || '') + '</div>'));
+    if (!first) body.appendChild(el('div', 'emptyNote', '첫 격파 보상(아이템)은 1회만 지급됩니다. 반복 격파는 코인 30%만 지급되고 기록이 갱신돼요.'));
+    const grid = el('div', 'menuGrid');
+    const again = el('button', 'menuBtn hot', '다시 도전');
+    again.type = 'button';
+    again.addEventListener('click', function (ev) { ev.preventDefault(); s10StartBoss(def, 0); });
+    grid.appendChild(again);
+    const hub = el('button', 'menuBtn', '재도전 목록');
+    hub.type = 'button';
+    hub.addEventListener('click', function (ev) { ev.preventDefault(); openS10BossHub(); });
+    grid.appendChild(hub);
+    body.appendChild(grid);
+  }
+  function openS10BossFail(def, idx) {
+    hideSheets();
+    const { body } = openSheet('패배 · ' + def.name);
+    body.appendChild(el('div', 'infoCard',
+      '<b>눈앞이 캄캄해졌다...</b><div class="slotNote">' + escHud(def.name) + '에 다시 도전할 수 있습니다. 파티는 회복되었어요.<br>' +
+      '전략 · ' + escHud(def.tip || '상성과 회복 타이밍을 확인하세요.') + '</div>'));
+    const grid = el('div', 'menuGrid');
+    const again = el('button', 'menuBtn hot', '다시 도전');
+    again.type = 'button';
+    again.addEventListener('click', function (ev) { ev.preventDefault(); s10StartBoss(def, idx || 0); });
+    grid.appendChild(again);
+    const hub = el('button', 'menuBtn', '재도전 목록');
+    hub.type = 'button';
+    hub.addEventListener('click', function (ev) { ev.preventDefault(); openS10BossHub(); });
+    grid.appendChild(hub);
+    body.appendChild(grid);
+  }
+  function openS10BossHub() {
+    hideSheets();
+    const { body } = openSheet('재도전 · 고난도 보스');
+    const groups = [
+      ['gym', '🏅 체육관 관장 재대결', '배지 8개를 모은 뒤 관장들이 진짜 파티로 다시 섭니다.'],
+      ['rival', '🌠 라이벌 최종 재대결', '여섯 번의 승부 끝에 서하가 마지막 파티를 꺼냅니다.'],
+      ['battle', '👑 사천왕 · 챔피언 강화전', '명예의 전당 이후에만 열리는 강화 연전과 특별전.'],
+      ['guardian', '🗿 고대 수호자 강화 시련', '수호자 4명을 모두 이긴 자에게 주어지는 각성 시련.'],
+      ['legend', '✨ 전설 특별전', '전설을 모을수록 열리는 특별 전투. 고유 파티와 전략이 필요합니다.']
+    ];
+    body.appendChild(el('div', 'infoCard',
+      '<b>고난도 재도전</b><div class="slotNote">v22.5에서 추가된 엔드게임 콘텐츠입니다. 해금 조건을 채우면 도전할 수 있고, 첫 격파 보상은 1회만 지급됩니다. 실패해도 파티는 회복되며 기록은 남지 않습니다.</div>'));
+    groups.forEach(function (gp) {
+      const list = S10_BOSS_DEFS.filter(function (d) { return d.group === gp[0]; });
+      if (!list.length) return;
+      body.appendChild(el('div', 'slotHead', '<b>' + gp[1] + '</b>'));
+      body.appendChild(el('div', 'emptyNote', gp[2]));
+      list.forEach(function (d) {
+        const ok = s10BossUnlocked(d);
+        const rec = S10().boss.clears[d.id] || null;
+        const card = el('div', 'infoCard');
+        card.style.opacity = ok ? '1' : '.72';
+        card.innerHTML = '<div class="slotHead"><b>' + d.icon + ' ' + escHud(d.name) + '</b> ' +
+          (rec ? '<span class="tag" style="background:#5faa52;font-size:.72em">격파 ' + rec.count + '회</span>'
+               : (ok ? '<span class="tag" style="background:#3ec78a;font-size:.72em">도전 가능</span>'
+                     : '<span class="tag" style="background:#8a9a90;font-size:.72em">🔒 잠김</span>')) + '</div>' +
+          '<div class="slotNote">' + escHud(d.sub || '') + '<br><b>해금</b> ' + escHud(d.needText || '') +
+          '<br><b>보상</b> ' + p4RewardText(d.reward) + (d.stages ? ' · 4연전 완료 시' : ' · 첫 격파') +
+          (rec ? '<br><b>기록</b> ' + s10Stamp(rec.at) : '') + '</div>' +
+          '<div class="slotNote" style="color:#7a5c12;font-size:.82em">전략 · ' + escHud(d.tip || '') + '</div>';
+        if (ok) {
+          const b = el('button', 'menuBtn hot', '도전 ▶');
+          b.type = 'button'; b.style.marginTop = '.25em';
+          b.addEventListener('click', function (ev) { ev.preventDefault(); s10StartBoss(d, 0); });
+          card.appendChild(b);
+        }
+        body.appendChild(card);
+      });
+    });
+    const back = el('button', 'menuBtn', '← 메뉴');
+    back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
+    back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openMenu(); });
+    body.appendChild(back);
+  }
+
+  /* ============================================================
+     일일 · 주간 의뢰 확장 — 속성 전투 · 지역 탐험 · 포획 · 수집 · NPC
+     ============================================================ */
+  const S10_DQ_ADD = {
+    d_type_fire: { name: '불꽃의 승부', type: 'typebattle', typeKey: 'fire', goal: 3, desc: '불 속성 몬스터로 3번 이기기', reward: { coins: 1200, items: { potion: 2 } } },
+    d_type_water: { name: '물결의 승부', type: 'typebattle', typeKey: 'water', goal: 3, desc: '물 속성 몬스터로 3번 이기기', reward: { coins: 1200, items: { potion: 2 } } },
+    d_type_grass: { name: '새싹의 승부', type: 'typebattle', typeKey: 'grass', goal: 3, desc: '풀 속성 몬스터로 3번 이기기', reward: { coins: 1200, items: { potion: 2 } } },
+    d_type_electric: { name: '번개의 승부', type: 'typebattle', typeKey: 'electric', goal: 3, desc: '전기 속성 몬스터로 3번 이기기', reward: { coins: 1300, items: { ppaid: 1 } } },
+    d_type_ice: { name: '서리의 승부', type: 'typebattle', typeKey: 'ice', goal: 3, desc: '아이스 속성 몬스터로 3번 이기기', reward: { coins: 1300, items: { ppaid: 1 } } },
+    d_region_seori: { name: '서리마을의 발길', type: 'region', area: 'seorimauel', goal: 1, desc: '서리마을 방문하기', reward: { coins: 1100, items: { superpotion: 2 } } },
+    d_region_yongam: { name: '용암마을의 발길', type: 'region', area: 'yongammaeul', goal: 1, desc: '용암마을 방문하기', reward: { coins: 1100, items: { superpotion: 2 } } },
+    d_region_gogohak: { name: '고대유적의 발길', type: 'region', area: 'gogohak', goal: 1, desc: '고대유적 방문하기', reward: { coins: 1300, towerCoins: 2 } },
+    d_catch_fire: { name: '불꽃 포획', type: 'catchtype', typeKey: 'fire', goal: 2, desc: '불 속성 몬스터 2마리 포획', reward: { coins: 1400, items: { superball: 3 } } },
+    d_catch_water: { name: '물결 포획', type: 'catchtype', typeKey: 'water', goal: 2, desc: '물 속성 몬스터 2마리 포획', reward: { coins: 1400, items: { superball: 3 } } },
+    d_npctalk: { name: '마을 사람의 안부', type: 'npctalk', goal: 6, desc: '마을 사람 6명과 대화하기', reward: { coins: 1000, items: { treat: 1 } } },
+    d_itemuse: { name: '가방 정리', type: 'itemuse', goal: 5, desc: '아이템 5개 사용하기', reward: { coins: 900, items: { potion: 2 } } },
+    d_collect: { name: '숨은 흔적', type: 'collect', goal: 2, desc: '숨은 조각·보물 2개 발견', reward: { coins: 1500, towerCoins: 3 } }
+  };
+  const S10_WQ_ADD = {
+    w_trainer6: { name: '강호의 트레이너', type: 'trainer', goal: 6, desc: '트레이너·관장 6명 격파', reward: { coins: 4500, items: { ppup: 1 } } },
+    w_guardian1: { name: '유적의 시련', type: 'guardian', goal: 1, desc: '고대 수호자 1명 격파', reward: { coins: 5500, towerCoins: 10 } },
+    w_tower20: { name: '무한탑 20층', type: 'tower', goal: 20, desc: '무한탑 20층 이상 돌파', reward: { coins: 6000, towerCoins: 15 } },
+    w_legend2: { name: '전설의 흔적', type: 'legend', goal: 1, desc: '전설의 몬스터 1마리 포획', reward: { coins: 6000, items: { hyperball: 4 } } },
+    w_coop2: { name: '함께하는 별', type: 'coop', goal: 2, desc: '파티 협동 콘텐츠 2회 클리어', reward: { coins: 5500, towerCoins: 12 } },
+    w_collect6: { name: '탐험 주간', type: 'collect', goal: 6, desc: '숨은 조각·보물 6개 발견', reward: { coins: 4000, items: { hyperball: 3 } } }
+  };
+  function s10PushQuestDefs() {
+    Object.keys(S10_DQ_ADD).forEach(function (k) { if (!DQ_DEFS[k]) DQ_DEFS[k] = S10_DQ_ADD[k]; });
+    Object.keys(S10_WQ_ADD).forEach(function (k) { if (!WQ_DEFS[k]) WQ_DEFS[k] = S10_WQ_ADD[k]; });
+  }
+  function s10NextDayReset() {
+    const d = s10Date();
+    const next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 0, 0, 0, 0);
+    return next.getTime() - s10Now();
+  }
+  function s10NextWeekReset() {
+    const d = s10Date();
+    const day = (d.getDay() + 6) % 7; /* 월=0 */
+    const next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (7 - day), 0, 0, 0, 0);
+    return next.getTime() - s10Now();
+  }
+  function s10ResetCard() {
+    const dk = p4DayKey(s10Date()), wk = p4WeekKey(s10Date());
+    const c = el('div', 'infoCard');
+    c.innerHTML = '<b>⏳ 갱신까지</b>' +
+      statLine('일일 의뢰', s10HMS(s10NextDayReset()) + ' · ' + dk) +
+      statLine('주간 의뢰', s10HMS(s10NextWeekReset()) + ' · ' + wk) +
+      '<div class="slotNote" style="font-size:.8em">' + s10ClockLabel() + ' 기준으로 계산합니다. 갱신 시각이 지나면 새 의뢰로 바뀌고, 수령 기록은 초기화됩니다.</div>';
+    return c;
+  }
+
+  /* ============================================================
+     멀티 장기 콘텐츠 — 주간 협동 보스 · 파티 탐험 · 협동 수집
+     ============================================================ */
+  const S10_COOP_ROTATION = [
+    { name: '성운룡 주간 레이드', icon: '🌌', boss: [['cosmodragon', 82], ['byeolnalgae', 74]], intro: '성운룡이 이번 주에도 별의 바다에서 올라왔다. 파티로만 맞설 수 있다.' },
+    { name: '홍염 · 설빙 주간전', icon: '🔥', boss: [['hwaryong', 80], ['seolryong', 80]], intro: '불과 얼음의 쌍둥이 용이 이번 주의 협동 목표다.' },
+    { name: '천공의 쌍별', icon: '✨', boss: [['cheonryong', 84], ['seongundalso', 78]], intro: '구름 위에서 두 별이 내려왔다. 두 사람의 호흡을 시험한다.' },
+    { name: '태초의 그림자', icon: '🌑', boss: [['amyeonghwang', 82], ['taechoseonghwang', 80]], intro: '전설의 그림자가 이번 주 협동 보스로 나타났다.' }
+  ];
+  function s10WeekIdx() {
+    const wk = p4WeekKey(s10Date());
+    let h = 0;
+    for (let i = 0; i < wk.length; i++) h = (h * 31 + wk.charCodeAt(i)) % 9973;
+    return h % S10_COOP_ROTATION.length;
+  }
+  function s10RefreshCoopDefs() {
+    const rot = S10_COOP_ROTATION[s10WeekIdx()];
+    const wk = p4WeekKey(s10Date());
+    DUO_DEFS.s10coop = {
+      key: 's10coop', icon: '🌠', name: '주간 협동 보스 · ' + rot.name.replace(' 주간 레이드', '').replace(' 주간전', ''),
+      tag: '주간 1회 · ' + wk, boss: rot.boss, bossHp: 1.0, guardHp: 0.85, bossAtk: 0.26,
+      intro: rot.intro, desc: '이번 주에만 열리는 협동 보스입니다. 파티원 2명이 각자 몬스터를 내어 함께 쓰러뜨리면 두 사람 모두 주간 보상을 받습니다. 보상은 주 1회.',
+      weekly: true, weekKey: wk,
+      reward: { coins: 15000, bag: { masterball: 1, hyperball: 3 }, flag: 's10_coop_boss_clear' }
+    };
+    DUO_DEFS.s10exped = {
+      key: 's10exped', icon: '🧭', name: '파티 탐험 의뢰 · 유적의 문',
+      tag: '파티 전용 · 반복 가능', boss: [['gogoyujeoksuho', 76], ['hwanggeumsaem', 72]], bossHp: 1.0, guardHp: 0.9, bossAtk: 0.28,
+      intro: '유적의 문을 여는 두 수호자가 길을 막았다. 파티로 함께 밀어붙여야 열린다.',
+      desc: '파티로 유적 수호자를 쓰러뜨리는 반복 탐험 의뢰입니다. 매번 코인과 하이퍼볼을 받을 수 있고, 협동 클리어 기록이 남습니다.',
+      reward: { coins: 7000, bag: { hyperball: 2 }, flag: 's10_coop_exped_clear' }
+    };
+  }
+  function s10DuoClaimGate(room, d) {
+    if (!d || !d.weekly) return true;
+    const wk = p4WeekKey(s10Date());
+    const s = S10();
+    if (s.coop.boss.claimedKey === wk) {
+      try { toast('이번 주 협동 보스 보상은 이미 받았어요 · 다음 주에 다시 도전!'); } catch (e) {}
+      return false;
+    }
+    s.coop.boss.claimedKey = wk;
+    s.coop.boss.lastAt = s10Now();
+    try { questEvent('coop', 1); } catch (e) {}
+    try { saveGame(true); } catch (e) {}
+    return true;
+  }
+  function s10CoopCollect() {
+    const wk = p4WeekKey(s10Date());
+    const s = S10();
+    const c = s.coop.collect;
+    if (c.weekKey !== wk) { c.weekKey = wk; c.count = 0; c.claimed = false; c.at = 0; }
+    return c;
+  }
+  function s10CoopCollectAdd(mon) {
+    if (!Group.code || !groupPair()) return;
+    const c = s10CoopCollect();
+    c.count = (c.count | 0) + 1;
+    c.at = s10Now();
+    try {
+      const me = v5me();
+      const patch = {};
+      patch['collect/' + me.fcode] = { n: c.count, name: (me.name || '모험가'), at: c.at };
+      if (Group.ref) Group.ref.update(patch);
+    } catch (e) {}
+    try { saveGame(true); } catch (e) {}
+  }
+  function s10CoopPartnerCount() {
+    try {
+      const r = Group.room && Group.room.collect;
+      if (!r) return 0;
+      let n = 0;
+      Object.keys(r).forEach(function (k) { if (r[k] && typeof r[k].n === 'number') n += r[k].n; });
+      return n;
+    } catch (e) { return 0; }
+  }
+  function s10CoopClaimCollect() {
+    const c = s10CoopCollect();
+    const goal = 8;
+    const mine = c.count | 0;
+    const total = mine + s10CoopPartnerCount();
+    if (total < goal) { toast('협동 수집 ' + total + ' / ' + goal + ' — 조금 더 모아야 해요'); Sound.cancel(); return false; }
+    if (c.claimed) { toast('이번 주 협동 수집 보상은 이미 받았어요'); Sound.cancel(); return false; }
+    c.claimed = true;
+    const got = p4GrantReward({ coins: 6000, items: { hyperball: 3 }, towerCoins: 8 });
+    try { questEvent('coop', 1); } catch (e) {}
+    try { saveGame(true); } catch (e) {}
+    Sound.ok();
+    toast('🤝 협동 수집 완료 · ' + got.join(', '));
+    return true;
+  }
+  function openS10Coop() {
+    hideSheets();
+    const { body } = openSheet('협동 · 파티 장기 콘텐츠');
+    const paired = groupPair();
+    const p = groupPartner();
+    const rot = S10_COOP_ROTATION[s10WeekIdx()];
+    body.appendChild(el('div', 'infoCard',
+      '<b>🤝 이번 주 협동</b> · ' + p4WeekKey(s10Date()) +
+      '<div class="slotNote">파티 · ' + (paired ? ('결성 (' + escHud(p ? p.name : '파트너') + ')') : '없음') +
+      '<br>솔로 플레이어도 메인 스토리·주요 보상은 그대로 받을 수 있고, 이 화면의 협동 보상만 파티가 필요합니다.</div>'));
+    const grid = el('div', 'menuGrid');
+    const mk = function (label, fn, hot) {
+      const b = el('button', 'menuBtn' + (hot ? ' hot' : ''), label);
+      b.type = 'button'; b.style.width = '100%';
+      b.addEventListener('click', function (ev) { ev.preventDefault(); Sound.ok(); fn(); });
+      grid.appendChild(b);
+    };
+    mk((paired ? '⚔️ ' : '🔒 ') + '주간 협동 보스 · ' + rot.name, function () { openDuoSheet('s10coop'); }, true);
+    mk((paired ? '🧭 ' : '🔒 ') + '파티 탐험 의뢰 · 유적의 문', function () { openDuoSheet('s10exped'); });
+    mk('🚩 파티 맺기 · 친구 초대', function () { openFriendPanel(); });
+    body.appendChild(grid);
+    /* 협동 수집 미션 */
+    const c = s10CoopCollect();
+    const mine = c.count | 0;
+    const total = mine + s10CoopPartnerCount();
+    const goal = 8;
+    const card = el('div', 'infoCard', '<b>🎒 협동 수집 미션 · 이번 주</b>' +
+      '<div class="slotNote">파티를 맺은 상태에서 몬스터를 포획하면 두 사람의 수집 기록이 방에 함께 쌓입니다. 합계 ' + goal + '마리를 모으면 보상.</div>' +
+      statLine('내 수집', mine + '마리') +
+      statLine('파트너 수집', s10CoopPartnerCount() + '마리') +
+      statLine('합계', total + ' / ' + goal) +
+      s10Bar(total, goal, '#2f6b5e') +
+      (c.claimed ? '<div class="slotNote" style="color:#5faa52;font-weight:700">이번 주 보상 수령 완료</div>' : ''));
+    if (!c.claimed) {
+      const b = el('button', 'menuBtn hot', '협동 수집 보상 받기');
+      b.type = 'button'; b.style.marginTop = '.25em';
+      b.addEventListener('click', function (ev) { ev.preventDefault(); if (s10CoopClaimCollect()) openS10Coop(); });
+      card.appendChild(b);
+    }
+    body.appendChild(card);
+    body.appendChild(el('div', 'emptyNote', '파티를 맺으면 친구 기록 비교와 PvP 친선전도 함께 즐길 수 있어요.'));
+    const back = el('button', 'menuBtn', '← 메뉴');
+    back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
+    back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openMenu(); });
+    body.appendChild(back);
+  }
+
+  /* ============================================================
+     6종 랭킹 — presence 에 실린 공개 기록만 사용 (닉네임 외 정보 없음)
+     ============================================================ */
+  const S10_RANK_DEFS = [
+    { key: 'dex', name: '도감 완성률', icon: '📖', unit: '%', max: 100 },
+    { key: 'tower', name: '최고 무한탑', icon: '🏯', unit: '층', max: 5000 },
+    { key: 'ach', name: '업적 수', icon: '🏅', unit: '개', max: 500 },
+    { key: 'pvp', name: 'PvP 승리', icon: '⚔️', unit: '승', max: 100000 },
+    { key: 'areas', name: '탐험 지역', icon: '🧭', unit: '곳', max: 68 },
+    { key: 'season', name: '시즌 점수', icon: '🌟', unit: '점', max: 100000 }
+  ];
+  let s10RankCache = { at: 0, val: null };
+  let s10RankPubAt = 0;
+  function s10RankSnapshot(force) {
+    const now = Date.now();
+    if (!force && s10RankCache.val && now - s10RankCache.at < 15000) return s10RankCache.val;
+    const caught = p4CaughtCount();
+    const val = {
+      dex: Math.round(caught / SPECIES_IDS.length * 100),
+      tower: Math.max(0, Math.min(5000, Game.towerBest | 0)),
+      ach: Math.max(0, Math.min(500, achEarnedCount())),
+      pvp: Math.max(0, Math.min(100000, (Number((Game.pvpRecord || {}).win) || 0))),
+      areas: Math.max(0, Math.min(68, p4VisitedCount())),
+      season: Math.max(0, Math.min(100000, s10SeasonScore())),
+      at: s10Now(), build: '22.5'
+    };
+    s10RankCache = { at: now, val: val };
+    return val;
+  }
+  window.__MA_S10_RANK = function () { try { return s10RankSnapshot(); } catch (e) { return null; } };
+  window.__MA_S10_PROFILE = function () {
+    try {
+      const s = S10();
+      return { rep: s.profile.rep || '', deco: Object.assign({}, s.profile.deco || {}), title: titleEquippedName() };
+    } catch (e) { return null; }
+  };
+  function s10PublishRank(force) {
+    const L = window.__MA_LIVE;
+    if (!L || !L.db || !L.online) return false;
+    const now = Date.now();
+    if (!force && now - s10RankPubAt < 60000) return false;
+    s10RankPubAt = now;
+    try {
+      L.db.ref('presence/' + L.sid + '/rank').set(s10RankSnapshot(true));
+      return true;
+    } catch (e) { return false; }
+  }
+  function s10CleanRank(r) {
+    if (!r || typeof r !== 'object') return null;
+    const pick = function (v, max) {
+      const n = Number(v);
+      if (!isFinite(n) || n < 0) return 0;
+      return Math.max(0, Math.min(max, Math.round(n)));
+    };
+    const out = {
+      dex: pick(r.dex, 100), tower: pick(r.tower, 5000), ach: pick(r.ach, 500),
+      pvp: pick(r.pvp, 100000), areas: pick(r.areas, 68), season: pick(r.season, 100000),
+      at: (typeof r.at === 'number' && isFinite(r.at)) ? r.at : 0,
+      filtered: !!(r.dex > 100 || r.tower > 5000 || r.ach > 500 || r.pvp > 100000 || r.areas > 68 || r.season > 100000)
+    };
+    const nonZero = S10_RANK_DEFS.filter(function (d) { return out[d.key] > 0; }).length;
+    if (!nonZero) return null;
+    return out;
+  }
+  function s10RankList() {
+    const L = window.__MA_LIVE;
+    const me = { sid: (L && L.sid) || 'me', name: Game.name || '나', mine: true, rank: s10RankSnapshot(true) };
+    const rows = [me];
+    try {
+      const players = (L && L.players) || {};
+      Object.keys(players).forEach(function (k) {
+        if (!L || k === L.sid || v5isNode(k)) return;
+        const p = players[k] || {};
+        const r = s10CleanRank(p.rank);
+        if (!r) return;
+        const ts = Number(p.ts) || 0;
+        if (ts && Date.now() - ts > 600000) return;
+        rows.push({ sid: k, name: String(p.name || '모험가').slice(0, 10), rank: r, at: r.at, filtered: r.filtered });
+      });
+    } catch (e) {}
+    return rows;
+  }
+  function openS10Ranking(tab) {
+    hideSheets();
+    const key = S10_RANK_DEFS.some(function (d) { return d.key === tab; }) ? tab : 'dex';
+    const def = S10_RANK_DEFS.filter(function (d) { return d.key === key; })[0];
+    const { body } = openSheet('랭킹 · ' + def.name);
+    const bar = el('div', 'menuGrid');
+    S10_RANK_DEFS.forEach(function (d) {
+      const b = el('button', 'menuBtn' + (d.key === key ? ' hot' : ''), d.icon + ' ' + d.name);
+      b.type = 'button';
+      b.addEventListener('click', function (ev) { ev.preventDefault(); Sound.blip(); openS10Ranking(d.key); });
+      bar.appendChild(b);
+    });
+    body.appendChild(bar);
+    const rows = s10RankList().sort(function (a, b) { return (b.rank[key] | 0) - (a.rank[key] | 0); });
+    const myRank = rows.findIndex(function (r) { return r.mine; }) + 1;
+    body.appendChild(el('div', 'infoCard',
+      '<b>' + def.icon + ' ' + def.name + ' 랭킹</b> · ' + rows.length + '명' +
+      '<div class="slotNote">내 순위 <b>' + myRank + ' / ' + rows.length + '</b> · ' + (s10RankSnapshot()[key] | 0) + def.unit +
+      '<br>접속 중인 모험가의 공개 기록만 표시합니다. 닉네임 외 개인정보는 표시하지 않아요.<br>기록 시각은 ' + s10ClockLabel() + ' 기준입니다.</div>'));
+    rows.slice(0, 20).forEach(function (r, i) {
+      const row = el('div', 'row');
+      if (r.mine) row.style.background = '#f3efdf';
+      row.appendChild(el('div', 'ico', '<b style="font-size:.95em">' + (i + 1) + '</b>'));
+      row.appendChild(el('div', 'main',
+        '<div class="nm">' + escHud(r.name) + (r.mine ? ' <span class="tag" style="background:#2f6b5e;font-size:.66em">나</span>' : '') +
+        (r.filtered ? ' <span class="tag" style="background:#a8402f;font-size:.62em">보정됨</span>' : '') + '</div>' +
+        '<div class="sub">' + def.icon + ' ' + (r.rank[key] | 0) + def.unit + (r.at ? ' · ' + s10Stamp(r.at) : ' · 갱신 시각 없음') + '</div>'));
+      body.appendChild(row);
+    });
+    if (!rows.length) body.appendChild(el('div', 'emptyNote', '아직 기록이 없어요.'));
+    /* 친구 기록 비교 */
+    const friends = v5friendList();
+    if (friends.length) {
+      const fc = el('div', 'infoCard', '<b>👥 친구 기록 비교</b><div class="slotNote">친구가 접속 중일 때만 비교할 수 있어요.</div>');
+      const online = v5onlineMap();
+      friends.forEach(function (f) {
+        const on = online[f.fcode];
+        if (!on) { fc.appendChild(el('div', 'slotNote', '· ' + escHud(f.name) + ' — 오프라인')); return; }
+        const p = (window.__MA_LIVE && window.__MA_LIVE.players[on.sid]) || {};
+        const r = s10CleanRank(p.rank);
+        if (!r) { fc.appendChild(el('div', 'slotNote', '· ' + escHud(on.name) + ' — 기록 없음')); return; }
+        const diff = (r[key] | 0) - (s10RankSnapshot()[key] | 0);
+        fc.appendChild(el('div', 'slotNote', '· ' + escHud(on.name) + ' · ' + def.name + ' ' + (r[key] | 0) + def.unit +
+          ' (' + (diff >= 0 ? '+' : '') + diff + ') · ' + s10Stamp(r.at)));
+      });
+      body.appendChild(fc);
+    }
+    body.appendChild(el('div', 'emptyNote', '서버 규칙상 랭킹은 presence(접속) 노드에만 기록할 수 있어, 접속이 끊기면 그 기록은 사라집니다. 영구 랭킹 보드는 Firebase 규칙 변경이 필요해 이번 버전에서는 지원하지 않습니다.'));
+    const back = el('button', 'menuBtn', '← 메뉴');
+    back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
+    back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openMenu(); });
+    body.appendChild(back);
+  }
+
+  /* ============================================================
+     훅 · 초기화
+     ============================================================ */
+  function s10OnCatch(mon) {
+    if (!mon || !mon.id) return;
+    try { s10NoteCaught(mon.id, mon); } catch (e) {}
+    try { monTypes(mon).forEach(function (t) { questEvent('catchtype_' + t, 1); }); } catch (e) {}
+    try { s10CoopCollectAdd(mon); } catch (e) {}
+    try { saveGame(true); } catch (e) {}
+  }
+  function s10OnWin(kind) {
+    try {
+      const p = activePlayer();
+      if (p) monTypes(p).forEach(function (t) { questEvent('typebattle_' + t, 1); });
+    } catch (e) {}
+    if (kind === 'guardian') { try { questEvent('guardian', 1); } catch (e) {} }
+    try { s10PublishRank(); } catch (e) {}
+  }
+  function s10OnEnterArea(mapId) {
+    if (!mapId) return;
+    try { questEvent('region', 1, mapId); } catch (e) {}
+    try { s10PublishRank(); } catch (e) {}
+  }
+  function s10OnNpcTalk(npc) {
+    if (!Game.started || !npc || !npc.id) return;
+    const dk = p4DayKey(s10Date());
+    const s = S10();
+    const key = dk + '|' + npc.id;
+    if (s.talks[key]) return;
+    s.talks[key] = 1;
+    const keys = Object.keys(s.talks);
+    if (keys.length > 200) keys.slice(0, 100).forEach(function (k) { delete s.talks[k]; });
+    try { questEvent('npctalk', 1); } catch (e) {}
+  }
+  function s10OnItemUse(id) {
+    try { questEvent('itemuse', 1); } catch (e) {}
+  }
+  function s10OnSpot() {
+    try { questEvent('collect', 1); } catch (e) {}
+  }
+  function s10SeasonResearchGrant() {
+    const def = s10SeasonDef();
+    const cur = s10SeasonEnsure();
+    (def.feature || []).forEach(function (id) {
+      const r = s10DexRec(id, true);
+      r.research = true;
+      r.researchAt = s10Now();
+    });
+    cur.research = true;
+  }
+  function s10AddSeasonNpc() {
+    const m = MAPS['starlight'];
+    if (!m) return;
+    const def = s10SeasonDef();
+    m.npcs = m.npcs || [];
+    const exist = m.npcs.filter(function (n) { return n.id === 's10_season_keeper'; })[0];
+    if (exist) { exist.name = def.npc; exist.lines = def.intro; return; }
+    const occupied = {};
+    m.npcs.forEach(function (n) { occupied[n.x + ',' + n.y] = 1; });
+    let spot = null;
+    const cx = Math.floor(m.w / 2), cy = Math.floor(m.h / 2);
+    for (let r = 2; r <= 10 && !spot; r++) {
+      for (let dy = -r; dy <= r && !spot; dy++) {
+        for (let dx = -r; dx <= r; dx++) {
+          if (Math.abs(dx) !== r && Math.abs(dy) !== r) continue;
+          const x = cx + dx, y = cy + dy;
+          if (x < 1 || y < 1 || x >= m.w - 1 || y >= m.h - 1) continue;
+          if (occupied[x + ',' + y]) continue;
+          try {
+            if (!isWalkable(m, x, y) || warpAt(m, x, y)) continue;
+          } catch (e) { continue; }
+          spot = { x: x, y: y };
+          break;
+        }
+      }
+    }
+    if (!spot) return;
+    m.npcs.push({
+      id: 's10_season_keeper', kind: 'season', name: def.npc, who: 'seer', dir: 'down',
+      x: spot.x, y: spot.y, lines: def.intro
+    });
+  }
+  function s10Tick() {
+    try {
+      const before = (S10().season.cur || {}).id;
+      s10SeasonEnsure();
+      const after = (S10().season.cur || {}).id;
+      if (before && after && before !== after) {
+        try { s10AddSeasonNpc(); } catch (e) {}
+        try { toast('🌟 새 시즌이 시작되었습니다 — 메뉴 › 시즌에서 확인하세요'); } catch (e) {}
+      }
+      s10RefreshCoopDefs();
+      s10PublishRank();
+    } catch (e) {}
+  }
+  function s10Init() {
+    try {
+      S10();
+      s10SeasonEnsure();
+      s10PushAchievements();
+      s10PushQuestDefs();
+      s10AddSeasonNpc();
+      s10RefreshCoopDefs();
+      s10ServerOffsetSync();
+      s10TowerInitRulePatch();
+      s10PublishRank(true);
+      setInterval(s10Tick, 60000);
+      setTimeout(s10Tick, 4000);
+    } catch (e) { try { console.error('[S10]', e); } catch (e2) {} }
+  }
+  function s10TowerInitRulePatch() {
+    /* v22.5 : 무한 도전(101층~) 규칙 연결 — 기존 1~100층 규칙은 그대로 */
+    Tower.streak = Tower.streak | 0;
+  }
+  /* 기존 코드가 부르는 훅 — startTowerFloor · towerRuleFor · towerEnemyTeam · duoClaim */
+  window.__MA_S10_TOWER_RULE = s10TowerRuleFor;
+  window.__MA_S10_TOWER_TEAM = s10TowerTeam;
+  window.__MA_S10_TOWER_ENTER = s10TowerEnter;
+  window.__MA_S10_DUO_GATE = s10DuoClaimGate;
+  window.__MA_S10 = {
+    S10, s10Now, s10SeasonFor, s10SeasonEnsure, s10SeasonId, s10SeasonScore, s10SeasonGrade,
+    openS10Season, openS10Profile, openS10BossHub, openS10Ranking, openS10Coop,
+    s10StartBoss, s10BossUnlocked, S10_BOSS_DEFS, S10_SEASONS, S10_ACH,
+    s10DexLevel, s10DexSummaryCard, s10DexInfoCard, s10NoteCaught, s10NoteSeen,
+    s10TowerRuleFor, s10TowerTeam, s10TowerEnter, s10TowerChallenge, s10WeekBest,
+    s10PublishRank, s10RankSnapshot, s10CleanRank, s10RankList, s10ResetCard, DQ_DEFS, WQ_DEFS,
+    s10CoopCollect, s10CoopPartnerCount, s10CoopClaimCollect, s10SeasonClaim,
+    s10DecoOf, s10SetDeco, s10SeasonQuestState, s10Count, s10AchProgressText
+  };
+
   // 개발/검증용 상태 노출 (게임 플레이에는 영향 없음)
   window.__MONSTER_ADV = {
     Game, player, Battle, MAPS, AREA_DEFS, GYMS, ELITE, CHAMPION, SPECIES, MOVES, TYPES, ITEMS,
@@ -38958,6 +40645,15 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       if (typeof Weather !== 'undefined') Weather._night = DEBUG_NIGHT ? 1 : 0;
       return DEBUG_NIGHT; },
     endBattle: () => { try { endBattle(); } catch (e) {} },
+    /* v22.5 STEP 10 : 검증용 — 시즌·프로필·도감 연구·무한탑 확장·재도전·협동·랭킹 */
+    S10, s10Now, s10SeasonFor, s10SeasonEnsure, s10SeasonScore, s10SeasonGrade, s10SeasonClaim, s10SeasonQuestState,
+    openS10Season, openS10Profile, openS10BossHub, openS10Ranking, openS10Coop, s10StartBoss, s10BossUnlocked,
+    S10_BOSS_DEFS, S10_SEASONS, S10_ACH, S10_DECO, s10DexLevel, s10DexSummaryCard, s10DexInfoCard,
+    s10TowerRuleFor, s10TowerTeam, s10TowerEnter, s10TowerChallenge, s10WeekBest, s10PublishRank,
+    s10RankSnapshot, s10CleanRank, s10RankList, s10ResetCard, s10Count, s10AchProgressText, s10DecoOf, s10SetDeco,
+    s10CoopCollect, s10CoopPartnerCount, s10CoopClaimCollect, s10NextDayReset, s10NextWeekReset,
+    s10AchReward, s10NoteCaught, s10OnCatch, s10OnWin, s10AddSeasonNpc,
+    useItemInBattle,
   };
 
   init();
@@ -39194,6 +40890,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       ride: st.ride || '',
       party: st.party,
       title: st.title || '',
+      rank: (window.__MA_S10_RANK ? window.__MA_S10_RANK() : null),
+      s10profile: (window.__MA_S10_PROFILE ? window.__MA_S10_PROFILE() : null),
       fcode: Live.fcode,
       guild: (function () {
         try {
