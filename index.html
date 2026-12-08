@@ -38167,7 +38167,11 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
   function stTick(dt) {
     if (!Game.started) return;
-    if (Game.mode !== 'field') return;
+    if (Game.mode !== 'field') {
+      /* 전투·타이틀에서는 목표 트래커를 즉시 숨긴다 */
+      try { const b = document.getElementById('storyTracker'); if (b && b.classList.contains('show')) b.classList.remove('show'); } catch (e) {}
+      return;
+    }
     if (stPlaying()) { stDrain(); return; }
     const now = Date.now();
     if (now - stLastCheckAt > 2400) {
