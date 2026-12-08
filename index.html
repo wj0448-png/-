@@ -39395,7 +39395,11 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     { id: 's10_friend3', cat: 'growth', name: '마음을 연 동료', desc: '친밀도 최대 3마리', title: '마음의 벗', goal: 3, prog: s10FriendMaxCount, reward: { coins: 4000, items: { treat: 2 } } },
     { id: 's10_evo20', cat: 'growth', name: '스무 번의 진화', desc: '진화 20회', title: '성장의 연금술사', goal: 20, prog: function () { return p4Stat('evolve'); }, reward: { coins: 5000, items: { ppup: 1 } } },
     { id: 's10_mastery5', cat: 'growth', name: '기술의 경지', desc: '기술 통달(4단계) 달성', title: '기술의 경지', goal: 4, prog: s10MasteryStageMax, reward: { coins: 4000, items: { ppaidmax: 2 } } },
-    { id: 's10_title20', cat: 'growth', name: '칭호 수집가', desc: '칭호 20개 획득', title: '칭호 수집가', goal: 20, prog: achEarnedCount, reward: { coins: 5000 } }
+    { id: 's10_title20', cat: 'growth', name: '칭호 수집가', desc: '칭호 20개 획득', title: '칭호 수집가', goal: 20, prog: achEarnedCount, reward: { coins: 5000 } },
+    /* 파티 전용 (솔로 플레이어는 이 3종만 건너뛴다 — 스토리·주요 보상과 무관) */
+    { id: 's10_coop_boss', cat: 'battle', name: '주간의 벗', desc: '주간 협동 보스를 파티로 격파', title: '주간의 벗', goal: 1, prog: function () { return Game.flags && Game.flags.s10_coop_boss_clear ? 1 : 0; }, reward: { coins: 5000, towerCoins: 10 } },
+    { id: 's10_coop_exped', cat: 'explore', name: '유적의 동료', desc: '파티 탐험 의뢰 «유적의 문» 클리어', title: '유적의 동료', goal: 1, prog: function () { return Game.flags && Game.flags.s10_coop_exped_clear ? 1 : 0; }, reward: { coins: 4000, items: { hyperball: 2 } } },
+    { id: 's10_coop_collect', cat: 'collect', name: '함께 모은 별', desc: '파티 협동 수집 미션 완료', title: '함께 모은 별', goal: 1, prog: function () { return S10().coop.collect.claimed ? 1 : 0; }, reward: { coins: 3000, items: { treat: 2 } } }
   ];
   const S10_ACH_CAT = {
     explore: { name: '탐험', icon: '🧭', color: '#2f6b5e' },
@@ -40241,6 +40245,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     if (total < goal) { toast('협동 수집 ' + total + ' / ' + goal + ' — 조금 더 모아야 해요'); Sound.cancel(); return false; }
     if (c.claimed) { toast('이번 주 협동 수집 보상은 이미 받았어요'); Sound.cancel(); return false; }
     c.claimed = true;
+    Game.flags.s10_coop_collect_clear = true;
     const got = p4GrantReward({ coins: 6000, items: { hyperball: 3 }, towerCoins: 8 });
     try { questEvent('coop', 1); } catch (e) {}
     try { saveGame(true); } catch (e) {}
