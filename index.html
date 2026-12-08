@@ -39462,10 +39462,10 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       { id: 'star', name: '별빛 도감', desc: '도감 130종 포획', color: '#7d52c9', need: function () { return p4CaughtCount() >= 130; } }
     ],
     fx: [
-      { id: 'none', name: '없음', desc: '특별 이펙트 없음', need: function () { return true; } },
-      { id: 'stardust', name: '별가루', desc: '시즌 점수 100 이상', need: function () { return s10SeasonScore() >= 100; } },
-      { id: 'flame', name: '불꽃', desc: '불 속성 20마리 포획', need: function () { return s10TypeCaughtCount('fire') >= 20; } },
-      { id: 'aurora', name: '오로라', desc: '전설 5종 포획', need: function () { return p4LegendCount() >= 5; } }
+      { id: 'none', name: '없음', icon: '', desc: '특별 이펙트 없음', need: function () { return true; } },
+      { id: 'stardust', name: '별가루', icon: '✦', desc: '시즌 점수 100 이상', need: function () { return s10SeasonScore() >= 100; } },
+      { id: 'flame', name: '불꽃', icon: '🔥', desc: '불 속성 20마리 포획', need: function () { return s10TypeCaughtCount('fire') >= 20; } },
+      { id: 'aurora', name: '오로라', icon: '🌈', desc: '전설 5종 포획', need: function () { return p4LegendCount() >= 5; } }
     ]
   };
   function s10TypeCaughtCount(type) {
@@ -39548,7 +39548,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     head.appendChild(avatar);
     head.appendChild(el('div', '', '<div style="text-align:center"><b style="font-size:1.12em">' + escHud(Game.name || '우진') + '</b>' +
       (titleEquippedName() ? ' <span class="tag" style="background:#e0a326;color:#fff;font-size:.7em">「' + escHud(titleEquippedName()) + '」</span>' : '') +
-      (monDeco.icon ? ' <span style="font-size:.9em">' + monDeco.icon + '</span>' : '') + '</div>' +
+      (monDeco.icon ? ' <span style="font-size:.9em">' + monDeco.icon + '</span>' : '') +
+      (fx.icon ? ' <span style="font-size:.9em">' + fx.icon + '</span>' : '') + '</div>' +
       '<div class="slotNote" style="text-align:center">프로필 테두리 · ' + escHud(profileDeco.name) + ' · 이펙트 · ' + escHud(fx.name) +
       '<br>' + s10ClockLabel() + ' 기준 · ' + s10Stamp(s10Now()) + '</div>'));
     body.appendChild(head);
@@ -39690,8 +39691,11 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     const total = SPECIES_IDS.length;
     const lv = s10DexInfoLevels();
     const research = lv[3] + lv[4];
+    const deco = s10DecoOf('dex');
     const card = el('div', 'infoCard');
+    if (deco && deco.color) { card.style.borderColor = deco.color; card.style.borderWidth = '2px'; }
     card.innerHTML = '<b>도감 완성률</b> <b style="color:#2f6b5e">' + Math.round(caught / total * 100) + '%</b>' +
+      (deco && deco.id !== 'paper' ? ' <span class="tag" style="background:' + deco.color + ';color:#fff;font-size:.68em">' + escHud(deco.name) + '</span>' : '') +
       '<div class="slotNote">포획 ' + caught + ' / ' + total + ' · 연구 기록 ' + research + '종</div>' +
       s10Bar(caught, total, '#2f6b5e') +
       '<div class="slotNote" style="font-size:.8em">' +
