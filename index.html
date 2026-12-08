@@ -1194,6 +1194,7 @@ body.mode-stick #padToggle{right:-2px;top:-6px;}
 .dblCard.act{outline:2px solid #ffe08a;}
 .dblIco{width:2.1em;height:2.1em;flex:0 0 auto;display:flex;align-items:center;justify-content:center;}
 .dblIco canvas{width:100%;height:100%;image-rendering:pixelated;}
+  .dblIco canvas.dblIcoCv{image-rendering:auto;}
 .dblInfo{flex:1 1 auto;min-width:0;font-size:.72em;}
 .dblInfo b{font-size:1.08em;color:#eef3ff;}
 .dblInfo span{color:#a8c8b8;margin-left:.3em;font-size:.9em;}
@@ -34446,21 +34447,42 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       '<div class="dblLog">' + escHud((st.log || '').split('\n').slice(-3).join(' · ')).slice(0, 160) + '</div>' +
       '<div class="dblMine"><div class="dblSideName">' + escHud(myName) + '</div>' + cards(my, myHp, true) + '</div>' +
       '<div class="dblCmd">' + cmd + '</div>';
-    /* sprite icons */
+    /* sprite icons — v22.7 : 카드 안에서도 호흡·반응 모션 */
+    if (Dbl.animTimer) { clearInterval(Dbl.animTimer); Dbl.animTimer = null; }
     try {
+      Dbl.iconCvs = [];
+      const prevHp = Dbl.lastHp || { m: [], f: [] };
+      const nextHp = { m: myHp.slice(), f: foeHp.slice() };
       p.querySelectorAll('[data-ico]').forEach(function (box) {
         const mine = box.getAttribute('data-ico').charAt(0) === 'm';
         const i = parseInt(box.getAttribute('data-ico').slice(1), 10);
         const team = mine ? my : foe;
         if (!team[i]) return;
-        const cv = monsterSprite(team[i].id);
         const c2 = document.createElement('canvas'); c2.width = 40; c2.height = 40;
+        c2.className = 'dblIcoCv';
         const g2 = c2.getContext('2d');
-        g2.imageSmoothingEnabled = false;
-        g2.drawImage(cv, 0, 0, 40, 40);
+        g2.imageSmoothingEnabled = true;
         box.appendChild(c2);
+        const arr = mine ? prevHp.m : prevHp.f;
+        const hitUntil = (arr[i] !== undefined && nextHp[mine ? 'm' : 'f'][i] < arr[i]) ? tNow + 520 : 0;
+        Dbl.iconCvs.push({ g: g2, id: team[i].id, mine: mine, i: i, hit: hitUntil });
       });
-    } catch (e) {}
+      Dbl.lastHp = nextHp;
+      Dbl.animTimer = setInterval(function () {
+        if (!Dbl.on || !Dbl.panel || !document.body.contains(Dbl.panel)) {
+          clearInterval(Dbl.animTimer); Dbl.animTimer = null; return;
+        }
+        const list = Dbl.iconCvs || [];
+        for (let k = 0; k < list.length; k++) {
+          const it = list[k];
+          const st2 = (it.hit && tNow < it.hit) ? 'hit' : 'idle';
+          try {
+            it.g.clearRect(0, 0, 40, 40);
+            drawMonster(it.g, it.id, 20, 20, 36, false, 1, { state: st2, st: 0.5 });
+          } catch (eI) { }
+        }
+      }, 100);
+    } catch (e) { }
     /* start 버튼 */
     const sb = p.querySelector('[data-start]');
     if (sb) sb.addEventListener('click', function (ev) { ev.preventDefault(); dblBeginPick(); });
@@ -34512,6 +34534,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     toast('2대2 배틀에서 기권했어요');
   }
   function dblClose(silent, keepRoom) {
+    /* v22.7 : 카드 아이콘 애니메이션 정지 */
+    try { if (Dbl.animTimer) { clearInterval(Dbl.animTimer); Dbl.animTimer = null; } Dbl.iconCvs = []; } catch (eDA) { }
     if (Dbl.ref && !keepRoom) { try { Dbl.ref.remove(); } catch (e) {} }
     if (Dbl.leftTimer) { clearTimeout(Dbl.leftTimer); Dbl.leftTimer = null; }
     Dbl.startedAt = 0;
