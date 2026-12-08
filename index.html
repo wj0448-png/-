@@ -13926,7 +13926,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     m.sex = mon.sex === 'f' ? 'f' : (mon.sex === 'm' ? 'm' : m.sex);
     const exRaw = Number(mon.exp);
     m.exp = Math.max(0, Math.min(isFinite(exRaw) ? exRaw : 0, expNeeded(m.level) - 1));
-    if (mon.moves) {
+    if (Array.isArray(mon.moves)) {
       m.moves = mon.moves.map(ppNormMove).filter(Boolean);
       if (!m.moves.length) m.moves = defaultMoves(m.id, m.level);
     }
@@ -14304,7 +14304,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
       /* v13 : 곡선이 바뀌어도 세이브가 깨지지 않게 exp 를 새 기준으로 자른다 */
       const exRaw = Number(mon.exp);
       m.exp = Math.max(0, Math.min(isFinite(exRaw) ? exRaw : 0, expNeeded(m.level) - 1));
-      if (mon.moves) {
+      if (Array.isArray(mon.moves)) {
         m.moves = mon.moves.map(ppNormMove).filter(Boolean);
         if (!m.moves.length) m.moves = defaultMoves(m.id, m.level);
       }
