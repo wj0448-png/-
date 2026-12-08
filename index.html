@@ -39042,6 +39042,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     s.season = s10Obj(s.season);
     if (!s.season.cur || typeof s.season.cur !== 'object') s.season.cur = null;
     if (!Array.isArray(s.season.history)) s.season.history = [];
+    s.season.claims = s10Obj(s.season.claims);
     s.profile = s10Obj(s.profile);
     s.profile.deco = s10Obj(s.profile.deco);
     if (typeof s.profile.rep !== 'string') s.profile.rep = '';
@@ -39211,7 +39212,10 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
   }
   function s10SeasonClaim(q) {
     const cur = s10SeasonEnsure();
-    if (cur.claim[q.id]) { toast('이미 받은 시즌 보상이에요'); Sound.cancel(); return false; }
+    const claims = S10().season.claims;
+    const seen = claims[cur.id] || null;
+    /* 시즌 id 별 영구 수령 기록 — 기기 시간을 되돌려도 같은 시즌 보상을 다시 받을 수 없다 */
+    if (cur.claim[q.id] || (seen && seen[q.id])) { toast('이미 받은 시즌 보상이에요'); Sound.cancel(); return false; }
     if (s10SeasonMetric(cur, q.metric) < q.goal) { toast('아직 조건을 채우지 못했어요 · ' + s10SeasonMetric(cur, q.metric) + '/' + q.goal); Sound.cancel(); return false; }
     /* 시즌 기간 검증 — 서버 시간이 시즌 밖이면 수령을 막는다 (기기 시간 조작 방어) */
     const now = s10Now();
@@ -39222,6 +39226,8 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
     }
     cur.claim[q.id] = true;
     cur.claimedAt[q.id] = now;
+    if (!claims[cur.id]) claims[cur.id] = {};
+    claims[cur.id][q.id] = now;
     cur.questsDone = Object.keys(cur.claim).length;
     try { s10SeasonResearchGrant(); } catch (e) {}
     const got = p4GrantReward(q.reward || {});
