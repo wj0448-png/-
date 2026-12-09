@@ -45949,7 +45949,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       const l = L();
       const n = 1;
       const isNew = !discOf(id);
-      addItem(id, n);
+      addItem(id, n, true);   /* 결과 카드가 최초 발견을 알려 주므로 토스트는 띄우지 않는다 */
       l.count.fish += 1;
       fishState = null;
       if (fishRaf) { cancelAnimationFrame(fishRaf); fishRaf = 0; }
