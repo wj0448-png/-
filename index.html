@@ -46924,6 +46924,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       if (a.noWild && !dgAt(Game.map)) return false;
       return true;
     }
+    /* 걸어서 닿는 칸만 고른다 — 물 건너·막힌 칸에 표식이 생기지 않게 */
     function freeTileNear(cx, cy, minD, maxD) {
       const m = mapOf(Game.map);
       if (!m) return null;
@@ -46941,15 +46942,23 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         if (e2 && e2.x === x && e2.y === y) return true;
         return false;
       };
+      const swim = Game.ride === 'boat';
+      const seen = {}; const q = [{ x: cx, y: cy, d: 0 }];
+      seen[cx + ',' + cy] = 1;
       const cand = [];
-      for (let dy = -maxD; dy <= maxD; dy++) {
-        for (let dx = -maxD; dx <= maxD; dx++) {
-          const d = Math.abs(dx) + Math.abs(dy);
-          if (d < minD || d > maxD) continue;
-          const x = cx + dx, y = cy + dy;
-          if (!isWalkable(m, x, y, { swim: Game.ride === 'boat' })) continue;
-          if (bad(x, y)) continue;
-          cand.push({ x: x, y: y, d: d });
+      const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      while (q.length) {
+        const c = q.shift();
+        if (c.d >= maxD) continue;
+        for (let i = 0; i < 4; i++) {
+          const nx = c.x + DIRS[i][0], ny = c.y + DIRS[i][1], nd = c.d + 1;
+          const k = nx + ',' + ny;
+          if (seen[k]) continue;
+          if (!isWalkable(m, nx, ny, { swim: swim })) continue;
+          seen[k] = 1;
+          if (bad(nx, ny)) { continue; }               /* 오브젝트 칸은 지나가지도, 고르지도 않는다 */
+          if (nd >= minD) cand.push({ x: nx, y: ny, d: nd });
+          q.push({ x: nx, y: ny, d: nd });
         }
       }
       if (!cand.length) return null;
@@ -47782,33 +47791,37 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     /* ---------------- 그리기 ---------------- */
     function drawEventMark(g, dx, dy) {
       const pulse = 0.5 + 0.5 * Math.sin(tNow / 300);
+      const cx = dx + 8, cy = dy + 2 - Math.sin(tNow / 420) * 2;
       g.save();
       g.globalCompositeOperation = 'lighter';
-      const grd = g.createRadialGradient(dx + 8, dy + 6, 1, dx + 8, dy + 6, 17 + pulse * 5);
-      grd.addColorStop(0, 'rgba(255,232,150,' + (0.34 + 0.3 * pulse).toFixed(2) + ')');
+      const grd = g.createRadialGradient(cx, cy + 4, 1, cx, cy + 4, 22 + pulse * 6);
+      grd.addColorStop(0, 'rgba(255,236,160,' + (0.42 + 0.3 * pulse).toFixed(2) + ')');
       grd.addColorStop(1, 'rgba(255,190,90,0)');
-      g.fillStyle = grd; g.fillRect(dx - 10, dy - 14, 38, 40);
-      g.restore();
+      g.fillStyle = grd; g.fillRect(dx - 16, dy - 22, 48, 50);
       /* 빛기둥 */
-      g.save();
-      g.globalCompositeOperation = 'lighter';
-      const lg = g.createLinearGradient(dx + 8, dy + 8, dx + 8, dy - 20);
-      lg.addColorStop(0, 'rgba(255,226,150,.30)');
+      const lg = g.createLinearGradient(cx, dy + 10, cx, dy - 30);
+      lg.addColorStop(0, 'rgba(255,226,150,.42)');
       lg.addColorStop(1, 'rgba(255,226,150,0)');
-      g.fillStyle = lg; g.fillRect(dx + 4, dy - 20, 9, 28);
+      g.fillStyle = lg; g.fillRect(cx - 5, dy - 30, 11, 40);
+      /* 회전하는 작은 별 4개 */
+      for (let i = 0; i < 4; i++) {
+        const a = tNow / 900 + i * Math.PI / 2;
+        const rx = cx + Math.cos(a) * 9, ry = cy + 2 + Math.sin(a) * 4;
+        g.fillStyle = 'rgba(255,248,200,' + (0.35 + 0.4 * pulse).toFixed(2) + ')';
+        g.fillRect(rx - 0.8, ry - 0.8, 1.6, 1.6);
+      }
       g.restore();
       /* 표식 — 마름모 + 느낌표 */
-      const cy = dy + 2 - Math.sin(tNow / 420) * 1.6;
       g.fillStyle = '#1b2a66';
-      g.beginPath(); g.moveTo(dx + 8, cy - 5); g.lineTo(dx + 12, cy); g.lineTo(dx + 8, cy + 5); g.lineTo(dx + 4, cy); g.closePath(); g.fill();
-      g.fillStyle = 'rgba(255,240,170,.98)';
-      g.beginPath(); g.moveTo(dx + 8, cy - 3.4); g.lineTo(dx + 10.4, cy); g.lineTo(dx + 8, cy + 3.4); g.lineTo(dx + 5.6, cy); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(cx, cy - 7); g.lineTo(cx + 6, cy); g.lineTo(cx, cy + 7); g.lineTo(cx - 6, cy); g.closePath(); g.fill();
+      g.fillStyle = 'rgba(255,242,176,.99)';
+      g.beginPath(); g.moveTo(cx, cy - 4.8); g.lineTo(cx + 4.2, cy); g.lineTo(cx, cy + 4.8); g.lineTo(cx - 4.2, cy); g.closePath(); g.fill();
       g.fillStyle = '#1b2a66';
-      g.fillRect(dx + 7.4, cy - 1.6, 1.2, 2.4);
-      g.fillRect(dx + 7.4, cy + 1.2, 1.2, 1);
+      g.fillRect(cx - 0.9, cy - 2.4, 1.8, 3.2);
+      g.fillRect(cx - 0.9, cy + 1.4, 1.8, 1.5);
       /* 바닥 표시 */
-      g.fillStyle = 'rgba(255,226,150,' + (0.20 + 0.2 * pulse).toFixed(2) + ')';
-      g.beginPath(); g.ellipse(dx + 8, dy + 14, 7, 2.6, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(255,226,150,' + (0.22 + 0.2 * pulse).toFixed(2) + ')';
+      g.beginPath(); g.ellipse(cx, dy + 15, 9, 3.2, 0, 0, Math.PI * 2); g.fill();
     }
     function drawEntrance(g, dx, dy) {
       const pulse = 0.5 + 0.5 * Math.sin(tNow / 620);
@@ -47925,7 +47938,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         if (s.ev) {
           b.className = 'show ev';
           b.querySelector('.ic').textContent = '❓';
-          b.querySelector('.tx').textContent = '이벤트';
+          const d = (s.ev.area === Game.map) ? (Math.abs(s.ev.x - player.x) + Math.abs(s.ev.y - player.y)) : 99;
+          b.querySelector('.tx').textContent = d < 90 ? ('이벤트 ' + d + '칸') : '이벤트';
           return;
         }
         const w = swNow();
