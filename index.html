@@ -4764,7 +4764,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     masterball:  { name: '마스터볼',   price: 0,   ball: 9, sure: true, desc: '어떤 등급의 몬스터든 반드시 담아내는 전설의 볼. 상점에서는 팔지 않는다.', icon: 'masterball' },
     headbag:     { name: '최상급 가방', price: 9000, keyitem: true, desc: '파티에 몬스터를 8마리까지 데리고 다닐 수 있는 큰 가방. 사면 바로 효과가 적용된다.' },
     bicycle:     { name: '자전거', price: 3000, keyitem: true, ride: 'bike', desc: '타고 다니면 지상 이동이 약 1.8배 빨라진다. 가방이나 메뉴 › 탈것에서 타고 내린다.' },
-    boat:        { name: '나룻배', price: 5200, keyitem: true, ride: 'boat', desc: '물가에서 타면 강·바다를 직접 건넌다. 땅에 오르면 자동으로 내린다.' },
+    boat:        { name: '나룻배', price: 5200, keyitem: true, ride: 'boat', desc: '물가에서 A 로 띄우면 강·바다를 직접 건넌다. 땅에 오르면 자동으로 내린다.' },
     crystalpiece:{ name: '수정 파편', price: 0, quest: true, desc: '비경의 수정에서 떨어져 나온 조각. 의뢰를 완수하는 데 쓰인다.', icon: 'crystalpiece' },
     /* ---------- v13 : 속성별 진화의 돌 (최종 진화 전용) ---------- */
     stone_fire:     { name: '불꽃의 돌', price: 3600, stone: 'fire',     desc: '불꽃의 기운이 깃든 돌. 불 속성 최종 진화에 쓴다.' },
@@ -15169,7 +15169,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   const SAVE_KEY = 'monster_adventure_starlight_v1';
   /* v22.0 : 세이브 형식 버전 — 구버전(MAV16 포함)은 migrateSave 가 기본값을 채워 올린다 */
   const SAVE_VERSION = 22;
-  const SAVE_BUILD = '22.9';
+  const SAVE_BUILD = '22.10';
   /* v13 : 파티 정원 — 기본 6마리, 최상급 가방을 사면 8마리 */
   const PARTY_CAP_BASE = 6;
   function partyCap() { return (Game.bag && Game.bag.headbag > 0) ? 8 : PARTY_CAP_BASE; }
@@ -15241,7 +15241,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     if (!hasBoat()) { toast('나룻배가 없어요 · 상점에서 살 수 있어요'); Sound.cancel(); return false; }
     if (Game.ride === 'boat') { setRide(null); toast('배에서 내렸어요'); Sound.ok(); return true; }
     setRide('boat');
-    toast('나룻배를 띄웠어요 · 물가로 걸어 들어가면 그대로 건넙니다');
+    toast('나룻배를 띄웠어요 · 물가에서 A 로 물로 들어가요');
     Sound.ok();
     return true;
   }
@@ -15250,7 +15250,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     const { body } = openSheet('탈것');
     body.appendChild(el('div', 'infoCard',
       '<b>지금 상태 · ' + (Game.ride === 'moto' ? '🏍️ 오토바이 탑승 중 (이동 약 2배)' : Game.ride === 'bike' ? '자전거 탑승 중 (이동 1.8배)' : Game.ride === 'boat' ? '나룻배 탑승 중' : '걸어서 이동 중') + '</b>' +
-      '<div class="slotNote">오토바이는 처음부터 언제든 탈 수 있고 지상 이동이 약 2배 빨라집니다. 자전거는 1.8배, 나룻배는 물 타일을 건넙니다. 건물에 들어가면 오토바이에서 자동으로 내립니다.<br>나룻배로 물 위를 지나면 수상 전용 몬스터와 만날 수 있어요.</div>'));
+      '<div class="slotNote">오토바이는 처음부터 언제든 탈 수 있고 지상 이동이 약 2배 빨라집니다. 자전거는 1.8배, 나룻배는 물가에서 A 로 띄워야 물 타일을 건넙니다. 건물에 들어가면 오토바이에서 자동으로 내립니다.<br>나룻배로 물 위를 지나면 수상 전용 몬스터와 만날 수 있어요.</div>'));
     const mk = (name, owned, label, fn) => {
       const row = el('div', 'row');
       row.appendChild(el('div', 'main', '<div class="nm">' + name + '</div><div class="sub">' + (owned ? '보유 중' : '미보유 · 상점에서 구매') + '</div>'));
@@ -15693,20 +15693,15 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       const cd = { right: 'east', left: 'west', up: 'north', down: 'south' }[dir];
       if (cd && m.conn && m.conn[cd] && MAPS[m.conn[cd]]) { doAreaWarp(cd); return; }
     }
-    /* v13 : 물 타일 — 나룻배가 있으면 자동 승선, 땅에 오르면 자동 하차 */
+    /* v22.10 : 물 타일 — 걸어서는 들어가지 않는다. 물가에서 A 로 배를 띄운 뒤 건너고, 땅에 오르면 자동 하차 */
     const nextT = tileAt(m, nx, ny);
     const curT = tileAt(m, player.x, player.y);
-    if (nextT === '~') {
-      if (!hasBoat()) {
-        player.bump = 1; stepLock = 0.16; Sound.cancel();
-        toast('물 위로는 걸어갈 수 없어요 · 나룻배가 필요합니다');
-        return;
-      }
-      if (Game.ride !== 'boat') {
-        Game.rideBack = Game.ride; setRide('boat'); toast('나룻배를 띄워 물길을 건넙니다');
-        if (!Game.flags.seaHint) { Game.flags.seaHint = true; setTimeout(function () { try { toast('🌊 물 위에서는 해상 몬스터와 만날 수 있어요'); } catch (e) {} }, 1900); }
-      }
-    } else if (Game.ride === 'boat' && curT === '~') {
+    if (nextT === '~' && Game.ride !== 'boat') {
+      player.bump = 1; stepLock = 0.16; Sound.cancel();
+      toast(hasBoat() ? '물가예요 · A 키를 눌러 나룻배로 들어가요' : '물 위로는 걸어갈 수 없어요 · 나룻배가 필요합니다');
+      return;
+    }
+    if (Game.ride === 'boat' && curT === '~' && nextT !== '~' && isWalkable(m, nx, ny)) {
       const back = Game.rideBack;
       Game.rideBack = null;
       setRide(back || null);
@@ -16029,10 +16024,59 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       !(document.getElementById('fishGame') && document.getElementById('fishGame').classList.contains('show'));
     if (on && !Game.flags.fishHint) {
       Game.flags.fishHint = true;
-      setTimeout(function () { try { toast('🎣 물가에서는 낚시를 할 수 있어요 · 버튼을 누르거나 A'); } catch (e) {} }, 300);
+      setTimeout(function () { try { toast(hasBoat() ? '🎣 물가에서는 A 로 낚시하거나 나룻배로 들어갈 수 있어요' : '🎣 물가에서는 낚시를 할 수 있어요 · 버튼을 누르거나 A'); } catch (e) {} }, 300);
     }
     b.className = on ? 'show' : '';
     b.title = '낚시하기 · 물가를 바라보고 누르세요';
+  }
+
+  /* ============================================================
+     v22.10 : 물가에서 A — 🚤 물로 들어가기 / 🎣 낚시하기
+     - 방향키만으로는 물에 들어가지 않고, 물가에서 A 로 배를 띄운다
+     ============================================================ */
+  /* 물가에서 나룻배를 띄우고 바라보는 물 칸으로 한 걸음 들어간다 */
+  function boardBoatIntoWater() {
+    hideSheets();
+    if (!hasBoat()) { toast('나룻배가 없어요 · 상점에서 살 수 있어요'); Sound.cancel(); return false; }
+    const m = mapOf(Game.map);
+    const d = DIRV[player.dir];
+    const tx = player.x + d[0], ty = player.y + d[1];
+    if (!m || tileAt(m, tx, ty) !== '~') { toast('물가를 바라보고 A 를 눌러 주세요'); Sound.cancel(); return false; }
+    if (Game.ride !== 'boat') {
+      Game.rideBack = Game.ride;
+      setRide('boat');
+    }
+    toast('🚤 나룻배를 띄워 물로 들어갑니다');
+    Sound.ok();
+    if (!Game.flags.seaHint) {
+      Game.flags.seaHint = true;
+      setTimeout(function () { try { toast('🌊 물 위에서는 해상 몬스터와 만날 수 있어요'); } catch (e) {} }, 1900);
+    }
+    if (!player.moving && fade.dir === 0) tryStep(player.dir);
+    return true;
+  }
+  function openWaterEdge() {
+    if (sheetOpen()) hideSheets();
+    const { body } = openSheet('물가');
+    body.appendChild(el('div', 'infoCard',
+      '<b>🌊 물가 · 나룻배 보유</b><div class="slotNote">걸어서는 물에 들어가지 않아요. A 로 나룻배를 띄워 강·바다를 건너거나, 물가에서 낚시를 즐길 수 있어요. 물 위에서 땅으로 걸어 올라가면 배에서 자동으로 내립니다.</div>'));
+    const mkWater = (icon, name, sub, fn) => {
+      const row = el('div', 'row');
+      row.appendChild(el('div', 'main', '<div class="nm">' + icon + ' ' + name + '</div><div class="sub">' + sub + '</div>'));
+      row.appendChild(el('div', 'right', '▶'));
+      row.addEventListener('click', (ev) => { ev.preventDefault(); fn(); });
+      body.appendChild(row);
+    };
+    mkWater('🚤', '물로 들어가기', '나룻배를 띄워 물 위를 건넌다 · 물 위에서 해상 몬스터 조우', function () { boardBoatIntoWater(); });
+    mkWater('🎣', '낚시하기', '물가에서 물고기 낚시 · 몬스터 낚시', function () {
+      hideSheets();
+      Sound.blip();
+      setTimeout(function () { try { startFishing(); } catch (e) {} }, 80);
+    });
+    const back = el('button', 'menuBtn', '← 그만두기');
+    back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
+    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); hideSheets(); });
+    body.appendChild(back);
   }
 
   function interact() {
@@ -16087,8 +16131,11 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       const fur = FURNITURE_TALK[tileAt(m, tx, ty)];
       if (fur) { say('', fur, null, { plain: true }); return true; }
     }
-    // v22.0-p3 : 물가 낚시
-    if (tileAt(m, tx, ty) === '~' && Game.ride !== 'boat') { startFishing(); return true; }
+    // v22.10 : 물가에서 A — 나룻배가 있으면 🚤 물로 들어가기 / 🎣 낚시하기 선택, 없으면 기존 낚시
+    if (tileAt(m, tx, ty) === '~' && Game.ride !== 'boat') {
+      if (hasBoat()) { openWaterEdge(); return true; }
+      startFishing(); return true;
+    }
     // 건물 문 (문은 건물 타일이라 바로 위를 볼 수 있음)
     const b = buildingAt(m, tx, ty);
     if (b) {
@@ -36025,7 +36072,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
             '<button class="tbtn code" id="btnTitleSettings">⚙ 설정 · 소리 · 조작</button>' +
           '</div>' +
           summ +
-          '<div class="ver">v22.9 · STEP 14 랜덤 탐험 · 월드 이벤트<br>던전 4난이도 · 비밀 장소 · 탐험 기록 · 139종</div>' +
+          '<div class="ver">v22.10 · 물가에서 A 로 나룻배 탑승<br>걸어서는 물에 들어가지 않습니다 · 139종</div>' +
         '</div>' +
       '</div>';
     const hero = t.querySelector('.titleHero');
@@ -40084,7 +40131,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '22.9';
+  const APP_VERSION = '22.10';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
