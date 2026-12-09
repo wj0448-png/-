@@ -2841,6 +2841,162 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
 /* 캠프 캔버스가 화면 폭을 다 쓰지 않을 때 검은 여백이 남지 않게 */
 .lfCampWrap{width:fit-content;max-width:100%;margin:0 auto .45em;}
 
+/* ============================================================
+   v22.9 STEP 14 : 랜덤 탐험 · 월드 이벤트 · 던전 UI (STEP 11 디자인 시스템 위에)
+   ============================================================ */
+#s14Chip{
+  position:absolute;right:.5em;top:8.9em;z-index:8;display:none;align-items:center;gap:.22em;
+  padding:.24em .5em;font:inherit;font-size:.76em;font-weight:800;line-height:1;cursor:pointer;
+  color:#12204a;background:rgba(255,252,240,.96);border:2px solid var(--sl-navy-1);
+  border-radius:999px;box-shadow:0 .16em 0 rgba(20,32,80,.3), inset 0 1px 0 #fff;
+  pointer-events:auto;max-width:7.4em;overflow:hidden;
+}
+#s14Chip.show{display:flex;}
+#s14Chip .ic{font-size:1.05em;line-height:1;}
+#s14Chip .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#s14Chip.ev{background:linear-gradient(180deg,#fff6d6,#f2d988);border-color:#8a6a12;color:#3a2a04;
+  animation:s14Pulse 1.6s ease-in-out infinite;}
+#s14Chip.wx{background:linear-gradient(180deg,#e9f2ff,#c6dbff);border-color:#2c4fc4;color:#17255c;}
+#s14Chip:active{transform:translateY(.1em);}
+@keyframes s14Pulse{0%,100%{box-shadow:0 .16em 0 rgba(20,32,80,.3), 0 0 0 0 rgba(242,193,78,.5);}
+  50%{box-shadow:0 .16em 0 rgba(20,32,80,.3), 0 0 0 .34em rgba(242,193,78,0);}}
+#battleUI.show ~ #s14Chip{display:none !important;}
+
+#s14Wx{position:absolute;inset:0;z-index:2;display:none;pointer-events:none;opacity:0;transition:opacity .6s;}
+#s14Wx.show{display:block;opacity:1;}
+#s14Wx.wx-starstorm{animation:s14WxShimmer 6s linear infinite;}
+#s14Wx.wx-blizzard{animation:s14WxSweep 7s linear infinite;}
+#s14Wx.wx-ashfall{animation:s14WxDrift 9s linear infinite;}
+#s14Wx.wx-thickfog{animation:s14WxDrift 13s linear infinite reverse;}
+@keyframes s14WxShimmer{0%,100%{opacity:.55;}50%{opacity:.95;}}
+@keyframes s14WxSweep{0%{background-position:0 0;}100%{background-position:180px 120px;}}
+@keyframes s14WxDrift{0%{background-position:0 0;}100%{background-position:140px 60px;}}
+
+/* ---------- 공통 카드 ---------- */
+.s14Card{
+  position:relative;margin:.2em 0 .35em;padding:.62em .7em .66em;text-align:center;
+  background:linear-gradient(180deg,#ffffff,#eef3ff);
+  border:2.5px solid var(--sl-navy-1);border-radius:var(--sl-r-m);
+  box-shadow:0 .4em .9em rgba(8,14,40,.16), inset 0 0 0 2px rgba(255,255,255,.85);
+}
+.s14Card.rare{background:linear-gradient(180deg,#f6f0ff,#e6dcff);border-color:#5b3fa8;}
+.s14Card .s14Ic{
+  font-size:1.9em;line-height:1.1;margin-bottom:.06em;
+  filter:drop-shadow(0 .08em .12em rgba(20,32,80,.28));
+}
+.s14Card .s14Tt b{display:block;font-size:1.02em;font-weight:900;color:var(--sl-ink);line-height:1.24;}
+.s14Card .s14Tt span{display:block;font-size:.74em;font-weight:700;color:#5b6488;margin-top:.12em;}
+.s14Card .s14Ds{margin-top:.42em;text-align:left;}
+.s14Card .s14Ds p{font-size:.8em;line-height:1.45;color:#2c3760;margin:.12em 0;}
+.s14Card.rare .s14Ds p{color:#3b2a66;}
+.s14Card .s14Rule{
+  margin-top:.4em;padding:.3em .45em;font-size:.74em;font-weight:700;line-height:1.4;color:#3a2a66;
+  background:rgba(138,108,255,.12);border:1px dashed rgba(138,108,255,.5);border-radius:var(--sl-r-s);
+}
+.s14RwRow{display:flex;flex-wrap:wrap;gap:.24em;justify-content:center;margin-top:.5em;}
+.s14Rw{
+  font-size:.74em;font-weight:800;color:#3a2a04;padding:.16em .46em;border-radius:999px;
+  background:linear-gradient(180deg,#ffe6a0,#f2c14e);border:1px solid #b98a2a;
+}
+.s14Got{margin:.35em 0;font-size:.76em;font-weight:800;color:#1e6a4a;text-align:center;line-height:1.4;}
+
+/* ---------- 탭 · 목록 ---------- */
+.s14Tabs{display:flex;gap:.22em;margin:.1em 0 .45em;overflow-x:auto;padding-bottom:.12em;}
+.s14Tab{
+  flex:0 0 auto;font:inherit;font-size:.76em;font-weight:800;cursor:pointer;
+  padding:.34em .62em;border-radius:999px;color:#3a4878;
+  background:#ffffff;border:2px solid rgba(30,46,104,.22);
+}
+.s14Tab.on{color:#fff;background:linear-gradient(180deg,#3f6ee6,#2c4fc4);border-color:var(--sl-navy-1);
+  box-shadow:0 .12em 0 rgba(20,32,80,.3);}
+.s14FamRow{margin:.3em 0;padding:.44em .55em;background:#fff;border:2px solid rgba(30,46,104,.16);
+  border-radius:var(--sl-r-s);}
+.s14FamRow b{display:block;font-size:.84em;color:var(--sl-ink);}
+.s14FamRow span{display:block;font-size:.7em;color:#5b6488;margin-top:.16em;line-height:1.35;}
+.s14Bar{height:.46em;margin:.28em 0 .12em;background:#e2e8f6;border-radius:999px;overflow:hidden;
+  border:1px solid rgba(30,46,104,.14);}
+.s14Bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#6f9bff,#3f6ee6);}
+.s14AreaRow{display:flex;align-items:center;gap:.4em;padding:.3em .5em;margin:.16em 0;
+  background:#fff;border:1.5px solid rgba(30,46,104,.14);border-radius:var(--sl-r-s);font-size:.8em;}
+.s14AreaRow span{flex:1 1 auto;color:#2c3760;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.s14AreaRow b{color:#2c4fc4;font-size:.95em;}
+.s14EvRow,.s14DgRow,.s14PlaceRow{margin:.24em 0;padding:.42em .55em;background:#fff;
+  border:2px solid rgba(30,46,104,.16);border-radius:var(--sl-r-s);}
+.s14DgRow,.s14PlaceRow{cursor:pointer;}
+.s14DgRow:active,.s14PlaceRow:active{transform:translateY(.06em);}
+.s14EvRow b,.s14DgRow b,.s14PlaceRow b{display:block;font-size:.84em;color:var(--sl-ink);}
+.s14EvRow span,.s14DgRow span,.s14PlaceRow span{display:block;font-size:.7em;color:#5b6488;margin-top:.12em;}
+.s14EvRow i,.s14DgRow i,.s14PlaceRow i{display:block;font-size:.7em;font-style:normal;color:#3a4878;
+  margin-top:.16em;line-height:1.42;}
+.s14EvRow.unknown,.s14PlaceRow.unknown{background:#f6f8fd;border-style:dashed;}
+.s14EvRow.unknown b,.s14PlaceRow.unknown b{color:#7a86a8;}
+.s14DgRow{background:linear-gradient(180deg,#ffffff,#f2f6ff);}
+.s14AchRow{margin:.24em 0;padding:.44em .55em;background:#fff;border:2px solid rgba(30,46,104,.16);
+  border-radius:var(--sl-r-s);}
+.s14AchRow.done{background:linear-gradient(180deg,#fffbe8,#f7ecc4);border-color:#b98a2a;}
+.s14AchRow b{display:block;font-size:.84em;color:var(--sl-ink);}
+.s14AchRow span{display:block;font-size:.7em;color:#5b6488;margin-top:.1em;}
+.s14AchRow em{display:block;font-size:.68em;font-style:normal;color:#3a4878;margin-top:.12em;font-weight:700;}
+.s14RunNote{margin:.3em 0;padding:.34em .5em;font-size:.76em;font-weight:800;color:#3a2a66;
+  background:rgba(138,108,255,.12);border:1px dashed rgba(138,108,255,.5);border-radius:var(--sl-r-s);}
+.s14Peers{display:flex;flex-wrap:wrap;gap:.22em;justify-content:center;margin-top:.4em;}
+.s14Peers span{font-size:.72em;font-weight:700;color:#2c3760;background:#eef3ff;
+  border:1px solid rgba(30,46,104,.18);border-radius:999px;padding:.14em .46em;}
+
+/* ---------- 난이도 카드 ---------- */
+.s14Diff{
+  display:block;width:100%;text-align:left;font:inherit;cursor:pointer;margin:.26em 0;
+  padding:.48em .6em;background:linear-gradient(180deg,#ffffff,#eef3ff);
+  border:2px solid var(--sl-navy-1);border-radius:var(--sl-r-s);
+  box-shadow:0 .14em 0 rgba(20,32,80,.22);
+}
+.s14Diff:active{transform:translateY(.08em);box-shadow:0 .06em 0 rgba(20,32,80,.22);}
+.s14Diff b{display:block;font-size:.86em;color:var(--sl-ink);}
+.s14Diff span{display:block;font-size:.7em;color:#4a5680;line-height:1.36;margin-top:.12em;}
+
+/* ---------- 던전 미니맵 ---------- */
+.s14Mini{
+  display:flex;align-items:center;gap:.06em;overflow-x:auto;padding:.4em .2em .5em;
+  background:rgba(13,22,55,.06);border-radius:var(--sl-r-s);margin-bottom:.4em;
+}
+.s14Node{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:.82em;
+  width:1.9em;height:1.9em;border-radius:999px;background:#fff;color:#7a86a8;
+  border:2px solid rgba(30,46,104,.22);
+}
+.s14Node.done{background:#dfe9ff;border-color:#3f6ee6;color:#2c4fc4;}
+.s14Node.cur{background:linear-gradient(180deg,#ffe6a0,#f2c14e);border-color:#8a6a12;color:#3a2a04;
+  box-shadow:0 0 0 .18em rgba(242,193,78,.32);transform:scale(1.06);}
+.s14Link{flex:0 0 auto;width:.5em;height:2px;background:rgba(30,46,104,.22);border-radius:2px;}
+
+/* ---------- 모바일 미세 조정 ---------- */
+@media (max-width:420px){
+  #s14Chip{top:8.2em;font-size:.7em;max-width:6.6em;}
+  .s14Card{padding:.55em .58em .6em;}
+  .s14Card .s14Ds p{font-size:.78em;}
+  .s14Node{width:1.75em;height:1.75em;font-size:.78em;}
+}
+@media (max-height:520px){
+  #s14Chip{top:6.6em;}
+}
+
+/* ---------- 탐험 지도 (지역 그리드) ---------- */
+.s14MapGrid{display:grid;grid-template-columns:1fr 1fr;gap:.22em;}
+.s14MapCell{
+  padding:.3em .4em .34em;background:#fff;border:1.5px solid rgba(30,46,104,.16);
+  border-radius:var(--sl-r-s);overflow:hidden;
+}
+.s14MapCell.unvisited{background:#f6f8fd;border-style:dashed;}
+.s14MapCell span{display:block;font-size:.7em;font-weight:800;color:#2c3760;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;}
+.s14MapCell.unvisited span{color:#8b96b6;}
+.s14MapCell i{font-style:normal;font-size:.9em;}
+.s14MapCell b{display:block;font-size:.66em;color:#2c4fc4;margin-top:.06em;}
+.s14MapCell u{display:block;height:.34em;margin-top:.14em;background:#e6ecf9;border-radius:999px;
+  overflow:hidden;text-decoration:none;}
+.s14MapCell u i{display:block;height:100%;background:linear-gradient(90deg,#6f9bff,#3f6ee6);}
+@media (max-width:360px){.s14MapGrid{grid-template-columns:1fr;}}
+
 </style>
 </head>
 <body>
@@ -14642,7 +14798,9 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     /* v22.5 STEP 10 : 시즌·프로필·도감 연구·무한탑 규칙·재도전·협동·랭킹 */
     s10: null,
     /* v22.8 STEP 13 : 생활형 콘텐츠 — 캠프·낚시·채집·요리·생활 도감 (없으면 기본값) */
-    life: null
+    life: null,
+    /* v22.9 STEP 14 : 탐험 데이터 — 월드 이벤트·비밀 장소·던전·특별 출현 기록 (없으면 기본값) */
+    explore: null
   };
   Game.name = nickLoad();
   function hasBadge(id) { return Game.badges.indexOf(id) >= 0; }
@@ -14990,6 +15148,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     showLocation(m.name);
     Music.playArea(mapId);
     try { if (window.__MA_STORY_AREA) window.__MA_STORY_AREA(); } catch (e) {}
+    try { if (window.__MA_S14_AREA) window.__MA_S14_AREA(mapId); } catch (e) {}
   }
 
   function updateCamera(snap) {
@@ -15010,7 +15169,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   const SAVE_KEY = 'monster_adventure_starlight_v1';
   /* v22.0 : 세이브 형식 버전 — 구버전(MAV16 포함)은 migrateSave 가 기본값을 채워 올린다 */
   const SAVE_VERSION = 22;
-  const SAVE_BUILD = '22.8';
+  const SAVE_BUILD = '22.9';
   /* v13 : 파티 정원 — 기본 6마리, 최상급 가방을 사면 8마리 */
   const PARTY_CAP_BASE = 6;
   function partyCap() { return (Game.bag && Game.bag.headbag > 0) ? 8 : PARTY_CAP_BASE; }
@@ -15265,6 +15424,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         s10: Game.s10 || null,
         /* v22.8 STEP 13 : 생활 데이터 */
         life: Game.life || null,
+        /* v22.9 STEP 14 : 탐험 데이터 */
+        explore: Game.explore || null,
         savedAt: Date.now()
       };
       /* 이전 세이브에만 있는 필드(앞으로 추가될 항목 포함)는 지우지 않고 그대로 보존 */
@@ -15340,6 +15501,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     if (out.s10 === undefined) out.s10 = null;
     /* v22.8 STEP 13 : 생활 데이터 — 구세이브·MAV16 은 null 로 두고 Life 가 기본값을 채운다 */
     if (out.life === undefined) out.life = null;
+    /* v22.9 STEP 14 : 탐험 데이터 — 구세이브·v22.8 은 null 로 두고 기본값을 채운다 */
+    if (out.explore === undefined) out.explore = null;
     return out;
   }
   function loadGame() {
@@ -15391,6 +15554,9 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     /* v22.8 STEP 13 : 생활 데이터 복원 · 누락 필드는 기본값으로 안전 초기화 */
     Game.life = (d.life && typeof d.life === 'object' && !Array.isArray(d.life)) ? d.life : null;
     try { Life.normalizeAfterLoad(); } catch (eL) { }
+    /* v22.9 STEP 14 : 탐험 데이터 복원 · 누락 필드는 기본값으로 안전 초기화 */
+    Game.explore = (d.explore && typeof d.explore === 'object' && !Array.isArray(d.explore)) ? d.explore : null;
+    try { Explore.state(); } catch (eX) { }
     /* v22.2 : 세이브에 담긴 소리·연출 설정을 이 기기에도 적용 */
     if (Game.audio) { try { AudioPref.fromSave(Game.audio); } catch (e) {} }
     Game.controlMode = (d.controlMode === 'stick') ? 'stick' : 'dpad';
@@ -15663,6 +15829,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     } else {
       Game.steps = Math.max(0, Game.steps - 1);
     }
+    /* v22.9 STEP 14 : 걸음마다 월드 이벤트 발생을 판정한다 */
+    try { if (window.__MA_S14_STEP) window.__MA_S14_STEP(); } catch (e) {}
   }
 
   /* v11 : 지역 해금 조건 — 사천왕 클리어 / 숲의 수호자 격파 */
@@ -15876,6 +16044,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     const m = mapOf(Game.map);
     /* v22.8 STEP 13 : 캠프 · 채집 오브젝트 상호작용 */
     if (typeof Life !== 'undefined' && Life.fieldInteract(tx, ty)) return true;
+    /* v22.9 STEP 14 : 월드 이벤트 표식 · 던전 입구 · 비밀 장소 조사 */
+    if (window.__MA_S14_INTERACT && window.__MA_S14_INTERACT(tx, ty)) return true;
     // v18 : 선두 몬스터에게 말 걸기 → v22.7 : 쓰다듬기(친밀도·쿨다운·일일 상한)
     if (follower.ready && follower.x === tx && follower.y === ty) { return FieldMons.petFollower(followerMon()); }
     // v22.7 : 필드 몬스터에게 인사
@@ -19287,6 +19457,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         }
       });
     }
+    // v22.9 STEP 14 : 월드 이벤트 · 던전 입구 · 비밀 장소 표식
+    try { if (window.__MA_S14_DRAW) window.__MA_S14_DRAW(list, m); } catch (e) {}
     // v7 : 마을 랜드마크
     for (const lm of (m.landmarks || [])) {
       list.push({
@@ -27435,6 +27607,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     updateHud();
     saveGame(true);
     endBattle();
+    /* v22.9 STEP 14 : 이벤트·던전 전투 보상 처리 */
+    try { if (window.__MA_S14_ON_WIN) window.__MA_S14_ON_WIN(); } catch (e) {}
     // 전투 후 대화
     if (kind === 'gym' && gy) {
       setTimeout(() => {
@@ -27498,6 +27672,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     await sayBattle('눈앞이 캄캄해졌다...');
     endBattle();
     Game.party.forEach(m => { m.hp = m.maxhp; m.moves.forEach(mv => mv.pp = m.maxpp); });
+    /* v22.9 STEP 14 : 이벤트·던전 전투 패배 처리 */
+    try { if (window.__MA_S14_ON_LOSE) window.__MA_S14_ON_LOSE(); } catch (e) {}
     placePlayer('heal_starlight', 6, 7, 'up');
     setTimeout(() => {
       say('간호사', ['정신이 들었나요? 몬스터들이 걱정해서 달려왔어요.', '모두 회복시켜 두었답니다. 다시 힘내요!'], null);
@@ -29489,7 +29665,9 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     add('🆔 프로필', () => openS10Profile());
     add('🏆 재도전 보스', () => openS10BossHub());
     add('📊 랭킹', () => openS10Ranking());
-    add('🧭 탐험 기록', () => exploreSheet());
+    add('🧭 숨은 조각', () => exploreSheet());
+    add('🗺️ 탐험 기록', () => Explore.openRecord(), 'hot');
+    add('🌍 공동 이벤트', () => Explore.openShared());
     add('🚀 빠른 이동', () => openWarpList());
     add('🏍 탈것', () => openRideMenu());
     add('🎖 배지 케이스', () => openBadges());
@@ -35847,7 +36025,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
             '<button class="tbtn code" id="btnTitleSettings">⚙ 설정 · 소리 · 조작</button>' +
           '</div>' +
           summ +
-          '<div class="ver">v22.8 · STEP 13 생활 · 몬스터 교감<br>캠프 · 낚시·채집·요리 · 시즌 5테마 · 139종</div>' +
+          '<div class="ver">v22.9 · STEP 14 랜덤 탐험 · 월드 이벤트<br>던전 4난이도 · 비밀 장소 · 탐험 기록 · 139종</div>' +
         '</div>' +
       '</div>';
     const hero = t.querySelector('.titleHero');
@@ -36094,6 +36272,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     Game.stats = {}; Game.daily = null; Game.weekly = null;
     Game.title = ''; Game.achievements = {}; Game.guardianSeals = {};
     Game.traits = {}; Game.rarity = {}; Game.friendship = {}; Game.life = null; Game.moveMastery = {};
+    /* v22.9 STEP 14 : 새 모험은 탐험 기록도 처음부터 */
+    Game.explore = null;
     Game.story = null; Game.storyLock = false;
     Game.s10 = null;
     /* v22.4 : 새 모험은 보관함·탐험 기록·대전 전적·탈것·길안내도 처음부터 */
@@ -37684,6 +37864,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     } catch (e) {}
     update(dt);
     try { if (window.__MA_STORY_TICK) window.__MA_STORY_TICK(dt); } catch (e) {}
+    try { if (window.__MA_S14_TICK) window.__MA_S14_TICK(dt); } catch (e) {}
     render();
     requestAnimationFrame(loop);
   }
@@ -39903,7 +40084,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '22.8';
+  const APP_VERSION = '22.9';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -46161,6 +46342,1913 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   })();
 
 
+  /* ============================================================
+     v22.9 STEP 14 : 랜덤 탐험 · 월드 이벤트 · 랜덤 던전 — 데이터
+     · 기존 지역·몬스터·전투 규칙·경제는 그대로 두고, 그 위에 얹는 탐험 콘텐츠
+     ============================================================ */
+  const S14D = {
+    /* 지역 묶음 — 테마/지역 ID 로 정해진다 (이벤트 목록을 지역별로 다르게) */
+    FAM_NAME: { snow: '설원', jungle: '고대 정글', volcano: '화산', sky: '천공', starlight: '별빛 섬', dawn: '여명 대륙' },
+    FAM_ICON: { snow: '❄️', jungle: '🌿', volcano: '🌋', sky: '☁️', starlight: '✨', dawn: '🌅' },
+    /* 특수 날씨 — 지역 설정에 맞는 곳에서만 (전투 확률·상성은 건드리지 않는다) */
+    WX: {
+      starstorm: { id: 'starstorm', name: '별빛 폭풍', icon: '🌠', fam: ['sky', 'starlight', 'dawn'], tint: 'rgba(150,160,255,.20)', desc: '하늘에서 별가루가 쏟아진다. 시야가 은하수처럼 번진다.' },
+      ashfall:   { id: 'ashfall',   name: '화산재',   icon: '🌫️', fam: ['volcano'], tint: 'rgba(120,90,80,.26)', desc: '재가 눈처럼 내려앉아 발밑이 뿌옇다.' },
+      thickfog:  { id: 'thickfog',  name: '짙은 안개', icon: '🌁', fam: ['snow', 'jungle', 'starlight'], tint: 'rgba(210,220,240,.30)', desc: '한 걸음 앞도 보이지 않는 안개가 길을 감싼다.' },
+      blizzard:  { id: 'blizzard',  name: '강한 눈보라', icon: '🌨️', fam: ['snow'], tint: 'rgba(200,230,255,.26)', desc: '눈보라가 세차게 몰아친다. 눈송이가 뺨을 때린다.' }
+    },
+
+    /* ---------------- 랜덤 월드 이벤트 (지역별 고유 목록) ----------------
+       cat : wild(야생 몬스터) · npc · item · env(환경) · rare(특별 출현)
+       w   : 뽑기 가중치 / cd: 재발생 최소 간격(초) / once: 일회성
+       time: 때 조건 / wx: 날씨 조건 (없으면 아무 때나)
+       act : battle(조우) · gift(즉시 보상) · choice(선택) · wx(특수 날씨) · find(비밀 장소) */
+    EVENTS: [
+      /* ── 별빛 섬 (별빛마을·길·숲·들·호수 …) ── */
+      { id: 'st_herd', fam: 'starlight', cat: 'wild', name: '몬스터 무리 발견', icon: '🐾', w: 12, cd: 60,
+        desc: ['풀숲이 웅성거린다.', '몇 마리가 한꺼번에 고개를 들었다.'],
+        act: { k: 'battle', pool: [['momotoki', 0, 3], ['saessagi', 0, 3], ['iparion', 1, 4]], rew: { coin: 320 } } },
+      { id: 'st_rare_spot', fam: 'starlight', cat: 'wild', name: '희귀한 기척', icon: '✨', w: 5, cd: 120,
+        desc: ['공기가 잠깐 반짝였다.', '희귀한 몬스터가 숨을 죽이고 있다.'],
+        act: { k: 'battle', pool: [['byeolsolgae', 4, 7], ['bitnarae', 5, 8]], rew: { coin: 520, items: { superball: 1 } } } },
+      { id: 'st_territory', fam: 'starlight', cat: 'wild', name: '영역 다툼', icon: '💥', w: 7, cd: 90,
+        desc: ['두 무리가 서로를 노려보고 있다.', '한쪽이 이기면 그 기세가 나에게로 온다.'],
+        act: { k: 'choice', opts: [
+          { label: '말리러 들어간다', pool: [['topnigade', 2, 5]], rew: { coin: 260 } },
+          { label: '조용히 지나간다', rew: { coin: 60 } } ] } },
+      { id: 'st_lost_traveler', fam: 'starlight', cat: 'npc', name: '길 잃은 여행자', icon: '🧳', w: 9, cd: 90,
+        desc: ['지도를 거꾸로 들고 서 있는 여행자를 만났다.', '별빛길 방향을 알려 줄 수 있을 것 같다.'],
+        act: { k: 'choice', opts: [
+          { label: '길을 안내한다', rew: { coin: 280, items: { potion: 1 } }, lines: ['고맙습니다! 이건 감사의 표시예요.'] },
+          { label: '그냥 지나친다', rew: { coin: 0 }, lines: ['여행자는 한숨을 쉬며 지도를 다시 뒤집었다.'] } ] } },
+      { id: 'st_scout', fam: 'starlight', cat: 'npc', name: '도움이 필요한 탐험가', icon: '🩹', w: 8, cd: 100,
+        desc: ['탐험가가 바위에 걸터앉아 다리를 붙잡고 있다.', '가방에 상처약이 있다면 나눠 줄 수 있다.'],
+        act: { k: 'choice', opts: [
+          { label: '상처약을 건넨다', need: { item: 'potion', n: 1 }, rew: { coin: 340, items: { superball: 1 } }, lines: ['큰 도움이 됐어요. 이건 제가 아끼던 볼이에요.'] },
+          { label: '응원만 하고 간다', rew: { coin: 40 }, lines: ['고마워요, 조심히 가세요.'] } ] } },
+      { id: 'st_treasure_hint', fam: 'starlight', cat: 'npc', name: '보물을 찾는 NPC', icon: '🗺️', w: 7, cd: 120,
+        desc: ['한 노인이 땅을 짚으며 뭔가를 세고 있다.', '"여기 어딘가에 옛 보급품이 묻혀 있지."'],
+        act: { k: 'gift', rew: { coin: 260, items: { monsterball: 2 } }, lines: ['노인이 가리킨 자리를 파 보니 낡은 보급품이 나왔다.'] } },
+      { id: 'st_monster_seeker', fam: 'starlight', cat: 'npc', name: '특별한 몬스터를 찾는 자', icon: '🔎', w: 5, cd: 140,
+        desc: ['몬스터 연구가가 수첩을 펼쳐 보인다.', '"방금 특별한 개체가 이쪽으로 지나갔어요."'],
+        act: { k: 'battle', pool: [['byeolsolgae', 5, 8], ['bamgeurimja', 6, 9]], rew: { coin: 400, items: { treat: 1 } } } },
+      { id: 'st_box', fam: 'starlight', cat: 'item', name: '숨겨진 보물', icon: '🎁', w: 10, cd: 110,
+        desc: ['풀더미 아래에서 나무 상자의 모서리가 보인다.', '오래 묻혀 있었지만 단단하다.'],
+        act: { k: 'gift', rew: { coin: 420, items: { superball: 1 } }, lines: ['상자 안에서 반짝이는 것들이 쏟아졌다.'] } },
+      { id: 'st_material', fam: 'starlight', cat: 'item', name: '희귀 재료 발견', icon: '🌱', w: 9, cd: 80,
+        desc: ['길가에서 아직 아무도 건드리지 않은 약초밭을 찾았다.', '향이 아주 진하다.'],
+        act: { k: 'gift', rew: { life: { yagcho: 3, kkot: 1 } }, lines: ['채집 바구니에 재료를 담았다.'] } },
+      { id: 'st_supply', fam: 'starlight', cat: 'item', name: '버려진 보급품', icon: '📦', w: 8, cd: 90,
+        desc: ['누군가 두고 간 배낭이 길가에 걸려 있다.', '주인은 이미 멀리 갔는지 흔적이 없다.'],
+        act: { k: 'gift', rew: { items: { potion: 2, monsterball: 2 } }, lines: ['배낭 안의 물품을 챙겼다.'] } },
+      { id: 'st_relic', once: true, fam: 'starlight', cat: 'item', name: '고대 유물', icon: '🏺', w: 4, cd: 180,
+        desc: ['땅속에서 낯선 문양의 조각이 나왔다.', '별빛이 스며든 것처럼 미지근하다.'],
+        act: { k: 'gift', rew: { coin: 760, items: { ppup: 1 } }, lines: ['유물을 감싸던 빛이 손끝에 남았다.'] } },
+      { id: 'st_weather', fam: 'starlight', cat: 'env', name: '갑작스러운 날씨 변화', icon: '🌦️', w: 9, cd: 120,
+        desc: ['하늘이 갑자기 어두워졌다.', '멀리서 별빛이 흔들린다.'],
+        act: { k: 'wx', wx: 'starstorm', dur: 150, rew: { coin: 120 } } },
+      { id: 'st_starfall', fam: 'starlight', cat: 'env', name: '별빛이 떨어지는 현상', icon: '🌠', w: 6, cd: 150, time: ['night'],
+        desc: ['밤하늘에서 별 하나가 천천히 내려온다.', '떨어진 자리에 작은 빛이 남아 있다.'],
+        act: { k: 'gift', rew: { coin: 520, items: { superball: 2 } }, lines: ['별가루가 손바닥에 잠시 머물다 사라졌다.'] } },
+      { id: 'st_fog_path', fam: 'starlight', cat: 'env', name: '안개로 숨겨진 길', icon: '🌁', w: 6, cd: 140,
+        desc: ['안개가 걷히자 원래 없던 길이 드러났다.', '이쪽으로 걸어 본 적은 없다.'],
+        act: { k: 'find', place: 'hp_island_mist', rew: { coin: 200 } } },
+      { id: 'st_anomaly', fam: 'starlight', cat: 'env', name: '이상 현상', icon: '🌀', w: 5, cd: 160,
+        desc: ['공간이 한 번 비틀린 것 같았다.', '발밑의 흙이 방금 전과 다른 색이다.'],
+        act: { k: 'gift', rew: { coin: 380, items: { ppaid: 1 } }, lines: ['비틀린 공간에서 낯선 물건이 떨어졌다.'] } },
+
+      /* ── 설원 ── */
+      { id: 'sn_blizzard_rare', fam: 'snow', cat: 'wild', name: '눈보라 속 희귀 몬스터', icon: '🌨️', w: 11, cd: 110, wx: ['snow'],
+        desc: ['눈보라가 걷히는 순간, 눈 위에 푸른 그림자가 서 있다.', '희귀한 기운이 눈발에 섞여 있다.'],
+        act: { k: 'battle', pool: [['seolgyoryong', 0, 2], ['binggoem', 0, 2], ['seoritbal', 1, 3]], rew: { coin: 900 } } },
+      { id: 'sn_ice_lake', fam: 'snow', cat: 'item', name: '얼어붙은 호수의 숨겨진 보물', icon: '💎', w: 8, cd: 130,
+        desc: ['얼음 밑에서 무언가가 반짝인다.', '두꺼운 얼음인데도 손이 따뜻해진다.'],
+        act: { k: 'gift', rew: { coin: 980, items: { stone_ice: 1 } }, lines: ['얼음을 깨자 고인 빛이 쏟아졌다.'] } },
+      { id: 'sn_buried', fam: 'snow', cat: 'npc', name: '눈 속에 파묻힌 탐험가', icon: '🧊', w: 8, cd: 120,
+        desc: ['눈더미에서 장갑 하나가 삐죽 나와 있다.', '아직 체온이 남아 있다.'],
+        act: { k: 'choice', opts: [
+          { label: '파내어 구한다', rew: { coin: 1100, items: { superpotion: 2 } }, lines: ['살려 주셨군요. 이건 제 보험금보다 값진 거예요.'] },
+          { label: '표식만 세워 둔다', rew: { coin: 80 }, lines: ['바람이 장갑을 덮었다.'] } ] } },
+      { id: 'sn_secret_pass', fam: 'snow', cat: 'env', name: '얼음 동굴의 비밀 통로', icon: '🚪', w: 6, cd: 150,
+        desc: ['얼음벽에 금이 가 있고, 그 너머로 어두운 틈이 보인다.', '들어가면 뭔가 있을 것 같다.'],
+        act: { k: 'find', place: 'hp_snow_cave', rew: { coin: 300 } } },
+      { id: 'sn_pack', fam: 'snow', cat: 'wild', name: '설원 몬스터 무리', icon: '🐾', w: 10, cd: 80,
+        desc: ['눈 위에 발자국이 줄지어 이어진다.', '무리가 사냥감을 몰고 있다.'],
+        act: { k: 'battle', pool: [['nunseolpi', 0, 3], ['seolhwayo', 1, 3], ['seoritbal', 2, 4]], rew: { coin: 700 } } },
+      { id: 'sn_ice_flower', fam: 'snow', cat: 'item', name: '얼음꽃 재료', icon: '🌸', w: 9, cd: 75,
+        desc: ['얼음 틈에서 꽃 한 송이가 피어 있다.', '차가운데도 향이 난다.'],
+        act: { k: 'gift', rew: { life: { nunkkot: 3, eoreumyagcho: 2 } }, lines: ['꽃을 조심히 꺾어 바구니에 넣었다.'] } },
+      { id: 'sn_frozen_traveler', fam: 'snow', cat: 'npc', name: '얼어붙은 길 안내인', icon: '🧭', w: 6, cd: 130,
+        desc: ['길 안내인이 모닥불 옆에서 손을 녹이고 있다.', '"이 눈보라는 오래 못 가. 지금이 기회야."'],
+        act: { k: 'choice', opts: [
+          { label: '이야기를 더 듣는다', rew: { coin: 200, items: { potion: 2 } }, lines: ['길 안내인이 아는 샛길을 가르쳐 주었다.'] },
+          { label: '먼저 길을 나선다', rew: { coin: 60 } } ] } },
+      { id: 'sn_star_crystal', once: true, fam: 'snow', cat: 'item', name: '눈 속의 별조각', icon: '⭐', w: 4, cd: 190, time: ['night'],
+        desc: ['눈밭 한가운데에 별 하나가 박혀 있다.', '밤에만 빛나는 돌이다.'],
+        act: { k: 'gift', rew: { coin: 820, items: { superball: 3 } }, lines: ['별조각이 손안에서 미지근하게 식었다.'] } },
+      { id: 'sn_avalanche', fam: 'snow', cat: 'env', name: '눈사태의 흔적', icon: '🏔️', w: 7, cd: 110,
+        desc: ['산 위에서 눈이 무너져 내린 자리를 지나간다.', '눈 아래에서 금속이 부딪히는 소리가 들린다.'],
+        act: { k: 'choice', opts: [
+          { label: '눈을 파 본다', rew: { coin: 640, items: { hyperball: 1 } }, lines: ['눈 속에서 낡은 등산 배낭을 꺼냈다.'] },
+          { label: '조심히 지나간다', rew: { coin: 50 } } ] } },
+      { id: 'sn_blizzard_wx', fam: 'snow', cat: 'env', name: '갑작스러운 눈보라', icon: '🌪️', w: 8, cd: 120,
+        desc: ['바람이 방향을 잃고 돌기 시작했다.', '눈발이 하얗게 벽을 만든다.'],
+        act: { k: 'wx', wx: 'blizzard', dur: 150, rew: { coin: 150 } } },
+
+      /* ── 고대 정글 ── */
+      { id: 'jg_fruit', fam: 'jungle', cat: 'item', name: '희귀 열매 발견', icon: '🍇', w: 10, cd: 80,
+        desc: ['나뭇가지 끝에 본 적 없는 열매가 매달려 있다.', '새도 건드리지 않은 열매다.'],
+        act: { k: 'gift', rew: { life: { yeoldaegwa: 3, huigwiyagcho: 1 } }, lines: ['열매를 따자 손바닥이 붉게 물들었다.'] } },
+      { id: 'jg_device', once: true, fam: 'jungle', cat: 'env', name: '고대 유적의 숨겨진 장치', icon: '🗿', w: 7, cd: 140,
+        desc: ['덩굴에 가린 돌판에 세 개의 홈이 있다.', '무언가를 눌러야 할 것 같다.'],
+        act: { k: 'choice', opts: [
+          { label: '홈을 차례로 누른다', rew: { coin: 900, items: { stone_grass: 1 } }, lines: ['돌판이 돌아가며 길이 열렸다. 안쪽에 상자가 있다.'] },
+          { label: '건드리지 않는다', rew: { coin: 40 } } ] } },
+      { id: 'jg_pack', fam: 'jungle', cat: 'wild', name: '정글 몬스터 무리', icon: '🌿', w: 11, cd: 80,
+        desc: ['덩굴 사이가 흔들리더니 여러 마리가 튀어나왔다.', '나뭇잎이 우수수 떨어진다.'],
+        act: { k: 'battle', pool: [['ipkkonori', 0, 3], ['deongkultur', 1, 3], ['milrimsuryeong', 2, 4]], rew: { coin: 900 } } },
+      { id: 'jg_expedition', fam: 'jungle', cat: 'npc', name: '사라진 탐험대의 흔적', icon: '⛺', w: 7, cd: 130,
+        desc: ['버려진 텐트와 잘린 덩굴이 남아 있다.', '주인은 어디로 갔을까.'],
+        act: { k: 'choice', opts: [
+          { label: '흔적을 따라간다', pool: [['gogoyujeoksuho', 0, 2]], rew: { coin: 760, items: { superpotion: 1 } } },
+          { label: '남은 물자를 챙긴다', rew: { coin: 240, items: { potion: 2 } } } ] } },
+      { id: 'jg_ruin_room', fam: 'jungle', cat: 'env', name: '유적의 비밀 방', icon: '🏛️', w: 5, cd: 160,
+        desc: ['돌벽 사이로 바람이 새어 나온다.', '벽 너머에 공간이 있다.'],
+        act: { k: 'find', place: 'hp_jungle_room', rew: { coin: 400 } } },
+      { id: 'jg_rare_herb', fam: 'jungle', cat: 'item', name: '희귀 약초', icon: '🌿', w: 8, cd: 90,
+        desc: ['뿌리 근처에서 푸른 잎이 흔들린다.', '정글에서도 드문 약초다.'],
+        act: { k: 'gift', rew: { life: { huigwiyagcho: 2, jeonggeulbeoseot: 2 } }, lines: ['약초를 캐자 상쾌한 냄새가 퍼졌다.'] } },
+      { id: 'jg_seeker', fam: 'jungle', cat: 'npc', name: '특별한 몬스터를 찾는 NPC', icon: '🔎', w: 6, cd: 120,
+        desc: ['식물학자가 잎사귀에 붙은 얼룩을 살피고 있다.', '"이 근처에만 사는 개체가 있어요."'],
+        act: { k: 'battle', pool: [['hwanggeumsaem', 0, 2], ['ipkkonori', 2, 4]], rew: { coin: 620, items: { treat: 1 } } } },
+      { id: 'jg_lost', fam: 'jungle', cat: 'npc', name: '길 잃은 여행자', icon: '🧳', w: 8, cd: 100,
+        desc: ['여행자가 나무에 오르려다 미끄러졌다.', '길을 알려 주면 좋아할 것 같다.'],
+        act: { k: 'choice', opts: [
+          { label: '길을 안내한다', rew: { coin: 320, life: { yeoldaegwa: 1 } }, lines: ['살았어요! 이 열매라도 받으세요.'] },
+          { label: '지나간다', rew: { coin: 0 } } ] } },
+      { id: 'jg_rainpool', fam: 'jungle', cat: 'env', name: '빗물 웅덩이의 기척', icon: '💧', w: 6, cd: 110, wx: ['rain'],
+        desc: ['빗물이 고인 웅덩이가 일렁인다.', '물속에서 무언가 움직였다.'],
+        act: { k: 'battle', pool: [['ipkkonori', 1, 3], ['deongkultur', 1, 3]], rew: { coin: 480 } } },
+      { id: 'jg_fog', fam: 'jungle', cat: 'env', name: '정글의 짙은 안개', icon: '🌁', w: 6, cd: 130,
+        desc: ['잎에서 물방울이 떨어지고 안개가 낮게 깔린다.', '앞이 잘 보이지 않는다.'],
+        act: { k: 'wx', wx: 'thickfog', dur: 150, rew: { coin: 120 } } },
+
+      /* ── 화산 ── */
+      { id: 'vo_eruption', fam: 'volcano', cat: 'env', name: '화산 활동 발생', icon: '🌋', w: 10, cd: 120,
+        desc: ['발밑 돌이 미지근하다.', '곧 불티가 쏟아질 것 같다.'],
+        act: { k: 'wx', wx: 'ashfall', dur: 150, rew: { coin: 200, items: { potion: 1 } } } },
+      { id: 'vo_mineral', fam: 'volcano', cat: 'item', name: '용암 주변 희귀 광물', icon: '💎', w: 9, cd: 110,
+        desc: ['식지 않은 용암 옆에 유리처럼 굳은 광물이 보인다.', '집어 들면 따뜻하다.'],
+        act: { k: 'gift', rew: { coin: 900, life: { yongamgwang: 2, heugyoseok: 1 } }, lines: ['광물을 집었더니 손끝이 얼얼하다.'] } },
+      { id: 'vo_secret_room', fam: 'volcano', cat: 'env', name: '화산 동굴의 비밀 공간', icon: '🕳️', w: 6, cd: 150,
+        desc: ['용암이 흐르지 않는 벽 틈이 있다.', '바람이 새어 들어온다. 안쪽이 뚫려 있다.'],
+        act: { k: 'find', place: 'hp_volcano_room', rew: { coin: 300 } } },
+      { id: 'vo_fire_monster', fam: 'volcano', cat: 'wild', name: '특수 불꽃 몬스터 출현', icon: '🔥', w: 10, cd: 100,
+        desc: ['불티가 한곳으로 모인다.', '그 안에서 몬스터의 형태가 떠올랐다.'],
+        act: { k: 'battle', pool: [['yongamgaksi', 0, 2], ['hwayeomseungnyang', 1, 3], ['yonggolmaek', 2, 4]], rew: { coin: 1000, items: { stone_magma: 1 } } } },
+      { id: 'vo_pack', fam: 'volcano', cat: 'wild', name: '용암 몬스터 무리', icon: '🐾', w: 9, cd: 90,
+        desc: ['용암 위를 건너는 발자국이 이어진다.', '무리가 방금 지나갔다.'],
+        act: { k: 'battle', pool: [['yongamgaksi', 0, 3], ['hwayeomseungnyang', 1, 3]], rew: { coin: 760 } } },
+      { id: 'vo_blacksmith', fam: 'volcano', cat: 'npc', name: '보물을 찾는 대장장이', icon: '🔨', w: 7, cd: 120,
+        desc: ['대장장이가 망치를 든 채 바닥을 두드린다.', '"이 아래에 옛 광맥이 있어."'],
+        act: { k: 'gift', rew: { coin: 700, items: { hyperball: 1 } }, lines: ['광맥 조각을 정리해 나눠 주었다.'] } },
+      { id: 'vo_buried_ash', fam: 'volcano', cat: 'item', name: '재에 묻힌 보급품', icon: '📦', w: 8, cd: 100,
+        desc: ['재더미에서 가죽끈이 튀어나와 있다.', '누군가 버린 배낭이다.'],
+        act: { k: 'gift', rew: { items: { superpotion: 2, superball: 1 } }, lines: ['재를 털어 내니 멀쩡한 물약이 나왔다.'] } },
+      { id: 'vo_lost_guide', fam: 'volcano', cat: 'npc', name: '길 잃은 등반가', icon: '🧳', w: 7, cd: 110,
+        desc: ['등반가가 재투성이 얼굴로 서 있다.', '"출구 쪽이 어디죠?"'],
+        act: { k: 'choice', opts: [
+          { label: '출구를 알려 준다', rew: { coin: 360, items: { superpotion: 1 } }, lines: ['살았습니다! 이걸 받으세요.'] },
+          { label: '지나친다', rew: { coin: 40 } } ] } },
+      { id: 'vo_scorch', fam: 'volcano', cat: 'env', name: '불꽃의 기척', icon: '♨️', w: 6, cd: 130, time: ['night'],
+        desc: ['밤의 화산은 낮보다 붉다.', '불꽃이 길 위로 흘러내린다.'],
+        act: { k: 'battle', pool: [['hwayeomseungnyang', 1, 4], ['yonggolmaek', 2, 4]], rew: { coin: 880 } } },
+      { id: 'vo_ash_gem', fam: 'volcano', cat: 'env', name: '재 속의 이상 현상', icon: '🌀', w: 5, cd: 170,
+        desc: ['재가 거꾸로 떠오르고 있다.', '그 아래에서 붉은 빛이 새어 나온다.'],
+        act: { k: 'gift', rew: { coin: 640, items: { ppup: 1 } }, lines: ['빛이 걷히고 손안에 돌 하나가 남았다.'] } },
+
+      /* ── 천공 ── */
+      { id: 'sk_storm', fam: 'sky', cat: 'env', name: '별빛 폭풍 발생', icon: '🌠', w: 9, cd: 130,
+        desc: ['구름 바다가 출렁이고 별가루가 쏟아진다.', '하늘이 뒤집힌 것 같다.'],
+        act: { k: 'wx', wx: 'starstorm', dur: 160, rew: { coin: 220 } } },
+      { id: 'sk_float_treasure', fam: 'sky', cat: 'item', name: '부유섬의 숨겨진 보물', icon: '🎁', w: 9, cd: 120,
+        desc: ['섬 아래쪽에 매달린 상자가 바람에 흔들린다.', '줄을 잡아당기면 내려올 것 같다.'],
+        act: { k: 'gift', rew: { coin: 1050, items: { hyperball: 2 } }, lines: ['상자가 천천히 내려와 발밑에 앉았다.'] } },
+      { id: 'sk_cloudflower', fam: 'sky', cat: 'item', name: '희귀 구름꽃 발견', icon: '🌸', w: 8, cd: 100,
+        desc: ['구름 사이로 꽃 한 송이가 피어 있다.', '구름을 먹고 자라는 꽃이다.'],
+        act: { k: 'gift', rew: { life: { gureumkkot: 2, seongundol: 1 } }, lines: ['꽃을 꺾자 구름이 잠깐 흩어졌다.'] } },
+      { id: 'sk_device', fam: 'sky', cat: 'env', name: '고대 천공 장치 활성화', icon: '⚙️', w: 6, cd: 150,
+        desc: ['하늘에 떠 있는 고리 장치가 천천히 돈다.', '손을 대면 반응할 것 같다.'],
+        act: { k: 'choice', opts: [
+          { label: '장치에 손을 댄다', rew: { coin: 1200, items: { stone_wind: 1 } }, lines: ['장치가 돌며 바람길을 열었다.'] },
+          { label: '지켜본다', rew: { coin: 60 } } ] } },
+      { id: 'sk_pack', fam: 'sky', cat: 'wild', name: '천공 몬스터 무리', icon: '🐾', w: 9, cd: 90,
+        desc: ['구름 위에 그림자가 스친다.', '여러 마리가 바람을 타고 내려온다.'],
+        act: { k: 'battle', pool: [['gureumtokki', 0, 2], ['byeolnalgae', 1, 3], ['cheonryong', 2, 4]], rew: { coin: 1000 } } },
+      { id: 'sk_lost_sky', fam: 'sky', cat: 'npc', name: '길 잃은 비행사', icon: '🪂', w: 7, cd: 120,
+        desc: ['비행사가 구름 사이에서 방향을 잃었다.', '섬의 위치를 알려 줄 수 있다.'],
+        act: { k: 'choice', opts: [
+          { label: '섬을 알려 준다', rew: { coin: 420, items: { superball: 2 } }, lines: ['구름 항구가 저쪽이군요. 고맙습니다!'] },
+          { label: '손을 흔들어 준다', rew: { coin: 50 } } ] } },
+      { id: 'sk_seeker', fam: 'sky', cat: 'npc', name: '별을 읽는 자', icon: '🔭', w: 6, cd: 130, time: ['night'],
+        desc: ['별을 읽는 이가 망원경을 내린다.', '"오늘 밤, 별이 하나 더 보여요."'],
+        act: { k: 'battle', pool: [['byeolnalgae', 0, 2], ['seongundalso', 1, 3]], rew: { coin: 900, items: { treat: 2 } } } },
+      { id: 'sk_abyss', fam: 'sky', cat: 'env', name: '구름 아래의 낙하', icon: '🌀', w: 5, cd: 170,
+        desc: ['발밑 구름이 갈라진다.', '떨어지는 대신 무언가 올라온다.'],
+        act: { k: 'gift', rew: { coin: 780, items: { ppaidmax: 1 } }, lines: ['구름이 다시 메워지며 물건 하나를 남겼다.'] } },
+      { id: 'sk_sky_relic', fam: 'sky', cat: 'item', name: '부유섬의 고대 유물', icon: '🏺', w: 5, cd: 180,
+        desc: ['섬 한가운데에 낡은 제단이 있다.', '제단 위에 별 모양의 물건이 놓여 있다.'],
+        act: { k: 'gift', rew: { coin: 900, items: { stone_light: 1 } }, lines: ['유물을 들자 하늘이 잠깐 밝아졌다.'] } },
+      { id: 'sk_thin_air', fam: 'sky', cat: 'env', name: '고도 이상 현상', icon: '💫', w: 5, cd: 150,
+        desc: ['숨이 조금 가쁘다.', '공기가 얇아지며 발이 떠오르는 느낌이 든다.'],
+        act: { k: 'gift', rew: { coin: 520, items: { superpotion: 1 } }, lines: ['잠시 몸이 떠올랐다 내려왔다.'] } },
+
+      /* ── 여명 대륙 ── */
+      { id: 'dw_dawn_ray', fam: 'dawn', cat: 'env', name: '여명의 빛줄기', icon: '🌅', w: 9, cd: 120,
+        desc: ['지평선에서 빛이 길게 뻗어 나온다.', '그 빛이 땅에 닿는 자리만 따뜻하다.'],
+        act: { k: 'gift', rew: { coin: 760, items: { superpotion: 1 } }, lines: ['빛이 손등을 스치고 지나갔다.'] } },
+      { id: 'dw_pack', fam: 'dawn', cat: 'wild', name: '여명의 몬스터 무리', icon: '🐾', w: 10, cd: 90,
+        desc: ['황금빛 들판이 물결친다.', '무리가 빛을 등지고 달려온다.'],
+        act: { k: 'battle', pool: [['yeomyeongyo', 0, 2], ['saebyeoksaseum', 1, 3], ['mulbineul', 2, 4]], rew: { coin: 1100 } } },
+      { id: 'dw_rare', fam: 'dawn', cat: 'wild', name: '여명 한정 몬스터', icon: '✨', w: 6, cd: 130,
+        desc: ['빛이 유난히 진한 자리에 그림자가 하나 서 있다.', '여명 대륙에서만 보이는 개체다.'],
+        act: { k: 'battle', pool: [['jagalryong', 0, 2], ['ammaekryong', 1, 3]], rew: { coin: 1300, items: { hyperball: 1 } } } },
+      { id: 'dw_lost', fam: 'dawn', cat: 'npc', name: '길 잃은 순례자', icon: '🧳', w: 7, cd: 110,
+        desc: ['순례자가 성소 방향을 찾고 있다.', '이 대륙은 길이 자주 바뀐다.'],
+        act: { k: 'choice', opts: [
+          { label: '성소로 안내한다', rew: { coin: 500, items: { superball: 2 } }, lines: ['빛이 당신을 기억할 겁니다.'] },
+          { label: '지나친다', rew: { coin: 40 } } ] } },
+      { id: 'dw_treasure', fam: 'dawn', cat: 'item', name: '성소의 숨겨진 보물', icon: '🎁', w: 7, cd: 130,
+        desc: ['제단 아래에 봉인된 작은 상자가 있다.', '봉인이 느슨하다.'],
+        act: { k: 'gift', rew: { coin: 1200, items: { ppup: 1 } }, lines: ['봉인이 풀리며 상자가 열렸다.'] } },
+      { id: 'dw_material', fam: 'dawn', cat: 'item', name: '여명의 재료', icon: '🌾', w: 8, cd: 90,
+        desc: ['황금빛 밀밭 사이에 약초가 섞여 있다.', '여명 대륙의 땅은 기름지다.'],
+        act: { k: 'gift', rew: { life: { yagcho: 2, gureumkkot: 1 } }, lines: ['재료를 챙겼다. 냄새가 아주 좋다.'] } },
+      { id: 'dw_relic_room', fam: 'dawn', cat: 'env', name: '시공의 틈', icon: '🌀', w: 5, cd: 170,
+        desc: ['공기가 한 지점에서 멈춰 있다.', '그 틈 너머로 다른 풍경이 보인다.'],
+        act: { k: 'find', place: 'hp_dawn_rift', rew: { coin: 500 } } },
+      { id: 'dw_storm', fam: 'dawn', cat: 'env', name: '여명의 별빛 폭풍', icon: '🌠', w: 6, cd: 140,
+        desc: ['낮인데도 별이 보인다.', '빛과 어둠이 동시에 쏟아진다.'],
+        act: { k: 'wx', wx: 'starstorm', dur: 150, rew: { coin: 260 } } },
+
+      /* ── 특별 출현 (희귀 개체·시간/날씨 전용·지역 한정) ── */
+      { id: 'rare_time_night', fam: '*', cat: 'rare', name: '밤에만 나타나는 개체', icon: '🌙', w: 5, cd: 140, time: ['night'],
+        desc: ['달빛이 한 점에 모인다.', '낮에는 볼 수 없는 개체가 모습을 드러냈다.'],
+        act: { k: 'battle', pool: [['bamgeurimja', 0, 2]], rew: { coin: 620 } }, rare: true },
+      { id: 'rare_weather_rain', fam: '*', cat: 'rare', name: '비를 타고 오는 개체', icon: '🌧️', w: 4, cd: 150, wx: ['rain'],
+        desc: ['빗줄기가 한 곳에서 갈라진다.', '물기 어린 발자국이 남았다.'],
+        act: { k: 'battle', pool: [['mulbineul', 0, 2]], rew: { coin: 640 } }, rare: true },
+      { id: 'rare_weather_snow', fam: '*', cat: 'rare', name: '눈과 함께 내려온 개체', icon: '❄️', w: 4, cd: 150, wx: ['snow'],
+        desc: ['눈송이가 한 자리에만 쌓인다.', '그 안에서 푸른 눈이 떠졌다.'],
+        act: { k: 'battle', pool: [['nunseolpi', 0, 2]], rew: { coin: 640 } }, rare: true },
+      { id: 'rare_fog', fam: '*', cat: 'rare', name: '안개 속의 개체', icon: '🌫️', w: 4, cd: 160, wx: ['fog'],
+        desc: ['안개가 짙어진다.', '발소리만 들리고 모습은 보이지 않는다.'],
+        act: { k: 'battle', pool: [['geurimjayo', 0, 2]], rew: { coin: 660 } }, rare: true },
+      { id: 'rare_twin', fam: '*', cat: 'rare', name: '쌍둥이 개체', icon: '👥', w: 3, cd: 200,
+        desc: ['완전히 같은 모습의 두 마리가 나란히 서 있다.', '한 마리만 반응한다.'],
+        act: { k: 'battle', pool: [['saion', 0, 2]], rew: { coin: 700, items: { superball: 2 } } }, rare: true },
+      { id: 'rare_legend_hint', fam: '*', cat: 'rare', name: '전설의 단서', icon: '🧿', w: 4, cd: 240, needQuest: ['legend', 1],
+        desc: ['낡은 비석에 전설의 이름이 새겨져 있다.', '아직 모습은 보이지 않는다.'],
+        act: { k: 'gift', rew: { coin: 900, items: { hyperball: 1 } }, lines: ['비석의 글자가 잠깐 빛났다. 전설이 이 근처에 있다.'] }, rare: true, once: true }
+    ],
+
+    /* ---------------- 숨겨진 장소 (발견 조건 포함) ----------------
+       cond: time(때) · wx(날씨) · quest([퀘스트, 최소단계]) · badge(n) · puzzle(선택 퍼즐)
+       발견하면 지도·탐험 기록에 남고 보상을 준다. */
+    PLACES: [
+      { id: 'hp_island_mist', fam: 'starlight', area: 'baramsupgil', name: '안개 너머 오솔길', icon: '🌫️',
+        cond: { wx: 'fog' }, hint: '안개가 짙은 날 숲길에서만 보인다.',
+        lore: '안개가 걷히면 원래 없던 길이 나타난다. 길 끝에는 작은 돌무더기가 있다.',
+        rew: { coin: 600, items: { superball: 2 } } },
+      { id: 'hp_island_waterfall', fam: 'starlight', area: 'mulgyeolhosu', name: '폭포 뒤편 공간', icon: '💦',
+        cond: { puzzle: true }, hint: '폭포 소리 사이로 바람 소리가 섞여 들린다.',
+        lore: '폭포 뒤는 텅 빈 동굴이다. 누군가 오래전에 쉬어 간 흔적이 남아 있다.',
+        rew: { coin: 700, items: { potion: 3 } } },
+      { id: 'hp_island_ruin', fam: 'starlight', area: 'gogohak', name: '유적의 비밀 방', icon: '🏛️',
+        cond: { time: ['night'] }, hint: '밤에 유적에 서면 벽의 별자리가 빛난다.',
+        lore: '별자리 모양의 벽이 돌아가며 방이 열린다. 안쪽 벽에 옛 모험가의 이름이 새겨져 있다.',
+        rew: { coin: 900, items: { ppup: 1 } } },
+      { id: 'hp_island_tunnel', fam: 'starlight', area: 'bibidangul', name: '지하 통로', icon: '🕳️',
+        cond: { badge: 4 }, hint: '배지를 네 개 모으면 동굴 벽의 틈이 열린다.',
+        lore: '동굴 아래로 이어지는 통로. 천장에서 물방울이 일정한 간격으로 떨어진다.',
+        rew: { coin: 800, items: { hyperball: 1 } } },
+      { id: 'hp_snow_cave', fam: 'snow', area: 'myth_binggyeolhosu', name: '얼음 동굴의 비밀 통로', icon: '🧊',
+        cond: { wx: 'snow' }, hint: '눈이 내리는 날 얼음벽에 문이 드러난다.',
+        lore: '얼음으로 빚은 복도가 호수 아래로 이어진다. 벽에서 푸른 빛이 배어 나온다.',
+        rew: { coin: 1100, items: { stone_ice: 1 } } },
+      { id: 'hp_snow_spring', fam: 'snow', area: 'myth_seolsangogae', name: '절벽 아래 얼음 샘', icon: '💧',
+        cond: { puzzle: true }, hint: '협곡 절벽 아래에서 물소리가 들린다.',
+        lore: '얼지 않는 샘. 손을 담그면 손끝이 따뜻해진다.',
+        rew: { coin: 1000, items: { superpotion: 2 } } },
+      { id: 'hp_jungle_room', fam: 'jungle', area: 'myth_gipeunmillim', name: '고대 유적의 비밀 방', icon: '🏛️',
+        cond: { time: ['night'] }, hint: '밤이 되면 밀림의 돌문에 이끼가 걷힌다.',
+        lore: '이끼가 걷히고 문양이 드러난다. 방 안에는 정글의 왕좌가 조각되어 있다.',
+        rew: { coin: 1200, items: { stone_grass: 1 } } },
+      { id: 'hp_jungle_waterfall', fam: 'jungle', area: 'myth_junggoyujeok', name: '폭포 뒤편 신전', icon: '💦',
+        cond: { quest: ['legend', 1] }, hint: '새벽항 노인의 옛이야기를 들으면 길이 보인다.',
+        lore: '폭포 뒤는 신전의 뒷문이다. 안쪽에서 황금빛 나비가 날아 나왔다.',
+        rew: { coin: 1400, items: { ppup: 1 } } },
+      { id: 'hp_volcano_room', fam: 'volcano', area: 'myth_hwasandonggul', name: '화산 동굴의 비밀 공간', icon: '🕳️',
+        cond: { wx: 'sand' }, hint: '모래바람이 부는 날 동굴의 열기가 잠시 식는다.',
+        lore: '용암이 멈춘 자리에 작은 방이 있다. 벽에 용의 비늘이 화석으로 남아 있다.',
+        rew: { coin: 1200, items: { stone_magma: 1 } } },
+      { id: 'hp_volcano_spring', fam: 'volcano', area: 'myth_bulkkotgok', name: '절벽 아래 온천', icon: '♨️',
+        cond: { time: ['night'] }, hint: '밤에 협곡 아래에서 김이 피어오른다.',
+        lore: '불티가 닿지 않는 온천. 몬스터들이 상처를 씻으러 오는 곳이다.',
+        rew: { coin: 900, items: { superpotion: 3 } } },
+      { id: 'hp_sky_well', fam: 'sky', area: 'myth_buyuseom', name: '구름 우물', icon: '🌀',
+        cond: { wx: 'thunder' }, hint: '천둥이 치는 날 섬 위에 우물이 열린다.',
+        lore: '구름이 고이는 우물. 들여다보면 하늘이 거꾸로 비친다.',
+        rew: { coin: 1300, items: { stone_wind: 1 } } },
+      { id: 'hp_sky_temple', fam: 'sky', area: 'myth_byeolbitsinjeon', name: '별빛 신전의 숨은 방', icon: '⭐',
+        cond: { badge: 8 }, hint: '배지 여덟 개를 모으면 신전 안쪽 문이 열린다.',
+        lore: '신전 안쪽의 작은 방. 벽 전체가 별자리로 덮여 있다.',
+        rew: { coin: 1500, items: { masterball: 1, hyperball: 3 } } },
+      { id: 'hp_dawn_rift', fam: 'dawn', area: 'pokpungsan', name: '시공의 틈', icon: '🌀',
+        cond: { time: ['morning'] }, hint: '아침 햇살이 정상에 닿을 때만 틈이 보인다.',
+        lore: '시간이 멈춘 틈. 안쪽에는 아직 아무도 밟지 않은 땅이 있다.',
+        rew: { coin: 1600, items: { ppup: 2 } } },
+      { id: 'hp_dawn_altar', fam: 'dawn', area: 'byeolbitdeul', name: '들판 아래 제단', icon: '🔯',
+        cond: { quest: ['main', 2] }, hint: '메인 스토리 제2장에 들어서면 들판 아래가 빛난다.',
+        lore: '별빛 들판 아래 묻힌 작은 제단. 여명 대륙의 옛 기도가 남아 있다.',
+        rew: { coin: 1500, items: { stone_light: 1 } } }
+    ],
+
+    /* ---------------- 랜덤 던전 ----------------
+       rooms: 입구 · 탐험 · 몬스터 · 보물 · 휴식 · 이벤트 · 중간 보스 · 최종 보스
+       난이도는 HP 뻥튀기가 아니라 전투 규칙(속성 제한·회복 봉인)과 방 구성으로 나눈다. */
+    DUNGEONS: [
+      { id: 'dg_island_wood', area: 'baramsupgil', name: '바람숲 고목 동굴', theme: 'wind', fam: 'starlight', lv: [4, 8], rooms: 7,
+        pool: [['momotoki', 0, 2], ['saessagi', 0, 2], ['iparion', 1, 2], ['baramkong', 1, 2]],
+        boss: { name: '고목의 수호자', team: [['baramkong', 8], ['hoeeorisol', 9]] }, reward: { coin: 900, items: { superball: 2 } } },
+      { id: 'dg_ruin', area: 'gogohak', name: '고대 유적의 회랑', theme: 'rock', fam: 'starlight', lv: [46, 50], rooms: 8,
+        pool: [['dolmengi', -2, 1], ['ambyeokguard', -1, 2], ['gogoyujeoksuho', 1, 2], ['geurimjayo', 0, 2]],
+        boss: { name: '유적의 문지기', team: [['gogoyujeoksuho', 50], ['ambyeokguard', 49], ['seonggwangsuho', 50]] }, reward: { coin: 3200, items: { hyperball: 2 } } },
+      { id: 'dg_cave', area: 'bibidangul', name: '비밀동굴의 아래길', theme: 'dark', fam: 'starlight', lv: [47, 51], rooms: 8,
+        pool: [['bamgeurimja', -2, 1], ['geurimjayo', -1, 1], ['ambyeokguard', 0, 2]],
+        boss: { name: '동굴의 그림자', team: [['bamgeurimja', 51], ['ambyeokguard', 50], ['geurimjayo', 51]] }, reward: { coin: 3400, items: { ppup: 1 } } },
+      { id: 'dg_snow', area: 'myth_binggyeolhosu', name: '빙결 호수 아래 빙굴', theme: 'ice', fam: 'snow', lv: [54, 58], rooms: 8,
+        pool: [['nunseolpi', -3, 0], ['binggoem', -1, 1], ['seolgyoryong', 0, 2], ['seoritbal', 0, 2]],
+        boss: { name: '얼음벽의 주인', team: [['seolgyoryong', 58], ['binggoem', 57], ['seolhwayo', 58]] }, reward: { coin: 4200, items: { stone_ice: 1, hyperball: 2 } } },
+      { id: 'dg_jungle', area: 'myth_gipeunmillim', name: '밀림 아래 옛 수로', theme: 'grass', fam: 'jungle', lv: [60, 65], rooms: 8,
+        pool: [['ipkkonori', -3, 0], ['deongkultur', -1, 1], ['milrimsuryeong', 0, 2]],
+        boss: { name: '수로의 뿌리', team: [['milrimsuryeong', 65], ['deongkultur', 64], ['gogoyujeoksuho', 65]] }, reward: { coin: 5200, items: { stone_grass: 1, ppup: 1 } } },
+      { id: 'dg_volcano', area: 'myth_hwasandonggul', name: '화산 동굴의 용암길', theme: 'magma', fam: 'volcano', lv: [66, 70], rooms: 8,
+        pool: [['yongamgaksi', -3, 0], ['hwayeomseungnyang', -1, 1], ['yonggolmaek', 0, 2]],
+        boss: { name: '용암의 파수꾼', team: [['yonggolmaek', 70], ['hwayeomseungnyang', 69], ['yonguisumgyeol', 70]] }, reward: { coin: 6200, items: { stone_magma: 1, hyperball: 3 } } },
+      { id: 'dg_sky', area: 'myth_buyuseom', name: '부유섬의 공중 미궁', theme: 'sky', fam: 'sky', lv: [70, 75], rooms: 9,
+        pool: [['gureumtokki', -3, 0], ['byeolnalgae', -1, 1], ['cheonryong', 0, 2], ['seongundalso', 1, 2]],
+        boss: { name: '구름 미궁의 주인', team: [['cheonryong', 75], ['seongundalso', 74], ['byeolnalgae', 75]] }, reward: { coin: 7400, items: { stone_wind: 1, ppup: 2 } } },
+      { id: 'dg_champ', area: 'cheongnyeong', name: '챔피언로드 지하 시련장', theme: 'dark', fam: 'starlight', lv: [48, 53], rooms: 9,
+        pool: [['ambyeokguard', -2, 1], ['bitnarae', -1, 1], ['seonggwangsuho', 0, 2]],
+        boss: { name: '시련장의 파수', team: [['seonggwangsuho', 53], ['bitnarae', 52], ['lumendreik', 53]] }, reward: { coin: 4600, items: { hyperball: 3 } } },
+      { id: 'dg_dawn', area: 'sanmaekgogae', name: '산맥 아래 잊힌 성소', theme: 'light', fam: 'dawn', lv: [66, 72], rooms: 9,
+        pool: [['yeomyeongyo', -2, 1], ['mulbineul', -1, 1], ['jagalryong', 0, 2]],
+        boss: { name: '잊힌 성소의 수호', team: [['jagalryong', 72], ['ammaekryong', 71], ['saebyeoksaseum', 72]] }, reward: { coin: 6800, items: { stone_light: 1, ppup: 1 } } }
+    ],
+
+    /* ---------------- 던전 난이도 (전투 규칙 차별화) ---------------- */
+    DIFFS: [
+      { id: 'normal', name: '일반', icon: '🟢', rooms: 0, mul: 1.0, coinMul: 1.0,
+        rule: null, desc: '특별한 제약이 없는 기본 구성. 방 7~8개, 보스 1페이즈.' },
+      { id: 'hard', name: '어려움', icon: '🟡', rooms: 1, mul: 1.06, coinMul: 1.25,
+        rule: { name: '속성 제한', onlyType: 'self', desc: '던전 속성이 아닌 기술은 위력이 55%로 떨어진다. 같은 속성 몬스터를 데려가라.', noHeal: false },
+        desc: '속성 제한 — 던전 속성이 아닌 기술은 위력 55%. 방 8~9개, 보스 1페이즈.' },
+      { id: 'expert', name: '전문가', icon: '🟠', rooms: 2, mul: 1.12, coinMul: 1.55,
+        rule: { name: '회복 봉인', noHeal: true, desc: '회복 아이템을 쓸 수 없다. 환경 효과로 휴식 회복량도 절반이다.' },
+        desc: '회복 봉인 + 환경 효과 — 회복 아이템 사용 불가, 휴식 회복 절반. 방 9~10개, 보스 1페이즈.' },
+      { id: 'legend', name: '전설', icon: '🔴', rooms: 3, mul: 1.20, coinMul: 2.0,
+        rule: { name: '속성 제한 + 회복 봉인', onlyType: 'self', noHeal: true, desc: '속성 제한과 회복 봉인이 함께 걸린다. 보스는 2페이즈로 각성한다.' },
+        desc: '속성 제한 + 회복 봉인, 보스 2페이즈. 방 10~11개. 보상 최대.' }
+    ],
+
+    /* ---------------- 탐험 업적 (기존 업적·칭호 시스템에 그대로 얹는다) ---------------- */
+    ACH: [
+      { id: 's14_ev10', cat: 'explore', name: '사건 수집가', desc: '랜덤 월드 이벤트 10회 완료', title: '사건 수집가', goal: 10, prog: 'ev', reward: { coins: 2500, items: { superball: 3 } } },
+      { id: 's14_ev40', cat: 'explore', name: '살아 있는 월드', desc: '랜덤 월드 이벤트 40회 완료', title: '별빛의 방랑자', goal: 40, prog: 'ev', reward: { coins: 8000, items: { ppup: 2 } } },
+      { id: 's14_place6', cat: 'explore', name: '숨은 길의 눈', desc: '숨겨진 장소 6곳 발견', title: '숨은 길의 눈', goal: 6, prog: 'places', reward: { coins: 5000, items: { hyperball: 2 } } },
+      { id: 's14_place_all', cat: 'explore', name: '지도 밖의 지도', desc: '숨겨진 장소 전부 발견', title: '지도 밖의 지도', goal: 14, prog: 'places', reward: { coins: 12000, items: { masterball: 1, ppup: 3 } } },
+      { id: 's14_dg3', cat: 'explore', name: '던전 탐험가', desc: '탐험 던전 3회 클리어', title: '던전 탐험가', goal: 3, prog: 'dclear', reward: { coins: 4000, items: { hyperball: 2 } } },
+      { id: 's14_boss8', cat: 'explore', name: '던전 정복자', desc: '던전 보스 8회 처치', title: '던전 정복자', goal: 8, prog: 'boss', reward: { coins: 9000, items: { ppup: 3 } } },
+      { id: 's14_legend_dg', cat: 'explore', name: '전설의 던전', desc: '전설 난이도 던전 클리어', title: '전설의 던전', goal: 1, prog: 'dlegend', reward: { coins: 15000, items: { ppup: 3, hyperball: 5 } } },
+      { id: 's14_allfam', cat: 'explore', name: '여섯 땅의 기록', desc: '6개 지역 묶음에서 이벤트 완료', title: '여섯 땅의 기록', goal: 6, prog: 'fam', reward: { coins: 11000, items: { ppup: 2 } } }
+    ]
+  };
+
+
+  /* ============================================================
+     v22.9 STEP 14 : 랜덤 탐험 엔진 (Explore)
+     - 월드 이벤트 · 지역별 이벤트 · 희귀 특별 출현 · 특수 날씨
+     - 랜덤 던전(4난이도) · 숨겨진 장소 · 탐험 기록 · 멀티 연동
+     - 기존 전투 계산·포획 확률·경제·지역 구조는 건드리지 않는다
+     ============================================================ */
+  const Explore = (function () {
+    'use strict';
+
+    const ST_KEY_V = 1;
+    const EVENT_GAP_MS = 42000;      /* 이벤트 사이 최소 간격 */
+    const STEP_CHANCE = 1 / 130;     /* 한 걸음당 발생 확률 */
+    const MAX_ONCE_REPEAT = 3;       /* 반복 이벤트 하루 보상 상한 */
+
+    let pending = null;              /* 진행 중인 전투 보상 컨텍스트 */
+    let lastTickUi = 0;
+    let lastHintAt = 0;
+    let recTab = 'sum';
+    let lastArea = '';
+
+    /* ---------------- 상태 ---------------- */
+    function def() {
+      if (!Game.explore || typeof Game.explore !== 'object' || Array.isArray(Game.explore)) Game.explore = {};
+      const s = Game.explore;
+      if (typeof s.v !== 'number') s.v = ST_KEY_V;
+      if (!s.done || typeof s.done !== 'object' || Array.isArray(s.done)) s.done = {};      /* 일회성 완료 */
+      if (!s.seen || typeof s.seen !== 'object' || Array.isArray(s.seen)) s.seen = {};      /* 만난 이벤트 */
+      if (!s.cnt || typeof s.cnt !== 'object' || Array.isArray(s.cnt)) s.cnt = {};          /* 이벤트별 횟수 */
+      if (!s.rep || typeof s.rep !== 'object' || Array.isArray(s.rep)) s.rep = {};          /* 하루 반복 상한 */
+      if (!s.rare || typeof s.rare !== 'object' || Array.isArray(s.rare)) s.rare = {};      /* 특별 출현 기록 */
+      if (!s.places || typeof s.places !== 'object' || Array.isArray(s.places)) s.places = {}; /* 비밀 장소 */
+      if (!s.dg || typeof s.dg !== 'object' || Array.isArray(s.dg)) s.dg = {};              /* 던전 기록 */
+      if (!s.ent || typeof s.ent !== 'object' || Array.isArray(s.ent)) s.ent = {};          /* 던전 입구 좌표 */
+      if (!s.ev || typeof s.ev !== 'object') s.ev = null;                                   /* 진행 중 이벤트 */
+      if (typeof s.cd !== 'number') s.cd = 0;
+      if (!Array.isArray(s.lastIds)) s.lastIds = [];
+      if (typeof s.steps !== 'number') s.steps = 0;
+      if (!s.st || typeof s.st !== 'object') s.st = { ev: 0, dg: 0, boss: 0, tr: 0 };
+      if (!s.st.ev) s.st = { ev: s.st.ev | 0, dg: s.st.dg | 0, boss: s.st.boss | 0, tr: s.st.tr | 0 };
+      if (!s.sw || typeof s.sw !== 'object') s.sw = null;                                    /* 특수 날씨 */
+      if (!s.run || typeof s.run !== 'object') s.run = null;                                 /* 진행 중 던전 */
+      if (!s.famDone || typeof s.famDone !== 'object' || Array.isArray(s.famDone)) s.famDone = {};
+      return s;
+    }
+    function save(force) {
+      try { saveGame(true); } catch (e) { }
+    }
+    function today() {
+      try { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+      catch (e) { return 'd'; }
+    }
+    function byId(id) { for (let i = 0; i < S14D.EVENTS.length; i++) if (S14D.EVENTS[i].id === id) return S14D.EVENTS[i]; return null; }
+    function placeById(id) { for (let i = 0; i < S14D.PLACES.length; i++) if (S14D.PLACES[i].id === id) return S14D.PLACES[i]; return null; }
+    function dgById(id) { for (let i = 0; i < S14D.DUNGEONS.length; i++) if (S14D.DUNGEONS[i].id === id) return S14D.DUNGEONS[i]; return null; }
+    function diffById(id) { for (let i = 0; i < S14D.DIFFS.length; i++) if (S14D.DIFFS[i].id === id) return S14D.DIFFS[i]; return S14D.DIFFS[0]; }
+    function typeOfTheme(theme) {
+      const map = { wind: 'wind', rock: 'rock', dark: 'dark', ice: 'ice', grass: 'grass', magma: 'magma', sky: 'wind', light: 'light', fire: 'fire', water: 'water', night: 'dark', dusk: 'psychic', crystal: 'ice', mist: 'psychic', storm: 'electric', spring: 'grass', sunset: 'fire', ruin: 'rock', cave: 'dark', hall: 'light' };
+      const t = map[theme] || 'normal';
+      return TYPES[t] ? t : 'normal';
+    }
+
+    /* ---------------- 지역 묶음 ---------------- */
+    function famOf(areaId) {
+      const a = AREA_BY_ID[areaId];
+      if (!a) return 'starlight';
+      const id = a.id, th = a.theme || '';
+      if (a.prov === 'dawn') return 'dawn';
+      if (id.indexOf('myth_snow') === 0 || id.indexOf('myth_bing') === 0 || id.indexOf('myth_seol') === 0 || id.indexOf('myth_eoreum') === 0) return 'snow';
+      if (id.indexOf('myth_jung') === 0 || id.indexOf('myth_gipeun') === 0 || id.indexOf('myth_sumgyeok') === 0) return 'jungle';
+      if (id.indexOf('myth_yong') === 0 || id.indexOf('myth_bulkkot') === 0 || id.indexOf('myth_hwasan') === 0) return 'volcano';
+      if (id.indexOf('myth_gureum') === 0 || id.indexOf('myth_buyu') === 0 || id.indexOf('myth_byeolbitsin') === 0) return 'sky';
+      if (th === 'ice' || th === 'crystal') return 'snow';
+      if (th === 'fire' || th === 'magma') return 'volcano';
+      if (th === 'sky') return 'sky';
+      if (th === 'spring' && a.prov === 'myth') return 'jungle';
+      return 'starlight';
+    }
+    function famName(f) { return S14D.FAM_NAME[f] || '별빛 섬'; }
+    function famIcon(f) { return S14D.FAM_ICON[f] || '🧭'; }
+
+    /* ---------------- 조건 ---------------- */
+    function campHere() {
+      try { const l = Game.life; return !!(l && l.camp && l.camp.map === Game.map); } catch (e) { return false; }
+    }
+    function busyNow() {
+      if (Game.mode !== 'field' || !Game.started) return true;
+      if (Battle.active) return true;
+      if (UI.dialog.open || sheetOpen()) return true;
+      if (Portal.open || Portal.busy) return true;
+      if (Game.storyLock) return true;
+      if (campHere()) return true;
+      return false;
+    }
+    function timeOk(ev) {
+      if (!ev.time || !ev.time.length) return true;
+      const k = DayPhase.key();
+      return ev.time.indexOf(k) >= 0;
+    }
+    function wxKindOk(ev) {
+      if (!ev.wx || !ev.wx.length) return true;
+      const w = Weather.kind;
+      return ev.wx.indexOf(w) >= 0;
+    }
+    function questLv(id) { try { return questStage(id); } catch (e) { return 0; } }
+    function areaLv(areaId) {
+      const a = AREA_BY_ID[areaId];
+      if (!a || !a.lv) return 10;
+      return Math.round((a.lv[0] + a.lv[1]) / 2);
+    }
+
+    /* ---------------- 특수 날씨 ---------------- */
+    function swNow() {
+      const s = def();
+      if (!s.sw) return null;
+      if (s.sw.until <= Date.now()) { s.sw = null; return null; }
+      return S14D.WX[s.sw.k] || null;
+    }
+    function setSpecial(kind, seconds) {
+      const s = def();
+      if (!S14D.WX[kind]) return false;
+      const w = S14D.WX[kind];
+      if (w.fam.indexOf(famOf(Game.map)) < 0) return false;
+      s.sw = { k: kind, a: Game.map, until: Date.now() + (seconds || 150) * 1000 };
+      applyWxDom();
+      try { toast(w.icon + ' ' + w.name + ' — ' + w.desc.slice(0, 26)); } catch (e) { }
+      return true;
+    }
+    function applyWxDom() {
+      try {
+        let el2 = document.getElementById('s14Wx');
+        if (!el2) return;
+        const w = swNow();
+        if (!w) { el2.className = ''; el2.style.background = ''; return; }
+        el2.className = 'show wx-' + w.id;
+        el2.style.background = 'radial-gradient(circle at 50% 30%, ' + w.tint + ', transparent 72%)';
+      } catch (e) { }
+    }
+
+    /* ---------------- 이벤트 뽑기 ---------------- */
+    function evPool() {
+      const fam = famOf(Game.map);
+      const s = def();
+      const lv = areaLv(Game.map);
+      const out = [];
+      for (let i = 0; i < S14D.EVENTS.length; i++) {
+        const ev = S14D.EVENTS[i];
+        if (ev.fam !== '*' && ev.fam !== fam) continue;
+        if (ev.fam === '*' && fam === 'starlight' && lv < 8) continue;
+        if (ev.once && s.done[ev.id]) continue;
+        if (ev.needQuest && questLv(ev.needQuest[0]) < (ev.needQuest[1] | 0)) continue;
+        if (!timeOk(ev)) continue;
+        if (!wxKindOk(ev)) continue;
+        if (s.lastIds.length && s.lastIds.indexOf(ev.id) >= 0) continue;   /* 같은 이벤트 연속 방지 */
+        out.push(ev);
+      }
+      return out;
+    }
+    function pickEvent() {
+      const pool = evPool();
+      if (!pool.length) return null;
+      let total = 0;
+      for (let i = 0; i < pool.length; i++) total += (pool[i].w || 1);
+      let r = Math.random() * total;
+      for (let i = 0; i < pool.length; i++) {
+        r -= (pool[i].w || 1);
+        if (r <= 0) return pool[i];
+      }
+      return pool[pool.length - 1];
+    }
+    /* 지역 종류별 발생 확률 — 성소·특수 지역은 조금 낮게 (지역별 확률 관리) */
+    function famRateMul() {
+      const a = AREA_BY_ID[Game.map];
+      if (!a) return 1;
+      if (a.kind === 'sanctum') return 0.65;
+      if (a.water) return 0.9;
+      if (a.prov === 'myth' || a.prov === 'dawn') return 1.12;
+      return 1;
+    }
+    /* 일반 이벤트는 영역·마을·실내에서는 일어나지 않는다 (메인 스토리·이동 방해 없음) */
+    function canSpawnHere() {
+      const m = mapOf(Game.map);
+      if (!m || m.indoor || m.safe) return false;
+      const a = AREA_BY_ID[Game.map];
+      if (!a) return false;
+      if (a.kind === 'village' || a.kind === 'hall') return false;
+      if (a.noWild && !dgAt(Game.map)) return false;
+      return true;
+    }
+    function freeTileNear(cx, cy, minD, maxD) {
+      const m = mapOf(Game.map);
+      if (!m) return null;
+      const bad = function (x, y) {
+        if (PORTALS[Game.map] && PORTALS[Game.map].x === x && PORTALS[Game.map].y === y) return true;
+        if ((m.npcs || []).some(function (n) { return n.x === x && n.y === y; })) return true;
+        if ((m.props || []).some(function (p) { return p.x === x && p.y === y; })) return true;
+        if ((m.spots || []).some(function (p) { return p.x === x && p.y === y; })) return true;
+        if ((m.secrets || []).some(function (p) { return p.x === x && p.y === y; })) return true;
+        if ((m.items || []).some(function (p) { return p.x === x && p.y === y; })) return true;
+        if (warpAt(m, x, y)) return true;
+        if (buildingAt(m, x, y)) return true;
+        if (follower.x === x && follower.y === y) return true;
+        const e2 = def().ev;
+        if (e2 && e2.x === x && e2.y === y) return true;
+        return false;
+      };
+      const cand = [];
+      for (let dy = -maxD; dy <= maxD; dy++) {
+        for (let dx = -maxD; dx <= maxD; dx++) {
+          const d = Math.abs(dx) + Math.abs(dy);
+          if (d < minD || d > maxD) continue;
+          const x = cx + dx, y = cy + dy;
+          if (!isWalkable(m, x, y, { swim: Game.ride === 'boat' })) continue;
+          if (bad(x, y)) continue;
+          cand.push({ x: x, y: y, d: d });
+        }
+      }
+      if (!cand.length) return null;
+      cand.sort(function (a, b) { return a.d - b.d; });
+      const top = cand.filter(function (c) { return c.d <= cand[0].d + 1; });
+      return pick(top);
+    }
+
+    /* ---------------- 이벤트 발생 ---------------- */
+    function spawnEvent() {
+      if (busyNow()) return false;
+      if (!canSpawnHere()) return false;
+      const s = def();
+      if (s.ev && (Date.now() - (s.ev.at || 0)) < 90000) return false;   /* 진행 중 이벤트 중복 금지 */
+      const ev = pickEvent();
+      if (!ev) return false;
+      const tile = freeTileNear(player.x, player.y, 2, 4);
+      if (!tile) return false;
+      s.ev = { id: ev.id, area: Game.map, x: tile.x, y: tile.y, at: Date.now(), rare: !!ev.rare };
+      s.cd = Date.now() + EVENT_GAP_MS;
+      s.lastIds.unshift(ev.id);
+      if (s.lastIds.length > 6) s.lastIds.length = 6;
+      s.steps = 0;
+      s.seen[ev.id] = 1;
+      try { Sound.discover(); } catch (e) { try { Sound.ok(); } catch (e2) { } }
+      try { toast((ev.rare ? '✦ 특별 출현 · ' : '🌍 월드 이벤트 · ') + ev.name + ' — 가까이 가서 조사하세요'); } catch (e) { }
+      save(true);
+      return true;
+    }
+    function clearEvent(silent) {
+      const s = def();
+      s.ev = null;
+      s.cd = Date.now() + Math.round(EVENT_GAP_MS * 0.6);
+      applyChip();
+      if (!silent) save(true);
+    }
+
+    /* 걸음마다 호출 (afterStep) */
+    function tickStep() {
+      if (busyNow()) return;
+      const s = def();
+      s.steps = (s.steps | 0) + 1;
+      if (s.ev) return;
+      if (Date.now() < (s.cd || 0)) return;
+      if (s.steps < 6) return;
+      if (Math.random() > STEP_CHANCE * famRateMul()) return;
+      spawnEvent();
+    }
+
+    /* ---------------- 보상 ---------------- */
+    function decoOk(id) {
+      return ['tent', 'campfire', 'mat', 'chair', 'table', 'lamp', 'flowerpot', 'flag', 'starlantern', 'starrug', 'fountain', 'snowlantern', 'junglepot', 'skymobile', 'moncushion', 'guardianstatue'].indexOf(id) >= 0;
+    }
+    function decoName(id) {
+      try {
+        const l = Life.state();
+        if (l && l.deco && l.deco.names && l.deco.names[id]) return l.deco.names[id];
+      } catch (e) { }
+      const nm = { starrug: '별자리 러그', guardianstatue: '수호자 석상', starlantern: '별빛 등불', skymobile: '천공 모빌', junglepot: '정글 화분', snowlantern: '눈등불', fountain: '작은 분수', flowerpot: '화분' };
+      return nm[id] || '캠프 장식';
+    }
+    function grant(rew) {
+      const got = [];
+      if (!rew) return got;
+      if (rew.coin) { Game.coins = (Game.coins || 0) + rew.coin; got.push(rew.coin + ' C'); }
+      if (rew.items) {
+        Object.keys(rew.items).forEach(function (id) {
+          const n = rew.items[id] | 0;
+          if (n <= 0 || !ITEMS[id]) return;
+          Game.bag[id] = (Game.bag[id] || 0) + n;
+          got.push(ITEMS[id].name + ' ×' + n);
+        });
+      }
+      if (rew.life) {
+        Object.keys(rew.life).forEach(function (id) {
+          const n = rew.life[id] | 0;
+          if (n <= 0) return;
+          try {
+            const before = Life.countOf(id);
+            Life.addItem(id, n, true);
+            if (Life.countOf(id) > before) got.push('생활 재료 ' + n + '개');
+          } catch (e) { }
+        });
+      }
+      if (rew.deco && decoOk(rew.deco)) {
+        try {
+          const l = Life.state();
+          if (l && l.deco && l.deco.owned && !l.deco.owned[rew.deco]) {
+            l.deco.owned[rew.deco] = 1;
+            got.push('캠프 장식 · ' + decoName(rew.deco));
+          }
+        } catch (e) { }
+      }
+      if (rew.heal) {
+        Game.party.forEach(function (m) { if (m) { m.hp = m.maxhp; (m.moves || []).forEach(function (mv) { mv.pp = mv.maxpp; }); } });
+        got.push('파티 회복');
+      }
+      try { updateHud(); } catch (e) { }
+      return got;
+    }
+    function rewHtml(rew) {
+      const got = [];
+      if (!rew) return '';
+      if (rew.coin) got.push('<span class="s14Rw">🪙 ' + rew.coin + ' C</span>');
+      if (rew.items) Object.keys(rew.items).forEach(function (id) {
+        const n = rew.items[id] | 0;
+        if (n > 0 && ITEMS[id]) got.push('<span class="s14Rw">' + ITEMS[id].name + ' ×' + n + '</span>');
+      });
+      if (rew.life || rew.deco || rew.heal) got.push('<span class="s14Rw">생활 재료 · 회복</span>');
+      return got.length ? '<div class="s14RwRow">' + got.join('') + '</div>' : '';
+    }
+
+    /* ---------------- 이벤트 화면 ---------------- */
+    function actionBtn(label, cls, fn) {
+      const b = el('button', 'menuBtn' + (cls ? ' ' + cls : ''), label);
+      b.type = 'button';
+      b.style.width = '100%';
+      b.style.marginTop = '.28em';
+      b.addEventListener('click', function (ev) { ev.preventDefault(); Sound.ok(); fn(); });
+      return b;
+    }
+    function openEvent() {
+      const s = def();
+      const act = s.ev;
+      if (!act) { try { toast('지금은 진행 중인 이벤트가 없어요'); } catch (e) { } return; }
+      const ev = byId(act.id);
+      if (!ev) { clearEvent(true); return; }
+      hideSheets();
+      const { body } = openSheet((ev.rare ? '특별 출현' : '월드 이벤트'));
+      body.appendChild(el('div', 's14Card' + (ev.rare ? ' rare' : ''),
+        '<div class="s14Ic">' + ev.icon + '</div>' +
+        '<div class="s14Tt"><b>' + escHud(ev.name) + '</b>' +
+        '<span>' + famIcon(ev.fam === '*' ? famOf(Game.map) : ev.fam) + ' ' + (ev.fam === '*' ? famName(famOf(Game.map)) : famName(ev.fam)) +
+        ' · ' + (ev.cat === 'wild' ? '야생 몬스터' : ev.cat === 'npc' ? 'NPC' : ev.cat === 'item' ? '아이템' : ev.cat === 'rare' ? '희귀 출현' : '환경') + '</span></div>' +
+        '<div class="s14Ds">' + ev.desc.map(function (d) { return '<p>' + escHud(d) + '</p>'; }).join('') + '</div>'));
+      const k = ev.act.k;
+      if (k === 'battle') {
+        body.appendChild(actionBtn('다가간다 · 싸운다', 'hot', function () { startEventBattle(ev); }));
+        body.appendChild(actionBtn('물러난다', '', function () { clearEvent(); hideSheets(); try { toast('이벤트를 지나쳤다'); } catch (e) { } }));
+      } else if (k === 'gift') {
+        body.appendChild(actionBtn('조사한다', 'hot', function () { resolveGift(ev); }));
+        body.appendChild(actionBtn('지나간다', '', function () { clearEvent(); hideSheets(); }));
+      } else if (k === 'choice') {
+        (ev.act.opts || []).forEach(function (o, i) {
+          const need = o.need;
+          const ok = !need || (need.item && (Game.bag[need.item] | 0) >= (need.n || 1));
+          const lb = o.label + (need && !ok ? ' (재료 없음)' : '');
+          const b = actionBtn(lb, ok ? 'hot' : '', function () {
+            if (need && !ok) { try { toast('필요한 아이템이 없어요'); } catch (e) { } Sound.cancel(); return; }
+            if (need && need.item) { Game.bag[need.item] = Math.max(0, (Game.bag[need.item] | 0) - (need.n || 1)); }
+            resolveChoice(ev, o);
+          });
+          body.appendChild(b);
+        });
+      } else if (k === 'wx') {
+        body.appendChild(actionBtn('몸을 낮추고 지켜본다', 'hot', function () { resolveWx(ev); }));
+        body.appendChild(actionBtn('서둘러 지나간다', '', function () { clearEvent(); hideSheets(); }));
+      } else if (k === 'find') {
+        body.appendChild(actionBtn('길을 따라가 본다', 'hot', function () { resolveFind(ev); }));
+        body.appendChild(actionBtn('돌아간다', '', function () { clearEvent(); hideSheets(); }));
+      } else {
+        body.appendChild(actionBtn('확인', 'hot', function () { resolveGift(ev); }));
+      }
+      appendFoot(body, '근처의 반짝이는 자리를 조사하면 이벤트가 열립니다.');
+    }
+    function appendFoot(body, note) {
+      if (note) body.appendChild(el('div', 'emptyNote', note));
+      const back = actionBtn('← 닫기', '', function () { hideSheets(); });
+      body.appendChild(back);
+    }
+    function resultCard(title, lines, rew) {
+      hideSheets();
+      const { body } = openSheet('탐험 결과');
+      body.appendChild(el('div', 's14Card',
+        '<div class="s14Ic">✦</div><div class="s14Tt"><b>' + escHud(title) + '</b></div>' +
+        '<div class="s14Ds">' + (lines || []).map(function (l) { return '<p>' + escHud(l) + '</p>'; }).join('') + '</div>' +
+        rewHtml(rew)));
+      body.appendChild(actionBtn('계속 탐험한다', 'hot', function () { hideSheets(); }));
+    }
+    function markDone(ev, rew) {
+      const s = def();
+      s.seen[ev.id] = 1;
+      if (ev.once) s.done[ev.id] = Date.now();
+      s.cnt[ev.id] = (s.cnt[ev.id] | 0) + 1;
+      s.st.ev = (s.st.ev | 0) + 1;
+      s.famDone[ev.fam === '*' ? famOf(Game.map) : ev.fam] = (s.famDone[ev.fam === '*' ? famOf(Game.map) : ev.fam] | 0) + 1;
+      if (ev.rare) { s.rare[ev.id] = { a: Game.map, t: Date.now() }; }
+      clearEvent(true);
+      try { questEvent('explore', 1); } catch (e) { }
+      try { checkAch(true); } catch (e) { }
+      save(true);
+    }
+    function repeatGate(ev) {
+      const s = def();
+      const d = today();
+      const r = s.rep[ev.id];
+      if (!r || r.d !== d) { s.rep[ev.id] = { d: d, n: 0 }; return true; }
+      return (r.n | 0) < MAX_ONCE_REPEAT;
+    }
+    function bumpRepeat(ev) {
+      const s = def();
+      const d = today();
+      if (!s.rep[ev.id] || s.rep[ev.id].d !== d) s.rep[ev.id] = { d: d, n: 0 };
+      s.rep[ev.id].n = (s.rep[ev.id].n | 0) + 1;
+    }
+    function pay(ev, rew) {
+      const s = def();
+      let r = rew;
+      if (ev.once && s.done[ev.id]) r = null;                 /* 일회성 중복 지급 차단 */
+      else if (!repeatGate(ev)) r = rew && rew.coin ? { coin: Math.round(rew.coin * 0.3) } : null;
+      bumpRepeat(ev);
+      const got = grant(r);
+      markDone(ev, r);
+      return got;
+    }
+    function resolveGift(ev) {
+      const got = pay(ev, ev.act.rew);
+      const lines = (ev.act.lines || ['무언가를 손에 넣었다.']).slice();
+      if (got.length) lines.push('획득 : ' + got.join(', '));
+      else lines.push('이번에는 남은 것이 없었다.');
+      resultCard(ev.name, lines, null);
+    }
+    function resolveChoice(ev, o) {
+      if (o.pool) { startEventBattle(ev, o); return; }
+      const got = pay(ev, o.rew);
+      const lines = (o.lines || ['그렇게 했다.']).slice();
+      if (got.length) lines.push('획득 : ' + got.join(', '));
+      resultCard(ev.name, lines, null);
+    }
+    function resolveWx(ev) {
+      const ok = setSpecial(ev.act.wx, ev.act.dur);
+      const w = S14D.WX[ev.act.wx];
+      const got = pay(ev, ev.act.rew);
+      const lines = ok
+        ? [w.desc, '특수 날씨는 이 지역에서만, 잠시 동안 이어진다.']
+        : ['이 지역에는 어울리지 않는 기상이라 금세 잦아들었다.'];
+      if (got.length) lines.push('획득 : ' + got.join(', '));
+      resultCard(ev.name, lines, null);
+    }
+    function resolveFind(ev) {
+      const ph = placeById(ev.act.place);
+      if (!ph) { resolveGift(ev); return; }
+      if (def().places[ph.id]) {
+        const got = pay(ev, ev.act.rew);
+        resultCard(ev.name, ['이미 알고 있는 장소다.', '길은 한 번 열리면 계속 남는다.'], null);
+        return;
+      }
+      const got = pay(ev, ev.act.rew);
+      discoverPlace(ph.id, true);
+      resultCard(ev.name, ['길 끝에서 새로운 장소를 찾았다.', '「' + ph.name + '」 — 탐험 기록에 남았다.'], null);
+    }
+
+    /* ---------------- 이벤트 전투 ---------------- */
+    function startEventBattle(ev, opt) {
+      const pool = (opt && opt.pool) || ev.act.pool || [];
+      const rew = (opt && opt.rew) || ev.act.rew || null;
+      if (!pool.length) { resolveGift(ev); return; }
+      const e = pick(pool);
+      const lo = e[1] | 0, hi = Math.max(lo, e[2] | 0);
+      const base = areaLv(Game.map);
+      const lvl = clamp(base + lo + rnd(hi - lo + 1), 2, 100);
+      const mon = makeMonster(e[0], lvl, true);
+      if (!SPECIES[e[0]]) { try { toast('조우할 몬스터를 찾지 못했어요'); } catch (er) { } return; }
+      pending = { type: 'event', ev: ev, rew: rew, opt: opt || null };
+      hideSheets();
+      beginBattle({ kind: 'wild', enemyTeam: [mon] });
+      if (ev.rare || mon.var && mon.var !== 'normal') {
+        Battle.flash = 0.9;
+        try {
+          for (let i = 0; i < 30; i++) {
+            const a = Math.random() * Math.PI * 2, sp = 30 + Math.random() * 100;
+            Battle.fx.push({ x: 372, y: 100, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 26, life: 0.6 + Math.random() * 0.8, max: 1.4, r: 1.6 + Math.random() * 2.6, color: ev.rare ? '#c9a7ff' : '#ffe9a8', shape: i % 3 === 0 ? 'star' : 'circle' });
+          }
+        } catch (e2) { }
+        setTimeout(function () { try { toast('✦ ' + ev.name + ' — 특별한 기운이 감돈다!'); } catch (e3) { } }, 380);
+      }
+    }
+    function onBattleWin() {
+      if (!pending) return;
+      const p = pending;
+      pending = null;
+      if (p.type === 'event') {
+        const got = pay(p.ev, p.rew);
+        const lines = ['조우를 정리했다.'];
+        if (got.length) lines.push('획득 : ' + got.join(', '));
+        if (p.ev.rare) lines.push('특별 출현 기록이 탐험 기록에 남았다.');
+        setTimeout(function () { try { resultCard(p.ev.name, lines, null); } catch (e) { } }, 700);
+      } else if (p.type === 'dungeon') {
+        dungeonRoomWin(p);
+      }
+    }
+    function onBattleLose() {
+      if (!pending) return;
+      const p = pending;
+      pending = null;
+      if (p.type === 'event') clearEvent(true);
+      if (p.type === 'dungeon') dungeonFail(p);
+    }
+
+    /* ---------------- 숨겨진 장소 ---------------- */
+    function placePos(ph) {
+      const m = MAPS[ph.area];
+      if (!m) return null;
+      const seed = hashStr('s14p|' + ph.id);
+      const r1 = (seed % 1000) / 1000, r2 = ((seed >> 10) % 1000) / 1000;
+      const ax = clamp(Math.floor(m.w * (0.2 + r1 * 0.6)), 2, m.w - 3);
+      const ay = clamp(Math.floor(m.h * (0.2 + r2 * 0.6)), 2, m.h - 3);
+      const sp = safeSpawn(m, ax, ay);
+      return { x: sp.x, y: sp.y };
+    }
+    function condText(ph) {
+      const c = ph.cond || {};
+      const out = [];
+      if (c.time) out.push(c.time.map(function (t) { return ({ morning: '아침', day: '낮', evening: '저녁', night: '밤' })[t] || t; }).join('·') + '에만');
+      if (c.wx) out.push('날씨 ' + ((WEATHER_INFO[c.wx] && WEATHER_INFO[c.wx].name) || c.wx) + ' 일 때');
+      if (c.badge) out.push('배지 ' + c.badge + '개');
+      if (c.quest) out.push('스토리·의뢰 진행');
+      if (c.puzzle) out.push('주변을 조사해 단서를 찾아야');
+      return out.length ? out.join(' · ') : '아무 때나';
+    }
+    function condMet(ph) {
+      const c = ph.cond || {};
+      if (c.time && c.time.indexOf(DayPhase.key()) < 0) return false;
+      if (c.wx && Weather.kind !== c.wx) return false;
+      if (c.badge && (Game.badges || []).length < c.badge) return false;
+      if (c.quest && questLv(c.quest[0]) < (c.quest[1] | 0)) return false;
+      return true;
+    }
+    function discoverPlace(pid, quiet) {
+      const ph = placeById(pid);
+      if (!ph) return false;
+      const s = def();
+      if (s.places[pid]) return false;
+      s.places[pid] = { t: Date.now(), a: ph.area };
+      const got = grant(ph.rew);
+      try { Sound.discover(); } catch (e) { try { Sound.ok(); } catch (e2) { } }
+      try { questEvent('explore', 1); } catch (e) { }
+      save(true);
+      if (!quiet) {
+        resultCard(ph.name, [ph.lore].concat(got.length ? ['획득 : ' + got.join(', ')] : []), null);
+      } else {
+        try { toast('🗺 비밀 장소 발견 · ' + ph.name + ' — 탐험 기록에 남았다'); } catch (e) { }
+      }
+      try { checkAch(true); } catch (e) { }
+      return true;
+    }
+    function inspectPlace(ph) {
+      const s = def();
+      if (s.places[ph.id]) { try { say('', ['이미 기록해 둔 장소다.', ph.lore], null, { plain: true }); } catch (e) { } return true; }
+      if (!condMet(ph)) {
+        try { say('', ['이상한 기척이 느껴진다.', '아직은 모습을 드러내지 않는다.', '단서 : ' + ph.hint], null, { plain: true }); } catch (e) { }
+        return true;
+      }
+      if (ph.cond && ph.cond.puzzle) {
+        openPuzzle(ph);
+        return true;
+      }
+      discoverPlace(ph.id, false);
+      return true;
+    }
+    function openPuzzle(ph) {
+      hideSheets();
+      const { body } = openSheet('수상한 자리');
+      body.appendChild(el('div', 's14Card',
+        '<div class="s14Ic">❔</div><div class="s14Tt"><b>돌이 셋 놓여 있다</b></div>' +
+        '<div class="s14Ds"><p>' + escHud(ph.hint) + '</p><p>빛나는 돌을 하나 고르면 자리가 열린다. 틀리면 다시 돌아와야 한다.</p></div>'));
+      const stones = ['별', '달', '해'];
+      stones.forEach(function (nm) {
+        body.appendChild(actionBtn('✦ ' + nm + ' 모양 돌', '', function () {
+          const ok = Math.random() < 0.5;
+          if (ok) { hideSheets(); discoverPlace(ph.id, false); }
+          else {
+            Sound.cancel();
+            try { toast('돌이 흔들리다 멈췄다 · 단서를 다시 확인하세요'); } catch (e) { }
+            hideSheets();
+          }
+        }));
+      });
+      appendFoot(body, '퍼즐에 실패해도 다시 도전할 수 있습니다.');
+    }
+    function hiddenHere() {
+      const out = [];
+      for (let i = 0; i < S14D.PLACES.length; i++) {
+        const ph = S14D.PLACES[i];
+        if (ph.area !== Game.map) continue;
+        if (def().places[ph.id]) continue;
+        out.push(ph);
+      }
+      return out;
+    }
+
+    /* ---------------- 던전 ---------------- */
+    function dgAt(areaId) {
+      for (let i = 0; i < S14D.DUNGEONS.length; i++) if (S14D.DUNGEONS[i].area === areaId) return S14D.DUNGEONS[i];
+      return null;
+    }
+    function entranceOf(areaId) {
+      const dg = dgAt(areaId);
+      if (!dg) return null;
+      const s = def();
+      const m = MAPS[areaId];
+      if (!m) return null;
+      if (s.ent[areaId] && s.ent[areaId].x >= 0) {
+        const e0 = s.ent[areaId];
+        if (isWalkable(m, e0.x, e0.y)) return { x: e0.x, y: e0.y, dg: dg };
+      }
+      const seed = hashStr('s14dg|' + dg.id);
+      const ax = clamp(Math.floor(m.w * (0.25 + ((seed % 100) / 100) * 0.5)), 2, m.w - 3);
+      const ay = clamp(Math.floor(m.h * (0.3 + (((seed >> 7) % 100) / 100) * 0.45)), 2, m.h - 3);
+      const sp = safeSpawn(m, ax, ay);
+      s.ent[areaId] = { x: sp.x, y: sp.y };
+      return { x: sp.x, y: sp.y, dg: dg };
+    }
+    function genRooms(dg, diff) {
+      const n = (dg.rooms || 8) + (diff.rooms | 0);
+      const mid = ['explore', 'monster', 'treasure', 'rest', 'event'];
+      const rooms = ['ent'];
+      const pattern = ['monster', 'explore', 'monster', 'treasure', 'rest', 'event', 'monster', 'explore'];
+      for (let i = 0; i < n - 3; i++) {
+        let t = pattern[(i + (diff.rooms | 0)) % pattern.length];
+        if (Math.random() < 0.35) t = pick(mid);
+        rooms.push(t);
+      }
+      rooms.push('midboss');
+      rooms.push(pick(['treasure', 'rest']));
+      rooms.push('boss');
+      return rooms;
+    }
+    function dgRecord(id) {
+      const s = def();
+      if (!s.dg[id]) s.dg[id] = { c: 0, best: 0, b: 0, d: {} };
+      const r = s.dg[id];
+      if (!r.d || typeof r.d !== 'object') r.d = {};
+      return r;
+    }
+    function startRun(dgId, diffId) {
+      const dg = dgById(dgId), diff = diffById(diffId);
+      if (!dg || !diff) return false;
+      if (!Game.party.length) { toast('파티가 비어 있어요'); return false; }
+      const s = def();
+      s.run = {
+        dg: dg.id, df: diff.id, rooms: genRooms(dg, diff), pos: 0,
+        taken: {}, bossStage: 0, at: Date.now()
+      };
+      save(true);
+      openRun();
+      return true;
+    }
+    function openDungeonEntry(dgId) {
+      const dg = dgById(dgId);
+      if (!dg) return;
+      hideSheets();
+      const rec = dgRecord(dg.id);
+      const { body } = openSheet('탐험 던전');
+      body.appendChild(el('div', 's14Card',
+        '<div class="s14Ic">🏚️</div><div class="s14Tt"><b>' + escHud(dg.name) + '</b>' +
+        '<span>' + escHud((AREA_BY_ID[dg.area] || {}).name || '') + ' · ' + famIcon(dg.fam) + famName(dg.fam) + ' · Lv.' + dg.lv[0] + '~' + dg.lv[1] + '</span></div>' +
+        '<div class="s14Ds"><p>무작위로 만들어진 방을 지나 중간 보스와 최종 보스를 쓰러뜨리는 선택형 던전이다.</p><p>메인 스토리·퀘스트 진행과 무관하다.</p></div>' +
+        statLine('클리어', rec.c + '회') + statLine('최고 난이도', rec.best ? (diffById(rec.best)).name : '—') +
+        statLine('보스 처치', (rec.b | 0) + '회')));
+      if (def().run && def().run.dg === dg.id) {
+        body.appendChild(actionBtn('진행 중인 탐험 이어하기 · ' + (def().run.pos + 1) + '번째 방', 'hot', function () { openRun(); }));
+      }
+      body.appendChild(el('div', 'menuSectionTitle', '난이도'));
+      S14D.DIFFS.forEach(function (df) {
+        const b = el('button', 's14Diff', '<b>' + df.icon + ' ' + df.name + '</b><span>' + escHud(df.desc) + '</span>');
+        b.type = 'button';
+        b.addEventListener('click', function (ev) { ev.preventDefault(); Sound.ok(); openDiffConfirm(dg.id, df.id); });
+        body.appendChild(b);
+      });
+      body.appendChild(actionBtn('← 닫기', '', function () { hideSheets(); }));
+    }
+    function openDiffConfirm(dgId, diffId) {
+      const dg = dgById(dgId), df = diffById(diffId);
+      hideSheets();
+      const { body } = openSheet('던전 입장');
+      const rule = df.rule;
+      body.appendChild(el('div', 's14Card',
+        '<div class="s14Ic">' + df.icon + '</div><div class="s14Tt"><b>' + escHud(dg.name) + ' · ' + df.name + '</b></div>' +
+        '<div class="s14Ds"><p>' + escHud(df.desc) + '</p>' +
+        (rule ? '<p>규칙 : ' + escHud(rule.name) + ' — ' + escHud(rule.desc || '') + '</p>' : '') +
+        (rule && rule.onlyType ? '<p>이 던전의 속성 : ' + (TYPES[typeOfTheme(dg.theme)] || {}).name + ' — 다른 속성 기술은 위력이 55%가 된다.</p>' : '') +
+        '</div>' + statLine('방 수', ((dg.rooms || 8) + (df.rooms | 0)) + '개') +
+        statLine('파티', Game.party.length + '마리')));
+      if (Game.party.every(function (m) { return !m || m.hp <= 0; })) {
+        body.appendChild(el('div', 'emptyNote', '기절한 몬스터뿐이에요. 회복 센터에서 회복한 뒤 도전하세요.'));
+      } else {
+        body.appendChild(actionBtn('입장한다', 'hot', function () { startRun(dg.id, df.id); }));
+      }
+      body.appendChild(actionBtn('← 돌아가기', '', function () { openDungeonEntry(dg.id); }));
+    }
+    function roomLabel(t) {
+      return ({ ent: '입구', explore: '일반 탐험', monster: '몬스터 조우', treasure: '보물', rest: '휴식', event: '이벤트', midboss: '중간 보스', boss: '최종 보스' })[t] || '탐험';
+    }
+    function roomIcon(t) {
+      return ({ ent: '🚪', explore: '🔍', monster: '⚔️', treasure: '💎', rest: '⛺', event: '❓', midboss: '👹', boss: '👑' })[t] || '·';
+    }
+    function openRun() {
+      const s = def();
+      const run = s.run;
+      if (!run) { try { toast('진행 중인 던전이 없어요'); } catch (e) { } return; }
+      const dg = dgById(run.dg), df = diffById(run.df);
+      if (!dg || !df) { s.run = null; return; }
+      hideSheets();
+      const { body } = openSheet(dg.name + ' · ' + df.name);
+      /* 미니맵 — 방을 한 줄로 보여 주고 현재 위치를 표시한다 (길 잃지 않게) */
+      const map = el('div', 's14Mini');
+      run.rooms.forEach(function (t, i) {
+        const cls = i < run.pos ? 'done' : i === run.pos ? 'cur' : '';
+        const nd = el('span', 's14Node ' + cls, roomIcon(t));
+        nd.title = roomLabel(t);
+        map.appendChild(nd);
+        if (i < run.rooms.length - 1) map.appendChild(el('i', 's14Link'));
+      });
+      body.appendChild(map);
+      const here = run.rooms[run.pos] || 'explore';
+      const pct = Math.round(((run.pos) / Math.max(1, run.rooms.length)) * 100);
+      body.appendChild(el('div', 's14Card',
+        '<div class="s14Ic">' + roomIcon(here) + '</div><div class="s14Tt"><b>' + (run.pos + 1) + ' / ' + run.rooms.length + ' · ' + roomLabel(here) + '</b>' +
+        '<span>' + escHud(dg.name) + ' · ' + df.name + ' · 진행 ' + pct + '%</span></div>' +
+        '<div class="s14Ds">' + roomDesc(dg, df, here, run) + '</div>' +
+        (df.rule ? '<div class="s14Rule">' + escHud(df.rule.name) + ' — ' + escHud(df.rule.desc || '') + '</div>' : '')));
+      const act = roomActionLabel(here, run);
+      act.forEach(function (a) {
+        body.appendChild(actionBtn(a.label, a.hot ? 'hot' : '', function () { a.fn(); }));
+      });
+      body.appendChild(actionBtn('던전에서 나간다 (진행 저장)', '', function () {
+        hideSheets();
+        try { toast('던전을 나왔다 · 메뉴 › 탐험 기록에서 이어갈 수 있어요'); } catch (e) { }
+        save(true);
+      }));
+    }
+    function roomDesc(dg, df, t, run) {
+      if (t === 'ent') return '<p>어두운 입구가 열려 있다. 안쪽에서 바람이 새어 나온다.</p>';
+      if (t === 'explore') return '<p>갈라진 통로가 이어진다. 벽의 흔적을 살펴보면 무언가 나올지도 모른다.</p>';
+      if (t === 'monster') return '<p>발소리가 멈추더니 그림자가 다가온다.</p>';
+      if (t === 'treasure') return run.taken[run.pos] ? '<p>이미 열어 본 상자다. 빈 속이 보인다.</p>' : '<p>먼지 쌓인 상자가 놓여 있다. 뚜껑이 조금 열려 있다.</p>';
+      if (t === 'rest') return run.restedPos === run.pos ? '<p>불씨가 남아 있다. 이미 쉬어 간 자리다.</p>' : '<p>따뜻한 공기가 고이는 자리다. 잠시 쉬어 갈 수 있다.</p>';
+      if (t === 'event') return '<p>공간이 어긋나 있다. 무언가 일어날 것 같다.</p>';
+      if (t === 'midboss') return '<p>넓은 방 가운데, 중간 보스가 기다리고 있다.</p>';
+      if (t === 'boss') return '<p>던전의 가장 깊은 곳. 최종 보스의 기척이 방 전체를 누른다.</p>';
+      return '<p>길이 이어진다.</p>';
+    }
+    function roomActionLabel(t, run) {
+      const out = [];
+      if (t === 'ent') out.push({ label: '던전 안으로 들어선다', hot: true, fn: function () { advance(); } });
+      else if (t === 'explore') out.push({ label: '주변을 조사한다', hot: true, fn: function () { roomExplore(); } });
+      else if (t === 'monster') out.push({ label: '싸운다', hot: true, fn: function () { roomBattle(false); } });
+      else if (t === 'treasure') {
+        if (!run.taken[run.pos]) out.push({ label: '상자를 연다', hot: true, fn: function () { roomTreasure(); } });
+        else out.push({ label: '다음 방으로 간다', hot: true, fn: function () { advance(); } });
+      } else if (t === 'rest') {
+        if (run.restedPos !== run.pos) out.push({ label: '잠시 쉰다', hot: true, fn: function () { roomRest(); } });
+        else out.push({ label: '다음 방으로 간다', hot: true, fn: function () { advance(); } });
+      } else if (t === 'event') out.push({ label: '다가간다', hot: true, fn: function () { roomEvent(); } });
+      else if (t === 'midboss' || t === 'boss') out.push({ label: (t === 'boss' ? '최종 보스와 싸운다' : '중간 보스와 싸운다'), hot: true, fn: function () { roomBattle(t === 'boss'); } });
+      return out;
+    }
+    function runCtx() {
+      const s = def();
+      if (!s.run) return null;
+      const dg = dgById(s.run.dg), df = diffById(s.run.df);
+      if (!dg || !df) return null;
+      return { s: s, run: s.run, dg: dg, df: df };
+    }
+    function advance() {
+      const c = runCtx(); if (!c) return;
+      c.run.pos = Math.min(c.run.rooms.length - 1, c.run.pos + 1);
+      save(true);
+      openRun();
+    }
+    function roomExplore() {
+      const c = runCtx(); if (!c) return;
+      const lucky = Math.random() < 0.55;
+      let rew = null;
+      if (lucky) {
+        rew = { coin: Math.round((120 + (c.dg.lv[1] * 22)) * c.df.coinMul) };
+        if (Math.random() < 0.35) {
+          const it = pick(['potion', 'superpotion', 'monsterball', 'superball']);
+          rew.items = {}; rew.items[it] = 1;
+        }
+      }
+      const got = grant(rew);
+      if (got.length) c.s.st.tr = (c.s.st.tr | 0) + 1;
+      c.run.pos = Math.min(c.run.rooms.length - 1, c.run.pos + 1);
+      save(true);
+      hideSheets();
+      const { body } = openSheet('탐험');
+      body.appendChild(el('div', 's14Card', '<div class="s14Ic">🔍</div><div class="s14Tt"><b>주변을 조사했다</b></div><div class="s14Ds"><p>' +
+        (lucky ? '벽 틈에서 오래된 물건이 나왔다.' : '별다른 것은 없었다. 길만 확인했다.') + '</p></div>' + (got.length ? rewHtml(rew) : '')));
+      if (got.length) body.appendChild(el('div', 's14Got', '획득 : ' + escHud(got.join(', '))));
+      body.appendChild(actionBtn('계속', 'hot', function () { openRun(); }));
+    }
+    function roomTreasure() {
+      const c = runCtx(); if (!c) return;
+      if (c.run.taken[c.run.pos]) { openRun(); return; }
+      c.run.taken[c.run.pos] = 1;
+      const rew = { coin: Math.round((260 + c.dg.lv[1] * 34) * c.df.coinMul) };
+      const pool = ['superpotion', 'superball', 'hyperball', 'ppaid', 'ppup'];
+      const it = pick(pool);
+      rew.items = {}; rew.items[it] = 1;
+      const got = grant(rew);
+      c.s.st.tr = (c.s.st.tr | 0) + 1;
+      save(true);
+      hideSheets();
+      const { body } = openSheet('보물');
+      body.appendChild(el('div', 's14Card', '<div class="s14Ic">💎</div><div class="s14Tt"><b>상자를 열었다</b></div><div class="s14Ds"><p>안쪽에서 반짝이는 것들이 쏟아졌다.</p></div>' + rewHtml(rew)));
+      body.appendChild(el('div', 's14Got', '획득 : ' + escHud(got.join(', '))));
+      body.appendChild(actionBtn('계속', 'hot', function () { c.run.pos = Math.min(c.run.rooms.length - 1, c.run.pos + 1); save(true); openRun(); }));
+    }
+    function roomRest() {
+      const c = runCtx(); if (!c) return;
+      c.run.restedPos = c.run.pos;
+      const half = c.df.id === 'expert' || c.df.id === 'legend';
+      const pct = half ? 0.16 : 0.3;
+      Game.party.forEach(function (m) {
+        if (!m || m.hp <= 0) return;
+        m.hp = Math.min(m.maxhp, m.hp + Math.round(m.maxhp * pct));
+        (m.moves || []).forEach(function (mv) { mv.pp = Math.min(mv.maxpp, mv.pp + Math.max(1, Math.round(mv.maxpp * 0.3))); });
+      });
+      try { Sound.heal(); } catch (e) { }
+      updateHud(); save(true);
+      hideSheets();
+      const { body } = openSheet('휴식');
+      body.appendChild(el('div', 's14Card', '<div class="s14Ic">⛺</div><div class="s14Tt"><b>잠시 쉬었다</b></div><div class="s14Ds"><p>파티 HP ' +
+        (half ? '16%' : '30%') + ' 와 PP 일부를 회복했다.' + (half ? ' (전문가·전설 — 환경 효과로 회복이 절반)' : '') + '</p></div>'));
+      body.appendChild(actionBtn('계속', 'hot', function () { c.run.pos = Math.min(c.run.rooms.length - 1, c.run.pos + 1); save(true); openRun(); }));
+    }
+    function roomEvent() {
+      const c = runCtx(); if (!c) return;
+      const fam = famOf(c.dg.area);
+      const pool = S14D.EVENTS.filter(function (ev) { return (ev.fam === fam || ev.fam === '*') && ev.cat !== 'rare' && ev.act.k !== 'find'; });
+      const ev = pool.length ? pick(pool) : null;
+      c.run.pos = Math.min(c.run.rooms.length - 1, c.run.pos + 1);
+      save(true);
+      if (!ev) { openRun(); return; }
+      hideSheets();
+      const { body } = openSheet('던전 이벤트');
+      body.appendChild(el('div', 's14Card',
+        '<div class="s14Ic">' + ev.icon + '</div><div class="s14Tt"><b>' + escHud(ev.name) + '</b><span>던전 이벤트</span></div>' +
+        '<div class="s14Ds">' + ev.desc.map(function (d) { return '<p>' + escHud(d) + '</p>'; }).join('') + '</div>'));
+      if (ev.act.k === 'battle') {
+        body.appendChild(actionBtn('싸운다', 'hot', function () { startDungeonBattle(ev.act.pool, false, 'dungeon'); }));
+      } else if (ev.act.k === 'gift') {
+        body.appendChild(actionBtn('조사한다', 'hot', function () { const got = grant(ev.act.rew); hideSheets(); resultDungeonRoom(ev.name, (ev.act.lines || []).concat(got.length ? ['획득 : ' + got.join(', ')] : [])); }));
+      } else if (ev.act.k === 'choice') {
+        (ev.act.opts || []).forEach(function (o) {
+          body.appendChild(actionBtn(o.label, 'hot', function () {
+            if (o.pool) { startDungeonBattle(o.pool, false, 'dungeon'); return; }
+            const got = grant(o.rew); hideSheets();
+            resultDungeonRoom(ev.name, (o.lines || []).concat(got.length ? ['획득 : ' + got.join(', ')] : []));
+          }));
+        });
+      } else if (ev.act.k === 'wx') {
+        body.appendChild(actionBtn('지켜본다', 'hot', function () { const got = grant(ev.act.rew); hideSheets(); resultDungeonRoom(ev.name, ['던전 안이라 날씨는 바뀌지 않았다.'].concat(got.length ? ['획득 : ' + got.join(', ')] : [])); }));
+      } else {
+        body.appendChild(actionBtn('확인', 'hot', function () { const got = grant(ev.act.rew); hideSheets(); resultDungeonRoom(ev.name, got.length ? ['획득 : ' + got.join(', ')] : ['아무 일도 없었다.']); }));
+      }
+      body.appendChild(actionBtn('지나간다', '', function () { openRun(); }));
+    }
+    function resultDungeonRoom(title, lines) {
+      const { body } = openSheet(title);
+      body.appendChild(el('div', 's14Card', '<div class="s14Ic">✦</div><div class="s14Tt"><b>' + escHud(title) + '</b></div><div class="s14Ds">' +
+        (lines || []).map(function (l) { return '<p>' + escHud(l) + '</p>'; }).join('') + '</div>'));
+      body.appendChild(actionBtn('계속', 'hot', function () { openRun(); }));
+    }
+    function startDungeonBattle(pool, isBoss, kind) {
+      const c = runCtx(); if (!c) return;
+      if (!pool || !pool.length) { advance(); return; }
+      const base = Math.round((c.dg.lv[0] + c.dg.lv[1]) / 2 * c.df.mul);
+      let team;
+      if (isBoss) {
+        team = pool.map(function (t) { return makeMonster(t[0], clamp(Math.round((t[1] | 0) * c.df.mul), 2, 100)); }).filter(Boolean);
+        if (!team.length) return;
+      } else {
+        const e = pool[Math.floor(Math.random() * pool.length)];
+        const lo = e[1] | 0, hi = Math.max(lo, e[2] | 0);
+        team = [makeMonster(e[0], clamp(base + lo + rnd(hi - lo + 1), 2, 100), true)];
+      }
+      team = team.filter(function (m) { return m && m.id; });
+      if (!team.length) { advance(); return; }
+      /* 난이도 규칙 — 기존 무한탑 규칙 엔진(속성 제한·회복 봉인)을 그대로 쓴다 (능력치 뻥튀기 없음) */
+      let tower = null;
+      const rule = c.df.rule;
+      if (rule) {
+        const r2 = { name: rule.name, desc: rule.desc, noHeal: !!rule.noHeal };
+        if (rule.onlyType) r2.onlyType = typeOfTheme(c.dg.theme);
+        tower = { rule: r2, floor: 0 };
+      }
+      pending = { type: 'dungeon', dg: c.dg, df: c.df, boss: isBoss, pos: c.run.pos };
+      hideSheets();
+      if (isBoss) {
+        beginBattle({
+          kind: 'trainer',
+          trainer: {
+            id: 's14_' + c.dg.id + '_' + c.df.id + '_b' + (c.run.bossStage | 0),
+            name: (c.run.bossStage | 0 ? '(각성) ' : '') + c.dg.boss.name,
+            reward: Math.round(200 * c.df.coinMul),
+            after: ['던전의 기척이 잦아든다.'],
+            s14: 1
+          },
+          enemyTeam: team, tower: tower
+        });
+      } else {
+        beginBattle({ kind: 'wild', enemyTeam: team, tower: tower });
+      }
+    }
+    function bossBattle(c, isFinal, stage) {
+      const mult = isFinal ? c.df.mul : c.df.mul * 0.9;
+      const raw = isFinal ? c.dg.boss.team : c.dg.boss.team.slice(0, Math.max(2, Math.min(3, c.dg.boss.team.length)));
+      const team = raw.map(function (t) { return makeMonster(t[0], clamp(Math.round((t[1] | 0) * mult + (stage ? 3 : 0)), 2, 100)); }).filter(function (m) { return m && m.id; });
+      if (!team.length) { advance(); return; }
+      const rule = c.df.rule;
+      const tower = rule ? { rule: { name: rule.name, desc: rule.desc, noHeal: !!rule.noHeal, onlyType: rule.onlyType ? typeOfTheme(c.dg.theme) : undefined } } : null;
+      pending = { type: 'dungeon', dg: c.dg, df: c.df, boss: true, pos: c.run.pos, final: isFinal, stage: stage | 0 };
+      hideSheets();
+      beginBattle({
+        kind: 'trainer',
+        trainer: {
+          id: 's14_' + c.dg.id + '_' + c.df.id + '_' + (isFinal ? 'fb' : 'mb') + (stage ? '2' : ''),
+          name: (stage ? '각성한 ' : (isFinal ? '최종 보스 ' : '중간 보스 ')) + c.dg.boss.name,
+          reward: Math.round((isFinal ? 420 : 200) * c.df.coinMul),
+          after: stage ? ['보스가 다시 일어섰다...', '두 번째 모습까지 쓰러뜨렸다.'] : (isFinal ? ['던전이 조용해졌다.'] : ['중간 보스가 물러났다.']),
+          s14: 1
+        },
+        enemyTeam: team, tower: tower
+      });
+    }
+    function roomBattle(isBoss) {
+      const c = runCtx(); if (!c) return;
+      if (!isBoss) { startDungeonBattle(c.dg.pool, false, 'room'); return; }
+      bossBattle(c, c.run.rooms[c.run.pos] === 'boss', 0);
+    }
+    function dungeonRoomWin(p) {
+      const s = def();
+      if (!s.run) return;
+      const run = s.run;
+      const c = { dg: p.dg, df: p.df, run: run };
+      if (!p.boss) {
+        /* 일반 조우 승리 — 다음 방으로 */
+        run.pos = Math.min(run.rooms.length - 1, run.pos + 1);
+        save(true);
+        setTimeout(function () { try { openRun(); } catch (e) { } }, 900);
+        return;
+      }
+      if (p.final && (run.bossStage | 0) === 0 && p.df.id === 'legend') {
+        /* 전설 난이도 : 최종 보스 1페이즈를 넘기면 각성 2페이즈가 이어진다 */
+        run.bossStage = 1;
+        save(true);
+        const c = { s: s, run: run, dg: p.dg, df: p.df };
+        setTimeout(function () { try { bossBattle(c, true, 1); } catch (e) { } }, 900);
+        return;
+      }
+      if (run.rooms[run.pos] === 'midboss') {
+        run.pos = Math.min(run.rooms.length - 1, run.pos + 1);
+        save(true);
+        setTimeout(function () {
+          try {
+            hideSheets();
+            const { body } = openSheet('중간 보스 격파');
+            body.appendChild(el('div', 's14Card', '<div class="s14Ic">👹</div><div class="s14Tt"><b>중간 보스를 쓰러뜨렸다</b></div><div class="s14Ds"><p>더 깊은 곳으로 가는 길이 열렸다.</p></div>'));
+            body.appendChild(actionBtn('계속', 'hot', function () { openRun(); }));
+          } catch (e) { }
+        }, 900);
+        return;
+      }
+      /* 최종 보스 격파 → 클리어 */
+      const rec = dgRecord(p.dg.id);
+      const first = !(rec.d[p.df.id] | 0);
+      rec.c = (rec.c | 0) + 1;
+      rec.b = (rec.b | 0) + 1;
+      rec.d[p.df.id] = (rec.d[p.df.id] | 0) + 1;
+      const rank = { normal: 1, hard: 2, expert: 3, legend: 4 };
+      if ((rank[p.df.id] | 0) > (rank[rec.best] | 0)) rec.best = p.df.id;
+      s.st.dg = (s.st.dg | 0) + 1;
+      s.st.boss = (s.st.boss | 0) + 1;
+      let rew = p.dg.reward ? JSON.parse(JSON.stringify(p.dg.reward)) : {};
+      if (rew.coin) rew.coin = Math.round(rew.coin * p.df.coinMul);
+      if (!first) { rew = { coin: Math.round((p.dg.reward && p.dg.reward.coin ? p.dg.reward.coin : 0) * p.df.coinMul * 0.3) }; }
+      if (first && p.df.id === 'legend' && p.dg.reward && p.dg.reward.coin) {
+        rew.coin = Math.round(rew.coin * 1.0);
+      }
+      const got = grant(rew);
+      run.cleared = 1;
+      s.run = null;
+      try { questEvent('boss', 1); questEvent('explore', 1); } catch (e) { }
+      try { checkAch(true); } catch (e) { }
+      save(true);
+      setTimeout(function () {
+        try {
+          hideSheets();
+          const { body } = openSheet('던전 클리어');
+          body.appendChild(el('div', 's14Card',
+            '<div class="s14Ic">👑</div><div class="s14Tt"><b>' + escHud(p.dg.name) + ' · ' + p.df.name + ' 클리어</b>' +
+            '<span>' + (first ? '첫 클리어 보상' : '반복 클리어 — 보상 30%') + '</span></div>' +
+            '<div class="s14Ds"><p>최종 보스 ' + escHud(p.dg.boss.name) + ' 을(를) 쓰러뜨렸다.</p><p>탐험 기록에 던전 클리어가 남았다.</p></div>' +
+            (got.length ? rewHtml(rew) : '')));
+          if (got.length) body.appendChild(el('div', 's14Got', '획득 : ' + escHud(got.join(', '))));
+          body.appendChild(actionBtn('던전을 나선다', 'hot', function () { hideSheets(); }));
+        } catch (e) { }
+      }, 1000);
+    }
+    function dungeonFail(p) {
+      const s = def();
+      s.run = null;
+      save(true);
+      setTimeout(function () {
+        try { toast('던전 탐험 실패 — 진행이 사라졌어요'); } catch (e) { }
+      }, 500);
+    }
+
+    /* ---------------- 필드 상호작용 ---------------- */
+    function fieldInteract(tx, ty) {
+      if (Game.mode !== 'field') return false;
+      const s = def();
+      /* 1) 진행 중 이벤트 */
+      if (s.ev && s.ev.area === Game.map && s.ev.x === tx && s.ev.y === ty) { openEvent(); return true; }
+      /* 2) 던전 입구 */
+      const ent = entranceOf(Game.map);
+      if (ent && ent.x === tx && ent.y === ty) { openDungeonEntry(ent.dg.id); return true; }
+      /* 3) 숨겨진 장소 */
+      const hs = hiddenHere();
+      for (let i = 0; i < hs.length; i++) {
+        const pos = placePos(hs[i]);
+        if (pos && pos.x === tx && pos.y === ty) { inspectPlace(hs[i]); return true; }
+      }
+      return false;
+    }
+
+    /* ---------------- 그리기 ---------------- */
+    function drawEventMark(g, dx, dy) {
+      const pulse = 0.5 + 0.5 * Math.sin(tNow / 300);
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      const grd = g.createRadialGradient(dx + 8, dy + 6, 1, dx + 8, dy + 6, 17 + pulse * 5);
+      grd.addColorStop(0, 'rgba(255,232,150,' + (0.34 + 0.3 * pulse).toFixed(2) + ')');
+      grd.addColorStop(1, 'rgba(255,190,90,0)');
+      g.fillStyle = grd; g.fillRect(dx - 10, dy - 14, 38, 40);
+      g.restore();
+      /* 빛기둥 */
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      const lg = g.createLinearGradient(dx + 8, dy + 8, dx + 8, dy - 20);
+      lg.addColorStop(0, 'rgba(255,226,150,.30)');
+      lg.addColorStop(1, 'rgba(255,226,150,0)');
+      g.fillStyle = lg; g.fillRect(dx + 4, dy - 20, 9, 28);
+      g.restore();
+      /* 표식 — 마름모 + 느낌표 */
+      const cy = dy + 2 - Math.sin(tNow / 420) * 1.6;
+      g.fillStyle = '#1b2a66';
+      g.beginPath(); g.moveTo(dx + 8, cy - 5); g.lineTo(dx + 12, cy); g.lineTo(dx + 8, cy + 5); g.lineTo(dx + 4, cy); g.closePath(); g.fill();
+      g.fillStyle = 'rgba(255,240,170,.98)';
+      g.beginPath(); g.moveTo(dx + 8, cy - 3.4); g.lineTo(dx + 10.4, cy); g.lineTo(dx + 8, cy + 3.4); g.lineTo(dx + 5.6, cy); g.closePath(); g.fill();
+      g.fillStyle = '#1b2a66';
+      g.fillRect(dx + 7.4, cy - 1.6, 1.2, 2.4);
+      g.fillRect(dx + 7.4, cy + 1.2, 1.2, 1);
+      /* 바닥 표시 */
+      g.fillStyle = 'rgba(255,226,150,' + (0.20 + 0.2 * pulse).toFixed(2) + ')';
+      g.beginPath(); g.ellipse(dx + 8, dy + 14, 7, 2.6, 0, 0, Math.PI * 2); g.fill();
+    }
+    function drawEntrance(g, dx, dy) {
+      const pulse = 0.5 + 0.5 * Math.sin(tNow / 620);
+      g.fillStyle = 'rgba(10,14,30,.35)';
+      g.beginPath(); g.ellipse(dx + 8, dy + 15, 8, 3, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#4a4763'; g.fillRect(dx + 1, dy + 3, 14, 12);
+      g.fillStyle = '#3b3950'; g.fillRect(dx + 2, dy + 4, 12, 11);
+      g.fillStyle = '#14121f'; g.beginPath();
+      g.moveTo(dx + 4, dy + 15); g.lineTo(dx + 4, dy + 8); g.quadraticCurveTo(dx + 8, dy + 3.6, dx + 12, dy + 8); g.lineTo(dx + 12, dy + 15); g.closePath(); g.fill();
+      g.save(); g.globalCompositeOperation = 'lighter';
+      const grd = g.createRadialGradient(dx + 8, dy + 10, 1, dx + 8, dy + 10, 12);
+      grd.addColorStop(0, 'rgba(170,150,255,' + (0.28 + 0.22 * pulse).toFixed(2) + ')');
+      grd.addColorStop(1, 'rgba(120,100,220,0)');
+      g.fillStyle = grd; g.fillRect(dx - 4, dy - 2, 26, 24);
+      g.restore();
+      g.fillStyle = 'rgba(214,200,255,' + (0.55 + 0.4 * pulse).toFixed(2) + ')';
+      g.fillRect(dx + 7, dy + 10, 2, 2);
+      g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(dx + 3, dy + 3, 10, 1);
+    }
+    function drawGhostSpot(g, dx, dy, near) {
+      const a = near ? 0.6 : 0.25;
+      const pulse = 0.5 + 0.5 * Math.sin(tNow / 700);
+      g.save(); g.globalCompositeOperation = 'lighter';
+      const grd = g.createRadialGradient(dx + 8, dy + 8, 1, dx + 8, dy + 8, 9 + pulse * 3);
+      grd.addColorStop(0, 'rgba(190,230,255,' + (a * 0.5).toFixed(2) + ')');
+      grd.addColorStop(1, 'rgba(150,200,255,0)');
+      g.fillStyle = grd; g.fillRect(dx - 4, dy - 4, 26, 26);
+      g.restore();
+      g.fillStyle = 'rgba(220,240,255,' + (a * (0.6 + 0.4 * pulse)).toFixed(2) + ')';
+      g.fillRect(dx + 7, dy + 5, 2, 2);
+      g.fillRect(dx + 5, dy + 9, 1, 1);
+      g.fillRect(dx + 10, dy + 9, 1, 1);
+    }
+    function pushFieldMarkers(list) {
+      const s = def();
+      const m = mapOf(Game.map);
+      if (!m || m.indoor) return;
+      if (s.ev && s.ev.area === Game.map) {
+        const e2 = s.ev;
+        list.push({
+          y: e2.y * TS + TS, draw: function () {
+            try {
+              const dx = Math.round(e2.x * TS - cam.x), dy = Math.round(e2.y * TS - cam.y);
+              if (dx < -32 || dy < -32 || dx > viewW + 32 || dy > viewH + 32) return;
+              drawEventMark(ctx, dx, dy);
+            } catch (e) { }
+          }
+        });
+      }
+      const ent = entranceOf(Game.map);
+      if (ent) {
+        list.push({
+          y: ent.y * TS + TS, draw: function () {
+            try {
+              const dx = Math.round(ent.x * TS - cam.x), dy = Math.round(ent.y * TS - cam.y);
+              if (dx < -32 || dy < -32 || dx > viewW + 32 || dy > viewH + 32) return;
+              drawEntrance(ctx, dx, dy);
+            } catch (e) { }
+          }
+        });
+      }
+      const hs = hiddenHere();
+      for (let i = 0; i < hs.length; i++) {
+        const pos = placePos(hs[i]);
+        if (!pos) continue;
+        const d = Math.abs(pos.x - player.x) + Math.abs(pos.y - player.y);
+        if (d > 5) continue;
+        list.push({
+          y: pos.y * TS + TS, draw: function () {
+            try {
+              const dx = Math.round(pos.x * TS - cam.x), dy = Math.round(pos.y * TS - cam.y);
+              drawGhostSpot(ctx, dx, dy, d <= 2);
+            } catch (e) { }
+          }
+        });
+      }
+    }
+    /* ---------------- HUD 칩 · 특수 날씨 표시 ---------------- */
+    function ensureDom() {
+      try {
+        const ui = document.getElementById('ui');
+        if (!ui) return;
+        if (!document.getElementById('s14Wx')) {
+          const w = document.createElement('div');
+          w.id = 's14Wx';
+          ui.appendChild(w);
+        }
+        if (!document.getElementById('s14Chip')) {
+          const b = document.createElement('button');
+          b.id = 's14Chip';
+          b.type = 'button';
+          b.setAttribute('aria-label', '월드 이벤트 · 특수 날씨');
+          b.innerHTML = '<span class="ic"></span><span class="tx"></span>';
+          b.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            if (UI.dialog.open || sheetOpen()) return;
+            const s = def();
+            if (s.ev) { openEvent(); return; }
+            const w = swNow();
+            if (w) { try { toast(w.icon + ' ' + w.name + ' — ' + w.desc); } catch (e) { } return; }
+          });
+          ui.appendChild(b);
+        }
+      } catch (e) { }
+    }
+    function applyChip() {
+      try {
+        ensureDom();
+        const b = document.getElementById('s14Chip');
+        if (!b) return;
+        const s = def();
+        const on = Game.started && Game.mode === 'field' && !Battle.active;
+        if (!on) { b.className = ''; return; }
+        if (s.ev) {
+          b.className = 'show ev';
+          b.querySelector('.ic').textContent = '❓';
+          b.querySelector('.tx').textContent = '이벤트';
+          return;
+        }
+        const w = swNow();
+        if (w) {
+          b.className = 'show wx';
+          b.querySelector('.ic').textContent = w.icon;
+          b.querySelector('.tx').textContent = w.name;
+          return;
+        }
+        b.className = '';
+      } catch (e) { }
+    }
+
+    /* ---------------- 틱 ---------------- */
+    function tick(dt) {
+      const now = Date.now();
+      if (now - lastTickUi > 260) {
+        lastTickUi = now;
+        const s = def();
+        if (s.sw && s.sw.until <= now) { s.sw = null; applyWxDom(); try { toast('특수 날씨가 잦아들었다'); } catch (e) { } }
+        else applyWxDom();
+        applyChip();
+        /* 미니맵·칩 상태는 화면 상황에 따라 달라진다 */
+      }
+      /* 전투가 끝났는데 보상 컨텍스트가 남아 있으면(도망·항복) 정리 */
+      if (pending && Game.mode === 'field' && !Battle.active) {
+        const p = pending;
+        pending = null;
+        if (p.type === 'event') clearEvent(true);
+      }
+    }
+    function areaChanged(id) {
+      if (!id || id === lastArea) return;
+      lastArea = id;
+      const s = def();
+      if (s.ev && s.ev.area !== id) { s.ev = null; s.cd = Date.now() + 8000; }
+      if (s.sw && s.sw.a !== id) { s.sw = null; applyWxDom(); }
+      applyChip();
+      /* 지역 첫 진입 시 숨겨진 장소 힌트 */
+      const hs = hiddenHere();
+      if (hs.length && Date.now() - lastHintAt > 60000) {
+        lastHintAt = Date.now();
+        setTimeout(function () {
+          try {
+            if (UI.dialog.open || sheetOpen() || Battle.active) return;
+            toast('❔ 이 지역 어딘가에서 낯선 기척이 느껴진다 · 탐험 기록에서 힌트를 확인하세요');
+          } catch (e) { }
+        }, 1600);
+      }
+    }
+
+    /* ---------------- 탐험 기록 ---------------- */
+    function achProg(kind) {
+      const s = def();
+      if (kind === 'ev') return s.st.ev | 0;
+      if (kind === 'places') return Object.keys(s.places).length;
+      if (kind === 'dclear') return s.st.dg | 0;
+      if (kind === 'boss') return s.st.boss | 0;
+      if (kind === 'dlegend') return Object.keys(s.dg).some(function (k) { return (s.dg[k].d || {}).legend > 0; }) ? 1 : 0;
+      if (kind === 'fam') return Object.keys(s.famDone).filter(function (k) { return s.famDone[k] > 0; }).length;
+      return 0;
+    }
+    function exploreAchList() { return S14D.ACH.map(function (a) { return { def: a, prog: achProg(a.prog), goal: a.goal }; }); }
+    function checkAch(silent) {
+      try {
+        const list = exploreAchList();
+        list.forEach(function (it) {
+          const a = it.def;
+          if (!Game.achievements) Game.achievements = {};
+          if (Game.achievements[a.id]) return;
+          if (it.prog >= it.goal) {
+            Game.achievements[a.id] = true;
+            try { s10AchReward({ id: a.id, name: a.name, reward: a.reward }); } catch (e) { }
+            if (!silent) { try { toast('🏅 탐험 업적 · ' + a.name + ' (칭호 「' + a.title + '」)'); } catch (e) { } }
+          }
+        });
+      } catch (e) { }
+    }
+    function installAch() {
+      try {
+        S14D.ACH.forEach(function (a) {
+          if (ACH_LIST.some(function (x) { return x.id === a.id; })) return;
+          ACH_LIST.push({
+            id: a.id, cat: 'explore', name: a.name, desc: a.desc, title: a.title,
+            goal: a.goal,
+            prog: function () { return achProg(a.prog); },
+            reward: a.reward,
+            cond: function () { return achProg(a.prog) >= a.goal; }
+          });
+        });
+      } catch (e) { }
+    }
+    function famStats() {
+      const s = def();
+      const out = {};
+      Object.keys(S14D.FAM_NAME).forEach(function (f) {
+        const evs = S14D.EVENTS.filter(function (e) { return e.fam === f; });
+        const phs = S14D.PLACES.filter(function (p) { return p.fam === f; });
+        const dgs = S14D.DUNGEONS.filter(function (d) { return d.fam === f; });
+        const evDone = evs.filter(function (e) { return s.seen[e.id]; }).length;
+        const phDone = phs.filter(function (p) { return s.places[p.id]; }).length;
+        const dgDone = dgs.filter(function (d) { return (s.dg[d.id] || {}).c > 0; }).length;
+        const tot = evs.length + phs.length + dgs.length;
+        const done = evDone + phDone + dgDone;
+        out[f] = { ev: evs.length, evDone: evDone, ph: phs.length, phDone: phDone, dg: dgs.length, dgDone: dgDone, pct: tot ? Math.round(done / tot * 100) : 0, tot: tot, done: done };
+      });
+      return out;
+    }
+    function areaPct(areaId) {
+      let pct = 0;
+      if (Game.visited[areaId]) pct += 50;
+      try {
+        const m = MAPS[areaId];
+        if (m && m.spots && m.spots.length) {
+          const f = m.spots.filter(function (sp) { return spotFound(sp); }).length;
+          pct += Math.round((f / m.spots.length) * 25);
+        } else pct += 12;
+      } catch (e) { pct += 12; }
+      const phs = S14D.PLACES.filter(function (p) { return p.area === areaId; });
+      if (phs.length && phs.some(function (p) { return def().places[p.id]; })) pct += 15;
+      const dg = dgAt(areaId);
+      if (dg && (def().dg[dg.id] || {}).c > 0) pct += 10;
+      return clamp(pct, 0, 100);
+    }
+    function openRecord(tab) {
+      recTab = tab || recTab;
+      const s = def();
+      hideSheets();
+      const { body } = openSheet('탐험 기록');
+      const fam = famStats();
+      const placeN = Object.keys(s.places).length;
+      const dgN = s.st.dg | 0;
+      const tabs = el('div', 's14Tabs');
+      [['sum', '개요'], ['ev', '이벤트'], ['dg', '던전'], ['ph', '비밀 장소'], ['ach', '탐험 업적']].forEach(function (t) {
+        const b = el('button', 's14Tab' + (recTab === t[0] ? ' on' : ''), t[1]);
+        b.type = 'button';
+        b.addEventListener('click', function (ev) { ev.preventDefault(); Sound.blip(); openRecord(t[0]); });
+        tabs.appendChild(b);
+      });
+      body.appendChild(tabs);
+      if (recTab === 'sum') {
+        body.appendChild(el('div', 'infoCard',
+          '<b>🧭 탐험 개요</b>' +
+          '<div class="slotNote">지역마다 다른 사건이 일어납니다. 같은 곳을 다시 걸어도 새로운 발견이 있습니다.</div>' +
+          statLine('방문 지역', Object.keys(Game.visited || {}).length + ' / ' + AREA_DEFS.length) +
+          statLine('완료한 이벤트', (s.st.ev | 0) + '회 · ' + Object.keys(s.seen).length + '종') +
+          statLine('발견한 비밀 장소', placeN + ' / ' + S14D.PLACES.length) +
+          statLine('던전 클리어', dgN + '회') +
+          statLine('처치한 던전 보스', (s.st.boss | 0) + '회') +
+          statLine('특별 출현 기록', Object.keys(s.rare).length + '종')));
+        body.appendChild(el('div', 'menuSectionTitle', '지역 묶음별 탐험'));
+        Object.keys(fam).forEach(function (f) {
+          const v = fam[f];
+          body.appendChild(el('div', 's14FamRow',
+            '<b>' + famIcon(f) + ' ' + famName(f) + '</b>' +
+            '<div class="s14Bar"><i style="width:' + v.pct + '%"></i></div>' +
+            '<span>' + v.pct + '% · 이벤트 ' + v.evDone + '/' + v.ev + ' · 장소 ' + v.phDone + '/' + v.ph + ' · 던전 ' + v.dgDone + '/' + v.dg + '</span>'));
+        });
+        body.appendChild(el('div', 'menuSectionTitle', '탐험 지도 — 지역별 완성률'));
+        body.appendChild(el('div', 'slotNote', '완성률 = 방문 50% · 그 지역의 숨은 조각 25% · 비밀 장소 15% · 던전 10%. ⛩ 던전 · 🗝 비밀 장소가 있는 지역입니다.'));
+        const rows = AREA_DEFS.map(function (a) { return { id: a.id, name: a.name, pct: areaPct(a.id) }; })
+          .sort(function (x, y) { return y.pct - x.pct; });
+        const grid = el('div', 's14MapGrid');
+        rows.forEach(function (r) {
+          const dg = dgAt(r.id);
+          const hasPh = S14D.PLACES.some(function (p) { return p.area === r.id; });
+          const marks = (dg ? '⛩' : '') + (hasPh ? '🗝' : '');
+          const cell = el('div', 's14MapCell' + (Game.visited[r.id] ? '' : ' unvisited'),
+            '<span>' + escHud(r.name) + (marks ? ' <i>' + marks + '</i>' : '') + '</span><b>' + r.pct + '%</b><u><i style="width:' + r.pct + '%"></i></u>');
+          grid.appendChild(cell);
+        });
+        body.appendChild(grid);
+        const dg = dgAt(Game.map);
+        if (dg) body.appendChild(actionBtn('🏚️ 이 지역의 던전 · ' + dg.name, 'hot', function () { openDungeonEntry(dg.id); }));
+      } else if (recTab === 'ev') {
+        const evs = S14D.EVENTS;
+        body.appendChild(el('div', 'infoCard', '<b>🌍 월드 이벤트</b>' +
+          '<div class="slotNote">만난 이벤트 ' + Object.keys(s.seen).length + '종 / 전체 ' + evs.length + '종. 아직 만나지 못한 사건은 종류만 알려 드립니다.</div>'));
+        Object.keys(S14D.FAM_NAME).forEach(function (f) {
+          const list = evs.filter(function (e) { return e.fam === f; });
+          if (!list.length) return;
+          body.appendChild(el('div', 'menuSectionTitle', famIcon(f) + ' ' + famName(f)));
+          list.forEach(function (e) {
+            const met = !!s.seen[e.id];
+            const row = el('div', 's14EvRow' + (met ? '' : ' unknown'));
+            row.innerHTML = '<b>' + (met ? e.icon + ' ' + escHud(e.name) : '❔ 아직 만나지 못한 사건') + '</b>' +
+              '<span>' + (met ? (e.cat === 'wild' ? '야생 몬스터' : e.cat === 'npc' ? 'NPC' : e.cat === 'item' ? '아이템' : e.cat === 'rare' ? '희귀 출현' : '환경') + ' · ' + ((s.cnt[e.id] | 0)) + '회' : escHud(e.wx ? ('날씨 ' + ((WEATHER_INFO[e.wx[0]] || {}).name || '') + ' 일 때') : e.time ? (e.time[0] === 'night' ? '밤에만' : '때에 따라') : '탐험 중')) + '</span>';
+            body.appendChild(row);
+          });
+        });
+      } else if (recTab === 'dg') {
+        body.appendChild(el('div', 'infoCard', '<b>🏚️ 탐험 던전</b>' +
+          '<div class="slotNote">일부 지역에 무작위 구조의 던전 입구가 있습니다. 메인 스토리와 무관한 선택형 콘텐츠입니다.</div>' +
+          statLine('총 클리어', dgN + '회') + statLine('보스 처치', (s.st.boss | 0) + '회')));
+        if (s.run) {
+          const dg = dgById(s.run.dg), df = diffById(s.run.df);
+          body.appendChild(el('div', 's14RunNote', '진행 중 · ' + escHud(dg ? dg.name : '') + ' (' + (df ? df.name : '') + ') ' + (s.run.pos + 1) + '번째 방'));
+          body.appendChild(actionBtn('이어서 탐험한다', 'hot', function () { openRun(); }));
+        }
+        S14D.DUNGEONS.forEach(function (dg) {
+          const r = s.dg[dg.id] || { c: 0, b: 0, d: {}, best: '' };
+          const row = el('div', 's14DgRow');
+          row.innerHTML = '<b>' + escHud(dg.name) + '</b>' +
+            '<span>' + escHud((AREA_BY_ID[dg.area] || {}).name || '') + ' · ' + famIcon(dg.fam) + famName(dg.fam) + ' · Lv.' + dg.lv[0] + '~' + dg.lv[1] + '</span>' +
+            '<i>클리어 ' + (r.c | 0) + '회 · 보스 ' + (r.b | 0) + '회' +
+            (r.best ? ' · 최고 난이도 ' + diffById(r.best).name : ' · 미도전') +
+            ' · 일반 ' + ((r.d || {}).normal | 0) + ' / 어려움 ' + ((r.d || {}).hard | 0) + ' / 전문가 ' + ((r.d || {}).expert | 0) + ' / 전설 ' + ((r.d || {}).legend | 0) + '</i>';
+          row.addEventListener('click', function () { openDungeonEntry(dg.id); });
+          body.appendChild(row);
+        });
+      } else if (recTab === 'ph') {
+        body.appendChild(el('div', 'infoCard', '<b>🗝️ 숨겨진 장소</b>' +
+          '<div class="slotNote">발견 ' + placeN + ' / ' + S14D.PLACES.length + '곳. 아직 찾지 못한 곳은 정답 대신 힌트만 보여 드립니다.</div>'));
+        S14D.PLACES.forEach(function (ph) {
+          const got = s.places[ph.id];
+          const row = el('div', 's14PlaceRow' + (got ? '' : ' unknown'));
+          row.innerHTML = '<b>' + (got ? ph.icon + ' ' + escHud(ph.name) : '❔ 숨겨진 장소') + '</b>' +
+            '<span>' + escHud((AREA_BY_ID[ph.area] || {}).name || ph.area) + ' · ' + famIcon(ph.fam) + famName(ph.fam) + (got ? ' · ' + dexFirstDate(got.t) : '') + '</span>' +
+            '<i>' + (got ? escHud(ph.lore) : '힌트 : ' + escHud(ph.hint) + ' (' + escHud(condText(ph)) + ')') + '</i>';
+          if (!got) row.addEventListener('click', function () {
+            try { startNav(ph.area); } catch (e) { }
+          });
+          body.appendChild(row);
+        });
+      } else {
+        const list = exploreAchList();
+        body.appendChild(el('div', 'infoCard', '<b>🏅 탐험 업적</b><div class="slotNote">달성하면 기존 업적·칭호 화면에서 칭호를 장착할 수 있습니다.</div>'));
+        list.forEach(function (it) {
+          const done = !!(Game.achievements && Game.achievements[it.def.id]);
+          body.appendChild(el('div', 's14AchRow' + (done ? ' done' : ''),
+            '<b>' + (done ? '🏅 ' : '· ') + escHud(it.def.name) + '</b>' +
+            '<span>' + escHud(it.def.desc) + '</span>' +
+            '<div class="s14Bar"><i style="width:' + Math.min(100, Math.round(it.prog / it.goal * 100)) + '%"></i></div>' +
+            '<em>' + Math.min(it.prog, it.goal) + ' / ' + it.goal + (done ? ' · 칭호 「' + escHud(it.def.title) + '」' : '') + '</em>'));
+        });
+      }
+      const back = actionBtn('← 메뉴', '', function () { openMenu(); });
+      body.appendChild(back);
+    }
+
+    /* ---------------- 멀티 연동 (presence 기반) ---------------- */
+    /* 같은 지역 공동 이벤트는 지역+30분 구간으로 정해진다 → 같은 지역 유저가 같은 사건을 본다 */
+    function sharedEvent() {
+      const slot = Math.floor(Date.now() / (30 * 60 * 1000));
+      const seed = hashStr('s14sh|' + Game.map + '|' + slot);
+      const fam = famOf(Game.map);
+      const pool = S14D.EVENTS.filter(function (e) { return e.fam === fam && e.cat !== 'rare'; });
+      if (!pool.length) return null;
+      const ev = pool[seed % pool.length];
+      return { id: ev.id, name: ev.name, icon: ev.icon, slot: slot };
+    }
+    function presenceTag() {
+      const sh = sharedEvent();
+      if (!sh) return null;
+      const s = def();
+      return { area: Game.map, id: sh.id, name: sh.name, done: !!s.seen[sh.id], at: Date.now() };
+    }
+    function openShared() {
+      const sh = sharedEvent();
+      if (!sh) { try { toast('이 지역에는 공유할 이벤트가 없어요'); } catch (e) { } return; }
+      hideSheets();
+      const { body } = openSheet('같은 지역의 사건');
+      let peers = [];
+      try {
+        const L = window.__MA_LIVE;
+        if (L && L.players) {
+          Object.keys(L.players).forEach(function (k) {
+            if (k === L.sid) return;
+            const p = L.players[k];
+            if (p && p.mapId === Game.map && p.worldEvent) peers.push({ n: p.name || '모험가', ev: p.worldEvent });
+          });
+        }
+      } catch (e) { }
+      const s = def();
+      body.appendChild(el('div', 's14Card',
+        '<div class="s14Ic">' + sh.icon + '</div><div class="s14Tt"><b>' + escHud(sh.name) + '</b><span>' + famName(famOf(Game.map)) + ' · 공동 이벤트</span></div>' +
+        '<div class="s14Ds"><p>같은 지역에 있는 모험가 모두가 같은 사건을 만납니다. 각자 조사하고, 각자의 기록에 남깁니다.</p>' +
+        '<p>보상은 각자 한 번만 받으므로 중복 지급되지 않습니다.</p></div>' +
+        statLine('이 지역 참여자', peers.length + '명') +
+        '<div class="s14Peers">' + (peers.length ? peers.map(function (p) { return '<span>' + escHud(p.n) + (p.ev && p.ev.done ? ' ✓' : '') + '</span>'; }).join('') : '<span>지금 함께하는 모험가가 없습니다.</span>') + '</div>'));
+      if (!s.seen[sh.id]) body.appendChild(actionBtn('내 기록에도 이 사건을 남긴다', 'hot', function () { s.seen[sh.id] = 1; save(true); openShared(); }));
+      appendFoot(body, '공동 이벤트의 완료 표시는 접속 중인 모험가의 화면에만 보입니다 (Firebase presence).');
+    }
+
+    /* ---------------- 초기화 ---------------- */
+    function init() {
+      def();
+      installAch();
+      ensureDom();
+      applyWxDom();
+      applyChip();
+      lastArea = Game.map;
+    }
+
+    return {
+      init: init, tick: tick, tickStep: tickStep, areaChanged: areaChanged,
+      fieldInteract: fieldInteract, pushFieldMarkers: pushFieldMarkers,
+      openEvent: openEvent, openRecord: openRecord, openDungeonEntry: openDungeonEntry,
+      openRun: openRun, openShared: openShared,
+      onBattleWin: onBattleWin, onBattleLose: onBattleLose,
+      presenceTag: presenceTag,
+      setSpecial: setSpecial, swNow: swNow, sharedEvent: sharedEvent,
+      discoverPlace: discoverPlace, startRun: startRun, startEventBattle: startEventBattle,
+      famOf: famOf, famStats: famStats, areaPct: areaPct, exploreAchList: exploreAchList,
+      achProg: achProg, checkAch: checkAch, spawnEvent: spawnEvent, clearEvent: clearEvent,
+      placePos: placePos, entranceOf: entranceOf, dgAt: dgAt, condMet: condMet, condText: condText,
+      state: def, DATA: S14D
+    };
+  })();
+  try { Explore.init(); } catch (eS14) { try { console.error('S14 init', eS14); } catch (e2) { } }
+  window.__MA_S14_STEP = function () { try { Explore.tickStep(); } catch (e) { } };
+  window.__MA_S14_TICK = function (dt) { try { Explore.tick(dt || 0); } catch (e) { } };
+  window.__MA_S14_AREA = function (id) { try { Explore.areaChanged(id); } catch (e) { } };
+  window.__MA_S14_INTERACT = function (x, y) { try { return Explore.fieldInteract(x, y); } catch (e) { return false; } };
+  window.__MA_S14_ON_WIN = function () { try { Explore.onBattleWin(); } catch (e) { } };
+  window.__MA_S14_ON_LOSE = function () { try { Explore.onBattleLose(); } catch (e) { } };
+  window.__MA_S14_PRESENCE = function () { try { return Explore.presenceTag(); } catch (e) { return null; } };
+  window.__MA_S14_DRAW = function (list, m) { try { Explore.pushFieldMarkers(list, m); } catch (e) { } };
+  window.__MA_S14_OPEN = function (tab) { try { Explore.openRecord(tab); } catch (e) { } };
+  window.__MA_S14_DG = function (id) { try { Explore.openDungeonEntry(id); } catch (e) { } };
+  window.__MA_S14_SHARED = function () { try { Explore.openShared(); } catch (e) { } };
+
+
   // 개발/검증용 상태 노출 (게임 플레이에는 영향 없음)
   window.__MONSTER_ADV = {
     Game, player, Battle, MAPS, AREA_DEFS, GYMS, ELITE, CHAMPION, SPECIES, MOVES, TYPES, ITEMS,
@@ -46269,6 +48357,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     useItemInBattle,
     /* v22.8 STEP 13 : 검증용 — 캠프·돌보기·낚시·채집·요리·생활 도감 */
     Life,
+    /* v22.9 STEP 14 : 검증용 — 랜덤 탐험·월드 이벤트·던전 */
+    Explore, S14D,
   };
 
   init();
@@ -46507,6 +48597,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       title: st.title || '',
       rank: (window.__MA_S10_RANK ? window.__MA_S10_RANK() : null),
       s10profile: (window.__MA_S10_PROFILE ? window.__MA_S10_PROFILE() : null),
+      /* v22.9 STEP 14 : 같은 지역 공동 이벤트 정보 (presence 전용 · 영구 저장 아님) */
+      worldEvent: (window.__MA_S14_PRESENCE ? window.__MA_S14_PRESENCE() : null),
       fcode: Live.fcode,
       guild: (function () {
         try {
