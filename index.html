@@ -44795,8 +44795,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         const bw = Math.max(220, (body.clientWidth || 320) - 4);
         const bh = body.clientHeight || 420;
         /* 화면이 낮으면(PC 콘솔·가로 화면) 캠프 그림을 줄여 메뉴가 함께 보이게 한다 */
-        let h = Math.round(clamp(Math.min(bw * 0.62, bh * 0.52), 130, 330));
-        let w = Math.min(bw, Math.round(h * 1.9));
+        let h = Math.round(clamp(Math.min(bw * 0.62, bh * 0.55), 130, 330));
+        let w = Math.min(bw, Math.round(h * 2.1));
         const dpr = Math.min(2, window.devicePixelRatio || 1);
         cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
         cv.style.width = w + 'px'; cv.style.height = h + 'px';
