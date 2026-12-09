@@ -2700,6 +2700,147 @@ body.big-screen #starter,body.big-screen #gender{justify-content:flex-start;padd
 #starterInfo{color:#b9c9ff;}
 body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-top:.6em;padding-bottom:.6em;}
 
+/* ============================================================
+   v22.8 STEP 13 : 생활형 콘텐츠 · 캠프 · 낚시 · 채집 · 요리 · 생활 도감
+   STEP 11 별빛 디자인 토큰을 그대로 쓴다.
+   ============================================================ */
+#lifeBtn{
+  position:absolute;left:6.65em;bottom:.7em;z-index:8;display:none;align-items:center;justify-content:center;
+  width:2.9em;height:2.9em;font-size:.95em;line-height:1;cursor:pointer;pointer-events:auto;
+  background:rgba(255,250,232,.96);border:2px solid #5a4520;border-radius:999px;
+  box-shadow:0 .16em 0 rgba(50,40,20,.32), inset 0 1px 0 #fff;
+}
+#lifeBtn.show{display:flex;}
+#lifeBtn:active{transform:translateY(.1em);}
+#lifeBtn .ico{filter:drop-shadow(0 1px 0 #fff);}
+#lifePrompt{
+  position:absolute;left:50%;bottom:4.35em;transform:translateX(-50%);
+  z-index:9;display:none;pointer-events:auto;cursor:pointer;white-space:nowrap;
+  font:inherit;font-size:.78em;font-weight:800;color:#1b2a3f;
+  background:linear-gradient(180deg,#f4ffe8,#d8f2c2);border:2px solid #3a6b32;
+  border-radius:999px;padding:.3em .85em;
+  box-shadow:0 .2em 0 rgba(20,50,20,.3), inset 0 1px 0 #fff;
+  animation:lfPromptIn .18s ease-out;
+}
+#lifePrompt.show{display:inline-flex;}
+#lifePrompt.cool{background:linear-gradient(180deg,#f6f6f6,#e2e6ee);border-color:#77809a;color:#4a5268;box-shadow:0 .2em 0 rgba(30,36,50,.22);}
+#lifePrompt:active{transform:translateX(-50%) translateY(.08em);}
+@keyframes lfPromptIn{from{opacity:0;transform:translateX(-50%) translateY(4px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+
+/* ---------- 캠프 화면 ---------- */
+.lfCampWrap{position:relative;border-radius:14px;overflow:hidden;border:2px solid rgba(242,193,78,.6);
+  box-shadow:0 8px 22px rgba(10,18,48,.35), inset 0 0 0 2px rgba(255,255,255,.12);background:#0c1630;margin-bottom:.45em;}
+.lfCampCv{display:block;width:100%;height:auto;image-rendering:auto;touch-action:manipulation;}
+.lfCampFx{position:absolute;left:0;right:0;bottom:0;padding:.45em .7em .55em;display:none;
+  background:linear-gradient(180deg,rgba(8,14,36,0),rgba(8,14,36,.82) 32%);
+  color:#f4f8ff;font-size:.8em;line-height:1.35;pointer-events:none;}
+.lfCampFx.on{display:block;animation:lfFxIn .25s ease-out;}
+@keyframes lfFxIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.lfFxTitle{font-weight:900;color:#ffe6a0;letter-spacing:.02em;margin-bottom:.1em;}
+.lfFxLine{color:#e6eeff;}
+.lfCampInfo{font-size:.82em;}
+.lfCampHead{display:flex;align-items:center;gap:.35em;flex-wrap:wrap;font-size:1.02em;}
+.lfCampHead b{color:#22347a;}
+.lfIco{display:flex;align-items:center;justify-content:center;}
+.lfIco canvas{display:block;image-rendering:auto;}
+.lfFrBar{height:.36em;background:#e2e8f8;border-radius:999px;overflow:hidden;margin:.18em 0 .08em;border:1px solid #c3cee8;}
+.lfFrBar i{display:block;height:100%;}
+
+/* ---------- 돌보기 ---------- */
+.lfCareCard{display:flex;gap:.6em;align-items:center;}
+.lfCareArt{flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 40%,#eaf1ff,#d5e0f8);border-radius:12px;padding:.35em;}
+.lfCareTxt{flex:1 1 auto;min-width:0;font-size:.92em;}
+.lfCareTxt .nm{font-weight:800;color:#22347a;display:flex;gap:.28em;align-items:center;flex-wrap:wrap;}
+.lfCareTxt .sub{color:#4a5680;font-size:.86em;margin-top:.08em;}
+.lfActionGrid{display:grid;grid-template-columns:1fr 1fr;gap:.4em;}
+.lfActBtn{
+  display:flex;flex-direction:column;align-items:flex-start;gap:.08em;text-align:left;
+  font:inherit;background:linear-gradient(180deg,#ffffff,#eef3ff);color:#1b2a5e;cursor:pointer;
+  border:1px solid #8b98bd;border-radius:12px;padding:.5em .6em;min-height:62px;
+  box-shadow:0 3px 0 rgba(20,32,80,.14);
+}
+.lfActBtn .ic{font-size:1.2em;line-height:1;}
+.lfActBtn .nm{font-weight:800;font-size:.92em;}
+.lfActBtn .ds{font-size:.72em;color:#5b6488;line-height:1.25;}
+.lfActBtn:active{transform:translateY(2px);box-shadow:none;}
+@media (max-width:400px){ .lfActBtn{min-height:58px;} }
+
+/* ---------- 요리 ---------- */
+.lfRecipe{align-items:center;}
+.lfIngRow{display:flex;flex-wrap:wrap;gap:.2em;margin-top:.16em;}
+.lfIng{font-size:.72em;font-weight:700;color:#1d5a34;background:rgba(47,174,99,.12);
+  border:1px solid #98d6b0;border-radius:999px;padding:.04em .45em;white-space:nowrap;}
+.lfIng.lack{color:#8a2c2c;background:rgba(226,104,79,.12);border-color:#e2a79c;}
+
+/* ---------- 생활 도감 ---------- */
+.lfDexRow{align-items:flex-start;}
+.lfDexCard{display:flex;gap:.6em;align-items:center;}
+.lfDexPic{flex:0 0 auto;background:radial-gradient(circle at 50% 40%,#f4f8ff,#dfe8fb);border-radius:12px;padding:.3em;}
+.lfDexTxt{flex:1 1 auto;min-width:0;font-size:.92em;}
+.lfDexTxt .nm{font-weight:800;color:#22347a;display:flex;gap:.3em;align-items:center;flex-wrap:wrap;}
+.lfDexTxt .sub{color:#4a5680;font-size:.85em;margin-top:.08em;}
+
+/* ---------- 낚시 (생활) ---------- */
+#fishGame .lfFish{text-align:center;min-width:15em;}
+#fishGame .lfFishTitle{font-size:.98em;font-weight:900;color:#123d4c;}
+#fishGame .lfFishSub{font-size:.76em;color:#3f6172;line-height:1.35;margin-top:.16em;}
+#fishGame .lfFishRod{font-size:.7em;color:#6b7d8c;margin-top:.1em;}
+#fishGame .lfFishWait{height:.4em;border-radius:999px;background:#dbeef5;overflow:hidden;margin:.45em 0 .3em;border:1px solid #a8cfdd;}
+#fishGame .lfFishWait i{display:block;height:100%;width:38%;background:linear-gradient(90deg,#7fd8ef,#2f8fb0);animation:lfWait 1.1s linear infinite;}
+@keyframes lfWait{from{transform:translateX(-105%);}to{transform:translateX(300%);}}
+#fishGame .lfFishBtns{display:flex;gap:.35em;justify-content:center;margin-top:.4em;flex-wrap:wrap;}
+#fishGame .lfFishBtns.col{flex-direction:column;}
+#fishGame .lfBtn{
+  font:inherit;font-weight:800;font-size:.82em;color:#123d4c;cursor:pointer;
+  background:linear-gradient(180deg,#ffffff,#dfeef5);border:1.5px solid #2f6d80;border-radius:.6em;
+  padding:.42em .8em;box-shadow:0 .14em 0 rgba(10,40,50,.28);
+}
+#fishGame .lfBtn.pri{background:linear-gradient(#7fe0f0,#35a8c8);color:#062a36;border-color:#123d4c;}
+#fishGame .lfBtn:active{transform:translateY(.1em);box-shadow:none;}
+#fishGame .lfFishStop{margin-top:.4em;font-size:.74em;padding:.3em .8em;}
+#fishGame .lfBar{position:relative;height:1.15em;margin:.5em 0 .35em;border-radius:999px;
+  background:linear-gradient(180deg,#e7f2f7,#cfe4ec);border:2px solid #2f6d80;overflow:hidden;}
+#fishGame .lfZone{position:absolute;top:0;bottom:0;background:linear-gradient(180deg,#9fe8b0,#4fbf72);}
+#fishGame .lfCursor{position:absolute;top:-3px;bottom:-3px;width:3px;background:#c8482f;box-shadow:0 0 4px rgba(200,72,47,.7);}
+#fishGame .lfStrike{
+  font:inherit;font-weight:900;font-size:1em;color:#fff;cursor:pointer;
+  background:linear-gradient(#ff9a6a,#e2622f);border:2px solid #6f2a10;border-radius:.7em;
+  padding:.45em 1.4em;box-shadow:0 .18em 0 rgba(90,30,10,.4);
+  animation:lfStrikePulse .7s ease-in-out infinite alternate;
+}
+@keyframes lfStrikePulse{from{transform:scale(1);}to{transform:scale(1.045);}}
+#fishGame .lfStrike:active{transform:translateY(.1em) scale(1);animation:none;}
+#fishGame .lfResult .lfResRow{display:flex;gap:.55em;align-items:center;text-align:left;margin:.35em 0 .1em;}
+#fishGame .lfResIco{flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 40%,#eaf8ff,#cfe8f4);border-radius:12px;padding:.25em;}
+#fishGame .lfResTxt{flex:1 1 auto;min-width:0;font-size:.82em;color:#123d4c;}
+@media (max-width:380px){
+  #fishGame .lfFish{min-width:0;}
+  #fishGame .lfFishSub{font-size:.72em;}
+}
+
+/* ---------- 돌보기 반응 카드 ---------- */
+.lfCareReact{background:linear-gradient(180deg,#fffdf2,#fff4d8);border-color:#e6c979;}
+.lfCareReact b{color:#8a6404;}
+.lfCareReactLine{font-size:.86em;color:#3f3a24;margin-top:.16em;line-height:1.35;}
+
+/* 조리 버튼이 세로로 늘어나지 않게 */
+.lfRecipe .miniBtn{flex:0 0 auto;align-self:center;min-width:3.6em;min-height:2.2em;font-size:.78em;padding:.3em .55em;margin:0;}
+.lfRecipe .main{padding-right:.2em;}
+
+/* 돌보기 기분 */
+.lfMood{display:flex;align-items:center;gap:.3em;flex-wrap:wrap;margin-top:.2em;}
+.lfMood .slotNote{font-size:.82em;}
+
+/* 캠프 캔버스는 가운데 정렬, 화면이 낮으면 자동으로 줄어든다 */
+.lfCampWrap{display:flex;justify-content:center;align-items:center;}
+.lfCampWrap .lfCampFx{justify-content:flex-end;flex-direction:column;}
+.lfCampFx .lfFxLine:nth-child(n+4){display:none;}
+
+/* 캠프 캔버스가 화면 폭을 다 쓰지 않을 때 검은 여백이 남지 않게 */
+.lfCampWrap{width:fit-content;max-width:100%;margin:0 auto .45em;}
+
 </style>
 </head>
 <body>
@@ -14499,7 +14640,9 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     audio: null,
     discoveries: {},
     /* v22.5 STEP 10 : 시즌·프로필·도감 연구·무한탑 규칙·재도전·협동·랭킹 */
-    s10: null
+    s10: null,
+    /* v22.8 STEP 13 : 생활형 콘텐츠 — 캠프·낚시·채집·요리·생활 도감 (없으면 기본값) */
+    life: null
   };
   Game.name = nickLoad();
   function hasBadge(id) { return Game.badges.indexOf(id) >= 0; }
@@ -14867,7 +15010,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   const SAVE_KEY = 'monster_adventure_starlight_v1';
   /* v22.0 : 세이브 형식 버전 — 구버전(MAV16 포함)은 migrateSave 가 기본값을 채워 올린다 */
   const SAVE_VERSION = 22;
-  const SAVE_BUILD = '22.7';
+  const SAVE_BUILD = '22.8';
   /* v13 : 파티 정원 — 기본 6마리, 최상급 가방을 사면 8마리 */
   const PARTY_CAP_BASE = 6;
   function partyCap() { return (Game.bag && Game.bag.headbag > 0) ? 8 : PARTY_CAP_BASE; }
@@ -15120,6 +15263,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         story: (typeof Game.story !== 'undefined') ? (Game.story || null) : null,
         /* v22.5 STEP 10 : 시즌·프로필·도감 연구·무한탑·재도전·협동·랭킹 */
         s10: Game.s10 || null,
+        /* v22.8 STEP 13 : 생활 데이터 */
+        life: Game.life || null,
         savedAt: Date.now()
       };
       /* 이전 세이브에만 있는 필드(앞으로 추가될 항목 포함)는 지우지 않고 그대로 보존 */
@@ -15193,6 +15338,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     if (out.story === undefined) out.story = null;
     /* v22.5 : STEP 10 상태 — 없으면 null (로드 시 기본값을 채운다) */
     if (out.s10 === undefined) out.s10 = null;
+    /* v22.8 STEP 13 : 생활 데이터 — 구세이브·MAV16 은 null 로 두고 Life 가 기본값을 채운다 */
+    if (out.life === undefined) out.life = null;
     return out;
   }
   function loadGame() {
@@ -15241,6 +15388,9 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     Game.storyLock = false;
     /* v22.5 : STEP 10 상태 복원 (기존 세이브에는 없으므로 null) */
     Game.s10 = (d.s10 && typeof d.s10 === 'object' && !Array.isArray(d.s10)) ? d.s10 : null;
+    /* v22.8 STEP 13 : 생활 데이터 복원 · 누락 필드는 기본값으로 안전 초기화 */
+    Game.life = (d.life && typeof d.life === 'object' && !Array.isArray(d.life)) ? d.life : null;
+    try { Life.normalizeAfterLoad(); } catch (eL) { }
     /* v22.2 : 세이브에 담긴 소리·연출 설정을 이 기기에도 적용 */
     if (Game.audio) { try { AudioPref.fromSave(Game.audio); } catch (e) {} }
     Game.controlMode = (d.controlMode === 'stick') ? 'stick' : 'dpad';
@@ -15633,7 +15783,20 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     box.innerHTML = '<div class="fishCard">' + html + '</div>';
     box.classList.add('show');
   }
+  /* v22.8 STEP 13 : 낚시는 생활 낚시(물고기 수집)와 기존 몬스터 낚시 중에 고른다 */
   function startFishing() {
+    if (Game.mode !== 'field' || isDialogOpen() || sheetOpen()) return false;
+    try { if (AutoMove.on) AutoMove.halt(); } catch (e) {}
+    if (!fishSpotAhead()) {
+      if (Game.ride === 'boat') toast('배 위에서는 낚시할 수 없어요 · 땅에 올라와 보세요');
+      else toast('물가를 바라보고 서서 낚싯줄을 던져야 해요');
+      Sound.cancel();
+      return false;
+    }
+    try { Sound.water(); } catch (e) {}
+    return Life.fishChoice();
+  }
+  function startFishingMonster() {
     if (Game.mode !== 'field' || isDialogOpen() || sheetOpen()) return false;
     try { if (AutoMove.on) AutoMove.halt(); } catch (e) {}
     if (!fishSpotAhead()) {
@@ -15694,7 +15857,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       b.addEventListener('click', function (ev) { ev.preventDefault(); if (!isDialogOpen() && !sheetOpen()) startFishing(); });
       ui.appendChild(b);
     }
-    const on = fishSpotAhead() && !sheetOpen() && !isDialogOpen() && Fish.phase === 'idle';
+    const on = fishSpotAhead() && !sheetOpen() && !isDialogOpen() && Fish.phase === 'idle' &&
+      !(document.getElementById('fishGame') && document.getElementById('fishGame').classList.contains('show'));
     if (on && !Game.flags.fishHint) {
       Game.flags.fishHint = true;
       setTimeout(function () { try { toast('🎣 물가에서는 낚시를 할 수 있어요 · 버튼을 누르거나 A'); } catch (e) {} }, 300);
@@ -15710,6 +15874,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     const d = DIRV[player.dir];
     let tx = player.x + d[0], ty = player.y + d[1];
     const m = mapOf(Game.map);
+    /* v22.8 STEP 13 : 캠프 · 채집 오브젝트 상호작용 */
+    if (typeof Life !== 'undefined' && Life.fieldInteract(tx, ty)) return true;
     // v18 : 선두 몬스터에게 말 걸기 → v22.7 : 쓰다듬기(친밀도·쿨다운·일일 상한)
     if (follower.ready && follower.x === tx && follower.y === ty) { return FieldMons.petFollower(followerMon()); }
     // v22.7 : 필드 몬스터에게 인사
@@ -18889,6 +19055,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       petState.last[key] = Date.now();
       petState.n += 1;
       savePet();
+      try { if (window.__MA_LIFE_NOTE) window.__MA_LIFE_NOTE(); } catch (e) { }
       const before = friendIdx(mon);
       addFriend(mon, 1);
       const after = friendIdx(mon);
@@ -18907,9 +19074,28 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     function petLeftToday() { return Math.max(0, DAILY_CAP - (petState.n | 0)); }
 
     loadPet();
+    /* v22.8 STEP 13 : 캠프 돌보기도 같은 하루 상한·쿨다운을 함께 쓴다 */
+    function trySpend(key) {
+      const k = todayKey();
+      if (petState.day !== k) { petState.day = k; petState.n = 0; petState.last = {}; savePet(); }
+      if (petState.n >= DAILY_CAP) return { ok: false, why: 'cap' };
+      const t = Number(petState.last[key]) || 0;
+      if (t && (Date.now() - t < COOLDOWN_MS)) return { ok: false, why: 'cool', left: COOLDOWN_MS - (Date.now() - t) };
+      petState.last[key] = Date.now();
+      petState.n += 1;
+      savePet();
+      try { if (window.__MA_LIFE_NOTE) window.__MA_LIFE_NOTE(); } catch (e) { }
+      return { ok: true };
+    }
     return { tick: tick, push: push, at: at, atNear: atNear, tapAt: tapAt, react: react,
       petFollower: petFollower, petLeftToday: petLeftToday, list: function () { return list; },
-      spawn: spawn, cooling: cooling, DAILY_CAP: DAILY_CAP, COOLDOWN_MS: COOLDOWN_MS };
+      spawn: spawn, cooling: cooling, DAILY_CAP: DAILY_CAP, COOLDOWN_MS: COOLDOWN_MS,
+      trySpend: trySpend, state: function () { return { day: petState.day, n: petState.n }; },
+      adopt: function (st) {
+        if (!st || typeof st !== 'object') return;
+        const k = todayKey();
+        if (st.day === k && (st.n | 0) > (petState.n | 0)) { petState.day = k; petState.n = st.n | 0; savePet(); }
+      } };
   })();
 
   function drawEntities(g, m) {
@@ -19747,6 +19933,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       drawTreeShadows(ctx, m);
       drawGroundShade(ctx, m);
       drawFieldDetails(ctx, m);
+      /* v22.8 STEP 13 : 채집 오브젝트 · 캠프 표시 */
+      try { Life.drawNodes(ctx, m); Life.drawCampMarker(ctx, m); } catch (eLF) { }
       drawVillageGates(ctx, m);
       drawFlowerSway(ctx, m);
     }
@@ -29280,6 +29468,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     qadd('📜', '퀘스트', '진행 중', function () { openQuests(); });
     qadd('🗺️', '지도', '월드맵 · 길찾기', function () { openWorldMap(); });
     qadd('🌐', '멀티플레이', '친구 · 파티', function () { openMultiHub(); }, 'hot');
+    qadd('🏕️', '캠프·생활', '낚시 · 채집 · 요리', function () { Life.openLifeHub(); }, 'hot');
     qadd('⚙️', '설정', '소리 · 조작', function () { openSettings(); });
     body.appendChild(quick);
 
@@ -35658,7 +35847,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
             '<button class="tbtn code" id="btnTitleSettings">⚙ 설정 · 소리 · 조작</button>' +
           '</div>' +
           summ +
-          '<div class="ver">v22.7 · STEP 12 몬스터 애니메이션<br>시즌 5테마 · 139종 도감 · 무한탑 · 랭킹</div>' +
+          '<div class="ver">v22.8 · STEP 13 생활 · 몬스터 교감<br>캠프 · 낚시·채집·요리 · 시즌 5테마 · 139종</div>' +
         '</div>' +
       '</div>';
     const hero = t.querySelector('.titleHero');
@@ -35904,7 +36093,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     Game.towerCoins = 0; Game.towerBest = 0; Game.towerRuns = 0;
     Game.stats = {}; Game.daily = null; Game.weekly = null;
     Game.title = ''; Game.achievements = {}; Game.guardianSeals = {};
-    Game.traits = {}; Game.rarity = {}; Game.friendship = {}; Game.moveMastery = {};
+    Game.traits = {}; Game.rarity = {}; Game.friendship = {}; Game.life = null; Game.moveMastery = {};
     Game.story = null; Game.storyLock = false;
     Game.s10 = null;
     /* v22.4 : 새 모험은 보관함·탐험 기록·대전 전적·탈것·길안내도 처음부터 */
@@ -37157,6 +37346,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       return;
     }
     if (Game.mode !== 'field') return;
+    /* v22.8 STEP 13 : 생활 낚시 미니게임이 열려 있으면 필드 입력을 막는다 */
+    if (typeof Life !== 'undefined' && Life.keyAction && Life.keyAction(action)) return;
     if (Portal.open) { if (action === 'B') { Sound.cancel(); portalCloseUI(); } return; }
     if (Game.introLock) return;
     /* v16 : 화면에 없는 시트가 열린 것으로 남아 입력을 막는 경우 복구 */
@@ -37451,6 +37642,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       updateWorld(dt);
       try { Weather.update(); } catch (e) {}
       try { fishTick(dt); updateFishBtn(); } catch (e) {}
+      try { Life.tick(dt); } catch (e) {}
       try { portalTick(dt); } catch (e) { console.error(e); }
       if (!isDialogOpen() && !sheetOpen() && !isStarterOpen() && !Game.introLock && !Game.storyLock && !player.moving && fade.dir === 0 && !Portal.open && !Portal.busy) {
         if (heldDir) tryStep(heldDir.toLowerCase());
@@ -37954,7 +38146,16 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     { id: 'ach_guardians4', name: '고대의 증인', desc: '고대 수호자 4명 모두 격파', title: '고대의 증인', cond: function () { return guardiansCleared() >= 4; } },
     { id: 'ach_taecho', name: '태초의 별', desc: '최종 성소에서 태초성황을 맞이하기', title: '태초의 수호자', cond: function () { return !!(Game.flags && Game.flags.legend_caught_taechoseonghwang); } },
     { id: 'ach_pvp5', name: '우정의 라이벌', desc: '친구 대전 5회', title: '우정의 라이벌', cond: function () { return p4Stat('pvp') >= 5; } },
-    { id: 'ach_explore', name: '별빛 탐험가', desc: '모든 지역 방문 (비경 포함)', title: '별빛 탐험가', cond: function () { return p4VisitedCount() >= AREA_DEFS.length; } }
+    { id: 'ach_explore', name: '별빛 탐험가', desc: '모든 지역 방문 (비경 포함)', title: '별빛 탐험가', cond: function () { return p4VisitedCount() >= AREA_DEFS.length; } },
+    /* v22.8 STEP 13 : 생활 업적 · 칭호 */
+    { id: 'ach_life_fish', name: '별빛 낚시꾼', desc: '낚시 10회', title: '별빛 낚시꾼', cond: function () { return !!(typeof Life !== 'undefined' && Life.state().count.fish >= 10); } },
+    { id: 'ach_life_fish2', name: '별빛 낚시왕', desc: '물고기 도감 100%', title: '별빛 낚시왕', cond: function () { return !!(typeof Life !== 'undefined' && Life.dexPct('fish') >= 100); } },
+    { id: 'ach_life_gather', name: '들풀지기', desc: '채집 20회', title: '들풀지기', cond: function () { return !!(typeof Life !== 'undefined' && Life.state().count.gather >= 20); } },
+    { id: 'ach_life_gather2', name: '들풀의 벗', desc: '채집 도감 100%', title: '들풀의 벗', cond: function () { return !!(typeof Life !== 'undefined' && Life.dexPct('gather') >= 100); } },
+    { id: 'ach_life_cook', name: '캠프 요리사', desc: '요리 10회', title: '캠프 요리사', cond: function () { return !!(typeof Life !== 'undefined' && Life.state().count.cook >= 10); } },
+    { id: 'ach_life_cook2', name: '별빛 요리사', desc: '요리 도감 100%', title: '별빛 요리사', cond: function () { return !!(typeof Life !== 'undefined' && Life.dexPct('cook') >= 100); } },
+    { id: 'ach_life_camp', name: '별빛 야영가', desc: '캠프 5회', title: '별빛 야영가', cond: function () { return !!(typeof Life !== 'undefined' && Life.state().count.camp >= 5); } },
+    { id: 'ach_life_star', name: '네 친구의 밤', desc: '봉식·코코·미쯔·아리 전용 캠프 이벤트 4개', title: '네 친구의 사람', cond: function () { return !!(typeof Life !== 'undefined' && Life.starEventCount() >= 4); } }
   ];
   function achById(id) { return ACH_LIST.filter(function (a) { return a.id === id; })[0] || null; }
   function titleName(id) { const a = id ? achById(id) : null; return a ? a.title : ''; }
@@ -39702,7 +39903,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '22.7';
+  const APP_VERSION = '22.8';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -43443,6 +43644,2523 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     s10DecoOf, s10SetDeco, s10SeasonQuestState, s10Count, s10AchProgressText
   };
 
+  /* ============================================================
+     v22.8 STEP 13 : 생활형 콘텐츠 · 몬스터 교감 — 데이터
+     · 캠프 · 돌보기 · 낚시 · 채집 · 요리 · 생활 도감 · 장식 · 특별 이벤트
+     · 기존 전투·포획·진화·세이브 데이터는 건드리지 않는다.
+     ============================================================ */
+
+  const LIFE_BIOME_NAME = { island: '별빛 섬', snow: '설원', jungle: '고대 정글', volcano: '화산 지대', sky: '천공 섬' };
+  const LIFE_BIOME_ORDER = ['island', 'snow', 'jungle', 'volcano', 'sky'];
+
+  /* 채집·낚시로 얻는 재료/수집품 (전투 가방과 분리된 생활 보관함) */
+  const LIFE_ITEM = {};
+  (function () {
+    const add = function (id, name, kind, tier, biome, shape, color, desc) {
+      LIFE_ITEM[id] = { id: id, name: name, kind: kind, tier: tier, biome: biome, shape: shape, color: color, desc: desc };
+    };
+    /* --- 별빛 섬 --- */
+    add('yagcho', '약초', 'ing', 1, 'island', 'herb', '#5fbf72', '길가에 자라는 향긋한 약초. 상처에 좋고 차로 우려도 좋다.');
+    add('kkot', '들꽃', 'ing', 1, 'island', 'flower', '#f08fb4', '바람에 흔들리는 작은 들꽃. 화채에 띄우면 향이 은은하다.');
+    add('yeolmae', '붉은열매', 'ing', 1, 'island', 'berry', '#e2664f', '숲 가장자리 덤불에 열리는 새콤한 열매.');
+    add('beoseot', '숲버섯', 'ing', 1, 'island', 'mushroom', '#c79a6b', '그늘진 땅에서 자라는 쫄깃한 버섯.');
+    add('namu', '나뭇가지', 'ing', 1, 'island', 'wood', '#a97a45', '모닥불에 넣기 좋은 마른 나뭇가지.');
+    add('jinsudol', '진수돌', 'ing', 2, 'island', 'ore', '#8fb7d9', '물기를 머금은 푸른 돌. 가루를 내면 국물이 깊어진다.');
+    /* --- 설원 --- */
+    add('nunkkot', '눈꽃', 'ing', 2, 'snow', 'snowflower', '#cfeaff', '눈 위에서만 피는 여섯 잎 꽃. 손에 닿으면 녹지 않는다.');
+    add('eoreumyagcho', '얼음약초', 'ing', 2, 'snow', 'herb', '#8fd8e8', '얼음 틈에서 자라는 약초. 몸을 따뜻하게 데워 준다.');
+    add('seoryeolmae', '설열매', 'ing', 1, 'snow', 'berry', '#d9698c', '눈 속에서도 붉게 익는 열매. 단맛이 강하다.');
+    add('binggyeoldol', '빙결돌', 'ing', 2, 'snow', 'ore', '#b9e6ff', '속이 얼어붙은 돌. 깨면 서늘한 기운이 퍼진다.');
+    add('seolmok', '설목', 'ing', 1, 'snow', 'wood', '#7d8fa3', '눈보라를 견딘 단단한 나무. 잘 타지 않는다.');
+    /* --- 고대 정글 --- */
+    add('yeoldaegwa', '열대과일', 'ing', 1, 'jungle', 'fruit', '#e8a33c', '나무 높은 곳에 열리는 달콤한 과일.');
+    add('huigwiyagcho', '희귀약초', 'ing', 3, 'jungle', 'herb', '#63c98a', '정글 깊은 곳에서만 자라는 귀한 약초.');
+    add('jeonggeulbeoseot', '정글버섯', 'ing', 2, 'jungle', 'mushroom', '#a86fd1', '보랏빛 갓을 가진 버섯. 향이 강하다.');
+    add('deongkulnamu', '덩굴나무', 'ing', 1, 'jungle', 'wood', '#6ea04b', '질긴 덩굴. 엮으면 아주 튼튼하다.');
+    add('yujeokjogak', '유적조각', 'ing', 3, 'jungle', 'relic', '#c9b07a', '고대 유적에서 떨어져 나온 문양 조각.');
+    /* --- 화산 지대 --- */
+    add('hwasanseok', '화산석', 'ing', 2, 'volcano', 'ore', '#7d5a55', '아직 따뜻한 화산암. 불을 오래 붙잡고 있다.');
+    add('yongamgwang', '용암광', 'ing', 3, 'volcano', 'ore', '#ff8a4a', '속에서 붉은 빛이 도는 광석.');
+    add('bulyeolmae', '불열매', 'ing', 1, 'volcano', 'berry', '#ff6b3d', '불꽃처럼 매운 열매. 먹으면 몸이 후끈해진다.');
+    add('jaeyagcho', '잿약초', 'ing', 2, 'volcano', 'herb', '#9a8f78', '재 위에서 자라는 약초. 쓴맛이 강하다.');
+    add('heugyoseok', '흑요석', 'ing', 2, 'volcano', 'ore', '#3a3a48', '검게 빛나는 유리질 돌.');
+    /* --- 천공 섬 --- */
+    add('gureumkkot', '구름꽃', 'ing', 2, 'sky', 'cloudflower', '#d9e8ff', '구름 사이에서 피는 푹신한 꽃.');
+    add('byeolbitgwang', '별빛광물', 'ing', 3, 'sky', 'ore', '#ffe08a', '별빛을 머금은 금빛 광물.');
+    add('haneulgwa', '하늘과일', 'ing', 1, 'sky', 'fruit', '#8fc9ff', '하늘섬에서만 열리는 투명한 과일.');
+    add('gureumbeoseot', '구름버섯', 'ing', 2, 'sky', 'mushroom', '#e6ecff', '구름처럼 폭신한 버섯. 씹으면 사라진다.');
+    add('seongundol', '성운석', 'ing', 3, 'sky', 'ore', '#b7a4ff', '은하수 조각이 박힌 돌.');
+    /* --- 특별 재료 (낮은 확률) --- */
+    add('byeoljinju', '별진주', 'special', 4, 'island', 'pearl', '#ffe9a8', '밤바다에서만 캐낼 수 있는 빛나는 진주.');
+    add('seolhwachae', '설화채', 'special', 4, 'snow', 'pearl', '#d8f4ff', '눈보라가 그친 뒤 얼음 밑에서 피는 꽃.');
+    add('jeonggeulsumgyeol', '정글숨결', 'special', 4, 'jungle', 'pearl', '#9cf0b4', '정글의 오래된 나무가 내려준 열매.');
+    add('bulssial', '불씨알', 'special', 4, 'volcano', 'pearl', '#ffb066', '꺼지지 않는 작은 불씨 덩어리.');
+    add('seonggwangal', '성광알', 'special', 4, 'sky', 'pearl', '#ffe6a0', '별이 지고 남긴 빛의 알.');
+  })();
+
+  /* 물고기 (생활 도감 — 물고기) */
+  const LIFE_FISH = {};
+  (function () {
+    const f = function (id, name, tier, biome, size, color, desc, opt) {
+      const o = opt || {};
+      LIFE_ITEM[id] = { id: id, name: name, kind: 'fish', tier: tier, biome: biome, shape: 'fish', color: color, desc: desc, size: size };
+      LIFE_FISH[id] = { id: id, tier: tier, biome: biome, size: size, w: o.w || [0, 30, 16, 7, 2][tier] || 8, night: !!o.night, rain: !!o.rain, snow: !!o.snow, only: o.only || null };
+    };
+    f('eunbitmulchi', '은빛물치', 1, 'island', '소', '#bcd8ea', '별빛 섬 물가에서 가장 흔한 물고기. 은빛 비늘이 물결을 닮았다.');
+    f('ppulkkumchi', '뿔꿈치', 1, 'island', '소', '#e0b062', '이마에 작은 뿔이 난 물고기. 겁이 많아 숨는 걸 좋아한다.');
+    f('noranbangul', '노란방울', 1, 'island', '소', '#f2d24e', '헤엄칠 때마다 방울 같은 소리를 내는 물고기.');
+    f('mudunkkotge', '무던꽃게', 2, 'island', '중', '#d2705a', '바위 틈에 사는 게. 집게가 꽃처럼 생겼다.');
+    f('byeolbitbi', '별빛비늘', 2, 'island', '중', '#8fb7ff', '밤에만 비늘이 별처럼 빛나는 물고기.', { night: true, only: 'night' });
+    f('eunbineulsongeo', '은비늘송어', 2, 'island', '중', '#9fc2d8', '비 오는 날 물 위로 솟구치는 송어.', { rain: true, only: 'rain' });
+    f('mugjibangeo', '무지개방어', 3, 'island', '대', '#e79ac8', '비늘마다 일곱 빛이 도는 귀한 물고기.');
+    f('simyeonnun', '심연눈', 3, 'island', '대', '#5f7fd6', '깊은 물 밑에서만 보이는 푸른 눈 모양의 물고기.', { night: true, only: 'night' });
+    f('byeoljogae', '별조개', 3, 'island', '소', '#ffe2a0', '밤에 열리는 조개. 속에서 별가루가 나온다.', { night: true });
+    f('hwanggoldol', '황금돌고기', 4, 'island', '대', '#ffd24e', '별빛 섬 어딘가에서만 한 번씩 잡힌다는 전설의 물고기.', { w: 0.6 });
+    f('eoreumchi', '얼음치', 1, 'snow', '소', '#c8ecff', '몸이 반투명한 물고기. 만지면 차갑다.');
+    f('nunkkotchi', '눈꽃치', 1, 'snow', '소', '#e8f6ff', '눈꽃 모양 지느러미를 가진 물고기.');
+    f('seorimulchi', '설리물치', 1, 'snow', '중', '#a7c8e0', '설원 호수 아래에서 느리게 헤엄친다.');
+    f('binghasongeo', '빙하송어', 2, 'snow', '중', '#8fd3e8', '얼음 밑 물길을 따라 오르는 송어.');
+    f('eolgolbangul', '얼골방울', 2, 'snow', '소', '#b3e2ff', '얼음 속에서 방울처럼 둥글게 굳은 물고기.', { night: true, only: 'night' });
+    f('seolryongbi', '설룡비늘', 3, 'snow', '대', '#d9f0ff', '설룡의 비늘처럼 길고 푸른 물고기.', { snow: true });
+    f('eolumbich', '얼음빛진주', 3, 'snow', '소', '#eaf8ff', '얼음 밑에서 빛나는 진주. 조개가 키워 낸다.');
+    f('yeoldaemulchi', '열대물치', 1, 'jungle', '소', '#7fc46a', '따뜻한 물에서 사는 작은 물고기.');
+    f('ipkkotchi', '잎꽃치', 1, 'jungle', '소', '#9bd96b', '지느러미가 잎사귀처럼 생겼다.');
+    f('jeonggeuljang', '정글장어', 1, 'jungle', '대', '#6a9b52', '물풀 사이를 미끄러지듯 지나는 장어.');
+    f('seupjigae', '습지게', 2, 'jungle', '중', '#c98a4b', '습지 진흙 속에 숨어 사는 게.', { night: true });
+    f('chorokbangeo', '초록방어', 2, 'jungle', '대', '#5fb88a', '정글 강에서 힘차게 헤엄치는 방어.');
+    f('hwanggeumbi', '황금비늘', 3, 'jungle', '대', '#ffd86a', '유적 근처 물가에서만 보이는 금빛 물고기.');
+    f('goyujeokjogae', '유적조개', 3, 'jungle', '소', '#d8c08a', '고대 유적 벽에 붙어 사는 조개.');
+    f('yongamchi', '용암치', 1, 'volcano', '소', '#ff8a5a', '뜨거운 물에서도 멀쩡한 물고기.');
+    f('bulkkotchi', '불꽃치', 1, 'volcano', '소', '#ffb04a', '지느러미가 불꽃처럼 흔들린다.');
+    f('jaetmulchi', '잿물치', 1, 'volcano', '중', '#9a8a80', '재가 섞인 물에서 사는 회색 물고기.');
+    f('hwayeombangul', '화염방울', 2, 'volcano', '소', '#ff7a3d', '만지면 따뜻한 방울 모양 물고기.');
+    f('yonggolbi', '용골비늘', 2, 'volcano', '대', '#e0a45a', '용의 뼈처럼 단단한 비늘을 가진 물고기.', { night: true, only: 'night' });
+    f('hwaryongbi', '화룡비늘', 3, 'volcano', '대', '#ff6a4a', '용암 호수 깊은 곳에 사는 붉은 물고기.');
+    f('yongamjogae', '용암조개', 3, 'volcano', '소', '#ff9a5a', '뜨거운 돌에 붙어 사는 조개.');
+    f('gureumchi', '구름치', 1, 'sky', '소', '#e2ecff', '구름처럼 하얀 물고기.');
+    f('byeolnalchi', '별날치', 1, 'sky', '소', '#ffe49a', '별빛을 등에 지고 날아오르는 물고기.');
+    f('barambangul', '바람방울', 1, 'sky', '소', '#cfe0ff', '바람을 타고 떠다니는 방울 물고기.');
+    f('gureumjogae', '구름조개', 2, 'sky', '소', '#eaf2ff', '구름 물가에 붙어 사는 조개.');
+    f('haneulbi', '하늘비늘', 2, 'sky', '중', '#a9c8ff', '비가 내리면 하늘에서 내려온다는 물고기.', { rain: true, only: 'rain' });
+    f('seongunbangeo', '성운방어', 3, 'sky', '대', '#b7a4ff', '성운이 비치는 물에서만 헤엄치는 물고기.', { night: true, only: 'night' });
+    f('byeoljinsu', '별진수', 3, 'sky', '소', '#ffe6a0', '별빛이 맺힌 물방울이 굳어 생긴 보석.');
+  })();
+
+  /* 요리 레시피 */
+  const LIFE_RECIPE = {
+    yagcho_cha:    { id: 'yagcho_cha', name: '약초차', ing: { yagcho: 2 }, heal: 0.15, friend: 1, desc: '따뜻하게 우려낸 약초차. 몸이 천천히 회복된다.', kind: 'heal' },
+    yeolmae_jam:   { id: 'yeolmae_jam', name: '열매잼', ing: { yeolmae: 3 }, heal: 0.05, friend: 3, desc: '새콤달콤한 잼. 몬스터들이 아주 좋아한다.', kind: 'friend' },
+    beoseot_gui:   { id: 'beoseot_gui', name: '버섯구이', ing: { beoseot: 2, namu: 1 }, heal: 0.20, friend: 1, desc: '모닥불에 노릇하게 구운 버섯.', kind: 'heal' },
+    kkot_hwachae:  { id: 'kkot_hwachae', name: '꽃화채', ing: { kkot: 2, yeolmae: 1 }, heal: 0.10, friend: 2, desc: '들꽃을 띄운 화채. 향이 좋아 마음이 풀어진다.', kind: 'friend' },
+    eunbit_gui:    { id: 'eunbit_gui', name: '은빛물치구이', ing: { eunbitmulchi: 2 }, heal: 0.30, friend: 2, desc: '은빛물치를 통째로 구운 요리. 살이 부드럽다.', kind: 'heal' },
+    haemul_jjigae: { id: 'haemul_jjigae', name: '해물찌개', ing: { eunbitmulchi: 1, mudunkkotge: 1, yagcho: 1 }, heal: 0.55, friend: 2, desc: '물가 재료를 아낌없이 넣은 얼큰한 찌개.', kind: 'heal', unlock: { fish: 3 } },
+    byeolbit_hoe:  { id: 'byeolbit_hoe', name: '별빛회', ing: { byeolbitbi: 1, kkot: 1 }, heal: 0.25, friend: 6, desc: '별빛비늘을 얇게 저민 회. 캠프에서 나눠 먹기 좋다.', kind: 'camp', unlock: { fish: 5 } },
+    seolryong_tang: { id: 'seolryong_tang', name: '설룡탕', ing: { seolryongbi: 1, eoreumyagcho: 2 }, heal: 0.60, friend: 3, desc: '설룡비늘을 우린 맑은 탕. 몸속까지 따뜻해진다.', kind: 'heal', unlock: { biomeFish: 'snow' } },
+    jeonggeul_juice: { id: 'jeonggeul_juice', name: '정글주스', ing: { yeoldaegwa: 2 }, heal: 0.15, friend: 1, explore: 'enc', desc: '열대과일을 갈아 만든 주스. 몸이 가벼워진다.', kind: 'explore' },
+    yongam_juk:    { id: 'yongam_juk', name: '용암죽', ing: { bulyeolmae: 2, hwasanseok: 1 }, heal: 0.20, friend: 1, explore: 'enc2', desc: '불열매를 눌여 만든 죽. 몸이 후끈 달아오른다.', kind: 'explore', unlock: { biomeGather: 'volcano' } },
+    gureum_soup:   { id: 'gureum_soup', name: '구름수프', ing: { gureumkkot: 1, haneulgwa: 1 }, heal: 0.20, friend: 2, camp: true, desc: '구름꽃을 우린 몽글한 수프. 캠프 휴식이 깊어진다.', kind: 'camp', unlock: { biomeGather: 'sky' } },
+    byeolbit_ppang: { id: 'byeolbit_ppang', name: '별빛식빵', ing: { byeolbitgwang: 1, yeolmae: 2 }, heal: 0.25, friend: 2, desc: '별빛광물 가루를 넣은 빵. 은은하게 빛난다.', kind: 'heal', unlock: { biomeGather: 'sky' } },
+    seongun_dessert: { id: 'seongun_dessert', name: '성운디저트', ing: { seongundol: 1, gureumkkot: 1 }, heal: 0.10, friend: 4, desc: '성운석을 갈아 넣은 디저트. 입안에서 별이 톡톡 터진다.', kind: 'friend', unlock: { biomeFish: 'sky' } },
+    yujeok_jeongchan: { id: 'yujeok_jeongchan', name: '유적정찬', ing: { yujeokjogak: 1, huigwiyagcho: 1, jeonggeulbeoseot: 2 }, heal: 0.30, friend: 3, explore: 'enc', desc: '정글의 귀한 재료를 모아 차린 정찬.', kind: 'explore', unlock: { biomeGather: 'jungle' } },
+    byeoljinju_jelly: { id: 'byeoljinju_jelly', name: '별진주젤리', ing: { byeoljinju: 1, haneulgwa: 1 }, heal: 0.15, friend: 5, special: true, desc: '별진주를 넣은 투명한 젤리. 특별한 반응을 이끌어 낸다.', kind: 'special', unlock: { special: 1 } },
+    seolhwa_sorbet: { id: 'seolhwa_sorbet', name: '설화소르베', ing: { seolhwachae: 1, seoryeolmae: 2 }, heal: 0.20, friend: 5, camp: true, special: true, desc: '설화채로 만든 눈처럼 시원한 소르베.', kind: 'camp', unlock: { special: 1 } }
+  };
+
+  /* 캠프 장식 */
+  const LIFE_DECO = {
+    tent:       { id: 'tent', name: '기본 텐트', shape: 'tent', desc: '별빛 섬 모험가의 첫 텐트. 비바람을 막아 준다.', how: '기본 제공', unlock: { default: 1 } },
+    campfire:   { id: 'campfire', name: '모닥불', shape: 'fire', desc: '캠프의 중심. 몬스터들이 이 불가를 둘러앉는다.', how: '기본 제공', unlock: { default: 1 } },
+    mat:        { id: 'mat', name: '돗자리', shape: 'mat', desc: '바닥에 펴는 두툼한 돗자리.', how: '기본 제공', unlock: { default: 1 } },
+    chair:      { id: 'chair', name: '나무 의자', shape: 'chair', desc: '직접 깎은 작은 의자.', how: '요리 3회', unlock: { cook: 3 } },
+    table:      { id: 'table', name: '나무 테이블', shape: 'table', desc: '요리를 올려 두는 낮은 상.', how: '낚시 5회', unlock: { fish: 5 } },
+    lamp:       { id: 'lamp', name: '캠프 램프', shape: 'lamp', desc: '밤 캠프를 밝히는 따뜻한 등.', how: '밤 캠프 이벤트', unlock: { evNight: 1 } },
+    flowerpot:  { id: 'flowerpot', name: '화분', shape: 'pot', desc: '들꽃을 심어 둔 작은 화분.', how: '채집 10회', unlock: { gather: 10 } },
+    flag:       { id: 'flag', name: '캠프 깃발', shape: 'flag', desc: '별빛 문양이 새겨진 깃발.', how: '캠프 5회', unlock: { camp: 5 } },
+    starlantern: { id: 'starlantern', name: '별빛 등불', shape: 'lantern', desc: '별가루가 담긴 등불. 밤에 은은하게 빛난다.', how: '물고기 도감 30%', unlock: { dexFish: 30 } },
+    starrug:    { id: 'starrug', name: '별자리 러그', shape: 'rug', desc: '별자리 무늬가 놓인 포근한 러그.', how: '요리 도감 40%', unlock: { dexCook: 40 } },
+    fountain:   { id: 'fountain', name: '작은 분수', shape: 'fountain', desc: '졸졸 물소리가 나는 작은 분수.', how: '채집 도감 40%', unlock: { dexGather: 40 } },
+    snowlantern: { id: 'snowlantern', name: '눈등불', shape: 'snowlamp', desc: '설원에서 줍는 얼음 등. 차갑게 빛난다.', how: '설원 물고기 3종', unlock: { fishBiome: ['snow', 3] } },
+    junglepot:  { id: 'junglepot', name: '정글 화분', shape: 'junglepot', desc: '덩굴이 감긴 큰 화분.', how: '정글 채집 5회', unlock: { gatherBiome: ['jungle', 5] } },
+    skymobile:  { id: 'skymobile', name: '천공 모빌', shape: 'mobile', desc: '구름과 별이 매달린 모빌.', how: '천공 물고기 3종', unlock: { fishBiome: ['sky', 3] } },
+    moncushion: { id: 'moncushion', name: '몬스터 쿠션', shape: 'cushion', desc: '몬스터가 몸을 맡기는 폭신한 쿠션.', how: '전용 캠프 이벤트 1회', unlock: { uniqueEvent: 1 } },
+    guardianstatue: { id: 'guardianstatue', name: '수호자 석상', shape: 'statue', desc: '작은 수호자 석상. 캠프를 지켜 주는 기분이 든다.', how: '생활 도감 50%', unlock: { dexAll: 50 } }
+  };
+
+  /* 캠프 기본 배치 칸 (장식 최대 8개) */
+  const LIFE_DECO_SLOTS = [
+    { x: 0.20, y: 0.62 }, { x: 0.32, y: 0.72 }, { x: 0.50, y: 0.66 }, { x: 0.68, y: 0.72 },
+    { x: 0.80, y: 0.62 }, { x: 0.26, y: 0.50 }, { x: 0.74, y: 0.50 }, { x: 0.50, y: 0.82 }
+  ];
+
+  /* 채집 오브젝트 — 바이옴별 */
+  const LIFE_GATHER = {
+    island: [
+      { id: 'herb', name: '약초', shape: 'herb', items: [['yagcho', 7], ['kkot', 2]] },
+      { id: 'berrybush', name: '열매덤불', shape: 'berry', items: [['yeolmae', 7], ['beoseot', 2]] },
+      { id: 'mushroom', name: '숲버섯', shape: 'mushroom', items: [['beoseot', 7], ['yagcho', 2]] },
+      { id: 'branch', name: '나뭇가지', shape: 'wood', items: [['namu', 8], ['yeolmae', 1]] },
+      { id: 'stone', name: '돌무더기', shape: 'ore', items: [['jinsudol', 4], ['namu', 2]] }
+    ],
+    snow: [
+      { id: 'snowflower', name: '눈꽃', shape: 'snowflower', items: [['nunkkot', 6], ['binggyeoldol', 2]] },
+      { id: 'icesnowherb', name: '얼음약초', shape: 'herb', items: [['eoreumyagcho', 6], ['nunkkot', 1]] },
+      { id: 'snowberry', name: '설열매', shape: 'berry', items: [['seoryeolmae', 7], ['seolmok', 1]] },
+      { id: 'iceore', name: '빙결돌', shape: 'ore', items: [['binggyeoldol', 5], ['seolmok', 1]] },
+      { id: 'snowwood', name: '설목', shape: 'wood', items: [['seolmok', 7], ['seoryeolmae', 1]] }
+    ],
+    jungle: [
+      { id: 'tropicalfruit', name: '열대과일', shape: 'fruit', items: [['yeoldaegwa', 7], ['jeonggeulbeoseot', 1]] },
+      { id: 'rareherb', name: '희귀약초', shape: 'herb', items: [['huigwiyagcho', 4], ['yeoldaegwa', 2]] },
+      { id: 'junglemushroom', name: '정글버섯', shape: 'mushroom', items: [['jeonggeulbeoseot', 6], ['huigwiyagcho', 1]] },
+      { id: 'vine', name: '덩굴나무', shape: 'wood', items: [['deongkulnamu', 7], ['yeoldaegwa', 1]] },
+      { id: 'relic', name: '유적조각', shape: 'relic', items: [['yujeokjogak', 3], ['deongkulnamu', 2]] }
+    ],
+    volcano: [
+      { id: 'volcanicrock', name: '화산석', shape: 'ore', items: [['hwasanseok', 6], ['heugyoseok', 2]] },
+      { id: 'lavamineral', name: '용암광', shape: 'ore', items: [['yongamgwang', 3], ['hwasanseok', 2]] },
+      { id: 'fireberry', name: '불열매', shape: 'berry', items: [['bulyeolmae', 7], ['jaeyagcho', 1]] },
+      { id: 'ashherb', name: '잿약초', shape: 'herb', items: [['jaeyagcho', 6], ['bulyeolmae', 1]] },
+      { id: 'obsidian', name: '흑요석', shape: 'relic', items: [['heugyoseok', 6], ['yongamgwang', 1]] }
+    ],
+    sky: [
+      { id: 'cloudflower', name: '구름꽃', shape: 'cloudflower', items: [['gureumkkot', 6], ['seongundol', 1]] },
+      { id: 'starmineral', name: '별빛광물', shape: 'ore', items: [['byeolbitgwang', 4], ['seongundol', 2]] },
+      { id: 'skyfruit', name: '하늘과일', shape: 'fruit', items: [['haneulgwa', 7], ['gureumkkot', 1]] },
+      { id: 'cloudmushroom', name: '구름버섯', shape: 'mushroom', items: [['gureumbeoseot', 6], ['haneulgwa', 1]] },
+      { id: 'nebulaestone', name: '성운석', shape: 'ore', items: [['seongundol', 5], ['byeolbitgwang', 1]] }
+    ]
+  };
+  const LIFE_SPECIAL_GATHER = { island: 'byeoljinju', snow: 'seolhwachae', jungle: 'jeonggeulsumgyeol', volcano: 'bulssial', sky: 'seonggwangal' };
+
+  /* 몬스터 교감 반응 — 성격(특성)·속성에 맞춘 대사 변주 */
+  const LIFE_CARE_ACTIONS = [
+    { id: 'pet', name: '쓰다듬기', icon: '🤲', desc: '머리와 등을 천천히 쓰다듬는다', friend: 1 },
+    { id: 'feed', name: '먹이 주기', icon: '🍖', desc: '요리나 재료를 건넨다', friend: 0 },
+    { id: 'play', name: '놀아주기', icon: '🎾', desc: '작은 공을 굴려 함께 논다', friend: 1 },
+    { id: 'rest', name: '휴식시키기', icon: '💤', desc: '돗자리에서 쉬게 한다', friend: 1 },
+    { id: 'talk', name: '대화하기', icon: '💬', desc: '오늘 있었던 일을 이야기한다', friend: 1 }
+  ];
+
+  const LIFE_MOODS = [
+    { icon: '😴', name: '졸림', line: '눈꺼풀이 무겁게 내려온다. 모닥불이 따뜻해서 그런가 보다.' },
+    { icon: '🥺', name: '먹이 기다림', line: '자꾸 내 가방 쪽을 힐끔거린다. 뭔가 나올 줄 아는 모양이다.' },
+    { icon: '🤔', name: '호기심', line: '고개를 갸웃하며 내 손과 캠프 도구를 번갈아 본다.' },
+    { icon: '😆', name: '장난침', line: '꼬리를 흔들며 놀아 달라는 듯 내 발등을 콕콕 찌른다.' },
+    { icon: '🥰', name: '기뻐함', line: '내가 이름을 부르자 온몸으로 기뻐한다.' }
+  ];
+  const LIFE_CARE_LINES = {
+    pet: ['…(눈을 감고 머리를 손바닥에 기댄다)', '목덜미를 긁어 주자 다리가 저절로 흔들린다', '쓰다듬는 손길을 따라 고개를 움직인다', '손바닥을 밀어내다가 다시 머리를 들이민다', '털 사이에서 따뜻한 냄새가 난다'],
+    feed: ['냄새를 맡더니 꼬리를 세차게 흔든다', '한 입 먹고는 눈이 동그래져 다시 쳐다본다', '냠냠, 소리를 내며 먹어 치운다', '먹다 말고 내 손가락까지 핥는다', '그릇을 코로 밀어 더 달라고 한다'],
+    play: ['공을 쫓아 폴짝 뛰어오른다', '공을 물고 오더니 자랑하듯 내 발치에 놓는다', '빙글빙글 돌다가 넘어져도 웃는 것 같다', '공을 머리 위로 던져 달라며 뛴다', '내 뒤로 숨었다가 다시 튀어나온다'],
+    rest: ['돗자리 위에서 몸을 둥글게 말고 눕는다', '하품을 크게 하고 코를 골기 시작한다', '눈을 반쯤 감고 발끝을 살짝 움직인다', '꼬리를 배 위로 감고 새근새근 잔다', '내 무릎을 베고 눈을 감는다'],
+    talk: ['고개를 갸웃하며 내 말을 끝까지 듣는다', '가끔 “끄응” 하고 대답한다', '말이 끝나자 손등에 이마를 톡 부딪친다', '내 말을 따라 하듯 짧게 울어 본다', '한참 듣다가 내 옆에 턱을 괸다']
+  };
+
+  const LIFE_MOOD_LINES = {
+    cold: ['아직은 거리를 두고 나를 살핀다.', '다가가면 한 발 물러선다.'],
+    warm: ['내 곁에 와서 앉는다.', '이름을 부르면 고개를 든다.'],
+    trust: ['손을 핥고 옆에 바짝 붙는다.', '내 가방 냄새를 맡으며 따라온다.'],
+    heart: ['품에 파고들어 눈을 감는다.', '내가 움직이면 눈으로만 따라온다.'],
+    family: ['내가 어디를 가든 먼저 앞을 막아선다.', '한참을 안고 있어도 가만히 있다.']
+  };
+
+  /* 봉식 · 코코 · 미쯔 · 아리 전용 캠프 이벤트 (진화 단계 1/2/3) */
+  const LIFE_STAR_EVENTS = {
+    bongsik: {
+      name: '봉식', icon: '❄️',
+      stage1: { title: '눈밭의 첫 발자국', lines: ['봉식이 모닥불 옆 눈을 앞발로 파헤친다.', '작은 눈구덩이에 몸을 말고, 내 쪽으로 눈을 한 번 굴린다. “여기, 같이.”'], mood: 'cold' },
+      stage2: { title: '서리 갈기의 파수꾼', lines: ['설백봉식이 바람 냄새를 맡더니 캠프 바깥을 한 바퀴 돈다.', '돌아와서는 내 등 뒤에 앉아, 등을 기대 오는 바람을 막아 준다.'], mood: 'trust' },
+      stage3: { title: '극광의 맹세', lines: ['극광설랑의 다섯 꼬리가 캠프 위로 펼쳐진다.', '초록빛 오로라가 모닥불 불꽃과 섞이며 밤하늘에 이름을 새긴다. “네가 내 겨울이야.”'], mood: 'family' }
+    },
+    koko: {
+      name: '코코', icon: '⚡',
+      stage1: { title: '지직, 솜털 스파크', lines: ['코코가 모닥불 옆에서 몸을 털자 곱슬 솜털에 불티가 톡톡 튄다.', '놀란 내 손을 빤히 보다가, 작은 뿔로 손등을 콕 찌른다.'], mood: 'cold' },
+      stage2: { title: '뇌명의 폼폼', lines: ['뇌명코코가 이마의 뿔에 빛을 모아 캠프 램프에 얹는다.', '은은한 전구 빛이 캠프를 감싸고, 코코는 만족한 듯 꼬리를 흔든다.'], mood: 'trust' },
+      stage3: { title: '번개고양이의 밤', lines: ['뇌적코코의 등에 번개 무늬가 밤새 깜빡인다.', '몸에서 뿜은 빛이 별가루처럼 흩어져 캠프 위를 덮는다. “내 빛은 여기서만 켤 거야.”'], mood: 'family' }
+    },
+    mitsu: {
+      name: '미쯔', icon: '🌙',
+      stage1: { title: '달빛 아래 두 갈래 꼬리', lines: ['미쯔가 모닥불에서 조금 떨어진 어둠 속에 앉아 달을 올려다본다.', '내가 옆에 앉자, 꼬리 끝을 조용히 내 무릎에 얹는다.'], mood: 'cold' },
+      stage2: { title: '월영의 그림자', lines: ['월영미쯔가 캠프의 불빛을 등지고 서자, 그림자가 달빛 쪽으로 길게 늘어진다.', '그림자 끝에서 조용한 목소리 같은 것이 들린다. “오늘도 와 줬구나.”'], mood: 'trust' },
+      stage3: { title: '월신의 초대', lines: ['월신미쯔의 눈이 노랗게 켜지고, 캠프 위로 달빛 사다리가 내려온다.', '미쯔가 한 걸음 오르다 돌아보며 기다린다. “너와 함께면 어디든.”'], mood: 'family' }
+    },
+    ari: {
+      name: '아리', icon: '🛡️',
+      stage1: { title: '작은 파수꾼', lines: ['아리가 내 배낭 위에 올라가 캠프 입구를 살핀다.', '작은 몸으로 앞을 막아서며 “내가 지킨다”고 말하는 듯하다.'], mood: 'cold' },
+      stage2: { title: '수호견의 자리', lines: ['수호견아리가 캠프 둘레를 천천히 돌며 냄새를 확인한다.', '돌아와서는 내 발치에 앉아, 어깨를 내 무릎에 기댄다.'], mood: 'trust' },
+      stage3: { title: '수호왕의 잠', lines: ['수호왕아리의 갈기가 밤바람에 크게 흔들린다.', '울타리 밖을 한 번 쳐다본 뒤, 내 품에 몸을 맡기고 눈을 감는다. “지켜 줄게. 오늘은 내가 쉴게.”'], mood: 'family' }
+    }
+  };
+
+  /* 일반 캠프 이벤트 */
+  const LIFE_CAMP_EVENTS = [
+    { id: 'approach', name: '먼저 다가오기', once: false, cool: 90000 },
+    { id: 'fireside', name: '모닥불 주변 휴식', once: false, cool: 120000 },
+    { id: 'playful', name: '몬스터끼리 장난치기', once: false, cool: 150000 },
+    { id: 'highfriend', name: '고친밀도 특별 행동', once: false, cool: 180000 },
+    { id: 'night', name: '밤 전용 특별 대화', once: false, cool: 240000 },
+    { id: 'food', name: '특정 음식 반응', once: false, cool: 60000 }
+  ];
+
+  /* ============================================================
+     v22.8 STEP 13 : 생활형 콘텐츠 · 몬스터 교감 (Life)
+     · 캠프 · 돌보기 · 낚시 · 채집 · 요리 · 생활 도감 · 장식 · 특별 이벤트
+     · 전투·포획·진화·기존 친밀도 데이터는 그대로 두고 위에 얹기만 한다.
+     ============================================================ */
+  const Life = (function () {
+    'use strict';
+
+    const GATHER_COOL = 8 * 60 * 1000;      /* 채집 오브젝트 재생성 */
+    const CAMP_REST_COOL = 10 * 60 * 1000;  /* 캠프 휴식 */
+    const FISH_ZONE_BASE = 0.17;
+    let lastSave = 0;
+    let cookLock = 0;
+    let campRaf = 0;
+    let campSheetTitle = '';
+    let campFx = null;
+    let campT = 0;
+    let campNextIdle = 0;
+    let fishRaf = 0;
+    let fishState = null;
+    let fishChoiceOpen = false;
+    let lastCare = null;
+    let lastNodeHint = 0;
+    const nodeCache = {};
+    const iconCache = {};
+
+    function todayKey() {
+      try {
+        const d = new Date();
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      } catch (e) { return 'day'; }
+    }
+    function save(force) {
+      const now = Date.now();
+      if (!force && now - lastSave < 900) return;
+      lastSave = now;
+      try { saveGame(true); } catch (e) { }
+    }
+
+    /* ---------------- 상태 ---------------- */
+    function def() {
+      if (!Game.life || typeof Game.life !== 'object' || Array.isArray(Game.life)) Game.life = {};
+      const L = Game.life;
+      if (typeof L.v !== 'number') L.v = 1;
+      if (!L.inv || typeof L.inv !== 'object' || Array.isArray(L.inv)) L.inv = {};
+      if (!L.food || typeof L.food !== 'object' || Array.isArray(L.food)) L.food = {};
+      if (!L.disc || typeof L.disc !== 'object' || Array.isArray(L.disc)) L.disc = {};
+      if (!L.gather || typeof L.gather !== 'object' || Array.isArray(L.gather)) L.gather = {};
+      if (!L.count || typeof L.count !== 'object' || Array.isArray(L.count)) L.count = {};
+      ['fish', 'gather', 'cook', 'care', 'camp', 'feed', 'rest', 'event'].forEach(function (k) {
+        if (typeof L.count[k] !== 'number' || !isFinite(L.count[k])) L.count[k] = 0;
+      });
+      if (!L.deco || typeof L.deco !== 'object' || Array.isArray(L.deco)) L.deco = {};
+      if (!L.deco.owned || typeof L.deco.owned !== 'object' || Array.isArray(L.deco.owned)) L.deco.owned = { tent: 1, campfire: 1, mat: 1 };
+      if (!L.deco.seen || typeof L.deco.seen !== 'object' || Array.isArray(L.deco.seen)) L.deco.seen = {};
+      if (!L.events || typeof L.events !== 'object' || Array.isArray(L.events)) L.events = {};
+      if (!L.rewards || typeof L.rewards !== 'object' || Array.isArray(L.rewards)) L.rewards = {};
+      if (!L.recipes || typeof L.recipes !== 'object' || Array.isArray(L.recipes)) L.recipes = {};
+      if (!L.ach || typeof L.ach !== 'object' || Array.isArray(L.ach)) L.ach = {};
+      if (!L.tool || typeof L.tool !== 'object' || Array.isArray(L.tool)) L.tool = { rod: 0, basket: 0 };
+      if (typeof L.tool.rod !== 'number') L.tool.rod = 0;
+      if (typeof L.tool.basket !== 'number') L.tool.basket = 0;
+      if (L.camp !== null && (typeof L.camp !== 'object' || Array.isArray(L.camp))) L.camp = null;
+      if (L.camp) {
+        if (typeof L.camp.map !== 'string') L.camp = null;
+        else {
+          L.camp.x = L.camp.x | 0; L.camp.y = L.camp.y | 0;
+          if (!Array.isArray(L.camp.deco)) L.camp.deco = [];
+        }
+      }
+      if (typeof L.restAt !== 'number') L.restAt = 0;
+      if (typeof L.firstAt !== 'number') L.firstAt = 0;
+      if (L.buff && typeof L.buff !== 'object') L.buff = null;
+      if (typeof L.dexFishReward !== 'number') L.dexFishReward = 0;
+      if (typeof L.dexGatherReward !== 'number') L.dexGatherReward = 0;
+      if (typeof L.dexCookReward !== 'number') L.dexCookReward = 0;
+      if (typeof L.dexDecoReward !== 'number') L.dexDecoReward = 0;
+      if (!L.firstAt) L.firstAt = Date.now();
+      return L;
+    }
+    function L() { return def(); }
+    /* v22.8 : 친밀도 하루 한도를 세이브에도 남긴다 (기기 이동 시에도 유지) */
+    function noteSpend() {
+      const l = def();
+      let n = l.care && l.care.n ? l.care.n : 0;
+      try { if (typeof FieldMons !== 'undefined' && FieldMons.state) n = FieldMons.state().n; } catch (e) { }
+      l.care = { day: todayKey(), n: n | 0 };
+    }
+    try { window.__MA_LIFE_NOTE = noteSpend; } catch (e) { }
+    function countOf(id) { return L().inv[id] | 0; }
+    function foodOf(id) { return L().food[id] | 0; }
+
+    function areaName(id) { return (AREA_BY_ID[id] && AREA_BY_ID[id].name) || '이곳'; }
+    function biomeOf(id) {
+      const d = AREA_BY_ID[id];
+      if (!d) return 'island';
+      const p = String(d.pool || '');
+      if (p.indexOf('snow_') === 0) return 'snow';
+      if (p.indexOf('jungle_') === 0) return 'jungle';
+      if (p.indexOf('volcano_') === 0) return 'volcano';
+      if (p.indexOf('sky_') === 0) return 'sky';
+      const th = d.theme;
+      if (th === 'ice' || th === 'crystal') return 'snow';
+      if (th === 'fire' || th === 'magma') return 'volcano';
+      if (th === 'sky') return 'sky';
+      return 'island';
+    }
+    function biomeName(b) { return LIFE_BIOME_NAME[b] || '별빛 섬'; }
+
+    /* ---------------- 도감 기록 ---------------- */
+    function markDisc(id) {
+      const l = L();
+      if (!l.disc[id]) {
+        l.disc[id] = { area: Game.map, at: Date.now() };
+        return true;
+      }
+      return false;
+    }
+    function discOf(id) { return L().disc[id] || null; }
+    function fmtDate(ts) {
+      try {
+        const d = new Date(ts);
+        return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+      } catch (e) { return ''; }
+    }
+    function tierStars(t) { return '★'.repeat(clamp(t | 0, 1, 4)); }
+    function tierName(t) { return ['', '흔함', '조금 귀함', '희귀', '특별'][clamp(t | 0, 1, 4)]; }
+
+    /* ---------------- 아이콘 ---------------- */
+    function hexToRgb(h) {
+      const s = String(h || '#9ab').replace('#', '');
+      const v = s.length === 3 ? s[0] + s[0] + s[1] + s[1] + s[2] + s[2] : s;
+      return [parseInt(v.slice(0, 2), 16) || 150, parseInt(v.slice(2, 4), 16) || 160, parseInt(v.slice(4, 6), 16) || 170];
+    }
+    function shade(c, d) {
+      const rgb = hexToRgb(c);
+      return 'rgb(' + clamp(rgb[0] + d, 0, 255) + ',' + clamp(rgb[1] + d, 0, 255) + ',' + clamp(rgb[2] + d, 0, 255) + ')';
+    }
+    function drawItemShape(g, item, S) {
+      const c = item.color || '#9ab';
+      const dark = shade(c, -46), light = shade(c, 40);
+      g.save();
+      g.translate(S / 2, S / 2);
+      const u = S / 48;
+      const sh = item.shape || 'herb';
+      g.lineJoin = 'round'; g.lineCap = 'round';
+      if (sh === 'fish') {
+        const big = item.size === '대' ? 1.18 : item.size === '중' ? 1.04 : 0.92;
+        g.scale(big * u, big * u);
+        g.fillStyle = 'rgba(20,32,60,.16)';
+        g.beginPath(); g.ellipse(0, 15, 15, 4, 0, 0, Math.PI * 2); g.fill();
+        g.save();
+        g.rotate(-0.12);
+        g.fillStyle = c;
+        g.beginPath(); g.ellipse(0, 0, 13, 9, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = dark;
+        g.beginPath(); g.moveTo(-11, 0); g.lineTo(-20, -8); g.lineTo(-18, 0); g.lineTo(-20, 8); g.closePath(); g.fill();
+        g.fillStyle = light;
+        g.beginPath(); g.moveTo(-2, -8); g.lineTo(3, -15); g.lineTo(9, -7); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(0, 8); g.lineTo(5, 13); g.lineTo(9, 7); g.closePath(); g.fill();
+        g.fillStyle = 'rgba(255,255,255,.45)';
+        g.beginPath(); g.ellipse(-3, -3, 5, 2.4, -0.3, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#1a2238';
+        g.beginPath(); g.arc(8, -2, 1.5, 0, Math.PI * 2); g.fill();
+        g.restore();
+      } else if (sh === 'herb') {
+        g.fillStyle = '#7a5b34'; g.fillRect(-1.5 * u, 2 * u, 3 * u, 14 * u);
+        g.fillStyle = c;
+        [[-9, -2], [8, -4], [-7, 6], [7, 4], [0, -10]].forEach(function (p, i) {
+          g.save(); g.rotate(p[0] > 0 ? 0.5 : -0.5);
+          g.beginPath(); g.ellipse(p[0] * u, p[1] * u, 7.5 * u, 4 * u, i % 2 ? 0.4 : -0.4, 0, Math.PI * 2); g.fill();
+          g.restore();
+        });
+        g.fillStyle = light;
+        g.beginPath(); g.ellipse(0, -9 * u, 4 * u, 2 * u, 0, 0, Math.PI * 2); g.fill();
+      } else if (sh === 'flower' || sh === 'snowflower' || sh === 'cloudflower') {
+        const petals = sh === 'snowflower' ? 6 : 5;
+        g.strokeStyle = '#5f9a5a'; g.lineWidth = 2 * u;
+        g.beginPath(); g.moveTo(0, 18 * u); g.lineTo(0, 0); g.stroke();
+        for (let i = 0; i < petals; i++) {
+          const a = (i / petals) * Math.PI * 2 - Math.PI / 2;
+          g.fillStyle = i % 2 ? light : c;
+          g.beginPath(); g.ellipse(Math.cos(a) * 8 * u, Math.sin(a) * 8 * u, 6.5 * u, 4.6 * u, a, 0, Math.PI * 2); g.fill();
+        }
+        g.fillStyle = sh === 'snowflower' ? '#eaf8ff' : '#ffd76a';
+        g.beginPath(); g.arc(0, 0, 4 * u, 0, Math.PI * 2); g.fill();
+        g.fillStyle = 'rgba(255,255,255,.5)';
+        g.beginPath(); g.arc(-1.4 * u, -1.4 * u, 1.6 * u, 0, Math.PI * 2); g.fill();
+      } else if (sh === 'berry') {
+        g.fillStyle = '#4d7a3a';
+        g.beginPath(); g.ellipse(-9 * u, -10 * u, 8 * u, 4 * u, -0.5, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.ellipse(9 * u, -8 * u, 7 * u, 3.6 * u, 0.5, 0, Math.PI * 2); g.fill();
+        g.fillStyle = c;
+        [[-6, 3], [5, 4], [-1, 10]].forEach(function (p) {
+          g.beginPath(); g.arc(p[0] * u, p[1] * u, 6 * u, 0, Math.PI * 2); g.fill();
+        });
+        g.fillStyle = 'rgba(255,255,255,.42)';
+        g.beginPath(); g.arc(-7.6 * u, 1 * u, 1.8 * u, 0, Math.PI * 2); g.fill();
+      } else if (sh === 'mushroom') {
+        g.fillStyle = '#f0e6d2';
+        g.fillRect(-4 * u, 0, 8 * u, 14 * u);
+        g.fillStyle = c;
+        g.beginPath(); g.ellipse(0, 0, 14 * u, 10 * u, 0, Math.PI, 0); g.fill();
+        g.fillStyle = 'rgba(255,255,255,.55)';
+        g.beginPath(); g.arc(-5 * u, -4 * u, 2.2 * u, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.arc(5 * u, -2 * u, 1.6 * u, 0, Math.PI * 2); g.fill();
+      } else if (sh === 'ore' || sh === 'relic') {
+        g.fillStyle = dark;
+        g.beginPath(); g.moveTo(-13 * u, 12 * u); g.lineTo(-9 * u, -8 * u); g.lineTo(0, -14 * u); g.lineTo(9 * u, -7 * u); g.lineTo(13 * u, 12 * u); g.closePath(); g.fill();
+        g.fillStyle = c;
+        g.beginPath(); g.moveTo(-8 * u, 10 * u); g.lineTo(-4 * u, -6 * u); g.lineTo(3 * u, -10 * u); g.lineTo(8 * u, 6 * u); g.closePath(); g.fill();
+        g.fillStyle = 'rgba(255,255,255,.5)';
+        g.beginPath(); g.moveTo(-2 * u, -8 * u); g.lineTo(2 * u, -7 * u); g.lineTo(1 * u, 2 * u); g.closePath(); g.fill();
+        g.fillStyle = light;
+        g.beginPath(); g.arc(8 * u, -11 * u, 1.8 * u, 0, Math.PI * 2); g.fill();
+      } else if (sh === 'wood') {
+        g.strokeStyle = c; g.lineWidth = 4 * u;
+        g.beginPath(); g.moveTo(-13 * u, 8 * u); g.lineTo(12 * u, -4 * u); g.stroke();
+        g.strokeStyle = dark; g.lineWidth = 3.4 * u;
+        g.beginPath(); g.moveTo(-11 * u, -4 * u); g.lineTo(12 * u, 9 * u); g.stroke();
+        g.strokeStyle = light; g.lineWidth = 1.6 * u;
+        g.beginPath(); g.moveTo(-12 * u, -3 * u); g.lineTo(9 * u, 7 * u); g.stroke();
+      } else if (sh === 'fruit') {
+        g.fillStyle = c;
+        g.beginPath(); g.arc(0, 3 * u, 12 * u, 0, Math.PI * 2); g.fill();
+        g.fillStyle = light;
+        g.beginPath(); g.arc(-4 * u, -2 * u, 4 * u, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = '#4d7a3a'; g.lineWidth = 2 * u;
+        g.beginPath(); g.moveTo(0, -9 * u); g.lineTo(2 * u, -15 * u); g.stroke();
+        g.fillStyle = '#5faa52';
+        g.beginPath(); g.ellipse(6 * u, -13 * u, 5 * u, 2.6 * u, 0.5, 0, Math.PI * 2); g.fill();
+      } else if (sh === 'pearl') {
+        g.fillStyle = 'rgba(120,150,220,.18)';
+        g.beginPath(); g.arc(0, 0, 16 * u, 0, Math.PI * 2); g.fill();
+        g.fillStyle = c;
+        g.beginPath(); g.arc(0, 1 * u, 11 * u, 0, Math.PI * 2); g.fill();
+        g.fillStyle = 'rgba(255,255,255,.85)';
+        g.beginPath(); g.arc(-4 * u, -3 * u, 3.6 * u, 0, Math.PI * 2); g.fill();
+        g.fillStyle = 'rgba(255,255,255,.35)';
+        g.beginPath(); g.arc(4 * u, 4 * u, 2.2 * u, 0, Math.PI * 2); g.fill();
+      } else {
+        g.fillStyle = c;
+        g.beginPath(); g.arc(0, 0, 11 * u, 0, Math.PI * 2); g.fill();
+      }
+      g.restore();
+    }
+    function drawDishIcon(g, r, S) {
+      const u = S / 48;
+      g.save(); g.translate(S / 2, S / 2);
+      const cc = r.kind === 'friend' ? '#e88aa8' : r.kind === 'camp' ? '#8fc9b4' : r.kind === 'explore' ? '#8fb2e8' : r.kind === 'special' ? '#f0c860' : '#e8a45a';
+      g.fillStyle = 'rgba(20,32,60,.16)';
+      g.beginPath(); g.ellipse(0, 14 * u, 16 * u, 4 * u, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#f2ecd8';
+      g.beginPath(); g.ellipse(0, 2 * u, 15 * u, 10 * u, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#c8bda0';
+      g.beginPath(); g.ellipse(0, 4 * u, 15 * u, 8 * u, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = cc;
+      g.beginPath(); g.ellipse(0, 2 * u, 11.5 * u, 6.5 * u, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(255,255,255,.5)';
+      g.beginPath(); g.arc(-4 * u, 0, 2.4 * u, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#f0b45a';
+      g.beginPath(); g.arc(4 * u, 3 * u, 2 * u, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.65)'; g.lineWidth = 1.6 * u;
+      for (let i = 0; i < 3; i++) {
+        g.beginPath(); g.moveTo((-6 + i * 6) * u, -6 * u);
+        g.quadraticCurveTo((-9 + i * 6) * u, -11 * u, (-5 + i * 6) * u, -15 * u); g.stroke();
+      }
+      g.restore();
+    }
+    function drawDecoShape(g, d, S, alpha) {
+      const u = S / 48;
+      g.save(); g.translate(S / 2, S / 2); if (alpha !== undefined) g.globalAlpha = alpha;
+      const sh = d.shape;
+      if (sh === 'tent') {
+        g.fillStyle = '#3c5fb8'; g.beginPath(); g.moveTo(0, -16 * u); g.lineTo(17 * u, 13 * u); g.lineTo(-17 * u, 13 * u); g.closePath(); g.fill();
+        g.fillStyle = '#2a447f'; g.beginPath(); g.moveTo(0, -16 * u); g.lineTo(17 * u, 13 * u); g.lineTo(0, 13 * u); g.closePath(); g.fill();
+        g.fillStyle = '#16233f'; g.beginPath(); g.moveTo(0, -6 * u); g.lineTo(6 * u, 13 * u); g.lineTo(-6 * u, 13 * u); g.closePath(); g.fill();
+        g.strokeStyle = '#e9d9a8'; g.lineWidth = 1.4 * u; g.beginPath(); g.moveTo(0, -16 * u); g.lineTo(0, -20 * u); g.stroke();
+      } else if (sh === 'fire') {
+        g.fillStyle = '#5a3b22'; g.fillRect(-12 * u, 10 * u, 24 * u, 4 * u);
+        g.strokeStyle = '#7a5230'; g.lineWidth = 3 * u;
+        g.beginPath(); g.moveTo(-11 * u, 12 * u); g.lineTo(11 * u, 6 * u); g.stroke();
+        g.beginPath(); g.moveTo(-11 * u, 6 * u); g.lineTo(11 * u, 12 * u); g.stroke();
+        g.fillStyle = '#ff7a2a';
+        g.beginPath(); g.moveTo(0, -18 * u); g.quadraticCurveTo(9 * u, -4 * u, 5 * u, 6 * u); g.quadraticCurveTo(0, 10 * u, -5 * u, 6 * u); g.quadraticCurveTo(-9 * u, -4 * u, 0, -18 * u); g.fill();
+        g.fillStyle = '#ffcf5a';
+        g.beginPath(); g.moveTo(0, -10 * u); g.quadraticCurveTo(5 * u, 0, 2 * u, 5 * u); g.quadraticCurveTo(-3 * u, 3 * u, -2 * u, -1 * u); g.fill();
+      } else if (sh === 'mat') {
+        g.fillStyle = '#b8834f'; g.fillRect(-16 * u, -4 * u, 32 * u, 12 * u);
+        g.fillStyle = '#d8a86a'; g.fillRect(-16 * u, -4 * u, 32 * u, 3 * u);
+        g.strokeStyle = '#8a5e37'; g.lineWidth = 1.2 * u;
+        for (let i = -1; i <= 1; i++) { g.beginPath(); g.moveTo(i * 9 * u, -4 * u); g.lineTo(i * 9 * u, 8 * u); g.stroke(); }
+      } else if (sh === 'chair') {
+        g.fillStyle = '#8a6238'; g.fillRect(-10 * u, 2 * u, 20 * u, 4 * u);
+        g.fillRect(-9 * u, -12 * u, 18 * u, 4 * u);
+        g.fillRect(-9 * u, -12 * u, 3 * u, 18 * u); g.fillRect(6 * u, -12 * u, 3 * u, 18 * u);
+      } else if (sh === 'table') {
+        g.fillStyle = '#9a7040'; g.fillRect(-15 * u, -2 * u, 30 * u, 4 * u);
+        g.fillRect(-12 * u, 2 * u, 3 * u, 11 * u); g.fillRect(9 * u, 2 * u, 3 * u, 11 * u);
+        g.fillStyle = '#c8e2ff'; g.beginPath(); g.arc(-4 * u, -6 * u, 4 * u, 0, Math.PI * 2); g.fill();
+      } else if (sh === 'lamp' || sh === 'lantern' || sh === 'snowlamp') {
+        const col = sh === 'snowlamp' ? '#bfe8ff' : '#ffdf9a';
+        g.fillStyle = '#4a3a28'; g.fillRect(-1.4 * u, 0, 2.8 * u, 14 * u);
+        g.fillStyle = col; g.beginPath(); g.arc(0, -4 * u, 7 * u, 0, Math.PI * 2); g.fill();
+        g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.arc(-2 * u, -6 * u, 2.4 * u, 0, Math.PI * 2); g.fill();
+        g.fillStyle = 'rgba(255,236,180,.22)'; g.beginPath(); g.arc(0, -4 * u, 12 * u, 0, Math.PI * 2); g.fill();
+      } else if (sh === 'pot' || sh === 'junglepot') {
+        g.fillStyle = '#b5703f'; g.beginPath(); g.moveTo(-9 * u, 2 * u); g.lineTo(9 * u, 2 * u); g.lineTo(6 * u, 13 * u); g.lineTo(-6 * u, 13 * u); g.closePath(); g.fill();
+        g.fillStyle = sh === 'junglepot' ? '#4d9a52' : '#5fbf72';
+        g.beginPath(); g.ellipse(-4 * u, -5 * u, 7 * u, 4 * u, -0.5, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.ellipse(5 * u, -7 * u, 6 * u, 3.6 * u, 0.5, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#f08fb4'; g.beginPath(); g.arc(0, -9 * u, 2.6 * u, 0, Math.PI * 2); g.fill();
+      } else if (sh === 'flag') {
+        g.fillStyle = '#6b5238'; g.fillRect(-1.4 * u, -16 * u, 2.8 * u, 30 * u);
+        g.fillStyle = '#3c5fb8'; g.beginPath(); g.moveTo(1.4 * u, -16 * u); g.lineTo(15 * u, -11 * u); g.lineTo(1.4 * u, -5 * u); g.closePath(); g.fill();
+        g.fillStyle = '#ffe6a0'; g.beginPath(); g.arc(6 * u, -11 * u, 1.6 * u, 0, Math.PI * 2); g.fill();
+      } else if (sh === 'rug') {
+        g.fillStyle = '#3c4b8a'; g.beginPath(); g.ellipse(0, 4 * u, 17 * u, 8 * u, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#ffe6a0';
+        [[-8, 3], [0, -1], [7, 4], [2, 7]].forEach(function (p) { g.beginPath(); g.arc(p[0] * u, p[1] * u, 1.6 * u, 0, Math.PI * 2); g.fill(); });
+        g.strokeStyle = 'rgba(255,230,160,.55)'; g.lineWidth = 1.2 * u;
+        g.beginPath(); g.moveTo(-8 * u, 3 * u); g.lineTo(0, -1 * u); g.lineTo(7 * u, 4 * u); g.stroke();
+      } else if (sh === 'fountain') {
+        g.fillStyle = '#7f8ba1'; g.beginPath(); g.ellipse(0, 9 * u, 15 * u, 6 * u, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#8fd4ff'; g.beginPath(); g.ellipse(0, 8 * u, 12 * u, 4.4 * u, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#a9bced'; g.fillRect(-2 * u, -10 * u, 4 * u, 18 * u);
+        g.fillStyle = 'rgba(180,230,255,.8)'; g.beginPath(); g.arc(0, -12 * u, 4 * u, 0, Math.PI * 2); g.fill();
+      } else if (sh === 'mobile') {
+        g.strokeStyle = '#a9bced'; g.lineWidth = 1.2 * u;
+        g.beginPath(); g.moveTo(-14 * u, -12 * u); g.lineTo(14 * u, -12 * u); g.stroke();
+        [[-9, -4, '#ffe6a0'], [0, 0, '#fff'], [9, -5, '#b7a4ff']].forEach(function (p) {
+          g.beginPath(); g.moveTo(p[0] * u, -12 * u); g.lineTo(p[0] * u, p[1] * u); g.stroke();
+          g.fillStyle = p[2]; g.beginPath(); g.arc(p[0] * u, p[1] * u, 3.4 * u, 0, Math.PI * 2); g.fill();
+        });
+      } else if (sh === 'cushion') {
+        g.fillStyle = '#e8a0b8'; g.beginPath(); g.ellipse(0, 4 * u, 15 * u, 9 * u, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#f8d0dc'; g.beginPath(); g.ellipse(-2 * u, 1 * u, 9 * u, 5 * u, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#8a4f66'; g.beginPath(); g.arc(-5 * u, 2 * u, 1.4 * u, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.arc(1 * u, 2 * u, 1.4 * u, 0, Math.PI * 2); g.fill();
+      } else if (sh === 'statue') {
+        g.fillStyle = '#9aa6b8'; g.fillRect(-11 * u, 8 * u, 22 * u, 6 * u);
+        g.beginPath(); g.moveTo(-7 * u, 8 * u); g.lineTo(-5 * u, -8 * u); g.lineTo(0, -15 * u); g.lineTo(5 * u, -8 * u); g.lineTo(7 * u, 8 * u); g.closePath(); g.fill();
+        g.fillStyle = '#c8d2e2'; g.beginPath(); g.arc(0, -9 * u, 3.4 * u, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#ffe6a0'; g.beginPath(); g.arc(0, -3 * u, 1.6 * u, 0, Math.PI * 2); g.fill();
+      } else {
+        g.fillStyle = '#9ab'; g.fillRect(-10 * u, -10 * u, 20 * u, 20 * u);
+      }
+      g.restore();
+    }
+    function iconCanvas(id, size, dim) {
+      const key = id + ':' + (dim ? 1 : 0);
+      let src = iconCache[key];
+      if (!src) {
+        src = mkCanvas(48, 48);
+        const g = src.getContext('2d');
+        if (LIFE_ITEM[id]) drawItemShape(g, LIFE_ITEM[id], 48);
+        else if (LIFE_RECIPE[id]) drawDishIcon(g, LIFE_RECIPE[id], 48);
+        else if (LIFE_DECO[id]) drawDecoShape(g, LIFE_DECO[id], 48);
+        iconCache[key] = src;
+      }
+      const c = mkCanvas(48, 48);
+      const cg = c.getContext('2d');
+      cg.drawImage(src, 0, 0);
+      c.style.width = size + 'px'; c.style.height = size + 'px';
+      if (dim) c.style.filter = 'grayscale(.85) opacity(.42)';
+      return c;
+    }
+    function iconBox(id, size, dim) {
+      const b = el('div', 'lfIco');
+      b.appendChild(iconCanvas(id, size, dim));
+      return b;
+    }
+
+    /* ---------------- 보관함 ---------------- */
+    function addItem(id, n, quiet) {
+      if (!LIFE_ITEM[id] || !(n > 0)) return 0;
+      const l = L();
+      l.inv[id] = Math.max(0, Math.min(9999, (l.inv[id] | 0) + n));
+      const isNew = markDisc(id);
+      if (!quiet && isNew) {
+        try { Sound.dexNew(); } catch (e) { }
+        setTimeout(function () {
+          try { toast('📖 생활 도감 등록 · ' + LIFE_ITEM[id].name + ' (' + biomeName(LIFE_ITEM[id].biome) + ')'); } catch (e) { }
+        }, 220);
+      }
+      checkDexRewards();
+      return n;
+    }
+    function addFood(id, n) {
+      if (!LIFE_RECIPE[id] || !(n > 0)) return 0;
+      const l = L();
+      l.food[id] = Math.max(0, Math.min(99, (l.food[id] | 0) + n));
+      return n;
+    }
+    function takeItem(id, n) {
+      const l = L();
+      const have = l.inv[id] | 0;
+      if (have < n) return false;
+      l.inv[id] = have - n;
+      if (l.inv[id] <= 0) delete l.inv[id];
+      return true;
+    }
+    function takeFood(id, n) {
+      const l = L();
+      const have = l.food[id] | 0;
+      if (have < n) return false;
+      l.food[id] = have - n;
+      if (l.food[id] <= 0) delete l.food[id];
+      return true;
+    }
+
+    /* ---------------- 도감 완성률 · 보상 ---------------- */
+    function dexList(kind) {
+      if (kind === 'fish') return Object.keys(LIFE_FISH);
+      if (kind === 'gather') return Object.keys(LIFE_ITEM).filter(function (id) { return LIFE_ITEM[id].kind !== 'fish'; });
+      if (kind === 'cook') return Object.keys(LIFE_RECIPE);
+      if (kind === 'deco') return Object.keys(LIFE_DECO);
+      return [];
+    }
+    function dexFound(kind, id) {
+      const l = L();
+      if (kind === 'deco') return !!l.deco.owned[id];
+      return !!l.disc[id];
+    }
+    function dexPct(kind) {
+      const all = dexList(kind);
+      if (!all.length) return 0;
+      let n = 0;
+      all.forEach(function (id) { if (dexFound(kind, id)) n++; });
+      return Math.round(n / all.length * 100);
+    }
+    function dexCount(kind) {
+      let n = 0;
+      dexList(kind).forEach(function (id) { if (dexFound(kind, id)) n++; });
+      return n;
+    }
+    function dexTotalPct() {
+      const all = dexList('fish').length + dexList('gather').length + dexList('cook').length + dexList('deco').length;
+      if (!all) return 0;
+      const n = dexCount('fish') + dexCount('gather') + dexCount('cook') + dexCount('deco');
+      return Math.round(n / all * 100);
+    }
+    function fishBiomeCount(b) {
+      let n = 0;
+      Object.keys(LIFE_FISH).forEach(function (id) { if (LIFE_FISH[id].biome === b && dexFound('fish', id)) n++; });
+      return n;
+    }
+    function gatherBiomeCount(b) {
+      let n = 0;
+      Object.keys(LIFE_ITEM).forEach(function (id) {
+        const it = LIFE_ITEM[id];
+        if (it.kind !== 'fish' && it.biome === b && dexFound('gather', id)) n++;
+      });
+      return n;
+    }
+    function specialCount() {
+      const n = ['byeoljinju', 'seolhwachae', 'jeonggeulsumgyeol', 'bulssial', 'seonggwangal'].filter(function (id) { return dexFound('gather', id); }).length;
+      return n;
+    }
+    function grantDeco(id, quiet) {
+      const l = L();
+      if (!LIFE_DECO[id] || l.deco.owned[id]) return false;
+      l.deco.owned[id] = 1;
+      if (!quiet) {
+        try { Sound.discover(); } catch (e) { }
+        toast('🎪 새 캠프 장식 · ' + LIFE_DECO[id].name + ' (장식 관리에서 배치)');
+      }
+      return true;
+    }
+    const DEX_REWARD = {
+      fish: [
+        { at: 30, label: '은빛 낚싯대 + 레시피 · 해물찌개', grant: function () { L().tool.rod = Math.max(1, L().tool.rod | 0); L().recipes.haemul_jjigae = 1; } },
+        { at: 60, label: '캠프 장식 · 별빛 등불', grant: function () { grantDeco('starlantern', true); } },
+        { at: 100, label: '칭호 · 별빛 낚시왕', grant: function () { Game.achievements['ach_life_fish'] = true; } }
+      ],
+      gather: [
+        { at: 30, label: '채집 바구니 + 레시피 · 유적정찬', grant: function () { L().tool.basket = Math.max(1, L().tool.basket | 0); L().recipes.yujeok_jeongchan = 1; } },
+        { at: 60, label: '캠프 장식 · 작은 분수', grant: function () { grantDeco('fountain', true); } },
+        { at: 100, label: '칭호 · 들풀의 벗', grant: function () { Game.achievements['ach_life_gather2'] = true; } }
+      ],
+      cook: [
+        { at: 30, label: '캠프 장식 · 별자리 러그 + 레시피 · 별진주젤리', grant: function () { grantDeco('starrug', true); L().recipes.byeoljinju_jelly = 1; } },
+        { at: 60, label: '재료 꾸러미', grant: function () { addItem('yeolmae', 5, true); addItem('yagcho', 5, true); } },
+        { at: 100, label: '칭호 · 별빛 요리사', grant: function () { Game.achievements['ach_life_cook2'] = true; } }
+      ],
+      deco: [
+        { at: 30, label: '캠프 깃발', grant: function () { grantDeco('flag', true); } },
+        { at: 60, label: '몬스터 쿠션', grant: function () { grantDeco('moncushion', true); } },
+        { at: 100, label: '수호자 석상', grant: function () { grantDeco('guardianstatue', true); } }
+      ]
+    };
+    function checkDexRewards() {
+      const l = L();
+      Object.keys(DEX_REWARD).forEach(function (kind) {
+        const pct = dexPct(kind);
+        DEX_REWARD[kind].forEach(function (r, i) {
+          const key = kind + ':' + r.at;
+          if (l.rewards[key]) return;
+          if (pct < r.at) return;
+          try { r.grant(); } catch (e) { }
+          l.rewards[key] = 1;
+          try { Sound.levelup(); } catch (e) { }
+          setTimeout(function () {
+            try { toast('🎁 ' + kindLabel(kind) + ' 도감 ' + r.at + '% · ' + r.label); } catch (e) { }
+          }, 380 + i * 200);
+        });
+      });
+      checkAch();
+    }
+    function kindLabel(k) { return { fish: '물고기', gather: '채집', cook: '요리', deco: '장식' }[k] || k; }
+
+    /* ---------------- 생활 업적 ---------------- */
+    const LIFE_ACH = [
+      { id: 'lf_fish10', name: '열 마리 물고기', desc: '물고기 10번 낚기', cond: function () { return L().count.fish >= 10; }, grant: function () { Game.achievements['ach_life_fish'] = true; } },
+      { id: 'lf_gather20', name: '풀잎 수집가', desc: '채집 20회', cond: function () { return L().count.gather >= 20; }, grant: function () { Game.achievements['ach_life_gather'] = true; } },
+      { id: 'lf_cook10', name: '모닥불 요리사', desc: '요리 10회', cond: function () { return L().count.cook >= 10; }, grant: function () { Game.achievements['ach_life_cook'] = true; } },
+      { id: 'lf_camp5', name: '별빛 야영', desc: '캠프 5번 들르기', cond: function () { return L().count.camp >= 5; }, grant: function () { Game.achievements['ach_life_camp'] = true; grantDeco('flag', true); } },
+      { id: 'lf_care10', name: '마음을 나누는 사이', desc: '돌보기 10회', cond: function () { return L().count.care >= 10; }, grant: function () { grantDeco('moncushion', true); } },
+      { id: 'lf_dex50', name: '생활의 달인', desc: '생활 도감 50%', cond: function () { return dexTotalPct() >= 50; }, grant: function () { grantDeco('guardianstatue', true); } },
+      { id: 'lf_star4', name: '네 친구의 밤', desc: '봉식·코코·미쯔·아리 전용 캠프 이벤트 4개', cond: function () { return starEventCount() >= 4; }, grant: function () { Game.achievements['ach_life_star'] = true; } },
+      { id: 'lf_biome', name: '다섯 땅의 밥상', desc: '다섯 지역 물고기를 모두 1마리 이상', cond: function () { return LIFE_BIOME_ORDER.every(function (b) { return fishBiomeCount(b) > 0; }); }, grant: function () { grantDeco('skymobile', true); } }
+    ];
+    function starEventCount() {
+      let n = 0;
+      Object.keys(LIFE_STAR_EVENTS).forEach(function (root) {
+        if (Object.keys(L().events).some(function (k) { return k.indexOf('star:' + root + ':') === 0; })) n++;
+      });
+      return n;
+    }
+    function checkAch() {
+      const l = L();
+      LIFE_ACH.forEach(function (a) {
+        if (l.ach[a.id]) return;
+        let ok = false;
+        try { ok = !!a.cond(); } catch (e) { ok = false; }
+        if (!ok) return;
+        l.ach[a.id] = 1;
+        try { a.grant(); } catch (e) { }
+        try { Sound.levelup(); } catch (e) { }
+        setTimeout(function () { try { toast('🏅 생활 업적 · ' + a.name); } catch (e) { } }, 260);
+      });
+      /* 장식 해금 조건도 여기서 함께 확인한다 */
+      unlockCheck();
+    }
+    function unlockCheck() {
+      const l = L();
+      Object.keys(LIFE_DECO).forEach(function (id) {
+        const d = LIFE_DECO[id];
+        if (l.deco.owned[id]) return;
+        const u = d.unlock || {};
+        let ok = false;
+        if (u.default) ok = true;
+        else if (u.cook) ok = l.count.cook >= u.cook;
+        else if (u.fish) ok = l.count.fish >= u.fish;
+        else if (u.gather) ok = l.count.gather >= u.gather;
+        else if (u.camp) ok = l.count.camp >= u.camp;
+        else if (u.evNight) ok = !!l.events['gen:night'];
+        else if (u.dexFish) ok = dexPct('fish') >= u.dexFish;
+        else if (u.dexCook) ok = dexPct('cook') >= u.dexCook;
+        else if (u.dexGather) ok = dexPct('gather') >= u.dexGather;
+        else if (u.dexAll) ok = dexTotalPct() >= u.dexAll;
+        else if (u.fishBiome) ok = fishBiomeCount(u.fishBiome[0]) >= u.fishBiome[1];
+        else if (u.gatherBiome) ok = gatherBiomeCount(u.gatherBiome[0]) >= u.gatherBiome[1];
+        else if (u.uniqueEvent) ok = !!l.events['star:bongsik:1'] || starEventCount() >= 1;
+        if (ok) grantDeco(id, true);
+      });
+    }
+
+    /* ---------------- 채집 오브젝트 ---------------- */
+    function nodesOf(mapId) {
+      if (nodeCache[mapId]) return nodeCache[mapId];
+      const m = MAPS[mapId];
+      const out = [];
+      nodeCache[mapId] = out;
+      if (!m || m.indoor) return out;
+      const biome = biomeOf(mapId);
+      const types = LIFE_GATHER[biome] || LIFE_GATHER.island;
+      const rnd = seeded(hashStr(mapId) % 2147483000 + 17);
+      /* 걸어서 닿을 수 있는 칸만 고른다 (막다른 섬·건물 뒤 제외) */
+      const reach = {};
+      (function () {
+        const sx = Math.floor(m.w / 2), sy = Math.floor(m.h / 2);
+        let start = null;
+        for (let r = 0; r < 12 && !start; r++) {
+          for (let dy = -r; dy <= r && !start; dy++) {
+            for (let dx = -r; dx <= r && !start; dx++) {
+              const x = sx + dx, y = sy + dy;
+              if (isWalkable(m, x, y)) start = [x, y];
+            }
+          }
+        }
+        if (!start) return;
+        const q = [start];
+        reach[start[0] + ',' + start[1]] = 1;
+        while (q.length) {
+          const p = q.pop();
+          const D = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+          for (let i = 0; i < 4; i++) {
+            const nx = p[0] + D[i][0], ny = p[1] + D[i][1];
+            const k = nx + ',' + ny;
+            if (reach[k]) continue;
+            if (!isWalkable(m, nx, ny)) continue;
+            reach[k] = 1; q.push([nx, ny]);
+          }
+        }
+      })();
+      const cands = [];
+      for (let y = 2; y < m.h - 2; y++) {
+        for (let x = 2; x < m.w - 2; x++) {
+          const t = tileAt(m, x, y);
+          if (t !== '.' && t !== 'g') continue;
+          if (!reach[x + ',' + y]) continue;
+          if (!isWalkable(m, x, y)) continue;
+          if (warpAt(m, x, y)) continue;
+          if (buildingAt(m, x, y)) continue;
+          if ((m.npcs || []).some(function (n) { return Math.abs(n.x - x) + Math.abs(n.y - y) < 2; })) continue;
+          if ((m.items || []).some(function (it) { return it.x === x && it.y === y; })) continue;
+          if ((m.props || []).some(function (p) { return p.x === x && p.y === y; })) continue;
+          if ((m.spots || []).some(function (s) { return s.x === x && s.y === y; })) continue;
+          if (PORTALS[mapId] && Math.abs(PORTALS[mapId].x - x) + Math.abs(PORTALS[mapId].y - y) < 2) continue;
+          if ((m.signs || []).some(function (s) { return s.x === x && s.y === y; })) continue;
+          cands.push([x, y]);
+        }
+      }
+      if (!cands.length) return out;
+      const want = Math.min(4, Math.max(2, Math.floor(cands.length / 40)));
+      const used = {};
+      for (let i = 0; i < want * 3 && out.length < want; i++) {
+        const pickIdx = Math.floor(rnd() * cands.length);
+        const p = cands[pickIdx];
+        const key = p[0] + ',' + p[1];
+        if (used[key]) continue;
+        used[key] = 1;
+        const ty = types[(hashStr(mapId) + i * 3) % types.length];
+        out.push({ id: mapId + '#' + out.length, x: p[0], y: p[1], type: ty });
+      }
+      return out;
+    }
+    function nodeAt(mapId, x, y) {
+      const list = nodesOf(mapId);
+      for (let i = 0; i < list.length; i++) if (list[i].x === x && list[i].y === y) return list[i];
+      return null;
+    }
+    function nodeReady(node) {
+      const t = Number(L().gather[node.id]) || 0;
+      return !t || (Date.now() - t >= GATHER_COOL);
+    }
+    function nodeLeft(node) {
+      const t = Number(L().gather[node.id]) || 0;
+      if (!t) return 0;
+      return Math.max(0, GATHER_COOL - (Date.now() - t));
+    }
+    function pickWeighted(pairs) {
+      let total = 0;
+      pairs.forEach(function (p) { total += p[1]; });
+      let r = Math.random() * total;
+      for (let i = 0; i < pairs.length; i++) { r -= pairs[i][1]; if (r <= 0) return pairs[i][0]; }
+      return pairs[pairs.length - 1][0];
+    }
+    function gatherNode(node) {
+      if (!node) return false;
+      const l = L();
+      if (!nodeReady(node)) {
+        const left = Math.ceil(nodeLeft(node) / 60000);
+        toast('🌿 ' + node.type.name + '은(는) 아직 자라는 중이에요 · 약 ' + left + '분 뒤');
+        try { Sound.cancel(); } catch (e) { }
+        return true;
+      }
+      const id = pickWeighted(node.type.items);
+      let n = 1;
+      if ((l.tool.basket | 0) > 0 && Math.random() < 0.35) n = 2;
+      addItem(id, n);
+      l.gather[node.id] = Date.now();
+      l.count.gather += 1;
+      try { Sound.leaf(); } catch (e) { }
+      const it = LIFE_ITEM[id];
+      spawnGatherFx(node.x, node.y, it.name + ' +' + n);
+      toast('🌿 ' + it.name + ' ×' + n + ' · ' + node.type.name + '에서 채집');
+      /* 낮은 확률 특수 재료 */
+      const spChance = (Weather.kind === 'snow' && biomeOf(Game.map) === 'snow') ? 0.14 : 0.07;
+      if (Math.random() < spChance) {
+        const sp = LIFE_SPECIAL_GATHER[biomeOf(Game.map)] || 'byeoljinju';
+        addItem(sp, 1);
+        setTimeout(function () { try { toast('✨ 희귀 재료 발견! · ' + LIFE_ITEM[sp].name); } catch (e) { } }, 420);
+      }
+      checkAch();
+      save();
+      return true;
+    }
+    const gatherFx = [];
+    function spawnGatherFx(x, y, text) {
+      gatherFx.push({ x: x, y: y, t0: Date.now(), text: text || '' });
+      if (gatherFx.length > 6) gatherFx.shift();
+    }
+    function drawNodes(g, m) {
+      /* 채집 연출 — 잎이 흩날리고 획득 글자가 떠오른다 */
+      const now = Date.now();
+      for (let i = gatherFx.length - 1; i >= 0; i--) {
+        const fx = gatherFx[i];
+        const age = (now - fx.t0) / 1000;
+        if (age > 1.15) { gatherFx.splice(i, 1); continue; }
+        const dx = Math.round(fx.x * TS - cam.x), dy = Math.round(fx.y * TS - cam.y);
+        const p = age / 1.15;
+        g.save();
+        for (let k = 0; k < 6; k++) {
+          const a = k * 1.1 + age * 2;
+          g.fillStyle = 'rgba(' + (k % 2 ? '150,220,120' : '190,235,150') + ',' + (0.75 * (1 - p)).toFixed(2) + ')';
+          g.beginPath();
+          g.ellipse(dx + 16 + Math.sin(a) * 14 * p, dy + 16 - p * 26 - Math.cos(a) * 6, 2.2, 1.2, a, 0, Math.PI * 2);
+          g.fill();
+        }
+        if (fx.text) {
+          g.font = 'bold 9px "Galmuri11","DungGeunMo",sans-serif';
+          g.textAlign = 'center';
+          g.fillStyle = 'rgba(24,48,26,' + (0.9 * (1 - p)).toFixed(2) + ')';
+          g.fillText(fx.text, dx + 16, dy + 2 - p * 22);
+        }
+        g.restore();
+      }
+      if (m.indoor) return;
+      const list = nodesOf(m.id);
+      if (!list.length) return;
+      for (let i = 0; i < list.length; i++) {
+        const nd = list[i];
+        const dx = Math.round(nd.x * TS - cam.x), dy = Math.round(nd.y * TS - cam.y);
+        if (dx < -40 || dy < -40 || dx > viewW + 40 || dy > viewH + 40) continue;
+        const ready = nodeReady(nd);
+        const spr = nodeSprite(nd.type, ready);
+        const bob = ready ? Math.sin(tNow / 620 + i * 1.7) * 1.2 : 0;
+        g.save();
+        if (!ready) g.globalAlpha = 0.55;
+        g.fillStyle = 'rgba(20,32,40,.18)';
+        g.beginPath(); g.ellipse(dx + 16, dy + 27, 11, 3.4, 0, 0, Math.PI * 2); g.fill();
+        g.drawImage(spr, dx + 16 - spr.width / 2, dy + 14 - spr.height / 2 + bob);
+        if (ready) {
+          const tw = 0.5 + 0.5 * Math.sin(tNow / 320 + i);
+          g.fillStyle = 'rgba(255,240,170,' + (0.35 + 0.45 * tw).toFixed(2) + ')';
+          g.beginPath(); g.arc(dx + 24, dy + 5, 1.6, 0, Math.PI * 2); g.fill();
+        }
+        g.restore();
+      }
+    }
+    function nodeSprite(type, ready) {
+      const key = 'n:' + type.id + ':' + (ready ? 1 : 0) + ':' + type.shape;
+      if (iconCache[key]) return iconCache[key];
+      const c = mkCanvas(32, 32);
+      const g = c.getContext('2d');
+      const it = LIFE_ITEM[type.items[0][0]] || { shape: type.shape, color: '#7fbf72' };
+      const fake = { shape: type.shape === 'berry' ? 'berry' : type.shape, color: it.color };
+      drawItemShape(g, fake, 30);
+      if (!ready) { g.globalCompositeOperation = 'destination-in'; g.fillStyle = 'rgba(0,0,0,.7)'; g.fillRect(0, 0, 32, 32); }
+      iconCache[key] = c;
+      return c;
+    }
+
+    /* ---------------- 캠프 ---------------- */
+    function campCheck() {
+      if (Game.mode !== 'field') return { ok: false, msg: '지금은 캠프를 세울 수 없어요' };
+      if (typeof Battle !== 'undefined' && Battle.active) return { ok: false, msg: '전투 중에는 캠프를 세울 수 없어요' };
+      if (typeof Portal !== 'undefined' && (Portal.open || Portal.busy)) return { ok: false, msg: '포탈을 이용하는 중에는 캠프를 세울 수 없어요' };
+      if (Game.storyLock) return { ok: false, msg: '이야기 연출 중에는 캠프를 세울 수 없어요' };
+      if (isDialogOpen()) return { ok: false, msg: '대화 중에는 캠프를 세울 수 없어요' };
+      const m = mapOf(Game.map);
+      if (!m || m.indoor) return { ok: false, msg: '건물 안에서는 캠프를 세울 수 없어요' };
+      if (!isWalkable(m, player.x, player.y)) return { ok: false, msg: '여기에는 캠프를 세울 자리가 없어요' };
+      if (tileAt(m, player.x, player.y) === '~') return { ok: false, msg: '물 위에는 캠프를 세울 수 없어요' };
+      if (warpAt(m, player.x, player.y)) return { ok: false, msg: '길이 갈라지는 자리에는 캠프를 세울 수 없어요' };
+      if (PORTALS[Game.map] && PORTALS[Game.map].x === player.x && PORTALS[Game.map].y === player.y) return { ok: false, msg: '포탈 위에는 캠프를 세울 수 없어요' };
+      if (window.__MA_MULTI && window.__MA_MULTI.live && window.__MA_MULTI.live.status === 'battle') return { ok: false, msg: '다른 모험가와 대전 중에는 캠프를 세울 수 없어요' };
+      return { ok: true, msg: '' };
+    }
+    function installCamp(silent) {
+      const chk = campCheck();
+      if (!chk.ok) {
+        toast('⛺ ' + chk.msg);
+        try { Sound.cancel(); } catch (e) { }
+        return false;
+      }
+      const l = L();
+      const deco = (l.camp && Array.isArray(l.camp.deco) && l.camp.deco.length) ? l.camp.deco.slice() : ['tent', 'campfire', 'mat'];
+      l.camp = { map: Game.map, x: player.x, y: player.y, deco: deco };
+      l.count.camp += 1;
+      try { Sound.ok(); } catch (e) { }
+      if (!silent) toast('⛺ 이 자리에 캠프를 세웠어요 · A로 들어가거나 메뉴 › 캠프');
+      unlockCheck();
+      save(true);
+      return true;
+    }
+    function removeCamp() {
+      const l = L();
+      if (!l.camp) { toast('세워 둔 캠프가 없어요'); return false; }
+      l.camp = null;
+      try { Sound.cancel(); } catch (e) { }
+      toast('⛺ 캠프를 정리했어요');
+      save(true);
+      return true;
+    }
+    function campHere() {
+      const l = L();
+      return !!(l.camp && l.camp.map === Game.map);
+    }
+    function drawCampMarker(g, m) {
+      const l = L();
+      if (!l.camp || l.camp.map !== m.id) return;
+      const dx = Math.round(l.camp.x * TS - cam.x), dy = Math.round(l.camp.y * TS - cam.y);
+      if (dx < -80 || dy < -80 || dx > viewW + 80 || dy > viewH + 80) return;
+      g.save();
+      const bob = Math.sin(tNow / 500) * 1.4;
+      g.fillStyle = 'rgba(16,28,40,.22)';
+      g.beginPath(); g.ellipse(dx + 16, dy + 30, 18, 4, 0, 0, Math.PI * 2); g.fill();
+      g.drawImage(decoSprite('tent', 34), dx - 8, dy - 12 + bob);
+      g.drawImage(decoSprite('campfire', 22), dx + 16, dy + 2);
+      g.fillStyle = 'rgba(255,214,120,' + (0.25 + 0.2 * Math.sin(tNow / 260)).toFixed(2) + ')';
+      g.beginPath(); g.arc(dx + 27, dy + 13, 12, 0, Math.PI * 2); g.fill();
+      g.restore();
+    }
+    function decoSprite(id, size) {
+      const key = 'd:' + id + ':' + size;
+      if (iconCache[key]) return iconCache[key];
+      const c = mkCanvas(64, 64);
+      drawDecoShape(c.getContext('2d'), LIFE_DECO[id] || { shape: 'tent' }, 64);
+      const out = mkCanvas(size, size);
+      out.getContext('2d').drawImage(c, 0, 0, size, size);
+      iconCache[key] = out;
+      return out;
+    }
+    function enterCamp() {
+      if (!campHere()) { openLifeHub(); return false; }
+      const l = L();
+      l.count.camp += 1;
+      checkAch();
+      save();
+      openCamp();
+      /* 캠프에 들어서면 이벤트를 한 번 살핀다 */
+      setTimeout(function () {
+        try { tryEvent('enter'); } catch (e) { }
+      }, 620);
+      return true;
+    }
+
+    function openCamp() {
+      hideSheets();
+      const l = L();
+      if (!l.camp) { openCampInstall(); return; }
+      if (l.camp.map !== Game.map) { openCampRemote(); return; }
+      const title = '캠프 · ' + areaName(l.camp.map);
+      campSheetTitle = title;
+      const { body } = openSheet(title);
+      const wrap = el('div', 'lfCampWrap');
+      const cv = document.createElement('canvas');
+      cv.className = 'lfCampCv';
+      cv.setAttribute('aria-label', '캠프 화면');
+      wrap.appendChild(cv);
+      body.appendChild(wrap);
+      const fx = el('div', 'lfCampFx');
+      wrap.appendChild(fx);
+      const info = el('div', 'infoCard lfCampInfo');
+      info.innerHTML =
+        '<div class="lfCampHead"><b>' + escHud(areaName(l.camp.map)) + '</b>' +
+        '<span class="slBadge">' + DayPhase.info().icon + ' ' + DayPhase.label() + '</span>' +
+        '<span class="slBadge blue">' + (WEATHER_INFO[Weather.kind] ? WEATHER_INFO[Weather.kind].icon + ' ' + WEATHER_INFO[Weather.kind].name : '🌤 맑음') + '</span></div>' +
+        '<div class="slStatRow"><span>파티 <b>' + (Game.party || []).length + '</b></span>' +
+        '<span>친밀도 <b>' + partyFriendSum() + '</b></span>' +
+        '<span>장식 <b>' + ((l.camp.deco || []).length) + '/' + LIFE_DECO_SLOTS.length + '</b></span>' +
+        '<span>캠프 <b>' + l.count.camp + '회</b></span></div>';
+      body.appendChild(info);
+
+      const grid = el('div', 'menuGrid');
+      const mk = function (label, fn, cls) {
+        const b = el('button', 'menuBtn' + (cls ? ' ' + cls : ''), label);
+        b.type = 'button';
+        b.addEventListener('click', function (ev) { ev.preventDefault(); Sound.ok(); fn(); });
+        grid.appendChild(b);
+      };
+      mk('🔥 캠프 휴식', function () { restCamp(); }, 'hot');
+      mk('🤝 돌보기', function () { openCareList(); });
+      mk('🍳 요리', function () { openCook(); });
+      mk('🌿 재료 보관함', function () { openPantry(); });
+      mk('📖 생활 도감', function () { openLifeDex(); });
+      mk('🎪 장식 관리', function () { openDeco(); });
+      mk('🧰 도구 · 업적', function () { openTools(); });
+      mk('⛺ 캠프 정리', function () { confirmRemoveCamp(); });
+      body.appendChild(grid);
+      const out = el('button', 'menuBtn', '← 필드로 나가기');
+      out.type = 'button'; out.style.width = '100%'; out.style.marginTop = '.4em';
+      out.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); stopCampLoop(); hideSheets(); });
+      body.appendChild(out);
+
+      /* 캔버스 크기 맞춤 */
+      const fit = function () {
+        const bw = Math.max(220, (body.clientWidth || 320) - 4);
+        const bh = body.clientHeight || 420;
+        /* 화면이 낮으면(PC 콘솔·가로 화면) 캠프 그림을 줄여 메뉴가 함께 보이게 한다 */
+        let h = Math.round(clamp(Math.min(bw * 0.62, bh * 0.52), 130, 330));
+        let w = Math.min(bw, Math.round(h * 1.9));
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+        cv.style.width = w + 'px'; cv.style.height = h + 'px';
+        cv._lfW = w; cv._lfH = h; cv._lfDpr = dpr;
+        return { w: w, h: h };
+      };
+      fit();
+      cv._lfFx = fx;
+      startCampLoop(cv, fx);
+    }
+    function partyFriendSum() {
+      let s = 0;
+      (Game.party || []).forEach(function (m) { if (m) s += (m.friend | 0); });
+      return s;
+    }
+    function stopCampLoop() {
+      if (campRaf) { cancelAnimationFrame(campRaf); campRaf = 0; }
+    }
+    function startCampLoop(cv, fx) {
+      stopCampLoop();
+      const step = function (ts) {
+        if (!cv.isConnected || UI.sheetType !== campSheetTitle) { campRaf = 0; return; }
+        campT = ts;
+        try { drawCampScene(cv); } catch (e) { }
+        try { renderCampFx(fx); } catch (e) { }
+        /* 가끔 스스로 이벤트가 일어난다 */
+        if (!campNextIdle) campNextIdle = ts + 12000;
+        if (ts > campNextIdle) {
+          campNextIdle = ts + 18000 + Math.random() * 14000;
+          try { tryEvent('idle'); } catch (e) { }
+        }
+        campRaf = requestAnimationFrame(step);
+      };
+      campRaf = requestAnimationFrame(step);
+    }
+    function drawCampScene(cv) {
+      const w = cv._lfW || 320, h = cv._lfH || 190, dpr = cv._lfDpr || 1;
+      const g = cv.getContext('2d');
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.clearRect(0, 0, w, h);
+      const l = L();
+      const biome = biomeOf(l.camp ? l.camp.map : Game.map);
+      const phase = DayPhase.key();
+      const night = phase === 'night';
+      const t = campT || tNow;
+      /* 하늘 */
+      const skyTop = night ? '#0b1636' : phase === 'evening' ? '#7a4a6a' : phase === 'morning' ? '#8fc0e8' : '#7fb6e8';
+      const skyBot = night ? '#243a66' : phase === 'evening' ? '#e8a06a' : phase === 'morning' ? '#d9ecff' : '#cfe8ff';
+      const sky = g.createLinearGradient(0, 0, 0, h * 0.62);
+      sky.addColorStop(0, skyTop); sky.addColorStop(1, skyBot);
+      g.fillStyle = sky; g.fillRect(0, 0, w, h * 0.64);
+      if (night) {
+        for (let i = 0; i < 40; i++) {
+          const sx = (i * 97.3) % w, sy = (i * 53.7) % (h * 0.6);
+          const tw = 0.5 + 0.5 * Math.sin(t / 700 + i);
+          g.fillStyle = 'rgba(255,248,220,' + (0.25 + 0.6 * tw).toFixed(2) + ')';
+          g.fillRect(sx, sy, 1.4, 1.4);
+        }
+        g.fillStyle = 'rgba(255,248,220,.9)';
+        g.beginPath(); g.arc(w * 0.82, h * 0.16, 9, 0, Math.PI * 2); g.fill();
+        g.fillStyle = skyTop;
+        g.beginPath(); g.arc(w * 0.86, h * 0.13, 8, 0, Math.PI * 2); g.fill();
+      } else {
+        g.fillStyle = 'rgba(255,240,190,.85)';
+        g.beginPath(); g.arc(w * 0.84, h * 0.14, 11, 0, Math.PI * 2); g.fill();
+      }
+      /* 언덕 */
+      const hill = biome === 'snow' ? '#e8f4ff' : biome === 'volcano' ? '#5a3a34' : biome === 'jungle' ? '#2f5a3a' : biome === 'sky' ? '#c8d8f0' : '#5f9a5a';
+      g.fillStyle = hill;
+      g.beginPath();
+      g.moveTo(0, h * 0.7);
+      g.quadraticCurveTo(w * 0.3, h * 0.55, w * 0.55, h * 0.68);
+      g.quadraticCurveTo(w * 0.8, h * 0.78, w, h * 0.64);
+      g.lineTo(w, h); g.lineTo(0, h); g.closePath(); g.fill();
+      const ground = g.createLinearGradient(0, h * 0.6, 0, h);
+      ground.addColorStop(0, biome === 'snow' ? '#d8ecff' : biome === 'volcano' ? '#4a2e2a' : biome === 'jungle' ? '#26482f' : biome === 'sky' ? '#b8c8e2' : '#3f7440');
+      ground.addColorStop(1, biome === 'snow' ? '#b8d8f0' : biome === 'volcano' ? '#2c1a18' : biome === 'jungle' ? '#152c1c' : biome === 'sky' ? '#8aa0c4' : '#2a4c2c');
+      g.fillStyle = ground;
+      g.beginPath(); g.moveTo(0, h * 0.7); g.quadraticCurveTo(w * 0.5, h * 0.58, w, h * 0.7); g.lineTo(w, h); g.lineTo(0, h); g.closePath(); g.fill();
+      /* 풀·작은 장식 */
+      g.strokeStyle = biome === 'snow' ? 'rgba(255,255,255,.5)' : 'rgba(180,230,160,.22)';
+      g.lineWidth = 1;
+      for (let i = 0; i < 26; i++) {
+        const gx = ((i * 47) % (w + 20)) - 10, gy = h * 0.72 + ((i * 31) % Math.max(1, h * 0.26));
+        g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx + 1.6, gy - 4 - (i % 3)); g.stroke();
+      }
+      /* 장식 */
+      const deco = (l.camp && l.camp.deco) || [];
+      const slotOf = LIFE_DECO_SLOTS;
+      const drawOrder = [];
+      deco.forEach(function (id, i) {
+        if (!LIFE_DECO[id] || i >= slotOf.length) return;
+        const s = slotOf[i];
+        drawOrder.push({ y: s.y, id: id, s: s });
+      });
+      /* 텐트·모닥불이 장식 목록에 없어도 기본으로 보여 준다 */
+      if (deco.indexOf('tent') < 0) drawOrder.push({ y: 0.58, id: 'tent', s: { x: 0.2, y: 0.58, fixed: 1 } });
+      if (deco.indexOf('campfire') < 0) drawOrder.push({ y: 0.72, id: 'campfire', s: { x: 0.5, y: 0.72, fixed: 1 } });
+      drawOrder.sort(function (a, b) { return a.y - b.y; });
+      const fire = { x: w * 0.5, y: h * 0.66 };
+      /* 텐트와 장식 */
+      drawOrder.forEach(function (o) {
+        if (o.id === 'campfire') return;
+        const size = o.id === 'tent' ? Math.min(w * 0.3, 96) : Math.min(w * 0.13, 44);
+        const spr = decoSprite(o.id, Math.round(size));
+        g.drawImage(spr, o.s.x * w - size / 2, o.s.y * h - size * 0.75);
+      });
+      /* 모닥불 */
+      const fs = Math.min(w * 0.12, 42);
+      const fireSpr = decoSprite('campfire', Math.round(fs));
+      g.save();
+      const glow = g.createRadialGradient(fire.x, fire.y, 2, fire.x, fire.y, fs * 2.1);
+      glow.addColorStop(0, 'rgba(255,190,90,.42)');
+      glow.addColorStop(1, 'rgba(255,150,60,0)');
+      g.fillStyle = glow; g.beginPath(); g.arc(fire.x, fire.y, fs * 2.1, 0, Math.PI * 2); g.fill();
+      g.restore();
+      g.drawImage(fireSpr, fire.x - fs / 2, fire.y - fs * 0.78);
+      /* 불티 */
+      for (let i = 0; i < 7; i++) {
+        const ph = (t / 1100 + i * 0.37) % 1;
+        g.fillStyle = 'rgba(255,' + (170 + i * 8) + ',90,' + (0.65 * (1 - ph)).toFixed(2) + ')';
+        g.beginPath(); g.arc(fire.x + Math.sin(i * 2 + t / 420) * 8, fire.y - 8 - ph * 34, 1.6 + (1 - ph) * 1.4, 0, Math.PI * 2); g.fill();
+      }
+      /* 파티 몬스터 */
+      const party = (Game.party || []).filter(Boolean).slice(0, 6);
+      const base = fire;
+      const spots = [
+        { a: -2.5, r: 0.24 }, { a: -0.6, r: 0.25 }, { a: 0.7, r: 0.24 },
+        { a: 2.5, r: 0.26 }, { a: -1.5, r: 0.36 }, { a: 1.5, r: 0.34 }
+      ];
+      const drawMons = party.map(function (m, i) {
+        const sp = spots[i] || spots[0];
+        const msize = Math.min(w * 0.13, h * 0.21, 56);
+        const mx = base.x + Math.sin(sp.a + 1.57) * w * sp.r;
+        const my = base.y + Math.cos(sp.a + 1.57) * h * sp.r * 0.42 + Math.sin(t / 700 + i) * 2;
+        return { m: m, i: i, mx: mx, my: my, size: msize };
+      }).sort(function (a, b) { return a.my - b.my; });
+      drawMons.forEach(function (o) {
+        const m = o.m, i = o.i, mx = o.mx, my = o.my, msize = o.size;
+        const flip = mx < base.x;
+        g.save();
+        g.fillStyle = 'rgba(10,20,16,.22)';
+        g.beginPath(); g.ellipse(mx, my + msize * 0.36, msize * 0.34, msize * 0.1, 0, 0, Math.PI * 2); g.fill();
+        try { drawMonster(g, m.id, mx, my, msize, flip, 1, { state: 'idle', sprite: null }); } catch (e) { }
+        if (i === 0) {
+          const sy2 = my - msize * 0.58 + Math.sin(t / 420) * 1.5;
+          g.font = 'bold ' + Math.round(msize * 0.32) + 'px sans-serif';
+          g.textAlign = 'center';
+          g.lineWidth = 3; g.strokeStyle = 'rgba(30,26,10,.75)';
+          g.strokeText('★', mx, sy2);
+          g.fillStyle = '#ffe06a';
+          g.fillText('★', mx, sy2);
+        }
+        if (m.hp <= 0) {
+          g.font = 'bold ' + Math.round(msize * 0.3) + 'px sans-serif';
+          g.fillStyle = '#dbe6ff'; g.textAlign = 'center'; g.fillText('💤', mx, my - msize * 0.5);
+        }
+        g.restore();
+      });
+      /* 주인공 — 몬스터 뒤편에 서서 불을 마주 본다 */
+      const px = w * 0.66, py = h * 0.82;
+      g.save();
+      g.fillStyle = 'rgba(10,20,16,.25)';
+      g.beginPath(); g.ellipse(px, py + 2, 14, 4.4, 0, 0, Math.PI * 2); g.fill();
+      const hs = Math.min(62, h * 0.33);
+      g.translate(px - hs / 2, py - hs);
+      g.scale(hs / 32, hs / 32);
+      try { drawPlayerP(g, 0, 0, 'down', false, Game.gender); } catch (e) { }
+      g.restore();
+      /* 앞쪽 안개 */
+      const mist = g.createLinearGradient(0, h * 0.8, 0, h);
+      mist.addColorStop(0, 'rgba(20,30,50,0)');
+      mist.addColorStop(1, 'rgba(20,30,50,.25)');
+      g.fillStyle = mist; g.fillRect(0, h * 0.8, w, h * 0.2);
+      /* 라벨 */
+      g.font = 'bold 11px "Galmuri11","DungGeunMo",sans-serif';
+      g.textAlign = 'left';
+      g.fillStyle = 'rgba(255,255,255,.9)';
+      g.fillText('⛺ ' + areaName(l.camp.map) + ' · ' + DayPhase.label(), 10, 18);
+      g.textAlign = 'right';
+      g.fillStyle = 'rgba(255,255,255,.7)';
+      g.fillText((Game.party || []).length + '마리와 함께', w - 10, 18);
+    }
+    function renderCampFx(box) {
+      if (!box) return;
+      if (!campFx || Date.now() > campFx.until) {
+        if (box._on) { box.classList.remove('on'); box._on = false; }
+        return;
+      }
+      if (box._sig === campFx.sig && box._on) return;
+      box._sig = campFx.sig;
+      box._on = true;
+      box.classList.add('on');
+      box.innerHTML = '<div class="lfFxTitle">' + escHud(campFx.title) + '</div>' + campFx.lines.map(function (s) {
+        return '<div class="lfFxLine">' + escHud(s) + '</div>';
+      }).join('');
+    }
+
+    function restCamp() {
+      const l = L();
+      const now = Date.now();
+      if (now - (Number(l.restAt) || 0) < CAMP_REST_COOL) {
+        const left = Math.ceil((CAMP_REST_COOL - (now - (Number(l.restAt) || 0))) / 60000);
+        toast('🔥 아직 불을 다시 피울 준비가 안 됐어요 · 약 ' + left + '분 뒤');
+        try { Sound.cancel(); } catch (e) { }
+        return false;
+      }
+      const buffed = l.buff && l.buff.kind === 'campboost' && l.buff.until > now;
+      const healRate = buffed ? 0.45 : 0.25;
+      let healed = 0;
+      (Game.party || []).forEach(function (m) {
+        if (!m) return;
+        const before = m.hp | 0;
+        m.hp = Math.min(m.maxhp, m.hp + Math.round(m.maxhp * healRate));
+        if (!m.pp) m.pp = m.pp || {};
+        if (m.hp > before) healed++;
+        if (Array.isArray(m.moves)) m.moves.forEach(function (mv) { if (mv && mv.pp !== undefined) mv.pp = Math.min(ppMax(mv), (mv.pp | 0) + 2); });
+      });
+      l.restAt = now;
+      l.count.rest += 1;
+      if (buffed) l.buff = null;
+      /* 함께 쉬는 것도 교감 — 하루 상한 안에서 선두와 조금 가까워진다 */
+      try {
+        const lead = (Game.party || []).filter(Boolean)[0];
+        if (lead) {
+          const sp = careBudget('camp:rest:' + lead.id);
+          if (sp.ok) addFriend(lead, 1);
+        }
+      } catch (e) { }
+      try { Sound.heal(); } catch (e) { }
+      toast('🔥 모닥불 곁에서 쉬었다 · 파티 HP ' + Math.round(healRate * 100) + '% 회복 · PP +2');
+      if (!campFx || Date.now() > campFx.until) {
+        campFx = { title: '모닥불 주변 휴식', lines: ['몬스터들이 불가에 둘러앉아 몸을 녹인다.', '타닥, 장작이 타는 소리에 모두 눈이 감긴다.'], until: Date.now() + 4200, sig: 'rest:' + now };
+      }
+      tryEvent('rest');
+      checkAch();
+      save();
+      updateHud();
+      return true;
+    }
+    function confirmRemoveCamp() {
+      hideSheets();
+      const { body } = openSheet('캠프 정리');
+      body.appendChild(el('div', 'infoCard', '<b>캠프를 정리할까요?</b><div class="slotNote">장식은 그대로 보관되고, 다시 세우면 같은 자리에 펼쳐 집니다.</div>'));
+      const grid = el('div', 'menuGrid');
+      const yes = el('button', 'menuBtn hot', '⛺ 정리하기');
+      yes.type = 'button';
+      yes.addEventListener('click', function (ev) { ev.preventDefault(); removeCamp(); openLifeHub(); });
+      const no = el('button', 'menuBtn', '취소');
+      no.type = 'button';
+      no.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openCamp(); });
+      grid.appendChild(yes); grid.appendChild(no);
+      body.appendChild(grid);
+    }
+    function openCampInstall() {
+      hideSheets();
+      const { body } = openSheet('캠프 세우기');
+      const chk = campCheck();
+      body.appendChild(el('div', 'infoCard',
+        '<b>이 자리에 캠프를 세울까요?</b>' +
+        '<div class="slotNote">' + escHud(areaName(Game.map)) + ' · ' + DayPhase.info().icon + ' ' + DayPhase.label() +
+        '<br>캠프에서는 파티를 쉬게 하고, 몬스터를 돌보고, 요리와 장식을 즐길 수 있어요.' +
+        (chk.ok ? '' : '<br><b style="color:#c0392b">' + escHud(chk.msg) + '</b>') + '</div>'));
+      const grid = el('div', 'menuGrid');
+      const yes = el('button', 'menuBtn hot', '⛺ 여기에 캠프 세우기');
+      yes.type = 'button'; if (!chk.ok) yes.disabled = true;
+      yes.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        if (installCamp(false)) { openCamp(); }
+      });
+      const deco = el('button', 'menuBtn', '🎪 장식 관리');
+      deco.type = 'button';
+      deco.addEventListener('click', function (ev) { ev.preventDefault(); openDeco(); });
+      grid.appendChild(yes); grid.appendChild(deco);
+      body.appendChild(grid);
+      const back = el('button', 'menuBtn', '← 생활');
+      back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
+      back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openLifeHub(); });
+      body.appendChild(back);
+    }
+    function openCampRemote() {
+      hideSheets();
+      const l = L();
+      const { body } = openSheet('캠프');
+      body.appendChild(el('div', 'infoCard',
+        '<b>캠프는 ' + escHud(areaName(l.camp.map)) + '에 있어요</b>' +
+        '<div class="slotNote">지금은 ' + escHud(areaName(Game.map)) + '에 있습니다. 이 자리에 새로 세우거나, 원래 자리로 돌아가세요.</div>'));
+      const grid = el('div', 'menuGrid');
+      const here = el('button', 'menuBtn hot', '⛺ 이 자리에 새로 세우기');
+      here.type = 'button';
+      here.addEventListener('click', function (ev) { ev.preventDefault(); if (installCamp(false)) openCamp(); });
+      const stay = el('button', 'menuBtn', '🏕 캠프 정리');
+      stay.type = 'button';
+      stay.addEventListener('click', function (ev) { ev.preventDefault(); removeCamp(); openLifeHub(); });
+      grid.appendChild(here); grid.appendChild(stay);
+      body.appendChild(grid);
+      const back = el('button', 'menuBtn', '← 생활');
+      back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
+      back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openLifeHub(); });
+      body.appendChild(back);
+    }
+
+    /* ---------------- 돌보기 ---------------- */
+    function moodOf(m) {
+      if (!m) return LIFE_MOODS[2];
+      const night = DayPhase.isNight();
+      const fi = friendIdx(m);
+      let idx;
+      if (night && Math.random() < 0.65) idx = 0;
+      else if (fi >= 3 && Math.random() < 0.5) idx = 4;
+      else idx = (hashStr(String(m.id) + DayPhase.hour()) + (L().count.care | 0)) % 5;
+      return LIFE_MOODS[idx];
+    }
+    function careBudget(key) {
+      let res = { ok: true };
+      try {
+        if (typeof FieldMons !== 'undefined' && FieldMons.trySpend) res = FieldMons.trySpend(key);
+      } catch (e) { }
+      try { noteSpend(); } catch (e) { }
+      return res;
+    }
+    function openCareList() {
+      hideSheets();
+      const { body } = openSheet('몬스터 돌보기');
+      const left = (typeof FieldMons !== 'undefined' && FieldMons.petLeftToday) ? FieldMons.petLeftToday() : 5;
+      body.appendChild(el('div', 'infoCard',
+        '<b>오늘 남은 교감 · ' + left + '회</b>' +
+        '<div class="slotNote">쓰다듬기·놀아주기·휴식·대화는 한 번에 친밀도 +1, 같은 몬스터는 60초 뒤에 다시 할 수 있어요. 하루 상한은 필드 쓰다듬기와 함께 씁니다.</div>'));
+      if (!(Game.party || []).length) {
+        body.appendChild(el('div', 'emptyNote', '함께 다니는 몬스터가 없어요'));
+      }
+      (Game.party || []).forEach(function (m, i) {
+        if (!m) return;
+        const row = el('div', 'row lfCareRow');
+        const ico = el('div', 'ico');
+        ico.appendChild(thumbCanvas(m.id, 40, false));
+        row.appendChild(ico);
+        const st = friendStage(m);
+        row.appendChild(el('div', 'main',
+          '<div class="nm">' + escHud(monName(m)) + ' <span class="slBadge gray">Lv.' + m.level + '</span></div>' +
+          '<div class="sub">' + escHud(st.name) + ' · ♥ ' + (m.friend | 0) + '/' + FRIEND_MAX + (m.hp <= 0 ? ' · 기절' : '') + '</div>' +
+          '<div class="lfFrBar"><i style="width:' + (m.friend | 0) + '%;background:' + st.color + '"></i></div>'));
+        row.appendChild(el('div', 'right', '돌보기 ▶'));
+        row.addEventListener('click', function (ev) { ev.preventDefault(); Sound.blip(); openCareMon(i); });
+        body.appendChild(row);
+      });
+      const back = el('button', 'menuBtn', '← 캠프');
+      back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
+      back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openCamp(); });
+      body.appendChild(back);
+    }
+    function openCareMon(idx) {
+      const m = Game.party[idx];
+      if (!m) { openCareList(); return; }
+      hideSheets();
+      const { body } = openSheet('돌보기 · ' + monName(m));
+      const st = friendStage(m);
+      const card = el('div', 'infoCard lfCareCard');
+      const big = el('div', 'lfCareArt');
+      big.appendChild(thumbCanvas(m.id, 88, false));
+      card.appendChild(big);
+      const info = el('div', 'lfCareTxt');
+      info.innerHTML =
+        '<div class="nm">' + escHud(monName(m)) + ' <span class="slBadge gray">Lv.' + m.level + '</span>' + (m.trait && TRAITS[m.trait] ? ' <span class="slBadge">' + TRAITS[m.trait].icon + ' ' + TRAITS[m.trait].name + '</span>' : '') + '</div>' +
+        '<div class="sub">' + escHud(st.name) + ' · ♥ ' + (m.friend | 0) + '/' + FRIEND_MAX + ' · ' + '♥'.repeat(st.hearts) + '♡'.repeat(4 - st.hearts) + '</div>' +
+        '<div class="lfFrBar"><i style="width:' + (m.friend | 0) + '%;background:' + st.color + '"></i></div>' +
+        '<div class="sub">진화 ' + (typeof evoStage === 'function' ? (evoStage(m.id) + 1) : 1) + '단계 · HP ' + m.hp + '/' + m.maxhp + '</div>' +
+        '<div class="lfMood"><span class="slBadge">' + moodOf(m).icon + ' ' + moodOf(m).name + '</span> <span class="slotNote">' + escHud((LIFE_MOOD_LINES[st.key] || LIFE_MOOD_LINES.cold)[(m.friend | 0) % 2]) + '</span></div>' +
+        '<div class="slotNote">' + escHud(moodOf(m).line) + '</div>';
+      card.appendChild(info);
+      body.appendChild(card);
+      if (lastCare && Date.now() < lastCare.until) {
+        body.appendChild(el('div', 'infoCard lfCareReact', '<b>반응</b>' + lastCare.lines.map(function (s) {
+          return '<div class="lfCareReactLine">' + escHud(s) + '</div>';
+        }).join('')));
+      }
+      const wrap = el('div', 'lfActionGrid');
+      LIFE_CARE_ACTIONS.forEach(function (a) {
+        const b = el('button', 'lfActBtn',
+          '<span class="ic">' + a.icon + '</span><span class="nm">' + a.name + '</span><span class="ds">' + a.desc + '</span>');
+        b.type = 'button';
+        b.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          if (a.id === 'feed') openFoodPick(idx);
+          else doCare(idx, a.id);
+        });
+        wrap.appendChild(b);
+      });
+      body.appendChild(wrap);
+      const back = el('button', 'menuBtn', '← 돌보기 목록');
+      back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.35em';
+      back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openCareList(); });
+      body.appendChild(back);
+    }
+    function careLine(mon, action, stageKey) {
+      const arr = LIFE_CARE_LINES[action] || LIFE_CARE_LINES.pet;
+      let s = arr[(hashStr(mon.id + action) + (L().count.care | 0)) % arr.length];
+      const t = mon.trait && TRAITS[mon.trait];
+      if (t) {
+        const flav = {
+          fierce: '자세를 낮추고 앞발로 땅을 두 번 쳤다.',
+          sturdy: '무게를 실어 내 쪽으로 기대 온다.',
+          agile: '순식간에 자리를 옮겨 다시 내 앞에 앉는다.',
+          focused: '한참 동안 내 눈을 들여다본다.',
+          vitality: '온몸이 따뜻해져 손끝까지 기운이 전해진다.',
+          lucky: '우연히 머리 위로 반짝이는 빛이 흩어졌다.'
+        };
+        s += ' ' + flav[t.key];
+      }
+      return s;
+    }
+    function doCare(idx, action) {
+      const m = Game.party[idx];
+      if (!m) return false;
+      const sp = careBudget('camp:' + m.id + ':' + action);
+      if (!sp.ok) {
+        if (sp.why === 'cap') toast('오늘은 충분히 놀았다! 내일 또 놀자 (하루 상한 ' + FieldMons.DAILY_CAP + '회)');
+        else {
+          const left = Math.max(1, Math.ceil((sp.left || 0) / 1000));
+          toast(monName(m) + '이(가) 숨을 고르는 중… ' + left + '초 뒤에 다시');
+        }
+        try { Sound.cancel(); } catch (e) { }
+        return false;
+      }
+      const st = friendStage(m);
+      if (action === 'rest') {
+        m.hp = Math.min(m.maxhp, m.hp + Math.round(m.maxhp * 0.1));
+        if (Array.isArray(m.moves)) m.moves.forEach(function (mv) { if (mv && mv.pp !== undefined) mv.pp = Math.min(ppMax(mv), (mv.pp | 0) + 1); });
+      }
+      addFriend(m, 1);
+      L().count.care += 1;
+      const lines = [careLine(m, action, st.key)];
+      lines.push('친밀도 +1 · ♥ ' + (m.friend | 0) + '/' + FRIEND_MAX + (friendIdx(m) > FRIEND_STAGES.indexOf(st) ? ' · ' + friendStage(m).name + ' 단계!' : ''));
+      try { Sound.friend(); } catch (e) { }
+      lastCare = { lines: lines, until: Date.now() + 8000 };
+      campFx = { title: LIFE_CARE_ACTIONS.filter(function (a) { return a.id === action; })[0].name + ' · ' + monName(m), lines: lines, until: Date.now() + 4200, sig: 'care:' + Date.now() };
+      if (friendIdx(m) >= 4) tryEvent('highfriend', m);
+      else if ((Game.party || []).length >= 2 && Math.random() < 0.4) tryEvent('playful', m);
+      if (DayPhase.isNight() && Math.random() < 0.45) tryEvent('night', m);
+      checkAch();
+      save();
+      openCareMon(idx);
+      return true;
+    }
+    function openFoodPick(idx) {
+      const m = Game.party[idx];
+      if (!m) return;
+      hideSheets();
+      const { body } = openSheet('먹이 주기 · ' + monName(m));
+      const foods = Object.keys(L().food).filter(function (id) { return (L().food[id] | 0) > 0; });
+      body.appendChild(el('div', 'infoCard', '<b>' + escHud(monName(m)) + '에게 무엇을 줄까요?</b><div class="slotNote">음식은 요리 화면에서 만들 수 있어요. 회복과 친밀도가 함께 오르고, 특별한 음식은 전용 반응을 이끌어 냅니다.</div>'));
+      if (!foods.length) body.appendChild(el('div', 'emptyNote', '보관 중인 음식이 없어요 · 요리 화면에서 만들어 보세요'));
+      foods.forEach(function (id) {
+        const r = LIFE_RECIPE[id];
+        const row = el('div', 'row');
+        const ico = el('div', 'ico'); ico.appendChild(iconCanvas(id, 36));
+        row.appendChild(ico);
+        row.appendChild(el('div', 'main',
+          '<div class="nm">' + escHud(r.name) + ' <span class="slBadge">×' + (L().food[id] | 0) + '</span></div>' +
+          '<div class="sub">' + (r.heal ? 'HP +' + Math.round(r.heal * 100) + '%' : '회복 없음') + (r.friend ? ' · 친밀도 +' + r.friend : '') + (r.special ? ' · 특별 반응' : '') + '</div>' +
+          '<div class="slotNote">' + escHud(r.desc) + '</div>'));
+        row.appendChild(el('div', 'right', '주기 ▶'));
+        row.addEventListener('click', function (ev) { ev.preventDefault(); feedMon(idx, id); });
+        body.appendChild(row);
+      });
+      const back = el('button', 'menuBtn', '← 돌보기');
+      back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
+      back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openCareMon(idx); });
+      body.appendChild(back);
+    }
+    function feedMon(idx, foodId) {
+      const m = Game.party[idx], r = LIFE_RECIPE[foodId];
+      if (!m || !r) return false;
+      if (!takeFood(foodId, 1)) { toast('음식이 없어요'); return false; }
+      const heal = Math.max(1, Math.round(m.maxhp * (r.heal || 0)));
+      if (m.hp <= 0) m.hp = Math.min(m.maxhp, Math.max(1, heal));
+      else m.hp = Math.min(m.maxhp, m.hp + heal);
+      let fri = 0;
+      if (r.friend) {
+        const sp = careBudget('camp:' + m.id + ':feed');
+        if (sp.ok) { addFriend(m, r.friend); fri = r.friend; }
+      }
+      L().count.feed += 1;
+      try { Sound.heal(); } catch (e) { }
+      const lines = [monName(m) + '이(가) ' + r.name + '을(를) 맛있게 먹었다.', 'HP +' + heal + (fri ? ' · 친밀도 +' + fri : '')];
+      if (r.special) lines.push('✨ 몬스터가 잠깐 멈춰 나를 바라본다. 뭔가 특별한 냄새가 났나 보다.');
+      lastCare = { lines: lines, until: Date.now() + 8000 };
+      campFx = { title: '먹이 주기 · ' + r.name, lines: lines, until: Date.now() + 4200, sig: 'feed:' + Date.now() };
+      tryEvent('food', m, r);
+      checkAch();
+      save();
+      openCareMon(idx);
+      return true;
+    }
+
+    /* ---------------- 캠프 특별 이벤트 ---------------- */
+    function eventKey(id) { return 'gen:' + id; }
+    function canFire(id, cool) {
+      const t = Number(L().events[eventKey(id)]) || 0;
+      return !t || (Date.now() - t) >= cool;
+    }
+    function fireEvent(title, lines, sig) {
+      campFx = { title: title, lines: lines, until: Date.now() + 5200, sig: sig || ('ev:' + Date.now()) };
+      L().count.event += 1;
+      L().events[eventKey('any')] = Date.now();
+      try { Sound.discover(); } catch (e) { }
+      toast('✨ 캠프 이벤트 · ' + title);
+    }
+    function starRootOf(m) {
+      if (!m) return null;
+      return PET_ROOTS[m.id] || null;
+    }
+    function starStageOf(m) {
+      if (!m) return 0;
+      if (typeof evoStage === 'function') return Math.min(2, evoStage(m.id)) + 1;
+      return 1;
+    }
+    function tryStarEvent(force) {
+      const party = (Game.party || []).filter(Boolean);
+      for (let i = 0; i < party.length; i++) {
+        const m = party[i];
+        const root = starRootOf(m);
+        if (!root || !LIFE_STAR_EVENTS[root]) continue;
+        const stage = starStageOf(m);
+        const key = 'star:' + root + ':' + stage;
+        if (L().events[key]) continue;
+        if (!force && Math.random() > 0.55) continue;
+        const ev = LIFE_STAR_EVENTS[root]['stage' + stage] || LIFE_STAR_EVENTS[root].stage1;
+        L().events[key] = 1;
+        fireEvent('★ ' + LIFE_STAR_EVENTS[root].name + ' · ' + ev.title, ev.lines, 'star:' + key);
+        checkAch();
+        save();
+        return true;
+      }
+      return false;
+    }
+    function tryEvent(kind, mon, recipe) {
+      const l = L();
+      const party = (Game.party || []).filter(Boolean);
+      if (!party.length) return false;
+      if (kind === 'enter') {
+        l.events[eventKey('enter')] = Date.now();
+        if (tryStarEvent(false)) return true;
+        const close = party.filter(function (m) { return (m.friend | 0) >= 25; })[0];
+        if (close && canFire('approach', 90000)) {
+          l.events[eventKey('approach')] = Date.now();
+          fireEvent('먼저 다가오기', [monName(close) + '이(가) 먼저 다가와 내 옆자리에 앉았다.', '“같이 앉아도 돼?” 하는 것처럼 고개를 기울인다.'], 'approach:' + Date.now());
+          return true;
+        }
+        if (biomeOf(Game.map) === 'island' && DayPhase.isNight() && canFire('festival', 600000)) {
+          l.events[eventKey('festival')] = Date.now();
+          addItem('kkot', 2, true);
+          fireEvent('별빛 축제', ['별빛 섬의 밤, 캠프 위로 별가루가 내려앉는다.', '몬스터들이 들꽃을 물고 와 모닥불 옆에 놓는다. 작은 축제가 시작됐다. (들꽃 ×2)'], 'festival:' + Date.now());
+          unlockCheck();
+          return true;
+        }
+        if (DayPhase.isNight() && canFire('night', 240000)) {
+          l.events[eventKey('night')] = Date.now();
+          fireEvent('밤의 캠프', ['모닥불 불꽃이 낮게 가라앉는다.', '몬스터들이 조용히 별을 올려다보고, 하나둘 내 어깨에 기댄다.'], 'night:' + Date.now());
+          unlockCheck();
+          return true;
+        }
+        return false;
+      }
+      if (kind === 'rest') {
+        if (tryStarEvent(false)) return true;
+        if (canFire('fireside', 120000)) {
+          l.events[eventKey('fireside')] = Date.now();
+          fireEvent('모닥불 주변 휴식', ['몬스터들이 불가에 둥글게 모여 앉는다.', '타닥, 타닥. 장작 소리만 들린다.'], 'fireside:' + Date.now());
+          return true;
+        }
+      }
+      if (kind === 'highfriend') {
+        const m = mon || party.filter(function (x) { return (x.friend | 0) >= 75; })[0];
+        if (!m) return false;
+        if (tryStarEvent(false)) return true;
+        if (canFire('highfriend', 180000)) {
+          l.events[eventKey('highfriend')] = Date.now();
+          fireEvent('고친밀도 특별 행동', [monName(m) + '이(가) 내 손을 잡아끌어 모닥불 앞에 세운다.', '그리고 등을 기대고 앉아, 아무 데도 가지 않겠단 듯 발을 밟아 준다.'], 'hf:' + Date.now());
+          return true;
+        }
+      }
+      if (kind === 'playful') {
+        if (party.length < 2) return false;
+        if (canFire('playful', 150000)) {
+          l.events[eventKey('playful')] = Date.now();
+          const a = party[(Math.random() * party.length) | 0], b = party[((Math.random() * party.length) | 0 + 1) % party.length];
+          fireEvent('몬스터끼리 장난치기', [monName(a) + '이(가) ' + monName(b) + '의 꼬리를 살짝 밟았다.', monName(b) + '이(가) 펄쩍 뛰어 따라가고, 캠프가 잠깐 웃음으로 가득 찬다.'], 'play:' + Date.now());
+          return true;
+        }
+      }
+      if (kind === 'night') {
+        if (!DayPhase.isNight()) return false;
+        if (canFire('night', 240000)) {
+          l.events[eventKey('night')] = Date.now();
+          fireEvent('밤 전용 특별 대화', ['밤바람이 불자 불꽃이 천천히 흔들린다.', monName(mon || party[0]) + '이(가) 조용히 입을 연다. “…오늘도 고마웠어.”'], 'night2:' + Date.now());
+          unlockCheck();
+          return true;
+        }
+      }
+      if (kind === 'food') {
+        if (tryStarEvent(false)) return true;
+        if (mon && recipe) {
+          fireEvent('음식 반응 · ' + recipe.name, [monName(mon) + '이(가) ' + recipe.name + ' 냄새를 오래 맡는다.', recipe.special ? '잠시 몸이 반짝이더니, 내 손등에 코를 부빈다.' : '한 입 먹고는 꼬리를 세차게 흔든다.'], 'food:' + Date.now());
+          return true;
+        }
+      }
+      return false;
+    }
+
+    /* ---------------- 요리 ---------------- */
+    function recipeUnlocked(r) {
+      const l = L();
+      if (l.recipes && l.recipes[r.id]) return true;   /* 도감 보상으로 해금 */
+      const u = r.unlock;
+      if (!u) return true;
+      if (u.fish) return l.count.fish >= u.fish;
+      if (u.cook) return l.count.cook >= u.cook;
+      if (u.biomeFish) return fishBiomeCount(u.biomeFish) >= 1;
+      if (u.biomeGather) return gatherBiomeCount(u.biomeGather) >= 1;
+      if (u.special) return specialCount() >= u.special;
+      return true;
+    }
+    function recipeHint(r) {
+      const u = r.unlock;
+      if (!u) return '';
+      if (u.fish) return '낚시 ' + u.fish + '회 후 해금';
+      if (u.biomeFish) return biomeName(u.biomeFish) + ' 물고기를 낚으면 해금';
+      if (u.biomeGather) return biomeName(u.biomeGather) + ' 재료를 채집하면 해금';
+      if (u.special) return '특별 재료를 얻으면 해금';
+      return '조건을 달성하면 해금';
+    }
+    function ingHtml(r) {
+      return Object.keys(r.ing).map(function (id) {
+        const need = r.ing[id], have = countOf(id);
+        const ok = have >= need;
+        return '<span class="lfIng' + (ok ? '' : ' lack') + '">' + escHud(LIFE_ITEM[id] ? LIFE_ITEM[id].name : id) + ' ' + have + '/' + need + '</span>';
+      }).join(' ');
+    }
+    function canCook(r) {
+      if (!r) return false;
+      const keys = Object.keys(r.ing);
+      for (let i = 0; i < keys.length; i++) if (countOf(keys[i]) < r.ing[keys[i]]) return false;
+      return true;
+    }
+    function cook(id) {
+      const now = Date.now();
+      if (now - cookLock < 400) return false;
+      const r = LIFE_RECIPE[id];
+      if (!r) return false;
+      if (!recipeUnlocked(r)) { toast('아직 레시피가 열리지 않았어요 · ' + recipeHint(r)); return false; }
+      if (!canCook(r)) { toast('재료가 부족해요'); try { Sound.cancel(); } catch (e) { } return false; }
+      /* 검증 직후 한 번에 차감한다 — 음수·복제가 생길 수 없다 */
+      const before = {};
+      Object.keys(r.ing).forEach(function (k) { before[k] = countOf(k); });
+      let okAll = true;
+      Object.keys(r.ing).forEach(function (k) { if (countOf(k) < r.ing[k]) okAll = false; });
+      if (!okAll) { toast('재료가 부족해요'); return false; }
+      Object.keys(r.ing).forEach(function (k) { takeItem(k, r.ing[k]); });
+      Object.keys(r.ing).forEach(function (k) {
+        if (countOf(k) < 0) L().inv[k] = 0;   /* 안전망 */
+      });
+      cookLock = now;
+      addFood(id, 1);
+      const l = L();
+      l.count.cook += 1;
+      markDisc(id);
+      try { Sound.ok(); } catch (e) { }
+      toast('🍳 ' + r.name + ' 완성! (보관함에 넣었어요)');
+      checkDexRewards();
+      save();
+      if (UI.sheetType === '요리') openCook();
+      return true;
+    }
+    function openCook() {
+      hideSheets();
+      const { body } = openSheet('요리');
+      const l = L();
+      body.appendChild(el('div', 'infoCard',
+        '<b>모닥불 요리</b><div class="slotNote">재료는 채집·낚시로 모읍니다. 요리한 음식은 몬스터에게 주거나 캠프에서 함께 먹을 수 있어요. 전투 능력치는 바뀌지 않습니다.</div>' +
+        '<div class="slStatRow"><span>요리 <b>' + l.count.cook + '회</b></span><span>레시피 <b>' + Object.keys(LIFE_RECIPE).filter(function (id) { return recipeUnlocked(LIFE_RECIPE[id]); }).length + '/' + Object.keys(LIFE_RECIPE).length + '</b></span>' +
+        '<span>보관 음식 <b>' + Object.keys(l.food).reduce(function (s, k) { return s + (l.food[k] | 0); }, 0) + '</b></span></div>'));
+      const list = Object.keys(LIFE_RECIPE).map(function (id) { return LIFE_RECIPE[id]; });
+      list.sort(function (a, b) { return (recipeUnlocked(b) ? 1 : 0) - (recipeUnlocked(a) ? 1 : 0); });
+      list.forEach(function (r) {
+        const un = recipeUnlocked(r);
+        const can = canCook(r);
+        const row = el('div', 'row lfRecipe' + (un ? '' : ' dim'));
+        const ico = el('div', 'ico'); ico.appendChild(iconCanvas(r.id, 34, !un));
+        row.appendChild(ico);
+        row.appendChild(el('div', 'main',
+          '<div class="nm">' + escHud(un ? r.name : '???') + ' <span class="slBadge' + (un ? '' : ' gray') + '">' + (un ? '조리 가능' : '잠김') + '</span>' +
+          ((l.food[r.id] | 0) > 0 ? ' <span class="slBadge gold">×' + (l.food[r.id] | 0) + '</span>' : '') + '</div>' +
+          '<div class="sub">' + (r.heal ? 'HP +' + Math.round(r.heal * 100) + '%' : '') + (r.friend ? ' · 친밀도 +' + r.friend : '') + (r.explore ? ' · 탐험 보조' : '') + (r.special ? ' · 특별' : '') + '</div>' +
+          '<div class="lfIngRow">' + (un ? ingHtml(r) : '<span class="slotNote">' + escHud(recipeHint(r)) + '</span>') + '</div>'));
+        const btn = el('button', 'miniBtn' + (can && un ? ' hot' : ''), '조리');
+        btn.type = 'button';
+        if (!un || !can) btn.disabled = true;
+        btn.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); cook(r.id); });
+        row.appendChild(btn);
+        if (un) {
+          row.addEventListener('click', function (ev) { ev.preventDefault(); Sound.blip(); openRecipeInfo(r.id); });
+        }
+        body.appendChild(row);
+      });
+      const back = el('button', 'menuBtn', '← 캠프');
+      back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.35em';
+      back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openCamp(); });
+      body.appendChild(back);
+    }
+    function openRecipeInfo(id) {
+      const r = LIFE_RECIPE[id];
+      hideSheets();
+      const { body } = openSheet('요리 · ' + r.name);
+      const card = el('div', 'infoCard lfDexCard');
+      const pic = el('div', 'lfDexPic'); pic.appendChild(iconCanvas(id, 72));
+      card.appendChild(pic);
+      card.appendChild(el('div', 'lfDexTxt',
+        '<div class="nm">' + escHud(r.name) + '</div>' +
+        '<div class="sub">' + escHud(kindLabel2(r.kind)) + ' · 보관 ' + (L().food[id] | 0) + '개</div>' +
+        '<div class="slotNote">' + escHud(r.desc) + '</div>' +
+        '<div class="lfIngRow">' + ingHtml(r) + '</div>' +
+        '<div class="sub">효과 · ' + (r.heal ? 'HP ' + Math.round(r.heal * 100) + '% 회복 ' : '') + (r.friend ? '친밀도 +' + r.friend + ' (하루 상한 안) ' : '') + (r.explore ? '탐험 보조 ' : '') + '</div>'));
+      body.appendChild(card);
+      const grid = el('div', 'menuGrid');
+      const mk = el('button', 'menuBtn hot', '🍳 조리하기');
+      mk.type = 'button';
+      mk.addEventListener('click', function (ev) { ev.preventDefault(); cook(id); });
+      const feed = el('button', 'menuBtn', '🍖 몬스터에게 주기');
+      feed.type = 'button';
+      if ((L().food[id] | 0) <= 0) feed.disabled = true;
+      feed.addEventListener('click', function (ev) { ev.preventDefault(); openFeedPick(id); });
+      grid.appendChild(mk); grid.appendChild(feed);
+      body.appendChild(grid);
+      const back = el('button', 'menuBtn', '← 요리');
+      back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
+      back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openCook(); });
+      body.appendChild(back);
+    }
+    function kindLabel2(k) { return { heal: '체력 회복', friend: '친밀도', camp: '캠프 전용', explore: '탐험 보조', special: '특별 이벤트' }[k] || '요리'; }
+    function openFeedPick(foodId) {
+      hideSheets();
+      const { body } = openSheet('누구에게 줄까요?');
+      body.appendChild(el('div', 'infoCard', '<b>' + escHud(LIFE_RECIPE[foodId].name) + '</b><div class="slotNote">HP 회복과 친밀도가 함께 오릅니다. 친밀도는 하루 상한 안에서만 오릅니다.</div>'));
+      (Game.party || []).forEach(function (m, i) {
+        if (!m) return;
+        const row = el('div', 'row');
+        const ico = el('div', 'ico'); ico.appendChild(thumbCanvas(m.id, 36, false));
+        row.appendChild(ico);
+        row.appendChild(el('div', 'main', '<div class="nm">' + escHud(monName(m)) + '</div><div class="sub">HP ' + m.hp + '/' + m.maxhp + ' · ♥ ' + (m.friend | 0) + '</div>'));
+        row.appendChild(el('div', 'right', '주기 ▶'));
+        row.addEventListener('click', function (ev) { ev.preventDefault(); feedMon(i, foodId); });
+        body.appendChild(row);
+      });
+      const back = el('button', 'menuBtn', '← 요리');
+      back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
+      back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openCook(); });
+      body.appendChild(back);
+    }
+
+    /* ---------------- 재료 보관함 ---------------- */
+    function openPantry() {
+      hideSheets();
+      const { body } = openSheet('재료 보관함');
+      const l = L();
+      const ings = Object.keys(l.inv).filter(function (id) { return (l.inv[id] | 0) > 0 && LIFE_ITEM[id]; });
+      ings.sort(function (a, b) { return (LIFE_ITEM[a].tier - LIFE_ITEM[b].tier) || LIFE_ITEM[a].name.localeCompare(LIFE_ITEM[b].name); });
+      body.appendChild(el('div', 'infoCard',
+        '<b>재료 · 수집품</b><div class="slotNote">요리에 쓰거나 몬스터에게 먹일 수 있어요. 물고기와 희귀 수집품은 생활 도감에도 기록됩니다.</div>' +
+        '<div class="slStatRow"><span>종류 <b>' + ings.length + '</b></span><span>총량 <b>' + ings.reduce(function (s, k) { return s + (l.inv[k] | 0); }, 0) + '</b></span>' +
+        '<span>낚싯대 <b>' + ((l.tool.rod | 0) ? '은빛' : '기본') + '</b></span><span>바구니 <b>' + ((l.tool.basket | 0) ? '있음' : '없음') + '</b></span></div>'));
+      if (!ings.length) body.appendChild(el('div', 'emptyNote', '아직 모은 재료가 없어요 · 물가에서 낚시하거나 필드의 채집물을 찾아보세요'));
+      ings.forEach(function (id) {
+        const it = LIFE_ITEM[id];
+        const row = el('div', 'row');
+        const ico = el('div', 'ico'); ico.appendChild(iconCanvas(id, 34));
+        row.appendChild(ico);
+        row.appendChild(el('div', 'main',
+          '<div class="nm">' + escHud(it.name) + ' <span class="slBadge">×' + (l.inv[id] | 0) + '</span> <span class="slBadge gray">' + escHud(biomeName(it.biome)) + '</span></div>' +
+          '<div class="sub">' + tierStars(it.tier) + ' ' + tierName(it.tier) + ' · ' + escHud(it.kind === 'fish' ? '물고기' : it.kind === 'special' ? '특별 재료' : '채집 재료') + '</div>' +
+          '<div class="slotNote">' + escHud(it.desc) + '</div>'));
+        row.addEventListener('click', function (ev) { ev.preventDefault(); openItemInfo(id); });
+        body.appendChild(row);
+      });
+      const foods = Object.keys(l.food).filter(function (id) { return (l.food[id] | 0) > 0; });
+      body.appendChild(el('div', 'menuSectionTitle', '보관 중인 음식 · ' + foods.length + '종'));
+      foods.forEach(function (id) {
+        const r = LIFE_RECIPE[id];
+        const row = el('div', 'row');
+        const ico = el('div', 'ico'); ico.appendChild(iconCanvas(id, 34));
+        row.appendChild(ico);
+        row.appendChild(el('div', 'main', '<div class="nm">' + escHud(r.name) + ' <span class="slBadge">×' + (l.food[id] | 0) + '</span></div><div class="sub">' + escHud(r.desc) + '</div>'));
+        row.appendChild(el('div', 'right', '주기 ▶'));
+        row.addEventListener('click', function (ev) { ev.preventDefault(); openFeedPick(id); });
+        body.appendChild(row);
+      });
+      const back = el('button', 'menuBtn', '← 캠프');
+      back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.35em';
+      back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openCamp(); });
+      body.appendChild(back);
+    }
+    function openItemInfo(id) {
+      const it = LIFE_ITEM[id];
+      if (!it) return;
+      hideSheets();
+      const { body } = openSheet(it.name);
+      const card = el('div', 'infoCard lfDexCard');
+      const pic = el('div', 'lfDexPic'); pic.appendChild(iconCanvas(id, 76));
+      card.appendChild(pic);
+      const d = discOf(id);
+      card.appendChild(el('div', 'lfDexTxt',
+        '<div class="nm">' + escHud(it.name) + ' <span class="slBadge gray">×' + countOf(id) + '</span></div>' +
+        '<div class="sub">' + tierStars(it.tier) + ' ' + tierName(it.tier) + ' · ' + escHud(biomeName(it.biome)) + '</div>' +
+        '<div class="slotNote">' + escHud(it.desc) + '</div>' +
+        '<div class="sub">최초 발견 · ' + (d ? escHud(areaName(d.area)) + ' · ' + fmtDate(d.at) : '아직 기록 없음') + '</div>'));
+      body.appendChild(card);
+      if (it.kind === 'fish') {
+        body.appendChild(el('div', 'emptyNote', '밤·비·눈 같은 때에만 모습을 드러내는 물고기도 있어요.'));
+      }
+      const back = el('button', 'menuBtn', '← 돌아가기');
+      back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
+      back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openPantry(); });
+      body.appendChild(back);
+    }
+
+    /* ---------------- 생활 도감 ---------------- */
+    let LifeDexTab = 'fish';
+    function openLifeDex(tab) {
+      if (tab) LifeDexTab = tab;
+      hideSheets();
+      const { body } = openSheet('생활 도감');
+      const total = dexTotalPct();
+      body.appendChild(el('div', 'infoCard',
+        '<div class="dexHead"><b>생활 도감 완성률</b><span class="dexPct">' + total + '%</span></div>' +
+        '<div class="slProgress"><i style="width:' + total + '%"></i></div>' +
+        '<div class="slStatRow">' +
+        '<span>물고기 <b>' + dexCount('fish') + '/' + dexList('fish').length + '</b></span>' +
+        '<span>채집 <b>' + dexCount('gather') + '/' + dexList('gather').length + '</b></span>' +
+        '<span>요리 <b>' + dexCount('cook') + '/' + dexList('cook').length + '</b></span>' +
+        '<span>장식 <b>' + dexCount('deco') + '/' + dexList('deco').length + '</b></span></div>'));
+      const tabs = el('div', 'slTabs');
+      ['fish', 'gather', 'cook', 'deco'].forEach(function (k) {
+        const b = el('button', 'slTab' + (LifeDexTab === k ? ' on' : ''), kindLabel(k) + '<span class="n">' + dexPct(k) + '%</span>');
+        b.type = 'button';
+        b.addEventListener('click', function (ev) { ev.preventDefault(); Sound.blip(); openLifeDex(k); });
+        tabs.appendChild(b);
+      });
+      body.appendChild(tabs);
+      const ids = dexList(LifeDexTab);
+      if (!ids.length) body.appendChild(el('div', 'emptyNote', '표시할 항목이 없어요'));
+      ids.forEach(function (id) {
+        const found = dexFound(LifeDexTab, id);
+        const item = LIFE_ITEM[id];
+        const d = discOf(id);
+        const card = el('div', 'row lfDexRow' + (found ? '' : ' dim'));
+        const ico = el('div', 'ico'); ico.appendChild(iconCanvas(id, 34, !found));
+        card.appendChild(ico);
+        let nm = '???', sub = '', note = '';
+        if (LifeDexTab === 'fish' && item) {
+          nm = found ? item.name : '???';
+          sub = (found ? tierStars(item.tier) + ' ' + tierName(item.tier) : '미발견') + ' · ' + biomeName(item.biome);
+          note = found ? item.desc + (item.night ? ' (밤에 잘 잡힌다)' : '') : '아직 낚아 올리지 못했다. ' + biomeName(item.biome) + ' 물가에서 낚싯대를 던져 보자.';
+        } else if (LifeDexTab === 'gather' && item) {
+          nm = found ? item.name : '???';
+          sub = (found ? tierStars(item.tier) + ' ' + tierName(item.tier) : '미발견') + ' · ' + biomeName(item.biome);
+          note = found ? item.desc : '아직 채집하지 못했다. ' + biomeName(item.biome) + '의 풀숲·돌무더기를 살펴보자.';
+        } else if (LifeDexTab === 'cook') {
+          const r = LIFE_RECIPE[id];
+          nm = found ? r.name : '???';
+          sub = found ? (kindLabel2(r.kind) + ' · 요리 ' + (L().count.cook) + '회') : '미조리 · ' + recipeHint(r);
+          note = found ? r.desc : '재료를 모아 처음 조리하면 기록된다.';
+        } else if (LifeDexTab === 'deco') {
+          const dd = LIFE_DECO[id];
+          nm = found ? dd.name : '???';
+          sub = found ? '보유 중 · 캠프 장식' : '잠김 · ' + dd.how;
+          note = found ? dd.desc : '조건을 달성하면 해금된다.';
+        }
+        card.appendChild(el('div', 'main',
+          '<div class="nm">' + escHud(nm) + ' <span class="slBadge ' + (found ? 'gold' : 'gray') + '">' + (found ? '발견' : '미발견') + '</span></div>' +
+          '<div class="sub">' + escHud(sub) + '</div>' +
+          '<div class="slotNote">' + escHud(note) + (found && d ? ' · 최초 ' + escHud(areaName(d.area)) + ' ' + fmtDate(d.at) : '') + '</div>'));
+        if (LifeDexTab === 'deco') {
+          const owned = !!L().deco.owned[id];
+          const btn = el('button', 'miniBtn' + (owned ? ' hot' : ''), owned ? '배치' : '잠김');
+          btn.type = 'button';
+          if (!owned) btn.disabled = true;
+          btn.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); toggleDeco(id); });
+          card.appendChild(btn);
+        } else if (found) {
+          card.addEventListener('click', function (ev) { ev.preventDefault(); if (LifeDexTab === 'cook') openRecipeInfo(id); else openItemInfo(id); });
+        }
+        body.appendChild(card);
+      });
+      /* 보상 현황 */
+      body.appendChild(el('div', 'menuSectionTitle', '도감 보상'));
+      const rew = DEX_REWARD[LifeDexTab] || [];
+      const rw = el('div', 'infoCard');
+      rw.innerHTML = rew.map(function (r) {
+        const got = !!L().rewards[LifeDexTab + ':' + r.at];
+        return '<div class="kv"><span>' + r.at + '% · ' + escHud(r.label) + '</span><b>' + (got ? '획득' : (dexPct(LifeDexTab) >= r.at ? '수령 대기' : '미달')) + '</b></div>';
+      }).join('') || '<div class="slotNote">보상이 없어요</div>';
+      body.appendChild(rw);
+      const back = el('button', 'menuBtn', '← 캠프');
+      back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
+      back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openCamp(); });
+      body.appendChild(back);
+    }
+    function openTools() {
+      hideSheets();
+      const { body } = openSheet('생활 도구 · 업적');
+      const l = L();
+      body.appendChild(el('div', 'infoCard',
+        '<b>도구</b><div class="slStatRow"><span>낚싯대 <b>' + ((l.tool.rod | 0) ? '은빛 낚싯대 · 타이밍 여유 +' : '기본 낚싯대') + '</b></span>' +
+        '<span>채집 바구니 <b>' + ((l.tool.basket | 0) ? '가끔 2개' : '없음') + '</b></span></div>' +
+        '<div class="slotNote">도구는 생활 도감 완성률 보상으로 얻습니다.</div>'));
+      body.appendChild(el('div', 'menuSectionTitle', '생활 업적'));
+      LIFE_ACH.forEach(function (a) {
+        const got = !!l.ach[a.id];
+        body.appendChild(el('div', 'row' + (got ? '' : ' dim'),
+          '<div class="ico" style="font-size:1.5em">' + (got ? '🏅' : '·') + '</div>' +
+          '<div class="main"><div class="nm">' + escHud(a.name) + '</div><div class="sub">' + escHud(a.desc) + '</div></div>' +
+          '<div class="right">' + (got ? '달성' : '미달성') + '</div>'));
+      });
+      const back = el('button', 'menuBtn', '← 캠프');
+      back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
+      back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openCamp(); });
+      body.appendChild(back);
+    }
+
+    /* ---------------- 장식 관리 ---------------- */
+    function toggleDeco(id) {
+      const l = L();
+      if (!l.deco.owned[id]) { toast('아직 잠긴 장식이에요'); return false; }
+      if (!l.camp) {
+        toast('먼저 캠프를 세워 주세요');
+        return false;
+      }
+      const arr = l.camp.deco;
+      const i = arr.indexOf(id);
+      if (i >= 0) arr.splice(i, 1);
+      else {
+        if (arr.length >= LIFE_DECO_SLOTS.length) { toast('장식은 ' + LIFE_DECO_SLOTS.length + '개까지 배치할 수 있어요'); return false; }
+        arr.push(id);
+      }
+      try { Sound.ok(); } catch (e) { }
+      save(true);
+      openDeco();
+      return true;
+    }
+    function openDeco() {
+      hideSheets();
+      const { body } = openSheet('캠프 장식');
+      const l = L();
+      body.appendChild(el('div', 'infoCard',
+        '<b>캠프 장식</b><div class="slotNote">배치한 장식은 캠프 화면에 나타납니다. 장식은 능력치에 영향이 없고, 모은 만큼 캠프가 채워집니다.</div>' +
+        '<div class="slStatRow"><span>보유 <b>' + Object.keys(l.deco.owned).length + '/' + Object.keys(LIFE_DECO).length + '</b></span><span>배치 <b>' + ((l.camp && l.camp.deco) ? l.camp.deco.length : 0) + '/' + LIFE_DECO_SLOTS.length + '</b></span></div>'));
+      const owned = Object.keys(LIFE_DECO).filter(function (id) { return l.deco.owned[id]; });
+      body.appendChild(el('div', 'menuSectionTitle', '보유 장식 · 눌러서 배치/해제'));
+      owned.forEach(function (id) {
+        const d = LIFE_DECO[id];
+        const placed = !!(l.camp && l.camp.deco.indexOf(id) >= 0);
+        const row = el('div', 'row');
+        const ico = el('div', 'ico'); ico.appendChild(iconCanvas(id, 34));
+        row.appendChild(ico);
+        row.appendChild(el('div', 'main', '<div class="nm">' + escHud(d.name) + ' <span class="slBadge ' + (placed ? 'gold' : 'gray') + '">' + (placed ? '배치됨' : '보관') + '</span></div><div class="sub">' + escHud(d.desc) + '</div>'));
+        row.appendChild(el('div', 'right', placed ? '해제 ▶' : '배치 ▶'));
+        row.addEventListener('click', function (ev) { ev.preventDefault(); toggleDeco(id); });
+        body.appendChild(row);
+      });
+      const locked = Object.keys(LIFE_DECO).filter(function (id) { return !l.deco.owned[id]; });
+      if (locked.length) {
+        body.appendChild(el('div', 'menuSectionTitle', '잠긴 장식'));
+        locked.forEach(function (id) {
+          const d = LIFE_DECO[id];
+          const row = el('div', 'row dim');
+          const ico = el('div', 'ico'); ico.appendChild(iconCanvas(id, 34, true));
+          row.appendChild(ico);
+          row.appendChild(el('div', 'main', '<div class="nm">???</div><div class="sub">해금 · ' + escHud(d.how) + '</div>'));
+          body.appendChild(row);
+        });
+      }
+      const back = el('button', 'menuBtn', '← 캠프');
+      back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.35em';
+      back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openCamp(); });
+      body.appendChild(back);
+    }
+
+    /* ---------------- 생활 허브 ---------------- */
+    function openLifeHub() {
+      hideSheets();
+      const { body } = openSheet('생활');
+      const l = L();
+      const pct = dexTotalPct();
+      body.appendChild(el('div', 'infoCard',
+        '<b>생활 · 캠프</b><div class="slotNote">필드에서 캠프를 세우고, 몬스터를 돌보고, 낚시·채집·요리로 생활 도감을 채웁니다. 전투 밸런스는 그대로예요.</div>' +
+        '<div class="slStatRow"><span>생활 도감 <b>' + pct + '%</b></span><span>낚시 <b>' + l.count.fish + '</b></span><span>채집 <b>' + l.count.gather + '</b></span><span>요리 <b>' + l.count.cook + '</b></span></div>'));
+      const grid = el('div', 'menuGrid');
+      const mk = function (label, fn, cls) {
+        const b = el('button', 'menuBtn' + (cls ? ' ' + cls : ''), label);
+        b.type = 'button';
+        b.addEventListener('click', function (ev) { ev.preventDefault(); Sound.ok(); fn(); });
+        grid.appendChild(b);
+      };
+      if (l.camp && l.camp.map === Game.map) mk('⛺ 캠프 들어가기', function () { enterCamp(); }, 'hot');
+      else if (l.camp) mk('⛺ 캠프로 가기 · ' + areaName(l.camp.map), function () { openCamp(); });
+      else mk('⛺ 캠프 세우기', function () { openCampInstall(); }, 'hot');
+      mk('🤝 몬스터 돌보기', function () { openCareList(); });
+      mk('🍳 요리', function () { openCook(); });
+      mk('🌿 재료 보관함', function () { openPantry(); });
+      mk('📖 생활 도감', function () { openLifeDex(); });
+      mk('🎪 장식 관리', function () { openDeco(); });
+      mk('🧰 도구 · 업적', function () { openTools(); });
+      body.appendChild(grid);
+      body.appendChild(el('div', 'emptyNote', '물가에서 🎣 버튼으로 낚시, 필드의 채집물은 A로 채집할 수 있어요.'));
+      const back = el('button', 'menuBtn', '← 메뉴');
+      back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
+      back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openMenu(); });
+      body.appendChild(back);
+    }
+
+    /* ---------------- 낚시 (생활) ---------------- */
+    function fishZoneWidth(tier) {
+      let z = FISH_ZONE_BASE - (tier | 0) * 0.022;
+      if ((L().tool.rod | 0) > 0) z += 0.05;
+      const fm = followerMon();
+      if (fm && friendIdx(fm) >= 3) z += 0.02;
+      return clamp(z, 0.09, 0.28);
+    }
+    function fishPoolNow() {
+      const biome = biomeOf(Game.map);
+      const night = DayPhase.isNight();
+      const wet = Weather.kind;
+      const out = [];
+      Object.keys(LIFE_FISH).forEach(function (id) {
+        const f = LIFE_FISH[id];
+        if (f.biome !== biome) return;
+        let mul = 1;
+        if (f.only === 'night') { if (!night) return; mul *= 1.5; }
+        else if (f.only === 'rain') { if (wet !== 'rain' && wet !== 'thunder') return; mul *= 1.5; }
+        else {
+          if (f.night && night) mul *= 1.9;
+          if (f.rain && (wet === 'rain' || wet === 'thunder')) mul *= 1.9;
+          if (f.snow && wet === 'snow') mul *= 2.2;
+        }
+        if (wet === 'fog') mul *= 1.05;
+        out.push([id, Math.max(0.4, f.w * mul)]);
+      });
+      if (!out.length) out.push(['eunbitmulchi', 10]);
+      return out;
+    }
+    function fishStart() {
+      if (!fishSpotAhead()) {
+        if (Game.ride === 'boat') toast('배 위에서는 낚시할 수 없어요 · 땅에 올라와 보세요');
+        else toast('물가를 바라보고 서서 낚싯줄을 던져야 해요');
+        try { Sound.cancel(); } catch (e) { }
+        return false;
+      }
+      const l = L();
+      fishState = { phase: 'cast', t: 0, biteAt: 700 + Math.random() * 1100, raf: 0, started: Date.now() };
+      fishUi('<div class="lfFish"><div class="lfFishTitle">🎣 낚싯줄을 던졌다…</div>' +
+        '<div class="lfFishSub">' + escHud(biomeName(biomeOf(Game.map))) + ' · ' + DayPhase.info().icon + DayPhase.label() + ' · ' + (WEATHER_INFO[Weather.kind] ? WEATHER_INFO[Weather.kind].name : '맑음') + '</div>' +
+        '<div class="lfFishRod">낚싯대 · ' + ((l.tool.rod | 0) ? '은빛 낚싯대' : '기본 낚싯대') + '</div>' +
+        '<div class="lfFishWait"><i></i></div>' +
+        '<button type="button" class="lfFishStop" id="lfStop">그만두기</button></div>');
+      const st = document.getElementById('lfStop');
+      if (st) st.addEventListener('click', function (ev) { ev.preventDefault(); fishStop(); });
+      try { Sound.water(); } catch (e) { }
+      fishLoop();
+      return true;
+    }
+    function fishLoop() {
+      if (fishRaf) cancelAnimationFrame(fishRaf);
+      const step = function () {
+        if (!fishState) return;
+        const now = Date.now();
+        if (fishState.phase === 'cast' && now - fishState.started > fishState.biteAt) {
+          fishBiteStart();
+          return;
+        }
+        if (fishState.phase === 'timing') {
+          const el2 = document.querySelector('#fishGame .lfCursor');
+          if (el2) {
+            el2.style.left = (fishState.cursor * 100).toFixed(2) + '%';
+          }
+          if (now - fishState.t0 > 3000) { fishMiss(); return; }
+        }
+        fishRaf = requestAnimationFrame(step);
+      };
+      fishRaf = requestAnimationFrame(step);
+    }
+    function fishBiteStart() {
+      fishState.phase = 'timing';
+      fishState.t0 = Date.now();
+      fishState.cursor = 0;
+      fishState.dir = 1;
+      fishState.speed = 0.55 + Math.random() * 0.35;
+      const tier = 2;
+      const zw = fishZoneWidth(tier);
+      fishState.zone = 0.2 + Math.random() * (0.62 - zw);
+      fishState.zw = zw;
+      fishUi('<div class="lfFish"><div class="lfFishTitle">입질! 지금 챙긴다!</div>' +
+        '<div class="lfFishSub">초록 구간에서 멈춰야 해요 · A 또는 버튼</div>' +
+        '<div class="lfBar"><div class="lfZone" style="left:' + (fishState.zone * 100).toFixed(2) + '%;width:' + (zw * 100).toFixed(2) + '%"></div><div class="lfCursor"></div></div>' +
+        '<button type="button" class="lfStrike" id="lfStrike">지금!</button></div>');
+      const sb = document.getElementById('lfStrike');
+      if (sb) sb.addEventListener('click', function (ev) { ev.preventDefault(); fishStrike(); });
+      try { Sound.ok(); } catch (e) { }
+      const tick = function () {
+        if (!fishState || fishState.phase !== 'timing') return;
+        const dt = 0.016;
+        fishState.cursor += fishState.dir * fishState.speed * dt;
+        if (fishState.cursor >= 1) { fishState.cursor = 1; fishState.dir = -1; }
+        if (fishState.cursor <= 0) { fishState.cursor = 0; fishState.dir = 1; }
+        const cur = document.querySelector('#fishGame .lfCursor');
+        if (cur) cur.style.left = (fishState.cursor * 100).toFixed(2) + '%';
+        if (Date.now() - fishState.t0 > 3000) { fishMiss(); return; }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+    function fishStrike() {
+      if (!fishState || fishState.phase !== 'timing') return false;
+      const c = fishState.cursor;
+      const a = fishState.zone, b = fishState.zone + fishState.zw;
+      if (c >= a && c <= b) fishSuccess();
+      else fishMiss();
+      return true;
+    }
+    function fishStop() {
+      if (fishRaf) { cancelAnimationFrame(fishRaf); fishRaf = 0; }
+      fishState = null;
+      fishChoiceOpen = false;
+      try { fishUi(null); } catch (e) { }
+    }
+    function fishMiss() {
+      if (!fishState) return;
+      fishState = null;
+      if (fishRaf) { cancelAnimationFrame(fishRaf); fishRaf = 0; }
+      try { Sound.cancel(); } catch (e) { }
+      fishUi('<div class="lfFish"><div class="lfFishTitle">아쉽다…</div><div class="lfFishSub">물고기가 미끼만 물고 달아났다.</div>' +
+        '<div class="lfFishBtns"><button type="button" class="lfBtn pri" id="lfAgain">다시 던지기</button><button type="button" class="lfBtn" id="lfEnd">그만두기</button></div></div>');
+      const ag = document.getElementById('lfAgain'), en = document.getElementById('lfEnd');
+      if (ag) ag.addEventListener('click', function (ev) { ev.preventDefault(); fishStart(); });
+      if (en) en.addEventListener('click', function (ev) { ev.preventDefault(); fishStop(); });
+    }
+    function fishSuccess() {
+      const pool = fishPoolNow();
+      const id = pickWeighted(pool);
+      const f = LIFE_FISH[id];
+      const l = L();
+      const n = 1;
+      const isNew = !discOf(id);
+      addItem(id, n);
+      l.count.fish += 1;
+      fishState = null;
+      if (fishRaf) { cancelAnimationFrame(fishRaf); fishRaf = 0; }
+      try { Sound.catchOk(); } catch (e) { }
+      const it = LIFE_ITEM[id];
+      const box = document.getElementById('fishGame');
+      fishUi('<div class="lfFish lfResult"><div class="lfFishTitle">🎣 ' + (isNew ? '신기록! ' : '') + escHud(it.name) + '</div>' +
+        '<div class="lfResRow"><div class="lfResIco" id="lfResIco"></div>' +
+        '<div class="lfResTxt"><div>' + escHud(tierStars(it.tier)) + ' ' + escHud(tierName(it.tier)) + ' · ' + escHud(biomeName(it.biome)) + '</div>' +
+        '<div class="lfFishSub">' + escHud(it.desc) + '</div>' +
+        '<div class="lfFishSub">' + (isNew ? '📖 생활 도감 최초 발견 · ' + escHud(areaName(Game.map)) : '보관함 ×' + countOf(id)) + '</div></div></div>' +
+        '<div class="lfFishBtns"><button type="button" class="lfBtn pri" id="lfAgain">한 번 더</button>' +
+        '<button type="button" class="lfBtn" id="lfCook">요리하기</button>' +
+        '<button type="button" class="lfBtn" id="lfEnd">그만두기</button></div></div>');
+      const ic = document.getElementById('lfResIco');
+      if (ic) ic.appendChild(iconCanvas(id, 62));
+      const ag = document.getElementById('lfAgain'), en = document.getElementById('lfEnd'), ck = document.getElementById('lfCook');
+      if (ag) ag.addEventListener('click', function (ev) { ev.preventDefault(); fishStart(); });
+      if (en) en.addEventListener('click', function (ev) { ev.preventDefault(); fishStop(); });
+      if (ck) ck.addEventListener('click', function (ev) { ev.preventDefault(); fishStop(); openCook(); });
+      /* 아주 낮은 확률로 수상 몬스터가 물었다 */
+      if (Math.random() < 0.06) {
+        setTimeout(function () {
+          if (Game.mode !== 'field') return;
+          toast('🌊 낚싯줄이 크게 당겨진다… 몬스터다!');
+          try { fishStop(); } catch (e) { }
+          startWildBattle(fishPoolFor(AREA_BY_ID[Game.map]));
+        }, 900);
+      }
+      checkDexRewards();
+      checkAch();
+      save();
+      return true;
+    }
+    function fishChoice() {
+      const l = L();
+      fishUi('<div class="lfFish"><div class="lfFishTitle">🎣 낚시</div>' +
+        '<div class="lfFishSub">' + escHud(biomeName(biomeOf(Game.map))) + ' 물가 · ' + DayPhase.info().icon + DayPhase.label() + ' · ' + (WEATHER_INFO[Weather.kind] ? WEATHER_INFO[Weather.kind].name : '맑음') + '</div>' +
+        '<div class="lfFishBtns col"><button type="button" class="lfBtn pri" id="lfLife">🐟 물고기 낚시 · 생활 도감</button>' +
+        '<button type="button" class="lfBtn" id="lfMon">🌊 몬스터 낚시 · 수상 조우</button>' +
+        '<button type="button" class="lfBtn" id="lfEnd">그만두기</button></div>' +
+        '<div class="lfFishSub">생활 낚시는 물고기·재료·특별 수집품을 얻고, 몬스터 낚시는 물 위 몬스터와 배틀합니다. 낚시 ' + l.count.fish + '회</div></div>');
+      fishChoiceOpen = true;
+      const a = document.getElementById('lfLife'), b = document.getElementById('lfMon'), c = document.getElementById('lfEnd');
+      if (a) a.addEventListener('click', function (ev) { ev.preventDefault(); fishChoiceOpen = false; fishStart(); });
+      if (b) b.addEventListener('click', function (ev) { ev.preventDefault(); fishChoiceOpen = false; try { fishUi(null); } catch (e) { } startFishingMonster(); });
+      if (c) c.addEventListener('click', function (ev) { ev.preventDefault(); fishStop(); });
+    }
+    /* 필드 키 입력 — 생활 낚시가 열려 있으면 A/B 만 받는다 */
+    function keyAction(action) {
+      const box = document.getElementById('fishGame');
+      const shown = !!(box && box.classList.contains('show'));
+      if (!fishState && !shown) { fishChoiceOpen = false; return false; }
+      if (action === 'A') {
+        if (fishState && fishState.phase === 'timing') fishStrike();
+        return true;
+      }
+      if (action === 'B') { fishStop(); return true; }
+      return true;
+    }
+
+    /* ---------------- 필드 상호작용 · 표시 ---------------- */
+    function fieldInteract(tx, ty) {
+      const l = L();
+      if (l.camp && l.camp.map === Game.map) {
+        if ((l.camp.x === tx && l.camp.y === ty) || (l.camp.x === player.x && l.camp.y === player.y)) {
+          enterCamp();
+          return true;
+        }
+      }
+      const nd = nodeAt(Game.map, tx, ty);
+      if (nd) return gatherNode(nd);
+      const here = nodeAt(Game.map, player.x, player.y);
+      if (here && nd === null) {
+        /* 바라보는 칸에 채집물이 없고 내가 채집물 위에 서 있으면 그걸 캔다 */
+        return gatherNode(here);
+      }
+      return false;
+    }
+    function fieldPrompt() {
+      if (Game.mode !== 'field' || !Game.started || sheetOpen() || isDialogOpen()) return null;
+      const l = L();
+      if (l.camp && l.camp.map === Game.map && l.camp.x === player.x && l.camp.y === player.y) {
+        return { kind: 'camp', text: '⛺ 캠프 · A로 들어가기' };
+      }
+      const d = DIRV[player.dir];
+      const tx = player.x + d[0], ty = player.y + d[1];
+      const nd = nodeAt(Game.map, tx, ty) || nodeAt(Game.map, player.x, player.y);
+      if (nd) {
+        if (nodeReady(nd)) return { kind: 'gather', text: '🌿 ' + nd.type.name + ' · A로 채집', node: nd };
+        const left = Math.ceil(nodeLeft(nd) / 60000);
+        return { kind: 'gather', text: '🌿 ' + nd.type.name + ' · ' + left + '분 뒤 재생성', node: nd, cool: true };
+      }
+      return null;
+    }
+    function updateFieldBtn() {
+      const ui = document.getElementById('ui');
+      if (!ui) return;
+      let b = document.getElementById('lifeBtn');
+      if (!b) {
+        b = document.createElement('button');
+        b.id = 'lifeBtn'; b.type = 'button';
+        b.setAttribute('aria-label', '캠프 · 생활');
+        b.innerHTML = '<span class="ico">🏕️</span>';
+        b.addEventListener('click', function (ev) { ev.preventDefault(); if (!isDialogOpen() && !sheetOpen() && Game.mode === 'field') { Sound.ok(); openLifeHub(); } });
+        ui.appendChild(b);
+      }
+      const on = Game.mode === 'field' && Game.started && !sheetOpen() && !isDialogOpen();
+      b.className = on ? 'show' : '';
+
+      let p = document.getElementById('lifePrompt');
+      if (!p) {
+        p = document.createElement('button');
+        p.id = 'lifePrompt'; p.type = 'button';
+        p.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          if (Game.mode !== 'field' || sheetOpen() || isDialogOpen()) return;
+          const pr = fieldPrompt();
+          if (!pr) return;
+          if (pr.kind === 'camp') enterCamp();
+          else gatherNode(pr.node);
+        });
+        ui.appendChild(p);
+      }
+      const pr = fieldPrompt();
+      if (pr) {
+        p.textContent = pr.text;
+        p.classList.add('show');
+        p.classList.toggle('cool', !!pr.cool);
+      } else {
+        p.classList.remove('show');
+      }
+    }
+    function tick(dt) {
+      if (!Game.started) return;
+      try {
+        /* 필드를 벗어나면 낚시 오버레이가 남아 입력을 막지 않게 정리한다 */
+        if (Game.mode !== 'field' && (fishState || fishChoiceOpen)) fishStop();
+      } catch (e) { }
+      try { updateFieldBtn(); } catch (e) { }
+      try {
+        if (Game.mode === 'field' && !sheetOpen() && !isDialogOpen()) {
+          const pr = fieldPrompt();
+          if (pr && Date.now() - lastNodeHint > 120000) {
+            lastNodeHint = Date.now();
+            if (!L().count.gather) toast('🌿 근처의 채집물은 A(확인)로 채집할 수 있어요');
+          }
+        }
+      } catch (e) { }
+    }
+
+    /* ---------------- 세이브 보정 ---------------- */
+    function normalizeAfterLoad() {
+      const l = def();
+      /* 친밀도 일일 한도·울타리는 기존 FieldMons 가 관리하고, 생활 쪽은 진행도만 지킨다 */
+      if (!MAPS[Game.map]) return;
+      if (l.camp && l.camp.map && !MAPS[l.camp.map]) { l.camp = null; }
+      if (l.camp) {
+        const m = MAPS[l.camp.map];
+        if (!m || m.indoor) l.camp = null;
+        else if (l.camp.x < 0 || l.camp.y < 0 || l.camp.x >= m.w || l.camp.y >= m.h) l.camp = null;
+      }
+      Object.keys(l.inv).forEach(function (k) {
+        const v = l.inv[k] | 0;
+        if (v <= 0 || !LIFE_ITEM[k]) delete l.inv[k];
+        else l.inv[k] = Math.min(9999, v);
+      });
+      Object.keys(l.food).forEach(function (k) {
+        const v = l.food[k] | 0;
+        if (v <= 0 || !LIFE_RECIPE[k]) delete l.food[k];
+        else l.food[k] = Math.min(99, v);
+      });
+      if (l.buff && !(l.buff.until > Date.now())) l.buff = null;
+      /* 세이브에 남은 오늘의 교감 횟수를 기존 친밀도 시스템에 되돌려 준다 */
+      try {
+        if (l.care && l.care.day === todayKey() && typeof FieldMons !== 'undefined' && FieldMons.adopt) {
+          FieldMons.adopt({ day: l.care.day, n: l.care.n | 0 });
+        }
+      } catch (e) { }
+      if (!l.care || typeof l.care !== 'object') l.care = { day: '', n: 0 };
+      if (l.care.day !== todayKey()) l.care = { day: todayKey(), n: 0 };
+    }
+
+    /* ---------------- 공개 ---------------- */
+    return {
+      def: def,
+      biomeOf: biomeOf, biomeName: biomeName,
+      nodesOf: nodesOf, nodeAt: nodeAt, nodeReady: nodeReady, nodeLeft: nodeLeft, gatherNode: gatherNode,
+      drawNodes: drawNodes, drawCampMarker: drawCampMarker, fieldInteract: fieldInteract, fieldPrompt: fieldPrompt,
+      tick: tick, updateFieldBtn: updateFieldBtn,
+      installCamp: installCamp, removeCamp: removeCamp, enterCamp: enterCamp, campHere: campHere, campCheck: campCheck,
+      openCamp: openCamp, openCampInstall: openCampInstall, openLifeHub: openLifeHub, restCamp: restCamp,
+      openCareList: openCareList, openCareMon: openCareMon, doCare: doCare, openFoodPick: openFoodPick, feedMon: feedMon,
+      openCook: openCook, cook: cook, openRecipeInfo: openRecipeInfo, recipeUnlocked: recipeUnlocked, canCook: canCook,
+      openPantry: openPantry, openItemInfo: openItemInfo,
+      openLifeDex: openLifeDex, openDeco: openDeco, toggleDeco: toggleDeco, openTools: openTools,
+      dexPct: dexPct, dexCount: dexCount, dexTotalPct: dexTotalPct, dexList: dexList, dexFound: dexFound,
+      fishStart: fishStart, fishStrike: fishStrike, fishSuccess: fishSuccess, fishMiss: fishMiss, fishStop: fishStop,
+      fishChoice: fishChoice, fishPoolNow: fishPoolNow, keyAction: keyAction,
+      addItem: addItem, addFood: addFood, countOf: countOf, foodOf: foodOf,
+      tryEvent: tryEvent, tryStarEvent: tryStarEvent, starEventCount: starEventCount,
+      checkDexRewards: checkDexRewards, checkAch: checkAch, unlockCheck: unlockCheck,
+      normalizeAfterLoad: normalizeAfterLoad,
+      iconCanvas: iconCanvas, iconBox: iconBox, decoSprite: decoSprite,
+      state: function () { return def(); },
+      consts: { GATHER_COOL: GATHER_COOL, CAMP_REST_COOL: CAMP_REST_COOL, FISH_ZONE_BASE: FISH_ZONE_BASE },
+      openStyles: function () { return { LIFE_ITEM: LIFE_ITEM, LIFE_FISH: LIFE_FISH, LIFE_RECIPE: LIFE_RECIPE, LIFE_DECO: LIFE_DECO, LIFE_GATHER: LIFE_GATHER }; }
+    };
+  })();
+
+
   // 개발/검증용 상태 노출 (게임 플레이에는 영향 없음)
   window.__MONSTER_ADV = {
     Game, player, Battle, MAPS, AREA_DEFS, GYMS, ELITE, CHAMPION, SPECIES, MOVES, TYPES, ITEMS,
@@ -43549,6 +46267,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     s10CoopCollect, s10CoopPartnerCount, s10CoopClaimCollect, s10NextDayReset, s10NextWeekReset,
     s10AchReward, s10NoteCaught, s10OnCatch, s10OnWin, s10AddSeasonNpc,
     useItemInBattle,
+    /* v22.8 STEP 13 : 검증용 — 캠프·돌보기·낚시·채집·요리·생활 도감 */
+    Life,
   };
 
   init();
