@@ -30589,26 +30589,27 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     for (let i = 0; i < path.length; i++) if (path[i].x === player.x && path[i].y === player.y) { idx = i; break; }
     const rest = path.slice(idx);
     if (rest.length < 2) return;
-    const sc = FIELD_ZOOM;
-    const P = rest.map(function (p) { return { x: (p.x * TS + TS / 2 - cam.x) * sc, y: (p.y * TS + TS / 2 - cam.y) * sc }; });
+    /* drawWorld 안쪽(이미 fieldZoom 으로 scale 된 ctx)에서 그리므로 월드 좌표 그대로 쓴다 */
+    const sc = FIELD_ZOOM || 1;
+    const P = rest.map(function (p) { return { x: p.x * TS + TS / 2 - cam.x, y: p.y * TS + TS / 2 - cam.y }; });
     g.save();
     g.lineCap = 'round'; g.lineJoin = 'round';
     const a0 = Math.max(0.12, u.op);
     g.globalAlpha = a0 * 0.55;
     g.strokeStyle = '#6ff0d0';
-    g.lineWidth = 2.4;
+    g.lineWidth = 2.4 / sc;
     g.beginPath(); g.moveTo(P[0].x, P[0].y);
     for (let i = 1; i < P.length; i++) g.lineTo(P[i].x, P[i].y);
     g.stroke();
     /* 가까운 구간만 조금 더 진하게 — 다음 이동 지점 강조 */
     if (P[1]) {
       g.globalAlpha = Math.min(0.95, a0 + 0.34);
-      g.strokeStyle = '#b9ffe8'; g.lineWidth = 2.0;
+      g.strokeStyle = '#b9ffe8'; g.lineWidth = 2.0 / sc;
       g.beginPath(); g.moveTo(P[0].x, P[0].y); g.lineTo(P[1].x, P[1].y); g.stroke();
       const pulse = 0.5 + 0.5 * Math.sin(tNow / 230);
       g.globalAlpha = 0.35 + 0.35 * pulse;
       g.fillStyle = '#e8fff8';
-      g.beginPath(); g.arc(P[1].x, P[1].y, 2.4 + pulse * 1.6, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(P[1].x, P[1].y, (2.4 + pulse * 1.6) / sc, 0, Math.PI * 2); g.fill();
     }
     g.globalAlpha = 1; g.restore();
   }
