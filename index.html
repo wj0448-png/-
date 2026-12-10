@@ -13134,7 +13134,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
 
   /* ---------------- v16 : 서브 퀘스트 정의 ---------------- */
   const SIDE_QUEST_LIST = [
-    { id: 'sq_momo', area: 'byeolbitgil', at: 'east', giver: '탐구자 민트', who: 'kid', kind: 'mon', species: 'momotoki',
+    { id: 'sq_momo', area: 'byeolbitgil', at: 'east', giver: '탐구자 민트', who: 'kid', kind: 'mon', species: 'momotoki', navTo: 'byeolbitgil',
       title: '꼬리 하나만 보여 줘',
       offer: ['별빛길 풀숲에 사는 모모토키를 관찰하고 있어요.', '한 마리만 잡아서 데려와 주시면, 제 기록을 완성할 수 있어요!',
               '풀숲을 걸으면 만날 수 있어요. 볼을 잊지 마세요.'],
@@ -13155,7 +13155,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       hint: ['상처약 두 병이 필요하네. 물결마을 상점에 가 보게.'],
       done: ['이거면 한동안은 넉넉하겠군.', '물길은 늘 위험하니, 자네도 상처약은 넉넉히 챙기게.'],
       reward: { coins: 900, items: { superball: 1 } } },
-    { id: 'sq_dalgom', area: 'noeuneoldok', at: 'east', giver: '언덕 목동 태양', who: 'hiker', kind: 'mon', species: 'dalgom',
+    { id: 'sq_dalgom', area: 'noeuneoldok', at: 'east', giver: '언덕 목동 태양', who: 'hiker', kind: 'mon', species: 'dalgom', navTo: 'noeuneoldok',
       title: '언덕의 곰',
       offer: ['이 언덕의 달곰은 노을을 등지고 걷는대.', '한 마리만 보여 준다면 내 양떼가 안심할 거야.',
               '풀숲을 걷다 보면 만날 수 있어.'],
@@ -13182,15 +13182,16 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       hint: ['별재는 이 길 서쪽이에요. 천문대에 올라가 보세요.'],
       done: ['북쪽 별이 유난히 밝았다고요? 역시 좋은 밤이었군요.', '이건 천문대에서 받은 거예요. 챙기세요.'],
       reward: { coins: 2400, items: { hyperball: 2 } } },
-    { id: 'sq_marine', area: 'saebyeokhang', at: 'east', giver: '새벽항 연구원 소은', who: 'seer', kind: 'mon', species: 'marinecon',
+    { id: 'sq_marine', area: 'saebyeokhang', at: 'east', giver: '새벽항 연구원 소은', who: 'seer', kind: 'mon', species: 'marinecon', navTo: 'mulgyeolhosu',
       title: '새벽 바다의 파도',
       offer: ['새벽 지방의 바다 몬스터를 연구하고 있어요.', '마린콘 한 마리만 보여 주시면 논문을 마무리할 수 있어요.',
-              '새벽숲 물가에서 만날 수 있어요.'],
-      hint: ['마린콘은 물가에 잘 나와요. 새벽숲 물가를 살펴보세요.'],
+              '물결호숫가·물빛길·눈바람길·얼음골짜기 물가에서 만날 수 있어요.'],
+      hint: ['마린콘은 물결호숫가·물빛길·눈바람길·얼음골짜기 물가에 나와요. 물가를 따라 걸어 보세요.',
+             '아직 못 만났다면 지도에서 물가 지역을 확인해 보세요.'],
       done: ['와, 이 파도 무늬… 연구가 완성됐어요!', '약속대로 이걸 드릴게요.'],
       reward: { coins: 3000, items: { stone_water: 1 } } },
     /* v22.0-p3 : 신비의 땅 서브 의뢰 4종 */
-    { id: 'sq_mythsnow', area: 'myth_seolsangogae', at: 'center', giver: '설원 조사원 보라', who: 'kid', kind: 'mon', species: 'binggoem',
+    { id: 'sq_mythsnow', area: 'myth_seolsangogae', at: 'center', giver: '설원 조사원 보라', who: 'kid', kind: 'mon', species: 'binggoem', navTo: 'myth_seolsangogae',
       title: '빙괴의 얼음 등껍질',
       offer: ['빙괴의 얼음 등껍질을 연구하고 있어요.', '한 마리만 잡아서 데려와 주시면, 제 기록이 완성돼요!', '눈꽃 마을 남쪽 협곡에 자주 나와요.'],
       hint: ['빙괴는 설산 협곡과 얼음 동굴에서 만날 수 있어요. 아이스 속성이라 불로 공략하면 쉬워요.'],
@@ -13202,7 +13203,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       hint: ['깊은 밀림의 표지판에 룬석 순서가 적혀 있어요. 그 순서대로 세 룬석을 눌러 보세요.'],
       done: ['정말 황금빛이었다고요? 제 논문이 완성됐어요!', '이건 정글에서 나는 귀한 돌이에요. 받아 주세요.'],
       reward: { coins: 11000, items: { hyperball: 3, stone_grass: 1 } } },
-    { id: 'sq_mythvolcano', area: 'myth_yongammauel', at: 'center', giver: '화로지기 온돌', who: 'granny', kind: 'mon', species: 'yongamgaksi',
+    { id: 'sq_mythvolcano', area: 'myth_yongammauel', at: 'center', giver: '화로지기 온돌', who: 'granny', kind: 'mon', species: 'yongamgaksi', navTo: 'myth_bulkkotgok',
       title: '꺼져 가는 화로',
       offer: ['마을 화로에 불을 지피려면 용암각시의 날갯불이 필요해.', '한 마리만 잡아 와 주면, 화로를 다시 살릴 수 있어.'],
       hint: ['용암각시는 불꽃 협곡 낮에 잘 나온다네. 밤에는 화염승냥이 대신 나와.'],
@@ -15844,7 +15845,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   const SAVE_KEY = 'monster_adventure_starlight_v1';
   /* v22.0 : 세이브 형식 버전 — 구버전(MAV16 포함)은 migrateSave 가 기본값을 채워 올린다 */
   const SAVE_VERSION = 22;
-  const SAVE_BUILD = '22.15';
+  const SAVE_BUILD = '22.16';
   /* v13 : 파티 정원 — 기본 6마리, 최상급 가방을 사면 8마리 */
   const PARTY_CAP_BASE = 6;
   function partyCap() { return (Game.bag && Game.bag.headbag > 0) ? 8 : PARTY_CAP_BASE; }
@@ -33688,7 +33689,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       reward: '루멘드레이크 Lv.48 + 슈퍼볼 ×3'
     },
     legend: {
-      name: '새벽에 잠든 뇌운', giver: '새벽항 노인 해월',
+      name: '새벽에 잠든 뇌운', giver: '노인 해월',
       goal: '전설의 숲 수호자를 이기고 전설의 신전에서 뇌운룡과 만나기',
       reward: '전설의 몬스터 뇌운룡'
     }
@@ -33719,6 +33720,34 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     if (r.coins) parts.push('코인 ' + r.coins);
     if (r.items) Object.keys(r.items).forEach(k => parts.push((ITEMS[k] ? ITEMS[k].name : k) + ' ×' + r.items[k]));
     return parts.join(' + ') || '보상 없음';
+  }
+
+  /* v22.16 STEP 19 : 퀘스트 목표지 길안내 · 잠금 표시 도우미 (기존 UI 위에 덧붙이기만 한다) */
+  function sideQuestNavArea(q) {
+    if (!q) return '';
+    const qid = sideQuestQid(q);
+    if (!questStage(qid) && !questDone(qid)) return q.area || '';
+    if (q.kind === 'visit') return q.area2 || q.area || '';
+    return q.navTo || q.area || '';
+  }
+  function questLockInfo(area) {
+    if (!area) return null;
+    try { const b = areaNeedBlocked(area); return (b && b.length) ? b : null; } catch (e) { return null; }
+  }
+  function questNavBtn(area, label) {
+    const nm = ((AREA_BY_ID[area] || {}).name || area || '');
+    const b = el('button', 'menuBtn', '📍 ' + (label || ('길안내 · ' + nm)));
+    b.type = 'button';
+    b.style.width = '100%';
+    b.style.marginTop = '.25em';
+    b.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      hideSheets();
+      if (Game.mode !== 'field') { toast('필드로 나가면 길안내를 시작할 수 있어요 · ' + nm); Sound.cancel(); return; }
+      try { startNav(area); toast('📍 ' + nm + ' 까지 길안내를 켰어요'); } catch (e) {}
+      Sound.ok();
+    });
+    return b;
   }
   function sideQuestProgress(q) {
     const qid = sideQuestQid(q);
@@ -33940,12 +33969,22 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       const card = el('div', 'infoCard');
       card.innerHTML = '<div class="slotHead"><b>' + q.title + '</b> ' +
         (done ? '<span class="slBadge green">완료</span>'
-              : (sideQuestReady(q) ? '<span class="slBadge gold">보고 가능</span>'
-                                   : (st ? '<span class="slBadge">진행 중</span>' : '<span class="slBadge gray">시작 전</span>'))) + '</div>' +
+              : (!st ? '<span class="slBadge gray">시작 전</span>'
+                     : (sideQuestReady(q) ? '<span class="slBadge gold">보고 가능</span>' : '<span class="slBadge">진행 중</span>'))) + '</div>' +
         '<div class="slotNote">의뢰인 · ' + q.giver + ' (' + ((AREA_BY_ID[q.area] || {}).name || q.area) + ')<br>' +
         sideQuestGoal(q) + '<br><b>보상</b> ' + sideQuestRewardText(q) + '</div>' +
-        '<div class="slotNote" style="color:#2d4fbe;font-weight:700">' + sideQuestProgress(q) + '</div>';
+        '<div class="slotNote" style="color:#2d4fbe;font-weight:700">' + sideQuestProgress(q) + '</div>' +
+        (function () {
+          const na = sideQuestNavArea(q);
+          const lk = questLockInfo(na);
+          return '<div class="slotNote">📍 ' + escHud(((AREA_BY_ID[na] || {}).name || na || '—')) +
+            (lk ? ' · <b style="color:#a8402f">잠김</b> ' + escHud(lk[1] || lk[0]) : '') + '</div>';
+        })();
       try { card.appendChild(v5MoreBtn('side:' + q.id)); } catch (e) {}
+      try {
+        const na = sideQuestNavArea(q), lk = questLockInfo(na);
+        if (!done && na && !lk) card.appendChild(questNavBtn(na));
+      } catch (e) {}
       body.appendChild(card);
     });
     if (!any) body.appendChild(el('div', 'emptyNote', '아직 받은 서브 의뢰가 없어요. 길목과 마을 사람에게 말을 걸어 보세요.'));
@@ -34090,6 +34129,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
           card.appendChild(el('div', 'slotNote', '👉 ' + escHud(_qi.summary)));
           card.appendChild(v5MoreBtn(_qi.id));
         }
+        const _hit = v5npcByName(q.giver);
+        if (_hit && !done) card.appendChild(questNavBtn(_hit.mapId, '의뢰인에게 길안내 · ' + ((AREA_BY_ID[_hit.mapId] || {}).name || _hit.mapId)));
       } catch (e) {}
       body.appendChild(card);
     });
@@ -34101,8 +34142,9 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       const card = el('div', 'infoCard');
       card.innerHTML = '<div class="slotHead"><b>' + q.title + '</b> ' +
         (done ? '<span class="tag" style="background:#5faa52;font-size:.72em">완료</span>'
-              : (sideQuestReady(q) ? '<span class="tag" style="background:#3ec78a;font-size:.72em">보고 가능</span>'
-                                   : '<span class="tag" style="background:#e0a326;font-size:.72em">진행 중</span>')) + '</div>' +
+              : (!st ? '<span class="tag" style="background:#8790b4;font-size:.72em">시작 전</span>'
+                     : (sideQuestReady(q) ? '<span class="tag" style="background:#3ec78a;font-size:.72em">보고 가능</span>'
+                                          : '<span class="tag" style="background:#e0a326;font-size:.72em">진행 중</span>'))) + '</div>' +
         '<div class="slotNote">의뢰인 · ' + q.giver + ' (' + ((AREA_BY_ID[q.area] || {}).name || q.area) + ')<br>' +
         sideQuestGoal(q) + '<br><b>보상</b> ' + sideQuestRewardText(q) + '</div>' +
         '<div class="slotNote" style="color:#2d4fbe;font-weight:700">' + sideQuestProgress(q) + '</div>';
@@ -34129,6 +34171,13 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         legendQuestGoal(q) + '<br><b>보상</b> ' + legendQuestRewardText(q) + '</div>' +
         '<div class="slotNote" style="color:#2d4fbe;font-weight:700">' + legendQuestProgress(q) + '</div>';
       try { card.appendChild(v5MoreBtn('legend:' + q.id)); } catch (e) {}
+      try {
+        const na = (st || done) ? q.site : q.area;
+        const lk = questLockInfo(na);
+        if (na) card.appendChild(el('div', 'slotNote', '📍 ' + escHud(((AREA_BY_ID[na] || {}).name || na)) +
+          (lk ? ' · <b style="color:#a8402f">잠김</b> ' + escHud(lk[1] || lk[0]) : '')));
+        if (!done && na && !lk) card.appendChild(questNavBtn(na, (st ? '성소로 길안내 · ' : '의뢰인에게 길안내 · ') + ((AREA_BY_ID[na] || {}).name || na)));
+      } catch (e) {}
       body.appendChild(card);
     });
     body.appendChild(el('div', 'emptyNote', '전설이 잠든 성소는 제단을 조사하면 아주 낮은 확률로 모습을 드러냅니다. 마스터볼을 준비하세요.'));
@@ -37859,7 +37908,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
             '<button class="tbtn code" id="btnTitleSettings">⚙ 설정 · 소리 · 조작</button>' +
           '</div>' +
           summ +
-          '<div class="ver">v' + APP_VERSION + ' · STEP 18 몬스터볼 30종 · 전략형 포획<br>속성·환경·상황 특화 · 볼 수집 도감</div>' +
+          '<div class="ver">v' + APP_VERSION + ' · STEP 19 전체 퀘스트 전수 검사<br>메인 스토리 · 서브 · 전설 · 일일 · 숨은 의뢰</div>' +
         '</div>' +
       '</div>';
     const hero = t.querySelector('.titleHero');
@@ -41690,8 +41739,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         areaId: q.area, who: '의뢰인',
         summary: v5areaName(q.area) + '에서 ' + q.giver + '를 찾아가세요. ' + sideQuestGoal(q) + ' → 보고하면 ' + sideQuestRewardText(q) + '을 받습니다.',
         goal: sideQuestGoal(q), reward: sideQuestRewardText(q),
-        status: questDone(sideQuestQid(q)) ? '완료' : (sideQuestReady(q) ? '보고 가능' : (questStage(sideQuestQid(q)) ? '진행 중' : '시작 전')),
-        lines: v5flattenLines([q.offer, q.hint, q.done]), navTo: q.area
+        status: questDone(sideQuestQid(q)) ? '완료' : (!questStage(sideQuestQid(q)) ? '시작 전' : (sideQuestReady(q) ? '보고 가능' : '진행 중')),
+        lines: v5flattenLines([q.offer, q.hint, q.done]), navTo: sideQuestNavArea(q) || q.area
       });
     });
     LEGEND_QUESTS.forEach(function (q) {
@@ -41703,7 +41752,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         summary: v5areaName(q.area) + '에서 ' + q.giver + '를 찾아가세요. ' + (q.siteName || q.site) + '에 들어가 ' + names + '을(를) 만나면 됩니다.',
         goal: legendQuestGoal(q), reward: legendQuestRewardText(q),
         status: questDone(legendQid(q)) ? '완료' : (legendQuestReady(q) ? '보고 가능' : (questStage(legendQid(q)) ? '진행 중' : '시작 전')),
-        lines: v5flattenLines([q.offer, q.hint, q.done]), navTo: q.area
+        lines: v5flattenLines([q.offer, q.hint, q.done]), navTo: (questStage(legendQid(q)) || questDone(legendQid(q))) ? q.site : q.area
       });
     });
     if (Game.daily && Game.daily.ids) {
@@ -41738,6 +41787,23 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         });
       });
     }
+    (function () {
+      /* v22.16 STEP 19 : 발견한 숨은 의뢰도 같은 목록에서 목표지까지 안내한다 */
+      if (!window.__MA_STORY || !window.__MA_STORY.ST_HQ) return;
+      const hs = (window.__MA_STORY.ST() || {}).hq || {};
+      window.__MA_STORY.ST_HQ.forEach(function (q) {
+        const s = hs[q.id] || {};
+        if (!s.found) return;
+        out.push({
+          id: 'hidden:' + q.id, group: '숨은 의뢰', title: q.title, giver: q.giver,
+          areaId: q.prop ? q.prop.area : (q.findAt || 'starlight'), who: '숨은 의뢰',
+          summary: q.goal + (q.deliverNpc && s.got && !s.done ? ' → ' + q.deliverNpc + '에게 전달' : ''),
+          goal: q.goal, reward: (function () { const r = q.reward || {}, p = []; if (r.coins) p.push('코인 ' + r.coins); if (r.items) Object.keys(r.items).forEach(function (k) { p.push((ITEMS[k] ? ITEMS[k].name : k) + ' x' + r.items[k]); }); return p.join(' · ') || '보상 없음'; })(),
+          status: s.done ? '완료' : '진행 중', lines: q.hint || [],
+          navTo: (q.deliverNpc && s.got) ? (function () { let t = ''; Object.keys(MAPS).forEach(function (mk) { (MAPS[mk].npcs || []).forEach(function (nk) { if (nk.name === q.deliverNpc) t = mk; }); }); return t || (q.prop ? q.prop.area : 'starlight'); })() : (q.prop ? q.prop.area : (q.findAt || 'starlight'))
+        });
+      });
+    })();
     LEGEND_MISSIONS.forEach(function (m) {
       const sp = SPECIES[m.species];
       out.push({
@@ -41934,7 +42000,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '22.15';
+  const APP_VERSION = '22.16';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -43087,6 +43153,19 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       say('', ['불꽃이 너를 알아보지 못한다.', TYPES[q.needType].name + ' 속성 몬스터를 선두로 데리고 오자.'], null, { plain: true });
       return true;
     }
+    /* v22.16 STEP 19 : 전달형 의뢰(hq_letter)는 줍는 순간이 아니라 전달할 때 완료된다 */
+    if (q.deliverNpc) {
+      if (s.got) {
+        say('', ['이미 편지를 챙겼다.', q.deliverNpc + '에게 전하러 가자.'], null, { plain: true });
+        return true;
+      }
+      s.got = Date.now();
+      try { saveGame(true); } catch (e) {}
+      try { stSfx('catchOk'); } catch (e) {}
+      say('', ['얼음 틈에서 봉투 하나를 꺼냈다.', '주소는 눈꽃 마을. ' + q.deliverNpc + '에게 전하자.'],
+        null, { plain: true, onClose: function () { try { stNotify('✉ 편지를 찾았습니다 · ' + q.deliverNpc + '에게 전달'); } catch (e) {} stTrackerRefresh(); } });
+      return true;
+    }
     s.done = Date.now();
     try { saveGame(true); } catch (e) {}
     try { stSfx('catchOk'); } catch (e) {}
@@ -43110,7 +43189,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     const q = ST_HQ_BY_ID['hq_letter'];
     if (!q || npc.name !== q.deliverNpc) return false;
     const s = stHqState(q);
-    if (!s.found || s.done) return false;
+    if (!s.found || s.done || !s.got) return false;   /* v22.16 : 편지를 먼저 찾아야 전달할 수 있다 */
     s.done = Date.now();
     try { saveGame(true); } catch (e) {}
     stQueue([
@@ -43921,7 +44000,21 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         (s.done ? '<span class="tag" style="background:#5faa52;font-size:.72em">완료</span>'
                 : '<span class="tag" style="background:#e0a326;font-size:.72em">진행 중</span>') + '</div>' +
         '<div class="slotNote">단서 · ' + escHud(q.giver) + '<br>' + escHud(q.goal) + '</div>' +
-        '<div class="slotNote" style="color:#2d4fbe;font-weight:700">' + escHud(s.done ? '해결했습니다.' : (q.hint || []).join(' ')) + '</div>';
+        '<div class="slotNote" style="color:#2d4fbe;font-weight:700">' + escHud(s.done ? '해결했습니다.'
+          : (q.deliverNpc ? (s.got ? '편지를 찾았습니다 · ' + q.deliverNpc + '에게 전하세요.' : (q.hint || []).join(' ')) : (q.hint || []).join(' '))) + '</div>';
+      try {
+        if (!s.done) {
+          const na = (q.deliverNpc && s.got) ? ((stNpcMapOf ? stNpcMapOf(q.deliverNpc) : null) || null)
+            : (q.prop ? q.prop.area : null);
+          let target = na;
+          if (!target && q.deliverNpc) {
+            Object.keys(MAPS).forEach(function (mk) {
+              (MAPS[mk].npcs || []).forEach(function (nk) { if (nk.name === q.deliverNpc) target = mk; });
+            });
+          }
+          if (target) card.appendChild(questNavBtn(target, '길안내 · ' + ((AREA_BY_ID[target] || {}).name || target)));
+        }
+      } catch (e) {}
       body.appendChild(card);
     });
   }
@@ -45614,36 +45707,54 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     cur.research = true;
   }
   function s10AddSeasonNpc() {
-    const m = MAPS['starlight'];
-    if (!m) return;
+    /* v22.16 STEP 19 : 시즌 화면에 적힌 장소(def.place)에 안내인을 세운다.
+       · 시즌이 바뀌면 이전 장소에서 안내인을 거두고 새 장소로 옮긴다.
+       · 옮길 자리가 없으면 별빛마을로 되돌아간다. */
     const def = s10SeasonDef();
-    m.npcs = m.npcs || [];
-    const exist = m.npcs.filter(function (n) { return n.id === 's10_season_keeper'; })[0];
-    if (exist) { exist.name = def.npc; exist.lines = def.intro; return; }
-    const occupied = {};
-    m.npcs.forEach(function (n) { occupied[n.x + ',' + n.y] = 1; });
-    let spot = null;
-    const cx = Math.floor(m.w / 2), cy = Math.floor(m.h / 2);
-    for (let r = 2; r <= 10 && !spot; r++) {
-      for (let dy = -r; dy <= r && !spot; dy++) {
-        for (let dx = -r; dx <= r; dx++) {
-          if (Math.abs(dx) !== r && Math.abs(dy) !== r) continue;
-          const x = cx + dx, y = cy + dy;
-          if (x < 1 || y < 1 || x >= m.w - 1 || y >= m.h - 1) continue;
-          if (occupied[x + ',' + y]) continue;
-          try {
-            if (!isWalkable(m, x, y) || warpAt(m, x, y)) continue;
-          } catch (e) { continue; }
-          spot = { x: x, y: y };
-          break;
+    const wantFirst = (def.place && MAPS[def.place]) ? def.place : 'starlight';
+    let keeper = null, keeperMap = null;
+    Object.keys(MAPS).forEach(function (mid) {
+      (MAPS[mid].npcs || []).forEach(function (n) { if (n.id === 's10_season_keeper') { keeper = n; keeperMap = mid; } });
+    });
+    if (keeper && keeperMap === wantFirst) { keeper.name = def.npc; keeper.lines = def.intro; return; }
+    function spotIn(m) {
+      const occupied = {};
+      (m.npcs || []).forEach(function (n) { occupied[n.x + ',' + n.y] = 1; });
+      const cx = Math.floor(m.w / 2), cy = Math.floor(m.h / 2);
+      for (let r = 1; r <= 12; r++) {
+        for (let dy = -r; dy <= r; dy++) {
+          for (let dx = -r; dx <= r; dx++) {
+            if (Math.abs(dx) !== r && Math.abs(dy) !== r) continue;
+            const x = cx + dx, y = cy + dy;
+            if (x < 2 || y < 2 || x >= m.w - 2 || y >= m.h - 2) continue;
+            if (occupied[x + ',' + y]) continue;
+            try { if (!isWalkable(m, x, y) || warpAt(m, x, y)) continue; } catch (e) { continue; }
+            let open = 0;
+            [[0, 1], [0, -1], [1, 0], [-1, 0]].forEach(function (d) { try { if (isWalkable(m, x + d[0], y + d[1])) open++; } catch (e) {} });
+            if (open < 2) continue;
+            return { x: x, y: y };
+          }
         }
       }
+      return null;
     }
+    let target = wantFirst, spot = null;
+    if (MAPS[target]) spot = spotIn(MAPS[target]);
+    if (!spot && target !== 'starlight' && MAPS['starlight']) { target = 'starlight'; spot = spotIn(MAPS['starlight']); }
     if (!spot) return;
-    m.npcs.push({
-      id: 's10_season_keeper', kind: 'season', name: def.npc, who: 'seer', dir: 'down',
-      x: spot.x, y: spot.y, lines: def.intro
-    });
+    if (keeper && keeperMap && MAPS[keeperMap]) {
+      const arr = MAPS[keeperMap].npcs || [];
+      const i = arr.indexOf(keeper);
+      if (i >= 0) arr.splice(i, 1);
+    }
+    const m = MAPS[target];
+    m.npcs = m.npcs || [];
+    if (keeper) {
+      keeper.x = spot.x; keeper.y = spot.y; keeper.name = def.npc; keeper.lines = def.intro;
+    } else {
+      keeper = { id: 's10_season_keeper', kind: 'season', name: def.npc, who: 'seer', dir: 'down', x: spot.x, y: spot.y, lines: def.intro };
+    }
+    m.npcs.push(keeper);
   }
   function s10Tick() {
     try {
@@ -50299,7 +50410,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     towerUnlocked, towerUnlockText, towerRuleFor, towerEnemyTeam, towerLevelFor, towerCoinFor,
     startTowerFloor, openTower, openTowerResult, openTowerFail, openTowerShop, towerTimeOut, Tower,
     TOWER_RULES, TOWER_SHOP, TOWER_POOL, GUARDIANS, guardianDefeated, guardiansCleared,
-    DQ_DEFS, WQ_DEFS, ensureQuestBoards, questEvent, p4BoardClaim, p4BoardProg, p4BoardProgressText,
+    DQ_DEFS, WQ_DEFS, ensureQuestBoards, questEvent, p4BoardClaim, p4BoardProg, p4BoardProgressText, p4BoardAdd, sideQuestNavArea, questLockInfo,
     p4CaughtCount, p4LegendCount, p4VisitedCount, p4DayKey, p4WeekKey, p4RewardText,
     ACH_LIST, achCheckAll, equipTitle, unequipTitle, openAchievements, titleName, achById,
     LEGEND_MISSIONS, summonLegendMission, legendMissionCaught, openQuests, drawOwnTitleTag, hideSheets,
@@ -50382,6 +50493,586 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   try { setInterval(roomBeat, 15000); } catch (eRB) { }
 
   init();
+})();
+
+</script>
+<script>
+/* ============================================================
+   v22.16 STEP 19 : 전체 퀘스트 전수 검사 도구 (개발 모드 전용)
+   - ?dev=1 · ?debug=1 · localStorage ma_dev=1 · window.__MA_DEV === true 에서만 생성된다.
+   - 일반 플레이 화면에는 패널·버튼·문구를 만들지 않는다. (window.__MONSTER_ADV 내부)
+   - 기능
+     · list()      등록된 모든 퀘스트·업적·협동·시즌 목록과 현재 상태
+     · check()     ID 중복 · 선행/참조 누락 · 보상 누락/한도 · 이벤트 연결 · 저장 항목 검사
+     · simulate()  퀘스트 하나의 수락→진행→완료→보상 단계를 상태 복제로 미리 계산
+     · open()      검사 결과를 화면에서 확인 (개발 모드 전용 오버레이)
+   - 실제 게임 상태(Game)를 바꾸지 않는다. 모든 시뮬레이션은 복제본에서만 계산한다.
+   ============================================================ */
+(function () {
+  'use strict';
+  function devOn() {
+    try {
+      if (window.__MA_DEV === true) return true;
+      if (/[?&](dev|debug)=1(&|#|$)/.test(String((window.location && window.location.search) || ''))) return true;
+      if (window.localStorage && window.localStorage.getItem('ma_dev') === '1') return true;
+    } catch (e) { }
+    return false;
+  }
+  if (!devOn()) return;
+  var A = window.__MONSTER_ADV;
+  if (!A) return;
+
+  var QA = { version: A.APP_VERSION, systems: {}, last: null };
+
+  function STX() { return window.__MA_STORY || null; }
+  function G() { return A.Game; }
+  function npcIndex() {
+    var idx = {};
+    Object.keys(A.MAPS || {}).forEach(function (mid) {
+      (A.MAPS[mid].npcs || []).forEach(function (n) {
+        if (!n || !n.name) return;
+        (idx[n.name] = idx[n.name] || []).push({ map: mid, kind: n.kind, id: n.id, qid: n.qid, questId: n.questId });
+      });
+    });
+    return idx;
+  }
+  function npcIn(idx, name, area) {
+    return (idx[name] || []).some(function (x) { return !area || x.map === area; });
+  }
+  function areaName(id) { var a = A.AREA_BY_ID[id] || A.MAPS[id]; return (a && a.name) || String(id || ''); }
+  function hasArea(id) { return !!(A.AREA_BY_ID[id] || A.MAPS[id]); }
+  function hasSpec(id) { return !!A.SPECIES[id]; }
+  function hasItem(id) { return !!A.ITEMS[id]; }
+  function prod(id) { var sp = A.SPECIES[id]; return sp ? sp.name : id; }
+  function itemName(id) { var it = A.ITEMS[id]; return it ? it.name : id; }
+  function typesOk(t) { return !!(t && A.TYPES && A.TYPES[t]); }
+  function rewardText(rw) {
+    if (!rw) return '보상 없음';
+    var p = [];
+    if (rw.coins) p.push('코인 ' + rw.coins);
+    if (rw.towerCoins) p.push('탑 코인 ' + rw.towerCoins);
+    if (rw.items) Object.keys(rw.items).forEach(function (k) { p.push(itemName(k) + ' ×' + rw.items[k]); });
+    if (rw.bag) Object.keys(rw.bag).forEach(function (k) { p.push(itemName(k) + ' ×' + rw.bag[k]); });
+    if (rw.catch) p.push(prod(rw.catch) + ' Lv.' + (rw.catchLevel || ''));
+    if (rw.title) p.push('칭호');
+    return p.join(' + ') || '보상 없음';
+  }
+
+  /* ---------------- 1. 목록 ---------------- */
+  function push(list, row) { list.push(row); return list; }
+  function sideObjective(q) {
+    if (q.kind === 'visit') return q.area2;
+    if (q.navTo) return q.navTo;
+    return q.area;
+  }
+  function list() {
+    var out = [], S = STX(), G0 = G();
+    Object.keys(A.QUESTS).forEach(function (id) {
+      var q = A.QUESTS[id];
+      out.push({ system: '메인 의뢰', sid: 'main:' + id, title: q.name, giver: q.giver, area: '',
+        goal: q.goal, reward: q.reward, status: A.questDone(id) ? '완료' : (A.questStage(id) ? '진행 중' : '시작 전'),
+        progress: A.questProgressText(id) });
+    });
+    A.SIDE_QUEST_LIST.forEach(function (q) {
+      var qid = 'side_' + q.id, done = A.questDone(qid), st = A.questStage(qid);
+      out.push({ system: '서브 의뢰', sid: 'side:' + q.id, title: q.title, giver: q.giver, area: q.area,
+        objective: sideObjective(q), goal: q.goal || '', reward: q.reward,
+        status: done ? '완료' : (st ? '진행 중' : '시작 전'), progress: '' });
+    });
+    A.LEGEND_QUESTS.forEach(function (q) {
+      var qid = q.id;
+      out.push({ system: '전설 의뢰', sid: 'legend:' + qid, title: q.title, giver: q.giver, area: q.area, objective: q.site,
+        goal: q.mons.map(prod).join(' 또는 ') + ' 포획', reward: q.reward,
+        status: A.questDone(qid) ? '완료' : (A.legendQuestReady(q) ? '보고 가능' : (A.questStage(qid) ? '진행 중' : '시작 전')), progress: '' });
+    });
+    A.LEGEND_MISSIONS.forEach(function (m) {
+      out.push({ system: '조건부 전설', sid: 'mission:' + m.id, title: m.name, giver: '전설 기록관 하람', area: 'starlight',
+        objective: 'starlight', goal: m.desc, reward: prod(m.species) + ' Lv.' + m.level,
+        status: A.legendMissionCaught(m) ? '포획 완료' : (m.cond() ? '조우 가능' : '조건 미달'), progress: m.prog() + '/' + m.goal });
+    });
+    Object.keys(A.DQ_DEFS).forEach(function (id) {
+      out.push({ system: '일일 의뢰', sid: 'daily:' + id, title: A.DQ_DEFS[id].name, giver: '의뢰 접수원 리나', area: 'starlight',
+        objective: 'starlight', goal: A.DQ_DEFS[id].desc, reward: A.DQ_DEFS[id].reward, status: '오늘의 목록', progress: '' });
+    });
+    Object.keys(A.WQ_DEFS).forEach(function (id) {
+      out.push({ system: '주간 의뢰', sid: 'weekly:' + id, title: A.WQ_DEFS[id].name, giver: '의뢰 접수원 리나', area: 'starlight',
+        objective: 'starlight', goal: A.WQ_DEFS[id].desc, reward: A.WQ_DEFS[id].reward, status: '이번 주 목록', progress: '' });
+    });
+    A.ACH_LIST.forEach(function (a) {
+      var got = !!(G0.achievements && G0.achievements[a.id]);
+      out.push({ system: '업적', sid: 'ach:' + a.id, title: a.name, giver: '업적 · 칭호', area: '',
+        goal: a.desc, reward: a.reward || ('칭호 「' + a.title + '」'), status: got ? '달성' : '미달성', progress: '' });
+    });
+    if (S) {
+      S.ST_STEPS.forEach(function (st) {
+        out.push({ system: '메인 스토리', sid: 'story:' + st.id, title: '제' + st.ch + '장 · ' + st.title, giver: st.npcName || '', area: st.nav || '',
+          objective: st.nav || '', goal: st.goal, reward: st.reward, status: (S.ST().done[st.id] ? '완료' : '진행 필요'), progress: '' });
+      });
+      S.ST_HQ.forEach(function (q) {
+        var s = (S.ST().hq[q.id] || { found: 0, done: 0, got: 0 });
+        out.push({ system: '숨은 의뢰', sid: 'hidden:' + q.id, title: q.title, giver: q.giver, area: (q.prop || {}).area || q.findAt || '',
+          objective: q.prop ? q.prop.area : (q.findAt || ''), goal: q.goal, reward: q.reward,
+          status: s.done ? '완료' : (s.found ? '발견' : '미발견'), progress: (q.deliverNpc ? (s.got ? '편지 획득 · 전달 필요' : '전달 전') : '') });
+      });
+      S.ST_RIVAL.forEach(function (r) {
+        out.push({ system: '라이벌', sid: 'rival:' + r.no, title: '라이벌 서하 ' + r.no + '차전', giver: '서하', area: r.area, objective: r.area,
+          goal: r.where + '에서 승리', reward: '다음 지역 해금', status: (S.ST().rival.beaten[r.no] ? '완료' : '대기'), progress: '' });
+      });
+    }
+    var PQ = window.__MA_PARTY_QUESTS || {};
+    Object.keys(PQ).forEach(function (k) {
+      out.push({ system: '파티 협동', sid: 'party:' + k, title: PQ[k].name, giver: '파티', area: '', objective: '',
+        goal: PQ[k].short, reward: PQ[k].reward, status: '온라인 파티 필요', progress: '' });
+    });
+    Object.keys(A.DUO_DEFS).forEach(function (k) {
+      var d = A.DUO_DEFS[k];
+      out.push({ system: '2인 협동', sid: 'duo:' + k, title: d.name, giver: '전설 제단지기 아린', area: 'starlight', objective: 'starlight',
+        goal: d.desc, reward: d.reward, status: (G0.flags && G0.flags[d.reward.flag]) ? '클리어' : '도전 가능', progress: '' });
+    });
+    A.S10_SEASONS.forEach(function (s) {
+      (s.quests || []).forEach(function (q) {
+        out.push({ system: '시즌 의뢰', sid: 'season:' + s.key + ':' + q.id, title: '[' + s.name + '] ' + q.name,
+          giver: s.npc, area: s.place, objective: s.place, goal: q.desc, reward: q.reward,
+          status: A.s10SeasonQuestState ? (function () { try { return A.s10SeasonQuestState(q).claimed ? '수령 완료' : (A.s10SeasonQuestState(q).done ? '보상 가능' : '진행 중'); } catch (e) { return ''; } })() : '', progress: '' });
+      });
+    });
+    return out;
+  }
+
+  /* ---------------- 2. 검사 ---------------- */
+  var EMITTERS = ['kill', 'catch', 'visit', 'trainer', 'level', 'evolve', 'tower', 'boss', 'rare', 'legend', 'pvp',
+    'typebattle', 'catchtype', 'region', 'npctalk', 'itemuse', 'collect', 'guardian', 'coop'];
+
+  function rewardCheck(E, W, tag, rw, opt) {
+    opt = opt || {};
+    if (!rw) { if (!opt.optional) W.push(tag + ' · 보상 데이터 없음'); return; }
+    if (rw.coins !== undefined && (typeof rw.coins !== 'number' || !isFinite(rw.coins) || rw.coins < 0)) E.push(tag + ' · 코인 보상 값 이상 (' + rw.coins + ')');
+    if (rw.towerCoins !== undefined && (typeof rw.towerCoins !== 'number' || rw.towerCoins < 0)) E.push(tag + ' · 탑 코인 보상 값 이상');
+    if (rw.items) Object.keys(rw.items).forEach(function (k) {
+      if (!hasItem(k)) E.push(tag + ' · 없는 아이템 보상 ' + k);
+      if (!(rw.items[k] > 0)) E.push(tag + ' · 아이템 수량 이상 ' + k + '=' + rw.items[k]);
+      if (A.isBallId && A.isBallId(k) && rw.items[k] > A.BALL_MAX) E.push(tag + ' · 볼 ' + A.BALL_MAX + '개 한도 초과 ' + k);
+    });
+    if (rw.bag) Object.keys(rw.bag).forEach(function (k) {
+      if (!hasItem(k)) E.push(tag + ' · 없는 아이템(bag) ' + k);
+      if (A.isBallId && A.isBallId(k) && rw.bag[k] > A.BALL_MAX) E.push(tag + ' · 볼 한도 초과 ' + k);
+    });
+    if (rw.catch && !hasSpec(rw.catch)) E.push(tag + ' · 없는 몬스터(catch) ' + rw.catch);
+  }
+
+  function check() {
+    var E = [], W = [], idx = npcIndex(), ids = {}, rows = {}, counts = {};
+    var S = STX(), G0 = G();
+    function reg(sys, id) {
+      if (!id) { E.push(sys + ' · id 없음'); return; }
+      if (ids[id]) W.push('ID 중복 · ' + id + ' (' + ids[id] + ' ↔ ' + sys + ')');
+      else ids[id] = sys;
+    }
+
+    /* 메인 의뢰 */
+    rows.main = [];
+    Object.keys(A.QUESTS).forEach(function (id) {
+      var q = A.QUESTS[id], tag = '메인 의뢰:' + id; reg('메인', id);
+      if (!npcIn(idx, q.giver)) E.push(tag + ' · 의뢰인 NPC 없음 «' + q.giver + '»');
+      if (!q.goal) E.push(tag + ' · 완료 목표 누락');
+      if (!q.reward) E.push(tag + ' · 보상 설명 누락');
+      rows.main.push({ id: id, giver: q.giver, npc: (idx[q.giver] || []).map(function (x) { return x.map + ':' + x.kind; }).join(',') });
+    });
+
+    /* 서브 의뢰 */
+    rows.side = [];
+    A.SIDE_QUEST_LIST.forEach(function (q) {
+      var tag = '서브 의뢰:' + q.id; reg('서브', q.id);
+      if (!hasArea(q.area)) E.push(tag + ' · 지역 없음 ' + q.area);
+      if (!npcIn(idx, q.giver, q.area)) E.push(tag + ' · 의뢰인 NPC 없음/지역 불일치 «' + q.giver + '»@' + q.area);
+      if (['mon', 'item', 'visit', 'trainer'].indexOf(q.kind) < 0) E.push(tag + ' · 알 수 없는 종류 ' + q.kind);
+      if (q.kind === 'mon' && !hasSpec(q.species)) E.push(tag + ' · 없는 몬스터 ' + q.species);
+      if (q.kind === 'mon' && q.species) {
+        var spawn = Object.keys(A.MAPS).filter(function (m) { return ((A.MAPS[m].enc || []).some(function (e) { return e[0] === q.species; })); });
+        if (!spawn.length) E.push(tag + ' · ' + q.species + ' 조우 지역 없음');
+        else if (spawn.indexOf(sideObjective(q)) < 0) W.push(tag + ' · 안내 지역 ' + sideObjective(q) + ' 에 ' + q.species + ' 없음 (출현: ' + spawn.slice(0, 4).join(',') + ')');
+      }
+      if (q.kind === 'item') {
+        if (!hasItem(q.item)) E.push(tag + ' · 없는 아이템 ' + q.item);
+        if (!(q.count > 0)) E.push(tag + ' · 수량 이상 ' + q.count);
+        if (hasItem(q.item) && !(A.ITEMS[q.item].price > 0) && !A.ITEMS[q.item].quest) W.push(tag + ' · ' + q.item + ' 상점가 0 (획득 경로 확인 필요)');
+      }
+      if (q.kind === 'visit') {
+        if (!hasArea(q.area2)) E.push(tag + ' · 방문 지역 없음 ' + q.area2);
+        try { var bl = A.areaNeedBlocked(q.area2); if (bl && bl.length) W.push(tag + ' · 방문지 잠금 «' + q.area2 + '» → ' + bl[0]); } catch (e) { }
+      }
+      if (q.kind === 'trainer' && !q.trainer) E.push(tag + ' · 대상 트레이너 누락');
+      rewardCheck(E, W, tag, q.reward);
+      if (!q.offer || !q.done) E.push(tag + ' · 대사(수락/완료) 누락');
+      rows.side.push({ id: q.id, kind: q.kind, objective: sideObjective(q) });
+    });
+
+    /* 전설 의뢰 */
+    rows.legend = [];
+    A.LEGEND_QUESTS.forEach(function (q) {
+      var tag = '전설 의뢰:' + q.id; reg('전설', q.id);
+      if (!hasArea(q.area)) E.push(tag + ' · 지역 없음 ' + q.area);
+      if (!hasArea(q.site)) E.push(tag + ' · 성소 지역 없음 ' + q.site);
+      if (!npcIn(idx, q.giver, q.area)) E.push(tag + ' · 의뢰인 NPC 없음 «' + q.giver + '»@' + q.area);
+      var m = A.MAPS[q.site], slots = [];
+      if (m) ['legend', 'legend2', 'mythic'].forEach(function (k) { if (m[k] && m[k].id) slots.push(m[k].id); });
+      (q.mons || []).forEach(function (id) {
+        if (!hasSpec(id)) E.push(tag + ' · 없는 몬스터 ' + id);
+        else if (slots.indexOf(id) < 0) E.push(tag + ' · ' + id + ' 이 ' + q.site + ' 제단 조우표에 없음');
+      });
+      if (!q.mons || !q.mons.length) E.push(tag + ' · 대상 몬스터 누락');
+      rewardCheck(E, W, tag, q.reward);
+      if (!q.offer || !q.done || !q.hint) E.push(tag + ' · 대사 누락');
+      rows.legend.push({ id: q.id, site: q.site, slots: slots });
+    });
+
+    /* 조건부 전설 */
+    rows.mission = [];
+    A.LEGEND_MISSIONS.forEach(function (m) {
+      var tag = '조건부 전설:' + m.id; reg('조건부', m.id);
+      if (!hasSpec(m.species)) E.push(tag + ' · 없는 몬스터 ' + m.species);
+      else if (!A.SPECIES[m.species].legend) W.push(tag + ' · 전설 플래그 없음 ' + m.species);
+      if (!(m.goal > 0)) E.push(tag + ' · 목표 값 이상');
+      try { m.prog(); } catch (e) { E.push(tag + ' · 진행 계산 예외 ' + e.message); }
+      try { m.cond(); } catch (e) { E.push(tag + ' · 조건 계산 예외 ' + e.message); }
+      rows.mission.push({ id: m.id, species: m.species, cond: !!m.cond(), prog: m.prog() });
+    });
+
+    /* 일일 · 주간 */
+    rows.daily = []; rows.weekly = [];
+    function boardCheck(name, defs, tagSys, rowsArr) {
+      Object.keys(defs).forEach(function (id) {
+        var d = defs[id], tag = tagSys + ':' + id; reg(tagSys, id);
+        if (EMITTERS.indexOf(d.type) < 0) E.push(tag + ' · 진행 이벤트가 없는 type «' + d.type + '»');
+        if (!(d.goal > 0)) E.push(tag + ' · 목표 값 이상');
+        if (!d.desc) E.push(tag + ' · 설명 누락');
+        if (d.type === 'typebattle' && !typesOk(d.typeKey)) E.push(tag + ' · 속성 키 이상 ' + d.typeKey);
+        if (d.type === 'catchtype' && !typesOk(d.typeKey)) E.push(tag + ' · 속성 키 이상 ' + d.typeKey);
+        if (d.type === 'region' && !hasArea(d.area)) E.push(tag + ' · 지역 없음 ' + d.area);
+        rewardCheck(E, W, tag, d.reward);
+        rowsArr.push({ id: id, type: d.type, goal: d.goal });
+      });
+    }
+    boardCheck('일일', A.DQ_DEFS, '일일 의뢰', rows.daily);
+    boardCheck('주간', A.WQ_DEFS, '주간 의뢰', rows.weekly);
+
+    /* 업적 */
+    rows.achievement = [];
+    A.ACH_LIST.forEach(function (a) {
+      var tag = '업적:' + a.id; reg('업적', a.id);
+      if (!a.name || !a.desc || !a.title) E.push(tag + ' · 이름/설명/칭호 누락');
+      try { a.cond(); } catch (e) { E.push(tag + ' · 조건 계산 예외 ' + e.message); }
+      if (a.reward) rewardCheck(E, W, tag, a.reward);
+      rows.achievement.push({ id: a.id, got: !!(G0.achievements && G0.achievements[a.id]) });
+    });
+
+    /* 메인 스토리 */
+    rows.story = [];
+    if (S) {
+      S.ST_STEPS.forEach(function (st) {
+        var tag = '스토리:' + st.id; reg('스토리', st.id);
+        if (!st.goal) E.push(tag + ' · 목표 누락');
+        if (typeof st.cond !== 'function') E.push(tag + ' · 완료 조건 누락');
+        else { try { st.cond(); } catch (e) { E.push(tag + ' · 완료 조건 예외 ' + e.message); } }
+        if (st.nav && !hasArea(st.nav)) E.push(tag + ' · 길안내 지역 없음 ' + st.nav);
+        if (st.npcName && !idx[st.npcName]) E.push(tag + ' · 등장 NPC 없음 «' + st.npcName + '»');
+        rewardCheck(E, W, tag, st.reward);
+        rows.story.push({ id: st.id, ch: st.ch, nav: st.nav });
+      });
+      rows.hidden = [];
+      S.ST_HQ.forEach(function (q) {
+        var tag = '숨은 의뢰:' + q.id; reg('숨은', q.id);
+        if (q.findNpc && !idx[q.findNpc]) E.push(tag + ' · 단서 NPC 없음 «' + q.findNpc + '»');
+        if (q.findAt && !hasArea(q.findAt)) E.push(tag + ' · 발견 지역 없음 ' + q.findAt);
+        if (q.deliverNpc && !idx[q.deliverNpc]) E.push(tag + ' · 전달 NPC 없음 «' + q.deliverNpc + '»');
+        if (q.prop) {
+          if (!hasArea(q.prop.area)) E.push(tag + ' · 목표 지역 없음 ' + q.prop.area);
+          var m = A.MAPS[q.prop.area];
+          if (m) {
+            var px = Math.floor(m.w / 2) + (q.prop.ax || 0), py = Math.floor(m.h / 2) + (q.prop.ay || 0);
+            var ok = false; try { ok = A.isWalkable(m, px, py); } catch (e) { }
+            if (!ok) W.push(tag + ' · 기준 좌표가 이동 불가 → 주변 빈 칸으로 자동 배치됨');
+          }
+        }
+        try { if (q.findCond) q.findCond(); } catch (e) { E.push(tag + ' · 발견 조건 예외 ' + e.message); }
+        if (q.doneCond) { try { q.doneCond(); } catch (e) { E.push(tag + ' · 완료 조건 예외 ' + e.message); } }
+        if (q.deliverNpc && !(S.ST_HQ && q.id === 'hq_letter')) W.push(tag + ' · 전달형 의뢰 확인');
+        rewardCheck(E, W, tag, q.reward);
+        rows.hidden.push({ id: q.id, findNpc: q.findNpc || null, findAt: q.findAt || null, deliver: q.deliverNpc || null });
+      });
+      rows.rival = [];
+      S.ST_RIVAL.forEach(function (r) {
+        reg('라이벌', 'rival_' + r.no);
+        if (!hasArea(r.area)) E.push('라이벌:' + r.no + ' · 지역 없음 ' + r.area);
+        (r.team || []).forEach(function (t) { if (!hasSpec(t[0])) E.push('라이벌:' + r.no + ' · 없는 몬스터 ' + t[0]); });
+        if (!r.team || !r.team.length) E.push('라이벌:' + r.no + ' · 팀 누락');
+        rows.rival.push({ no: r.no, area: r.area });
+      });
+    }
+
+    /* 파티 · 2인 협동 */
+    rows.party = []; rows.duo = [];
+    var PQ = window.__MA_PARTY_QUESTS || {};
+    Object.keys(PQ).forEach(function (k) {
+      var tag = '파티 협동:' + k; reg('파티', k);
+      if (!(PQ[k].target > 0)) E.push(tag + ' · 목표 값 이상');
+      var rw = PQ[k].reward || {};
+      Object.keys(rw).forEach(function (x) { if (x !== 'coins' && !hasItem(x)) E.push(tag + ' · 없는 아이템 보상 ' + x); });
+      rows.party.push({ id: k, target: PQ[k].target });
+    });
+    Object.keys(A.DUO_DEFS).forEach(function (k) {
+      var d = A.DUO_DEFS[k], tag = '2인 협동:' + k; reg('협동', k);
+      (d.boss || []).forEach(function (b) { if (!hasSpec(b[0])) E.push(tag + ' · 없는 보스 ' + b[0]); });
+      rewardCheck(E, W, tag, d.reward);
+      if (d.reward && d.reward.title && !(A.ACH_LIST || []).some(function (a) { return a.id === d.reward.title; })) E.push(tag + ' · 연결 칭호 없음 ' + d.reward.title);
+      rows.duo.push({ id: k, boss: (d.boss || []).map(function (b) { return b[0]; }) });
+    });
+
+    /* 시즌 */
+    rows.season = [];
+    var metricOk = ['catch', 'win', 'tower', 'evolve', 'rare', 'legend', 'trainer', 'coop', 'region', 'collect', 'npctalk', 'itemuse'];
+    A.S10_SEASONS.forEach(function (s) {
+      if (!hasArea(s.place)) W.push('시즌:' + s.key + ' · 안내 지역 없음 ' + s.place);
+      var keeper = null;
+      Object.keys(A.MAPS).forEach(function (mid) {
+        (A.MAPS[mid].npcs || []).forEach(function (n) { if (n.kind === 'season') keeper = { map: mid, name: n.name }; });
+      });
+      if (keeper && s.key === (A.S10_SEASON_BY_KEY && (G0.s10 && G0.s10.season && G0.s10.season.cur && G0.s10.season.cur.key)) && keeper.map !== s.place)
+        E.push('시즌:' + s.key + ' · 안내인 위치 불일치 (안내 ' + s.place + ' / 실제 ' + keeper.map + ')');
+      (s.quests || []).forEach(function (q) {
+        var tag = '시즌 의뢰:' + s.key + '/' + q.id; reg('시즌', s.key + '_' + q.id);
+        if (metricOk.indexOf(q.metric) < 0) E.push(tag + ' · 알 수 없는 지표 ' + q.metric);
+        if (!(q.goal > 0)) E.push(tag + ' · 목표 값 이상');
+        rewardCheck(E, W, tag, q.reward);
+        rows.season.push({ season: s.key, id: q.id, metric: q.metric, goal: q.goal });
+      });
+    });
+
+    counts = {
+      main: Object.keys(A.QUESTS).length, side: A.SIDE_QUEST_LIST.length, legend: A.LEGEND_QUESTS.length,
+      mission: A.LEGEND_MISSIONS.length, daily: Object.keys(A.DQ_DEFS).length, weekly: Object.keys(A.WQ_DEFS).length,
+      achievement: A.ACH_LIST.length, story: S ? S.ST_STEPS.length : 0, hidden: S ? S.ST_HQ.length : 0,
+      rival: S ? S.ST_RIVAL.length : 0, party: Object.keys(PQ).length, duo: Object.keys(A.DUO_DEFS).length,
+      season: rows.season.length
+    };
+    counts.total = counts.main + counts.side + counts.legend + counts.mission + counts.daily + counts.weekly +
+      counts.achievement + counts.story + counts.hidden + counts.rival + counts.party + counts.duo + counts.season;
+
+    /* 저장 항목 검사 — 퀘스트 관련 상태가 세이브 스냅샷을 거쳐 그대로 돌아오는지 */
+    var saved = null;
+    try {
+      var snap = {
+        quests: G0.quests, achievements: G0.achievements, daily: G0.daily, weekly: G0.weekly,
+        story: G0.story, s10: G0.s10, life: G0.life, explore: G0.explore, discoveries: G0.discoveries,
+        defeatedTrainers: G0.defeatedTrainers, visited: G0.visited, flags: G0.flags
+      };
+      var json = JSON.stringify(snap), back = JSON.parse(json);
+      var miss = Object.keys(snap).filter(function (k) { return back[k] === undefined && snap[k] !== undefined; });
+      saved = { bytes: json.length, missing: miss };
+      if (miss.length) E.push('저장 · 스냅샷에서 사라지는 항목 ' + miss.join(','));
+    } catch (e) { E.push('저장 · 스냅샷 생성 예외 ' + e.message); }
+
+    var out = { version: A.APP_VERSION, at: new Date().toISOString(), errors: E, warnings: W, counts: counts, rows: rows, saved: saved };
+    QA.last = out;
+    return out;
+  }
+
+  /* ---------------- 3. 단계 시뮬레이션 ---------------- */
+  function clone(o) { return JSON.parse(JSON.stringify(o === undefined ? null : o)); }
+  function reachBlocked(area) {
+    if (!area) return [];
+    try { return A.areaNeedBlocked(area) || []; } catch (e) { return []; }
+  }
+  function simulate(sid) {
+    var S = STX();
+    if (!sid) return null;
+    var parts = String(sid).split(':'), sys = parts[0], id = parts.slice(1).join(':');
+    var res = { id: sid, system: sys, steps: [], blockers: [], reward: '', duplicateSafe: null };
+
+    if (sys === 'main') {
+      var q = A.QUESTS[id]; if (!q) return null;
+      var st = A.questStage(id), done = A.questDone(id);
+      res.reward = q.reward;
+      res.steps.push({ stage: '수락', ok: !st && !done, note: st ? '이미 수락' : '의뢰인 «' + q.giver + '» 에게 말 걸기' });
+      res.steps.push({ stage: '진행', ok: !done, note: A.questProgressText(id) });
+      res.steps.push({ stage: '완료', ok: !done, note: done ? '완료됨' : '조건 충족 시 대화로 완료' });
+      res.steps.push({ stage: '보상', ok: !done, note: q.reward });
+      res.duplicateSafe = '완료 플래그(quests.done)로 재지급 차단';
+      return res;
+    }
+    if (sys === 'side') {
+      var sq = A.SIDE_QUEST_LIST.filter(function (x) { return x.id === id; })[0];
+      if (!sq) return null;
+      var qid = 'side_' + sq.id, stS = A.questStage(qid), doneS = A.questDone(qid);
+      var ready = A.sideQuestReady(sq);
+      var obj = sideObjective(sq);
+      res.reward = sq.reward;
+      res.blockers = reachBlocked(obj);
+      res.steps.push({ stage: '수락', ok: !stS && !doneS, note: '«' + sq.giver + '» @ ' + areaName(sq.area) });
+      res.steps.push({ stage: '진행', ok: !doneS, note: sq.kind === 'mon' ? (sq.species + ' 보유/도감 여부: ' + (ready ? '충족' : '미충족')) : (sq.kind === 'item' ? (itemName(sq.item) + ' ' + Math.min(sq.count, G().bag[sq.item] || 0) + '/' + sq.count) : '방문: ' + areaName(sq.area2) + ' ' + (ready ? '완료' : '미완료')) });
+      res.steps.push({ stage: '보고', ok: ready && !doneS, note: ready ? '의뢰인에게 보고 가능' : '조건 미충족' });
+      res.steps.push({ stage: '보상', ok: ready && !doneS, note: rewardText(sq.reward) });
+      res.duplicateSafe = '완료 플래그(quests.done)와 단계(stage)로 재지급 차단';
+      return res;
+    }
+    if (sys === 'legend') {
+      var lq = A.LEGEND_MAP[id]; if (!lq) return null;
+      var stL = A.questStage(id), doneL = A.questDone(id), readyL = A.legendQuestReady(lq);
+      res.reward = rewardText(lq.reward);
+      res.blockers = reachBlocked(lq.site);
+      res.steps.push({ stage: '수락', ok: !stL && !doneL, note: '«' + lq.giver + '» @ ' + areaName(lq.area) });
+      res.steps.push({ stage: '진행', ok: !doneL, note: (lq.mons || []).map(prod).join(' 또는 ') + ' 포획 · ' + lq.siteName + ' 제단' });
+      res.steps.push({ stage: '보고', ok: readyL && !doneL, note: readyL ? '의뢰인에게 보고 가능' : '아직 포획 전' });
+      res.steps.push({ stage: '보상', ok: readyL && !doneL, note: rewardText(lq.reward) });
+      res.duplicateSafe = '완료 플래그(quests.done)로 재지급 차단 · 계정 귀속 상태';
+      return res;
+    }
+    if (sys === 'mission') {
+      var lm = A.LEGEND_MISSIONS.filter(function (x) { return x.id === id; })[0]; if (!lm) return null;
+      res.reward = prod(lm.species) + ' Lv.' + lm.level;
+      res.steps.push({ stage: '조건', ok: !!lm.cond(), note: lm.unit + ' ' + lm.prog() + '/' + lm.goal });
+      res.steps.push({ stage: '조우', ok: !!lm.cond() && !A.legendMissionCaught(lm), note: '전설 기록관 하람 → 조건부 전설 탭' });
+      res.steps.push({ stage: '포획', ok: !A.legendMissionCaught(lm), note: A.legendMissionCaught(lm) ? '이미 포획' : '전설 배틀에서 포획' });
+      res.duplicateSafe = '포획 기록(flags/dex)으로 중복 조우 차단';
+      return res;
+    }
+    if (sys === 'daily' || sys === 'weekly') {
+      var defs = sys === 'daily' ? A.DQ_DEFS : A.WQ_DEFS;
+      var d = defs[id]; if (!d) return null;
+      var mean = { key: sys, ids: [id], prog: {}, claimed: {}, visited: {} };
+      var type = d.type, n = 1, extra;
+      if (type === 'typebattle') type = 'typebattle_' + d.typeKey;
+      else if (type === 'catchtype') { type = 'catchtype'; extra = [d.typeKey]; }
+      else if (type === 'visit') extra = 'sim_map';
+      else if (type === 'region') extra = d.area;
+      else if (type === 'tower') n = 1;
+      res.steps.push({ stage: '진행 이벤트', ok: EMITTERS.indexOf(d.type) >= 0, note: d.type });
+      try {
+        if (A.p4BoardAdd) {
+          var shadow = { key: mean.key, ids: [id], prog: {}, claimed: {}, visited: {}, magic: sys === 'daily' };
+          /* p4BoardAdd 의 보드 판별은 Game.daily/Game.weekly 동일성 검사 → 복제 보드는 보조 정의로 판정된다 */
+          A.p4BoardAdd(shadow, type, n, extra);
+          var gotP = (shadow.prog[id] || 0);
+          res.steps.push({ stage: '누적', ok: gotP > 0, note: gotP + ' / ' + d.goal + ' (이벤트 1회 기준)' });
+          res.steps.push({ stage: '완료 판정', ok: gotP >= d.goal || d.goal <= n, note: '목표 ' + d.goal });
+          shadow.prog[id] = d.goal;
+          var before = G().coins;
+          res.steps.push({ stage: '수령', ok: true, note: A.p4RewardText ? A.p4RewardText(d.reward) : '' });
+          res.duplicateSafe = 'claimed[id] 플래그로 재수령 차단 · 날짜/주차 키 변경 시 새 보드 생성(진행·수령 초기화)';
+        }
+      } catch (e) { res.steps.push({ stage: '누적', ok: false, note: '예외 ' + e.message }); }
+      res.reward = A.p4RewardText ? A.p4RewardText(d.reward) : '';
+      return res;
+    }
+    if (sys === 'ach') {
+      var a = A.ACH_LIST.filter(function (x) { return x.id === id; })[0]; if (!a) return null;
+      var got = !!(G().achievements && G().achievements[id]);
+      var ok = false; try { ok = !!a.cond(); } catch (e) { }
+      res.reward = a.reward ? JSON.stringify(a.reward) : '칭호 「' + a.title + '」';
+      res.steps.push({ stage: '조건', ok: ok, note: a.desc });
+      res.steps.push({ stage: '달성', ok: !got && ok, note: got ? '이미 달성' : '조건 충족 시 자동' });
+      res.steps.push({ stage: '보상', ok: !!a.reward && !got, note: a.reward ? '보상 지급' : '칭호만' });
+      res.duplicateSafe = 'achievements[id] 와 s10.achRewarded[id] 로 중복 차단';
+      return res;
+    }
+    if (sys === 'story' && S) {
+      var stp = S.ST_STEPS.filter(function (x) { return x.id === id; })[0]; if (!stp) return null;
+      var cur = S.stStepIdx();
+      var idxp = S.ST_STEPS.indexOf(stp);
+      var cond = false; try { cond = !!stp.cond(); } catch (e) { }
+      res.reward = stp.reward;
+      res.steps.push({ stage: '해금', ok: idxp <= cur, note: idxp < cur ? '완료' : (idxp === cur ? '현재 목표' : '앞 단계 완료 필요') });
+      res.steps.push({ stage: '조건', ok: cond, note: (typeof stp.prog === 'function') ? stp.prog() : stp.goal });
+      res.steps.push({ stage: '완료', ok: cond, note: '조건 충족 시 자동 완료' });
+      res.steps.push({ stage: '보상', ok: cond, note: JSON.stringify(stp.reward) });
+      res.blockers = reachBlocked(stp.nav);
+      res.duplicateSafe = 'story.rewarded[step] 로 재지급 차단';
+      return res;
+    }
+    if (sys === 'hidden' && S) {
+      var hq = S.ST_HQ.filter(function (x) { return x.id === id; })[0]; if (!hq) return null;
+      var hs = S.ST().hq[id] || { found: 0, done: 0, got: 0 };
+      res.reward = hq.reward;
+      res.steps.push({ stage: '발견', ok: !!hs.found, note: hq.findNpc ? '«' + hq.findNpc + '» 대화' : ('«' + areaName(hq.findAt) + '» 진입') });
+      if (hq.prop) res.steps.push({ stage: '조사', ok: !!hs.found, note: '«' + hq.prop.name + '» @ ' + areaName(hq.prop.area) });
+      if (hq.deliverNpc) res.steps.push({ stage: '전달', ok: !!hs.got, note: '«' + hq.deliverNpc + '» 에게 전달' });
+      res.steps.push({ stage: '보상', ok: !hs.done, note: hs.done ? '이미 완료' : JSON.stringify(hq.reward) });
+      res.blockers = hq.prop ? reachBlocked(hq.prop.area) : [];
+      res.duplicateSafe = 'hq.done 플래그로 재지급 차단';
+      return res;
+    }
+    if (sys === 'rival' && S) {
+      var rv = S.ST_RIVAL.filter(function (x) { return String(x.no) === String(id); })[0]; if (!rv) return null;
+      var nxt = S.stRivalNext();
+      res.steps.push({ stage: '차례', ok: !!nxt && nxt.no === rv.no, note: nxt ? '다음 상대 ' + nxt.no + '차전' : '모두 완료' });
+      res.steps.push({ stage: '배틀', ok: !S.ST().rival.beaten[rv.no], note: 'Lv.' + rv.ref + ' 기준 파티' });
+      res.steps.push({ stage: '보상', ok: !S.ST().rival.beaten[rv.no], note: '다음 지역 진행' });
+      res.blockers = reachBlocked(rv.area);
+      res.duplicateSafe = 'rival.beaten[no] 로 중복 차단';
+      return res;
+    }
+    if (sys === 'party') {
+      var pq = (window.__MA_PARTY_QUESTS || {})[id]; if (!pq) return null;
+      res.reward = JSON.stringify(pq.reward);
+      res.steps.push({ stage: '파티', ok: false, note: '온라인 2인 파티 필요 (Firebase)' });
+      res.steps.push({ stage: '진행', ok: false, note: pq.name + ' · 목표 ' + pq.target });
+      res.steps.push({ stage: '보상', ok: false, note: '방 완료(done) 시 양쪽 각자 지급' });
+      res.duplicateSafe = 'localStorage 방 키(ma_party_<code>_<doneAt>)로 중복 차단';
+      return res;
+    }
+    if (sys === 'duo') {
+      var dd = A.DUO_DEFS[id]; if (!dd) return null;
+      res.reward = JSON.stringify(dd.reward);
+      res.steps.push({ stage: '파티', ok: false, note: '2인 파티(방 코드) 필요' });
+      res.steps.push({ stage: '전투', ok: false, note: (dd.boss || []).map(function (b) { return prod(b[0]) + ' Lv.' + b[1]; }).join(' + ') });
+      res.steps.push({ stage: '보상', ok: false, note: (G().flags && G().flags[dd.reward.flag]) ? '이미 클리어' : '승리 시 지급' });
+      res.duplicateSafe = 'flags[' + dd.reward.flag + '] · 주간은 weekKey 로 차단';
+      return res;
+    }
+    if (sys === 'season') {
+      var sk = parts[1], qid2 = parts.slice(2).join(':');
+      var sd = A.S10_SEASONS.filter(function (x) { return x.key === sk; })[0];
+      if (!sd) return null;
+      var sq2 = sd.quests.filter(function (x) { return x.id === qid2; })[0];
+      if (!sq2) return null;
+      var stt = null; try { stt = A.s10SeasonQuestState(sq2); } catch (e) { }
+      res.reward = A.p4RewardText ? A.p4RewardText(sq2.reward) : '';
+      res.steps.push({ stage: '진행', ok: !!stt && !stt.claimed, note: sq2.metric + ' ' + (stt ? stt.prog + '/' + stt.goal : '?') });
+      res.steps.push({ stage: '수령', ok: !!stt && stt.done && !stt.claimed, note: stt && stt.claimed ? '이미 수령' : '시즌 화면에서 수령' });
+      res.duplicateSafe = 'season.claim[id] + season.claims[seasonId][id] 이중 차단';
+      return res;
+    }
+    return null;
+  }
+
+  /* ---------------- 4. 화면 (개발 모드 전용) ---------------- */
+  function open() {
+    var old = document.getElementById('maQaPanel');
+    if (old) { old.remove(); return; }
+    var r = check();
+    var box = document.createElement('div');
+    box.id = 'maQaPanel';
+    box.style.cssText = 'position:fixed;inset:6% 4% 6% 4%;z-index:99999;background:#0f1830;color:#e8eefc;border:1px solid #3f5a94;border-radius:12px;padding:12px;overflow:auto;font:12px/1.45 -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.5)';
+    var h = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">' +
+      '<b style="font-size:14px">퀘스트 전수 검사 · v' + r.version + '</b>' +
+      '<button id="maQaClose" style="background:#22305a;color:#e8eefc;border:1px solid #3f5a94;border-radius:8px;padding:4px 10px">닫기</button></div>';
+    h += '<div style="margin-bottom:6px">등록 퀘스트·업적 <b>' + r.counts.total + '</b> · 오류 <b style="color:#ff8a8a">' + r.errors.length + '</b> · 경고 <b style="color:#ffd479">' + r.warnings.length + '</b></div>';
+    h += '<div style="opacity:.85;margin-bottom:8px">' + Object.keys(r.counts).filter(function (k) { return k !== 'total'; }).map(function (k) { return k + ' ' + r.counts[k]; }).join(' · ') + '</div>';
+    if (!r.errors.length && !r.warnings.length) h += '<div style="color:#8ef0a8;margin-bottom:8px">자동 검사에서 발견된 문제가 없습니다.</div>';
+    if (r.errors.length) h += '<div style="color:#ff8a8a;font-weight:700;margin:6px 0">오류</div>' + r.errors.map(function (x) { return '<div style="padding:2px 0;border-bottom:1px solid rgba(255,255,255,.08)">· ' + x + '</div>'; }).join('');
+    if (r.warnings.length) h += '<div style="color:#ffd479;font-weight:700;margin:10px 0 6px">경고</div>' + r.warnings.map(function (x) { return '<div style="padding:2px 0;border-bottom:1px solid rgba(255,255,255,.08)">· ' + x + '</div>'; }).join('');
+    box.innerHTML = h;
+    document.body.appendChild(box);
+    box.querySelector('#maQaClose').onclick = function () { box.remove(); };
+  }
+
+  QA.list = list;
+  QA.check = check;
+  QA.simulate = simulate;
+  QA.open = open;
+  QA.dump = function () { return { list: list(), check: check() }; };
+  A.QuestAudit = QA;
+  window.__MA_QA = QA;
 })();
 
 </script>
