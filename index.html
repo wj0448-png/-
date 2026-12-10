@@ -5183,9 +5183,10 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     }
     /* 상황 특화 */
     if (it.cond === 'quick') {
-      if (ctx.turnNo <= 1) { m *= 3.0; out.reasons.push('첫 턴'); }
+      if (ctx.turnNo === 0) { m *= 3.0; out.reasons.push('첫 턴'); }
     } else if (it.cond === 'timer') {
-      const tm = 1 + Math.min(2, Math.max(0, ctx.turnNo - 1) * 0.25);
+      /* turnNo = 끝난 턴 수 — 지금이 (turnNo+1)번째 턴이다. 4턴마다 +1.0, 9턴째 3.0 */
+      const tm = 1 + Math.min(2, Math.max(0, ctx.turnNo) * 0.25);
       m *= tm;
       if (tm > 1.01) out.reasons.push(ctx.turnNo + '턴 누적');
     } else if (it.cond === 'lowhp') {
@@ -21757,8 +21758,6 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   }
   /* v18 : 한 턴의 시작 — 행동 잠금을 걸고 턴 번호를 올린다 */
   function beginActionTurn(tag) {
-    /* v22.15 : 플레이어 행동 1회 = 1턴 (퀵볼 3.0배 · 타이머볼 누적 배율) */
-    Battle.turnCount = (Battle.turnCount | 0) + 1;
     Battle.actionLock = true;
     Battle.busy = true;
     Battle.actionSeq = (Battle.actionSeq || 0) + 1;
@@ -23378,6 +23377,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   }
 
   async function endOfTurn(turn) {
+    /* v22.15 : 끝난 턴 수 — 퀵볼(첫 턴) · 타이머볼(누적) 판정 기준 */
+    Battle.turnCount = (Battle.turnCount | 0) + 1;
     /* v16.1 : 이미 끊긴 턴이면 반사막 턴을 깎지 않는다 */
     if (Battle.over) return;
     if (turn !== undefined && !turnLive(turn)) return;
