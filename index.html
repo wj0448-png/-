@@ -4935,6 +4935,59 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     return true;
   }
 
+  /* ============================================================
+     v22.13 STEP 16 : 몬스터볼 종류별 최대 보유 999개
+     - 포획용 볼(몬스터볼·슈퍼볼·하이퍼볼·마스터볼)은 종류별 999개까지
+     - 상점·보상·퀘스트·이벤트·던전·채집·교환 등 모든 획득 경로가 bagGrant 를 거친다
+     - 기존 보유량·포획 확률·볼 효과는 바꾸지 않는다
+     ============================================================ */
+  const BALL_MAX = 999;
+  function isBallId(id) { return !!(typeof ITEMS !== 'undefined' && ITEMS[id] && ITEMS[id].ball); }
+  function itemMaxOf(id) { return isBallId(id) ? BALL_MAX : Infinity; }
+  function bagHave(id) { return Math.max(0, Math.floor(Number((Game.bag && Game.bag[id]) || 0) || 0)); }
+  function bagRoomOf(id) { return Math.max(0, itemMaxOf(id) - bagHave(id)); }
+  /* n 개를 넣고 실제로 들어간 개수를 돌려준다. 볼은 999개를 넘겨 저장하지 않는다. */
+  function bagGrant(id, n) {
+    const want = Math.max(0, Math.floor(Number(n) || 0));
+    const max = itemMaxOf(id);
+    if (!ITEMS[id] || want <= 0) return { added: 0, room: 0, full: false, capped: false, max: max };
+    const have = bagHave(id);
+    const room = Math.max(0, max - have);
+    const added = Math.min(want, room);
+    if (added > 0) Game.bag[id] = have + added;
+    return { added: added, room: room, full: room <= 0, capped: added < want, max: max };
+  }
+  function bagGrantNote(id, r) {
+    if (!r || !r.capped) return '';
+    const nm = ITEMS[id] ? ITEMS[id].name : id;
+    if (r.full) return nm + '은(는) 이미 최대 ' + r.max + '개라 더 받을 수 없어요';
+    return nm + '은(는) 최대 ' + r.max + '개까지라 ' + r.added + '개만 들어왔어요';
+  }
+  /* 보상 묶음(items) 지급 — 실제 들어간 수량과 한도 안내를 같이 돌려준다 */
+  function bagGrantMap(items) {
+    const got = [], notes = [];
+    Object.keys(items || {}).forEach(function (id) {
+      const n = items[id] || 0;
+      if (!n || !ITEMS[id]) return;
+      const r = bagGrant(id, n);
+      if (r.added > 0) got.push(ITEMS[id].name + ' ×' + r.added);
+      const note = bagGrantNote(id, r);
+      if (note) notes.push(note);
+    });
+    return { got: got, notes: notes };
+  }
+  /* 세이브·코드에서 읽은 볼 수량이 999를 넘으면 999로 맞춘다 (기존 수량은 그대로 둔다) */
+  function bagClampAll() {
+    let changed = false;
+    Object.keys(Game.bag || {}).forEach(function (id) {
+      if (!isBallId(id)) return;
+      const v = Math.floor(Number(Game.bag[id]));
+      if (!isFinite(v) || v < 0) { Game.bag[id] = 0; changed = true; }
+      else if (v > BALL_MAX) { Game.bag[id] = BALL_MAX; changed = true; }
+    });
+    return changed;
+  }
+
   /* ---------------- 야생 조우 테이블 ---------------- */
   const ENCOUNTERS = [
     { id: 'momotoki',  min: 3, max: 5, w: 24 },
@@ -12735,7 +12788,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   }
   function legendQuestClaim(q) {
     const r = q.reward || {};
-    if (r.items) Object.keys(r.items).forEach(k => { Game.bag[k] = (Game.bag[k] || 0) + r.items[k]; });
+    if (r.items) { const gm = bagGrantMap(r.items); if (gm.notes.length) try { toast(gm.notes.join(' · ')); } catch (e) {} }
     if (r.coins) Game.coins += r.coins;
     setQuest(legendQid(q), 2, true);
     updateHud();
@@ -15261,7 +15314,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   const SAVE_KEY = 'monster_adventure_starlight_v1';
   /* v22.0 : 세이브 형식 버전 — 구버전(MAV16 포함)은 migrateSave 가 기본값을 채워 올린다 */
   const SAVE_VERSION = 22;
-  const SAVE_BUILD = '22.12';
+  const SAVE_BUILD = '22.13';
   /* v13 : 파티 정원 — 기본 6마리, 최상급 가방을 사면 8마리 */
   const PARTY_CAP_BASE = 6;
   function partyCap() { return (Game.bag && Game.bag.headbag > 0) ? 8 : PARTY_CAP_BASE; }
@@ -15668,6 +15721,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     /* v21.2 : 이미 잡아 둔 전설의 의뢰는 자동으로 수락(보고 가능) 상태로 맞춘다 */
     try { syncLegendQuests(); } catch (e) {}
     Game.bag = Object.assign({ monsterball: 0, superball: 0, hyperball: 0, potion: 0, superpotion: 0, ppaid: 0, ppaidmax: 0, ppup: 0 }, migrateBag(d.bag));
+    /* v22.13 : 예전 세이브·코드에 999를 넘는 볼 수량이 있어도 999로 맞춘다 */
+    try { bagClampAll(); } catch (eB) {}
     Game.box = (Array.isArray(d.box) ? d.box : []).map(deserMon).filter(Boolean);
     Game.party = (Array.isArray(d.party) ? d.party : []).map(mon => {
       /* v22.4 : 손상된 항목(알 수 없는 종족·잘못된 레벨)은 안전하게 건너뛰고,
@@ -16262,9 +16317,13 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
 
   function pickItem(it) {
     Game.flags['item_' + it.id] = true;
-    Game.bag[it.item] = (Game.bag[it.item] || 0) + (it.count || 1);
+    /* v22.13 : 볼은 999개까지만 담는다 */
+    const pr = bagGrant(it.item, it.count || 1);
     Sound.ok();
-    say('', [J(ITEMS[it.item].name, '을', '를') + ' ' + (it.count || 1) + '개 주웠다!'], null, { plain: true });
+    const line = pr.added > 0
+      ? (J(ITEMS[it.item].name, '을', '를') + ' ' + pr.added + '개 주웠다!')
+      : (bagGrantNote(it.item, pr) || '가방이 가득 차서 더 담을 수 없어요');
+    say('', [line], null, { plain: true });
     updateHud();
   }
 
@@ -16595,12 +16654,12 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       Game.flags[key] = true;
       const got = [];
       if (pr.coins) { Game.coins += pr.coins; got.push(pr.coins + ' 코인'); }
-      if (pr.items) Object.keys(pr.items).forEach(function (id) {
-        const n = pr.items[id] || 0;
-        if (!n) return;
-        Game.bag[id] = (Game.bag[id] || 0) + n;
-        got.push(ITEMS[id].name + ' ×' + n);
-      });
+      if (pr.items) {
+        /* v22.13 : 상자 보상도 볼 999개 한도를 지킨다 */
+        const gmChest = bagGrantMap(pr.items);
+        gmChest.got.forEach(function (g) { got.push(g); });
+        gmChest.notes.forEach(function (nt) { got.push(nt); });
+      }
       Sound.ok();
       updateHud();
       saveGame(true);
@@ -16666,8 +16725,11 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     const got = [];
     if (sp.coins) got.push(sp.coins + ' 코인');
     if (sp.item && ITEMS[sp.item] && sp.count) {
-      Game.bag[sp.item] = (Game.bag[sp.item] || 0) + sp.count;
-      got.push(ITEMS[sp.item].name + ' ×' + sp.count);
+      /* v22.13 : 채집으로 얻는 볼도 999개 한도 */
+      const sr = bagGrant(sp.item, sp.count);
+      if (sr.added > 0) got.push(ITEMS[sp.item].name + ' ×' + sr.added);
+      const sn = bagGrantNote(sp.item, sr);
+      if (sn) got.push(sn);
     }
     if (!Game.discoveries) Game.discoveries = {};
     const isNew = !Game.discoveries[sp.id];
@@ -27935,8 +27997,10 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
           Object.keys(Battle.trainer.trialReward).forEach(function (iid) {
             const n = Battle.trainer.trialReward[iid] || 0;
             if (!n || !ITEMS[iid]) return;
-            Game.bag[iid] = (Game.bag[iid] || 0) + n;
-            gotT.push(ITEMS[iid].name + ' ×' + n);
+            const tr = bagGrant(iid, n);
+            if (tr.added > 0) gotT.push(ITEMS[iid].name + ' ×' + tr.added);
+            const tn = bagGrantNote(iid, tr);
+            if (tn) gotT.push(tn);
           });
           if (gotT.length) { updateHud(); await sayBattle('시련의 보상 : ' + gotT.join(', ')); }
         }
@@ -27958,7 +28022,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       const npc = Battle.trainer;
       setTimeout(() => {
         npcSay(npc, npc.after || ['강하구나!'], null);
-        if (npc.id && npc.id.indexOf('hiker') === 0) { Game.bag.monsterball = (Game.bag.monsterball || 0) + 2; }
+        if (npc.id && npc.id.indexOf('hiker') === 0) { bagGrant('monsterball', 2); }
       }, 280);
     }
   }
@@ -29672,7 +29736,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     const ballTip = BALL_ORDER.map(function (id) {
       const n = (Game.bag && Game.bag[id]) || 0;
       ballTotal += n;
-      return ITEMS[id].name + ' ' + n;
+      return ITEMS[id].name + ' ' + n + ' / ' + BALL_MAX;
     }).join(' · ');
     const bchipBall = el('span', 'chip ball' + (ballTotal > 0 ? '' : ' zero'));
     bchipBall.title = ballTip + ' · 눌러서 가방 열기';
@@ -33018,7 +33082,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   function sideQuestClaim(q) {
     const r = q.reward || {};
     if (q.kind === 'item') Game.bag[q.item] = Math.max(0, (Game.bag[q.item] || 0) - q.count);
-    if (r.items) Object.keys(r.items).forEach(k => { Game.bag[k] = (Game.bag[k] || 0) + r.items[k]; });
+    if (r.items) { const gmS = bagGrantMap(r.items); if (gmS.notes.length) try { toast(gmS.notes.join(' · ')); } catch (e) {} }
     if (r.coins) Game.coins += r.coins;
     setQuest(sideQuestQid(q), 2, true);
     updateHud();
@@ -33132,7 +33196,10 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     return '진행 중';
   }
   function giveMasterball() {
-    Game.bag.masterball = (Game.bag.masterball || 0) + 1;
+    /* v22.13 : 볼 999개 한도 */
+    const r = bagGrant('masterball', 1);
+    if (r.capped) try { toast(bagGrantNote('masterball', r)); } catch (e) {}
+    return r.added;
   }
   function talkQuest(npc) {
     const id = npc.questId;
@@ -33179,7 +33246,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
             const m = makeMonster('lumendreik', 48);
             Game.party.push(m);
             markCaught('lumendreik');
-            Game.bag.superball = (Game.bag.superball || 0) + 3;
+            bagGrant('superball', 3);
             setQuest('rarehunt', 2, true);
             Sound.ok();
             updateHud();
@@ -33862,8 +33929,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       ico.appendChild(ic);
       card.appendChild(ico);
       card.appendChild(el('div', 'main',
-        '<div class="nm">' + it.name + ' <span class="slBadge gray">×' + count + '</span></div>' +
-        '<div class="sub">' + (it.desc || '') + '</div>'));
+        '<div class="nm">' + it.name + ' <span class="slBadge gray">' + (it.ball ? (count + ' / ' + BALL_MAX) : ('×' + count)) + '</span></div>' +
+        '<div class="sub">' + (it.desc || '') + (it.ball ? ' <span style="opacity:.75">· 최대 ' + BALL_MAX + '개</span>' : '') + '</div>'));
       const right = el('div', 'buy');
       const useB = el('button', 'miniBtn' + (usable ? ' hot' : ''), usable ? (it.stone ? '사용' : (it.ride ? '타기' : '사용')) : '전투 전용');
       useB.type = 'button';
@@ -34317,15 +34384,17 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       ic.style.width = '38px'; ic.style.height = '38px';
       ico.appendChild(ic);
       card.appendChild(ico);
+      const ballFull = isBallId(id) && bagRoomOf(id) <= 0;
       card.appendChild(el('div', 'main',
-        '<div class="nm">' + it.name + (owned ? ' <span class="slBadge gray">보유 ' + owned + '</span>' : '') + '</div>' +
+        '<div class="nm">' + it.name + (owned ? ' <span class="slBadge gray">보유 ' + owned + (isBallId(id) ? ' / ' + BALL_MAX : '') + '</span>' : '') + '</div>' +
         '<div class="sub">' + (it.desc || '') + '</div>'));
       const right = el('div', 'buy');
       right.appendChild(el('div', 'price', '🪙 ' + it.price + ' C'));
-      const buy = el('button', 'miniBtn' + (afford ? ' hot' : ''), afford ? '구매' : '코인 부족');
+      const buy = el('button', 'miniBtn' + (afford && !ballFull ? ' hot' : ''), ballFull ? '한도 999' : (afford ? '구매' : '코인 부족'));
       buy.type = 'button';
       buy.setAttribute('data-nonav', '');
-      buy.disabled = !afford;
+      buy.disabled = !afford || ballFull;
+      if (ballFull) buy.title = it.name + '은(는) 최대 ' + BALL_MAX + '개까지 보유할 수 있어요';
       buy.addEventListener('click', function (ev) {
         ev.preventDefault(); ev.stopPropagation();
         if (Game.coins < it.price) { toast('코인이 부족해요'); Sound.cancel(); return; }
@@ -34336,6 +34405,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       card.appendChild(right);
       card.addEventListener('click', function (ev) {
         ev.preventDefault();
+        if (isBallId(id) && bagRoomOf(id) <= 0) { toast(it.name + '은(는) 이미 최대 ' + BALL_MAX + '개예요'); Sound.cancel(); return; }
         if (Game.coins < it.price) { toast('코인이 부족해요'); Sound.cancel(); return; }
         Sound.blip();
         shopConfirm(id);
@@ -34352,7 +34422,10 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   function shopMaxQty(itemId) {
     const it = ITEMS[itemId];
     if (!it || !(it.price > 0)) return 0;
-    return Math.max(0, Math.min(99, Math.floor(Game.coins / it.price)));
+    const byCoin = Math.floor(Game.coins / it.price);
+    /* v22.13 : 볼은 현재 보유량을 기준으로 999개까지만, 그 밖의 아이템은 기존과 같이 한 번에 99개까지 */
+    if (isBallId(itemId)) return Math.max(0, Math.min(bagRoomOf(itemId), byCoin));
+    return Math.max(0, Math.min(99, byCoin));
   }
   function shopConfirm(itemId, qty0) {
     const it = ITEMS[itemId];
@@ -34395,8 +34468,13 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       calcEl.innerHTML = canBuy
         ? '가격 <b>' + it.price.toLocaleString('ko-KR') + ' C</b> × <b>' + qty + '개</b> = <b>' + total.toLocaleString('ko-KR') + ' C</b><br>' +
           '보유 코인 ' + Game.coins.toLocaleString('ko-KR') + ' C → 구매 후 <b>' + left.toLocaleString('ko-KR') + ' C</b> · ' + it.name + ' ' +
-          ((Game.bag[itemId] || 0) + qty) + '개 보유<br><span class="qtyHint">최대 ' + maxQty + '개까지 살 수 있어요</span>'
-        : '<b>코인이 ' + (it.price - Game.coins) + ' C 부족해요</b> · 최대 0개';
+          ((Game.bag[itemId] || 0) + qty) + (isBallId(itemId) ? (' / ' + BALL_MAX) : '') + '개 보유<br><span class="qtyHint">' +
+          (isBallId(itemId)
+            ? ('지금 ' + (Game.bag[itemId] || 0) + '개 보유 · 남은 자리 ' + bagRoomOf(itemId) + '개 · 최대 ' + maxQty + '개까지 살 수 있어요')
+            : ('최대 ' + maxQty + '개까지 살 수 있어요')) + '</span>'
+        : (isBallId(itemId) && bagRoomOf(itemId) <= 0
+            ? '<b>' + it.name + '은(는) 최대 ' + BALL_MAX + '개까지 보유할 수 있어요</b> · 지금 ' + (Game.bag[itemId] || 0) + '개'
+            : '<b>코인이 ' + (it.price - Game.coins) + ' C 부족해요</b> · 최대 0개');
       quantBtns.forEach(b => {
         const d = parseInt(b.getAttribute('data-d'), 10) || 0;
         b.disabled = !canBuy || (d < 0 && qty <= 1) || (d > 0 && qty >= maxQty);
@@ -34459,13 +34537,20 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       return false;
     }
     let n = Math.max(1, Math.floor(qty || 1));
+    /* v22.13 : 볼이 999개면 구매 자체를 막고, 남은 자리만큼만 산다 */
+    if (isBallId(itemId) && bagRoomOf(itemId) <= 0) {
+      toast(it.name + '은(는) 이미 최대 ' + BALL_MAX + '개예요 · 더 살 수 없어요');
+      Sound.cancel();
+      return false;
+    }
     const maxQty = shopMaxQty(itemId);
     if (maxQty < 1) { toast('코인이 부족해요'); Sound.cancel(); return false; }
     if (n > maxQty) n = maxQty;
     Game.coins -= it.price * n;
-    Game.bag[itemId] = (Game.bag[itemId] || 0) + n;
+    bagGrant(itemId, n);
     Sound.ok();
-    toast(it.name + ' ' + n + '개를 샀어요 · 보유 ' + Game.bag[itemId] + '개' + (n > 1 ? ' · ' + (it.price * n) + ' C' : ''));
+    const capNote = isBallId(itemId) && bagRoomOf(itemId) <= 0 ? ' · ' + BALL_MAX + '개 한도 도달' : '';
+    toast(it.name + ' ' + n + '개를 샀어요 · 보유 ' + (Game.bag[itemId] || 0) + (isBallId(itemId) ? ' / ' + BALL_MAX : '') + '개' + (n > 1 ? ' · ' + (it.price * n) + ' C' : '') + capNote);
     updateHud();
     openShop();
     return true;
@@ -34939,8 +35024,11 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       Game.bag[mine.item] -= mine.qty;
       if (Game.bag[mine.item] <= 0) delete Game.bag[mine.item];
     }
+    let tradeCapNote = '';
     if (theirs && theirs.item && theirs.qty > 0) {
-      Game.bag[theirs.item] = (Game.bag[theirs.item] || 0) + theirs.qty;
+      /* v22.13 : 교환으로 받는 볼도 999개 한도 */
+      const trR = bagGrant(theirs.item, theirs.qty);
+      tradeCapNote = bagGrantNote(theirs.item, trR);
     }
     try { window.localStorage.setItem(key, '1'); } catch (e) {}
     saveGame(true);
@@ -34948,7 +35036,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     Sound.ok();
     const getTxt = theirs && ITEMS[theirs.item] ? (ITEMS[theirs.item].name + ' x' + theirs.qty) : '없음';
     const giveTxt = mine && ITEMS[mine.item] ? (ITEMS[mine.item].name + ' x' + mine.qty) : '없음';
-    say('아이템 교환', ['교환이 완료되었다!', '보낸 것 · ' + giveTxt, '받은 것 · ' + getTxt], null, { plain: true });
+    say('아이템 교환', ['교환이 완료되었다!', '보낸 것 · ' + giveTxt, '받은 것 · ' + getTxt]
+      .concat(tradeCapNote ? [tradeCapNote] : []), null, { plain: true });
   }
 
   function renderTradePanel() {
@@ -35135,7 +35224,12 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     const got = [];
     Object.keys(q.reward).forEach(function (k) {
       if (k === 'coins') { Game.coins += q.reward[k]; got.push('코인 ' + q.reward[k] + 'C'); }
-      else { Game.bag[k] = (Game.bag[k] || 0) + q.reward[k]; got.push((ITEMS[k] ? ITEMS[k].name : k) + ' x' + q.reward[k]); }
+      else {
+        const prq = bagGrant(k, q.reward[k]);
+        if (prq.added > 0) got.push((ITEMS[k] ? ITEMS[k].name : k) + ' x' + prq.added);
+        const prn = bagGrantNote(k, prq);
+        if (prn) got.push(prn);
+      }
     });
     saveGame(true);
     updateHud();
@@ -38524,12 +38618,12 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     if (!r) return got;
     if (r.coins) { Game.coins += r.coins; got.push('코인 ' + r.coins); }
     if (r.towerCoins) { Game.towerCoins = (Game.towerCoins || 0) + r.towerCoins; got.push('무한탑 코인 ' + r.towerCoins); }
-    if (r.items) Object.keys(r.items).forEach(function (k) {
-      const n = r.items[k] || 0;
-      if (!n || !ITEMS[k]) return;
-      Game.bag[k] = (Game.bag[k] || 0) + n;
-      got.push(ITEMS[k].name + ' ×' + n);
-    });
+    if (r.items) {
+      /* v22.13 : 공용 보상도 볼 999개 한도 */
+      const gmP4 = bagGrantMap(r.items);
+      gmP4.got.forEach(function (g) { got.push(g); });
+      gmP4.notes.forEach(function (nt) { got.push(nt); });
+    }
     updateHud();
     return got;
   }
@@ -38783,10 +38877,12 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       row.addEventListener('click', function (ev) {
         ev.preventDefault();
         if ((Game.towerCoins || 0) < it.cost) { toast('무한탑 코인이 부족해요'); Sound.cancel(); return; }
+        /* v22.13 : 교환으로 받는 볼도 999개 한도 */
+        if (isBallId(it.id) && bagRoomOf(it.id) <= 0) { toast((ITEMS[it.id] ? ITEMS[it.id].name : it.id) + '은(는) 이미 최대 ' + BALL_MAX + '개예요'); Sound.cancel(); return; }
         Game.towerCoins -= it.cost;
-        Game.bag[it.id] = (Game.bag[it.id] || 0) + 1;
+        bagGrant(it.id, 1);
         Sound.ok();
-        toast((ITEMS[it.id] ? ITEMS[it.id].name : it.id) + ' 교환 완료 · 남은 코인 ' + Game.towerCoins);
+        toast((ITEMS[it.id] ? ITEMS[it.id].name : it.id) + ' 교환 완료 · 보유 ' + (Game.bag[it.id] || 0) + (isBallId(it.id) ? ' / ' + BALL_MAX : '') + ' · 남은 코인 ' + Game.towerCoins);
         updateHud();
         saveGame(true);
         openTowerShop();
@@ -39951,7 +40047,12 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     const rw = d.reward || {};
     const got = [];
     if (rw.coins) { Game.coins += rw.coins; got.push('코인 ' + rw.coins + ' C'); }
-    if (rw.bag) Object.keys(rw.bag).forEach(function (k) { Game.bag[k] = (Game.bag[k] || 0) + rw.bag[k]; got.push((ITEMS[k] ? ITEMS[k].name : k) + ' x' + rw.bag[k]); });
+    if (rw.bag) {
+      /* v22.13 : 협동 보상도 볼 999개 한도 */
+      const gmDuo = bagGrantMap(rw.bag);
+      gmDuo.got.forEach(function (g) { got.push(g); });
+      gmDuo.notes.forEach(function (nt) { got.push(nt); });
+    }
     if (rw.catch) { const m = duoCatch(rw.catch, rw.catchLevel); if (m) got.push(SPECIES[rw.catch].name + ' Lv.' + m.level + (Game.party.indexOf(m) >= 0 ? ' (파티)' : ' (보관함)')); }
     if (rw.flag) Game.flags[rw.flag] = true;
     if (rw.title && (!Game.title || Game.title === rw.title)) { try { achCheckAll(true); } catch (e) {} Game.title = rw.title; }
@@ -40717,7 +40818,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '22.12';
+  const APP_VERSION = '22.13';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -41982,8 +42083,10 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         try {
           Game.coins += 4000;
           got.push('코인 4000');
-          Game.bag.hyperball = (Game.bag.hyperball || 0) + 2;
-          got.push('하이퍼볼 ×2');
+          const hrL = bagGrant('hyperball', 2);
+          if (hrL.added > 0) got.push('하이퍼볼 ×' + hrL.added);
+          const hnL = bagGrantNote('hyperball', hrL);
+          if (hnL) got.push(hnL);
           saveGame(true);
         } catch (e) {}
         stQueue([
@@ -42058,7 +42161,9 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       try {
         const rew = 1200 + stage.no * 500;
         Game.coins += rew; got.push('코인 ' + rew);
-        Game.bag.hyperball = (Game.bag.hyperball || 0) + 1; got.push('하이퍼볼 ×1');
+        const hrR = bagGrant('hyperball', 1);
+        if (hrR.added > 0) got.push('하이퍼볼 ×' + hrR.added);
+        if (hrR.capped) got.push(bagGrantNote('hyperball', hrR));
         if (stage.no >= 4) { Game.bag.ppup = (Game.bag.ppup || 0) + 1; got.push('PP업 물약 ×1'); }
         saveGame(true);
       } catch (e) {}
@@ -47675,8 +47780,11 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         Object.keys(rew.items).forEach(function (id) {
           const n = rew.items[id] | 0;
           if (n <= 0 || !ITEMS[id]) return;
-          Game.bag[id] = (Game.bag[id] || 0) + n;
-          got.push(ITEMS[id].name + ' ×' + n);
+          /* v22.13 : 던전·생활 보상도 볼 999개 한도 */
+          const grL = bagGrant(id, n);
+          if (grL.added > 0) got.push(ITEMS[id].name + ' ×' + grL.added);
+          const gnL = bagGrantNote(id, grL);
+          if (gnL) got.push(gnL);
         });
       }
       if (rew.life) {
@@ -48951,7 +49059,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     monTypes, effAtk, effDef, effSpd, typeNameList, bestTypeAgainst, effectiveMoveType, formSpriteFor, buildForm, doTransform, doReflect, autoAwaken, doMirrorMove, startSpecialBattle, startSpecialEncounter, specialCandidatesFor,
     MON_ART, artReady, wildEncounterRoll, startWildBattle, touchProp, catchRateOf, tryCatch, doPlayerMove,
     Music, Sound, ENC, START_POOL, areaEncPool, SPECIES_ALIAS, migrateSpeciesId, isStarterLine, starterBoostOf,
-    openShop, shopConfirm, buyItem, STARTERS, TYPE_ORDER, CHART, typeMult, SPECIES_IDS, recalcStats,
+    openShop, shopConfirm, buyItem, openBag, useBagItem, STARTERS, TYPE_ORDER, CHART, typeMult, SPECIES_IDS, recalcStats,
     openPvpLobby, hidePvpLobby, pvpCreate, pvpJoin, pvpCancel, Pvp,
     pvpInviteFromTalk, pvpChooseMode, pvpJoinFromInvite, pvpInviteResult, pvpInviteTimeout, startPracticeBattle, Dbl, renderDbl, dblInitState,
     /* v21.2 : 검증용 — PP 물약 · 전설 의뢰 · 안전지대 */
@@ -49022,6 +49130,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     Life,
     /* v22.9 STEP 14 : 검증용 — 랜덤 탐험·월드 이벤트·던전 */
     Explore, S14D,
+    /* v22.13 STEP 16 : 검증용 — 몬스터볼 999개 한도 */
+    BALL_MAX, isBallId, itemMaxOf, bagHave, bagRoomOf, bagGrant, bagGrantMap, bagClampAll, shopMaxQty, bag: { grant: bagGrant, map: bagGrantMap, clamp: bagClampAll, room: bagRoomOf },
     /* v22.12 STEP 15 : 검증용 — 수중 한정 특별 출현이 실제 후보에 드는지 확인 */
     S14_PICK: function () { try { return Explore.pick(); } catch (e) { return null; } },
     S14_POOL: function () { try { return Explore.pool().map(function (e) { return e.id; }); } catch (e) { return ['ERR:' + e.message]; } },
