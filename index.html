@@ -30499,7 +30499,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     document.body.classList.toggle('nav-on', !!st || !!autoField);
     if (!st && !autoField) { bar.classList.remove('show', 'done', 'auto', 'min', 'pause', 'bad'); bar.innerHTML = ''; return; }
     /* 자동 최소화 — 이동을 시작하면 작은 아이콘으로 접는다 (설정) */
-    if (autoField && u.autoMin === 'always') u.min = 1;
+    if (autoField && u.autoMin === 'always' && tNow > (NavUI.expandUntil || 0)) u.min = 1;
     else if (autoField && u.autoMin === 'move' && !NavUI.manualMin && tNow - NavUI.autoStartAt > 1200) u.min = 1;
     if (!u.min && NavUI.expandUntil && tNow > NavUI.expandUntil && u.autoMin !== 'off' && autoField) u.min = 1;
 
