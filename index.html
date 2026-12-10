@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#16262b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="몬스터 어드벤처">
+<meta name="format-detection" content="telephone=no">
+<meta name="ma-version" content="22.17">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>몬스터 어드벤처 - 별빛 섬의 수호자</title>
 <style>
 :root{
@@ -1411,7 +1419,7 @@ body.big-screen #liveChat{max-height:46%;}
 }
 #livePop.show{display:flex;}
 #livePop .liveCard{
-  width:min(88%,320px);max-height:86%;overflow:auto;
+  width:min(90%,320px);max-height:94%;overflow:auto;
   background:linear-gradient(180deg,#ffffff,#e3eafd);
   border:2.5px solid var(--ink);border-radius:.9em;
   box-shadow:0 .4em 0 rgba(0,0,0,.35);
@@ -3020,10 +3028,198 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
 .s14MapCell u i{display:block;height:100%;background:linear-gradient(90deg,#6f9bff,#3f6ee6);}
 @media (max-width:360px){.s14MapGrid{grid-template-columns:1fr;}}
 
+
+/* ============================================================
+   v22.17 STEP 20 : 모바일 상용화 — 화면 맞춤 · 터치 영역 · 접속자 UI
+   - 기존 PC 레이아웃은 그대로 두고, 손가락 화면에서만 보정한다.
+   ============================================================ */
+:root{
+  --app-vh: 100vh;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+@supports (height: 100dvh){ :root{ --app-vh-dyn: 100dvh; } }
+html,body{ min-height:100%; }
+body{
+  height:var(--app-vh, 100vh);
+  max-height:var(--app-vh, 100vh);
+  overflow:hidden;
+  overscroll-behavior:none;
+  -webkit-text-size-adjust:100%;
+}
+#console{ transform-origin:center center; will-change:transform; }
+#controls{ touch-action:manipulation; }
+#controls button, #padToggle{ -webkit-tap-highlight-color:transparent; }
+#controls .press{ filter:brightness(.94); }
+/* ⇄ 조작 전환 — 조이스틱 위 작은 딱지에서 중앙 버튼 열로 옮겨 손가락으로 누르기 쉽게 */
+#padToggle{
+  position:static !important; right:auto !important; top:auto !important;
+  display:flex; align-items:center; justify-content:center;
+  min-height:34px; min-width:64px;
+  font-size:9.5px; padding:5px 9px; letter-spacing:.02em;
+  box-shadow:0 3px 0 #b09a72;
+}
+body.mode-stick #padToggle{ right:auto; top:auto; }
+#midBtns{ gap:5px; }
+#midBtns .pill{ min-height:34px; }
+.pill{ display:flex; align-items:center; justify-content:center; }
+.round{ min-width:48px; min-height:48px; }
+.dp{ min-width:0; }
+
+/* ---- 좁은 화면(폴더블 접힘·작은 폰)에서 조작부가 화면 밖으로 나가지 않게 ---- */
+@media (max-width:380px){
+  #padWrap{ width:96px; height:96px; }
+  #stickBase{ width:92px; height:92px; }
+  #stickThumb{ width:42px; height:42px; margin:-21px 0 0 -21px; }
+  #dpad{ grid-template-columns:repeat(3,30px); grid-template-rows:repeat(3,30px); gap:2px; }
+  #midBtns .pill{ min-width:56px; font-size:8.8px; padding:4px 6px; }
+  .round{ width:46px; height:46px; font-size:14px; }
+  #abBtns{ gap:7px; }
+  #controls{ gap:6px; padding:0 2px; }
+}
+@media (max-width:330px){
+  #padWrap{ width:84px; height:84px; }
+  #stickBase{ width:80px; height:80px; }
+  #stickThumb{ width:36px; height:36px; margin:-18px 0 0 -18px; }
+  #dpad{ grid-template-columns:repeat(3,26px); grid-template-rows:repeat(3,26px); gap:2px; }
+  #midBtns .pill{ min-width:46px; font-size:8px; padding:3px 4px; min-height:30px; }
+  .round{ width:42px; height:42px; font-size:13px; }
+  #abBtns{ gap:6px; }
+  #controls{ gap:4px; padding:0; }
+}
+/* ---- 안전 영역(노치·홈 인디케이터·카톡 하단 바) ---- */
+@media (pointer:coarse){
+  body{
+    padding-top:max(6px, var(--safe-t));
+    padding-bottom:max(6px, var(--safe-b));
+    padding-left:max(6px, var(--safe-l));
+    padding-right:max(6px, var(--safe-r));
+  }
+  #controls{ padding-bottom:2px; }
+  #netBar, #storageBar{ font-size:10px; }
+}
+
+/* ---- 좁은 화면 타이틀: 잘림·겹침 없이 ---- */
+@media (max-width:380px){
+  #title{padding:.45em .6em .5em;justify-content:center;overflow-y:auto;}
+  #title .titleHero{width:6.4em;height:6.4em;margin:.15em 0 .2em;}
+  #title .titleHero canvas{width:5.6em !important;height:5.6em !important;}
+  #title h1.titleLogo{font-size:1.34em;}
+  #title .kicker{font-size:.48em;margin-bottom:.12em;}
+  #title .sub{font-size:.6em;margin:.16em 0 .12em;line-height:1.25;}
+  #title .btns{gap:.3em;width:min(96%,258px);}
+  #title .tbtn{font-size:.84em;padding:.38em .45em;border-radius:11px;line-height:1.12;}
+  #title .tbtn small{font-size:.52em;}
+  #title .tbtn.code{font-size:.68em;padding:.16em .45em;}
+  body.title-tight #title .ver, #title .ver{display:none;}
+  body.title-tight #title .liverow, #title .liverow{font-size:.54em;margin-top:.3em;padding:.14em .55em;}
+  body.title-tight #title .liverow::after, #title .liverow::after{content:'';}
+}
+@media (max-width:330px){
+  #title .titleHero{display:none;}
+  #title .sub{display:none;}
+  #title .kicker{display:none;}
+  #title h1.titleLogo{font-size:1.08em;}
+  #title .btns{gap:.24em;width:100%;}
+  #title .tbtn{font-size:.72em;padding:.26em .4em;border-radius:9px;}
+  #title .tbtn small{display:none;}
+  #title .liverow{font-size:.5em;padding:.12em .45em;margin-top:.24em;}
+}
+@media (max-height:560px){
+  #title .titleHero{width:5.4em;height:5.4em;margin:.1em 0 .12em;}
+  #title .titleHero canvas{width:4.8em !important;height:4.8em !important;}
+  #title h1.titleLogo{font-size:1.2em;}
+  #title .kicker{display:none;}
+  #title .sub{font-size:.6em;margin:.1em 0 .1em;}
+  #title .btns{gap:.24em;}
+  #title .tbtn{font-size:.8em;padding:.32em .45em;}
+  #title .ver{display:none;}
+  #title{overflow-y:auto;}
+}
+
+/* ---- 가로 화면에서도 방향키가 44pt에 가깝게 ---- */
+@media (orientation:landscape) and (max-height:560px){
+  #padWrap{width:92px;height:92px;}
+  #stickBase{width:88px;height:88px;}
+  #stickThumb{width:38px;height:38px;margin:-19px 0 0 -19px;}
+  #dpad{grid-template-columns:repeat(3,32px);grid-template-rows:repeat(3,32px);gap:2px;}
+  #midBtns .pill{min-height:32px;}
+  .round{width:48px;height:48px;min-width:48px;min-height:48px;}
+}
+
+/* ---- 상태 표시줄 (오프라인 · 저장 실패) ---- */
+#netBar, #storageBar{
+  display:none; margin:0 0 6px; padding:4px 8px; border-radius:8px;
+  font-size:9.5px; font-weight:700; line-height:1.35; text-align:center;
+  background:#fff3cd; border:1.5px solid #c79a2e; color:#5b452c;
+}
+#netBar.show, #storageBar.show{ display:block; }
+#netBar{ background:#e6f0ff; border-color:#4a6fb5; color:#1b2a66; }
+#netBar.warn{ background:#fff3cd; border-color:#c79a2e; color:#5b452c; }
+
+/* ---- 실시간 접속자 : 닉네임만, 누르면 현재 위치 ---- */
+#livePop .liveHint{ font-size:.8em; color:#5b6488; margin-top:.2em; }
+#livePop .liveList{ display:flex; flex-direction:column; gap:.28em; margin:.4em 0 0; max-height:38%; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+#livePop .liveRow{
+  display:flex; align-items:center; gap:.42em; width:100%;
+  font:inherit; font-size:.98em; text-align:left; color:var(--ink);
+  background:#ffffff; border:1.5px solid #cbbd97; border-radius:.55em;
+  padding:.46em .6em; min-height:2.7em; cursor:pointer;
+  box-shadow:0 .1em 0 rgba(0,0,0,.16);
+}
+#livePop .liveRow:hover{ background:#f7fbff; }
+#livePop .liveRow.me{ border-color:#2f9d6a; background:#eafff3; }
+#livePop .liveRow.sel{ border-color:#111c3f; box-shadow:0 0 0 2px rgba(233,185,73,.75); }
+#livePop .liveRow .lrDot{
+  flex:0 0 auto; width:.55em; height:.55em; border-radius:50%;
+  background:#3fb87a; box-shadow:0 0 4px #57e0a0;
+}
+#livePop .liveRow .lrDot.off{ background:#b9c3c0; box-shadow:none; }
+#livePop .liveRow .lrName{ font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#livePop .liveRow .lrMe{ font-style:normal; font-size:.76em; font-weight:700; color:#2f9d6a; }
+#livePop .liveRow .lrGo{ margin-left:auto; font-size:.76em; color:#5b6488; flex:0 0 auto; }
+#livePop .liveCard.liveListCard{ display:flex; flex-direction:column; min-height:0; }
+#livePop .liveListCard .liveList{ flex:1 1 auto; min-height:0; max-height:none; overflow-y:auto; }
+#livePop .liveListCard .liveClose{ flex:0 0 auto; margin-top:.45em; }
+#livePop .liveCard.liveOne{ display:flex; flex-direction:column; gap:.12em; }
+#livePop .liveCard.liveOne .liveClose{ margin-top:.55em; }
+#livePop .ldTop{ display:flex; align-items:center; gap:.4em; }
+#livePop .ldTop b{ font-size:1.05em; }
+#livePop .ldBack{
+  font:inherit; font-size:.8em; font-weight:700; color:var(--ink); background:#ffffff;
+  border:1.5px solid #111c3f; border-radius:.45em; padding:.1em .45em; cursor:pointer; min-height:28px;
+}
+#livePop .ldLine{ min-height:1em; font-size:.76em; color:#7a6524; }
+#livePop .liveDetail{
+  margin-top:.6em; padding:.55em .6em;
+  background:linear-gradient(180deg,#ffffff,#eef3ff);
+  border:2px solid #111c3f; border-radius:.6em;
+}
+#livePop .liveDetail .ldTop{ display:flex; align-items:center; gap:.4em; }
+#livePop .liveDetail .ldTop b{ font-size:1.02em; }
+#livePop .liveDetail .ldWhere{ margin-top:.3em; font-size:.92em; font-weight:700; color:#0f6b3f; }
+#livePop .liveDetail .ldSub{ margin-top:.15em; font-size:.8em; color:#5b6488; }
+#livePop .liveDetail .ldAct{
+  margin-top:.45em; width:100%; font:inherit; font-size:.86em; font-weight:700; color:#fff8e3;
+  background:linear-gradient(#3a58c8,#1b2a66); border:2px solid #111c3f; border-radius:.5em;
+  padding:.4em; cursor:pointer; box-shadow:0 .14em 0 rgba(0,0,0,.3);
+}
+#livePop .liveDetail .ldAct:active{ transform:translateY(.08em); }
+#livePop .liveDetail .ldClose{
+  margin-left:auto; font:inherit; font-size:.78em; font-weight:700; color:var(--ink);
+  background:#ffffff; border:1.5px solid #111c3f; border-radius:.45em; padding:.1em .45em; cursor:pointer;
+}
+#livePop .nickRow{ margin-top:.55em; }
+#livePop .nickRow .nickSave{ min-height:34px; }
+#livePop .liveClose{ min-height:38px; }
 </style>
 </head>
 <body>
 <div id="console">
+  <div id="netBar" role="status" aria-live="polite"></div>
+  <div id="storageBar" role="status" aria-live="polite"></div>
   <div id="topbar">
     <span class="brand">★ STARLIGHT MONSTER</span>
     <span class="right"><span class="led"></span><button id="muteBtn" type="button">SOUND ON</button></span>
@@ -3103,11 +3299,11 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         <span class="stickTick b"></span><span class="stickTick l"></span>
         <div id="stickThumb"></div>
       </div>
-      <button id="padToggle" type="button" aria-label="조작 방식 바꾸기">조작</button>
     </div>
     <div id="midBtns">
       <button class="pill" data-key="MENU">MENU</button>
       <button class="pill" data-key="DEX">도감</button>
+      <button id="padToggle" class="pill" type="button" aria-label="조작 방식 바꾸기">⇄ 방향키</button>
     </div>
     <div id="abBtns">
       <button class="round b" data-key="B">B</button>
@@ -15825,6 +16021,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     Music.playArea(mapId);
     try { if (window.__MA_STORY_AREA) window.__MA_STORY_AREA(); } catch (e) {}
     try { if (window.__MA_S14_AREA) window.__MA_S14_AREA(mapId); } catch (e) {}
+    /* v22.17 : 워프·포탈·건물 입장 뒤에도 지상이면 배에서 내린다 */
+    try { rideSettle(true); } catch (eRs) {}
   }
 
   function updateCamera(snap) {
@@ -15845,7 +16043,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   const SAVE_KEY = 'monster_adventure_starlight_v1';
   /* v22.0 : 세이브 형식 버전 — 구버전(MAV16 포함)은 migrateSave 가 기본값을 채워 올린다 */
   const SAVE_VERSION = 22;
-  const SAVE_BUILD = '22.16';
+  const SAVE_BUILD = '22.17';
   /* v13 : 파티 정원 — 기본 6마리, 최상급 가방을 사면 8마리 */
   const PARTY_CAP_BASE = 6;
   function partyCap() { return (Game.bag && Game.bag.headbag > 0) ? 8 : PARTY_CAP_BASE; }
@@ -15895,6 +16093,35 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     saveGame(true);
     try { if (window.__MA_MULTI && window.__MA_MULTI.push) window.__MA_MULTI.push(); } catch (e) {}
   }
+  /* ============================================================
+     v22.17 STEP 20 : 나룻배 자동 하차 (전 경로 공통)
+     - 조이스틱 · 십자키 · 자동 길안내 · 지역 워프 · 포탈 · 세이브 복원까지
+       "지금 발밑이 물이 아니면 배에서 내린다"를 한 곳에서 판정한다.
+     - 걸어서 물에 못 들어가므로, 하차가 늦어 물 위에서 내려지는 일이 없다.
+     ============================================================ */
+  function isWaterAt(x, y) {
+    try { return tileAt(mapOf(Game.map), x, y) === '~'; } catch (e) { return false; }
+  }
+  function rideSettle(quiet) {
+    if (Game.ride !== 'boat') return false;
+    if (Game.mode !== 'field' || !Game.started) return false;
+    if (!player || player.moving) return false;
+    const m = mapOf(Game.map);
+    if (!m) return false;
+    if (player.x < 0 || player.y < 0 || player.x >= m.w || player.y >= m.h) return false;
+    if (tileAt(m, player.x, player.y) === '~') return false;
+    const back = Game.rideBack || null;
+    Game.rideBack = null;
+    setRide(back === 'bike' || back === 'moto' ? back : null);
+    if (!quiet) {
+      if (back === 'bike') toast('땅에 올라와 자전거로 바꿨어요');
+      else if (back === 'moto') toast('땅에 올라와 오토바이로 바꿨어요');
+      else toast('땅에 올라 배에서 내렸어요');
+      try { Sound.ok(); } catch (e) {}
+    }
+    return true;
+  }
+  window.__MA_RIDE_SETTLE = function () { return rideSettle(true); };
   function toggleBike() {
     if (!hasBike()) { toast('자전거가 없어요 · 상점에서 살 수 있어요'); Sound.cancel(); return false; }
     if (Game.ride === 'boat') { toast('물 위에서는 배를 먼저 내려야 해요'); Sound.cancel(); return false; }
@@ -16122,6 +16349,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       return true;
     } catch (e) {
       dbgErr('saveGame', e);
+      try { if (!storageWarned) { storageWarned = true; storageBar(); } } catch (eS) {}
       if (!silent) toast('저장할 수 없어요');
       return false;
     }
@@ -16366,6 +16594,12 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     } else {
       player.idle += dt;
       if (stepLock > 0) stepLock -= dt;
+    }
+    /* v22.17 : 손가락이 떠났는데 입력이 남아 계속 걸어가는 경우 자동 해제 */
+    if (heldDir && window.__MA_PAD_LAST && Date.now() - window.__MA_PAD_LAST > 6500) {
+      let pressed = false;
+      try { pressed = !!document.querySelector('#controls .press'); } catch (eP) {}
+      if (pressed) { try { releaseAllPads(); } catch (eR) {} heldDir = null; }
     }
     /* v20 : 같은 지역 다른 모험가 위치 보간 · 근접 판정 */
     if (window.__MA_MULTI) { try { window.__MA_MULTI.tick(dt); } catch (e) {} }
@@ -30464,6 +30698,11 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     }
   }
   function openSheet(title, onClose) {
+    /* v22.17 : 접속자 팝업이 위에 떠 있는 채로 시트가 열리면 조작이 가려진다 */
+    try {
+      const lp = $('livePop'); if (lp && lp.classList.contains('show')) lp.classList.remove('show');
+      const lt = $('liveTalk'); if (lt && lt.classList.contains('show')) { lt.className = ''; lt.innerHTML = ''; }
+    } catch (eP) {}
     UI.sheetType = title;
     UI.sheetOpenedAt = Date.now();
     /* v21 : 시트를 열면 필드 지역 배너가 시트 위에 겹치지 않게 숨긴다 */
@@ -30784,6 +31023,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     add('🎖 배지 케이스', () => openBadges());
     add('🎯 몬스터볼 도감', () => openBallDex(), 'hot');
     add('🧪 상성표', () => openTypeChart());
+    add('ℹ 이용 안내', () => openInfoSheet());
     add('🤝 길드', () => openGuildPanel());
     add('📈 전적·승률', () => openRecordPanel());
     add('🎮 친구 대전', () => openPvpLobby());
@@ -32920,11 +33160,87 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     body.insertBefore(acc, body.firstChild);
     body.insertBefore(snd, body.firstChild);
 
+    /* v22.17 STEP 20 : 모바일 · 화면 · 저장 안내 */
+    const mob = el('div', 'infoCard',
+      '<b>📱 모바일 · 화면</b>' +
+      '<div class="slotNote">버전 <b>v' + APP_VERSION + ' · STEP 20</b> · ' +
+      (maIsKakao() ? '카카오톡 인앱' : (maIsStandalone() ? '홈 화면 앱' : '브라우저')) + ' · 화면 맞춤 <b>' +
+      (document.body.getAttribute('data-ma-fit') || '1') + '</b>' +
+      '<br>카카오톡 안에서는 하단 바 때문에 화면이 잘려 보일 수 있어, 실제로 보이는 영역에 맞춰 자동으로 줄입니다.</div>');
+    const fitBtn = el('button', 'menuBtn', '화면 맞춤 다시 계산');
+    fitBtn.type = 'button';
+    fitBtn.style.width = '100%';
+    fitBtn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      try { fitAppNow(); layoutUI(); } catch (e) {}
+      Sound.ok();
+      toast('화면에 맞췄어요 · 맞춤 ' + (document.body.getAttribute('data-ma-fit') || '1'));
+      openSettings();
+    });
+    mob.appendChild(fitBtn);
+    const liteOn = !AudioPref.motion || AudioPref.anim !== 'full';
+    const liteBtn = el('button', 'menuBtn' + (liteOn ? ' hot' : ''), liteOn ? '✓ 저사양 모드 (애니메이션 줄임)' : '저사양 모드 켜기');
+    liteBtn.type = 'button';
+    liteBtn.style.width = '100%';
+    liteBtn.style.marginTop = '.3em';
+    liteBtn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      if (liteOn) { AudioPref.set('motion', true); AudioPref.set('anim', 'full'); }
+      else { AudioPref.set('motion', false); AudioPref.set('anim', 'lite'); }
+      Sound.ok();
+      toast(liteOn ? '저사양 모드를 껐어요' : '저사양 모드 · 애니메이션을 줄였어요');
+      openSettings();
+    });
+    mob.appendChild(liteBtn);
+    mob.appendChild(el('div', 'slotNote',
+      '<b style="color:var(--teal-d)">홈 화면에 추가</b> — ' +
+      (maIsIOS() ? 'Safari에서 공유(□↑) → 「홈 화면에 추가」' : 'Chrome에서 ⋮ → 「홈 화면에 추가」') +
+      '. 앱처럼 전체 화면으로 열리지만, 인터넷이 없을 때 게임 전체가 실행되는 것은 아니에요(항상 최신 버전을 받아 옵니다).'));
+    mob.appendChild(el('div', 'slotNote',
+      '<b style="color:var(--teal-d)">저장</b> — 이 브라우저의 로컬 저장소와 세이브 코드(MAV16)를 씁니다. ' +
+      (maStorageOk() ? '지금 저장소를 쓸 수 있어요.' : '<b style="color:#a33f2c">지금은 로컬 저장소를 쓸 수 없어요(시크릿 모드·용량 부족 가능). 세이브 코드를 복사해 두세요.</b>')));
+    const infoBtn = el('button', 'menuBtn', 'ℹ️ 이용 안내 · 데이터 공유 범위');
+    infoBtn.type = 'button';
+    infoBtn.style.width = '100%';
+    infoBtn.style.marginTop = '.3em';
+    infoBtn.addEventListener('click', function (ev) { ev.preventDefault(); openInfoSheet(); });
+    mob.appendChild(infoBtn);
+    body.insertBefore(mob, body.firstChild);
+
     const back = el('button', 'menuBtn', '← 메뉴');
     back.type = 'button';
     back.style.width = '100%';
     back.style.marginTop = '.3em';
     back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); if (!Game.started) { hideSheets(); showTitle(); } else openMenu(); });
+    body.appendChild(back);
+  }
+
+  /* ============================================================
+     v22.17 STEP 20 : 이용 안내 (저장 방식 · 접속자 정보 공유 범위)
+     - 실제 동작만 적는다. 지원하지 않는 오프라인 실행은 안내하지 않는다.
+     ============================================================ */
+  function openInfoSheet() {
+    hideSheets();
+    const { body } = openSheet('이용 안내');
+    body.appendChild(el('div', 'infoCard',
+      '<b>💾 저장 방식</b>' +
+      '<div class="slotNote">모험 기록은 <b>이 브라우저의 로컬 저장소</b>에 저장됩니다. 브라우저 데이터를 지우거나 시크릿 모드로 열면 기록이 사라질 수 있어요. 기기를 바꾸거나 백업하려면 <b>설정 › 세이브 코드 복사</b>로 MAV16 코드를 보관하고, 새 기기에서 <b>세이브 코드로 시작</b>으로 불러오세요.</div>' +
+      '<div class="slotNote">저장 공간을 쓸 수 없는 상태(시크릿 모드·용량 부족)에서는 화면 위에 안내가 뜨고 자동 저장이 멈춥니다. 이때는 세이브 코드를 직접 복사해 주세요.</div>'));
+    body.appendChild(el('div', 'infoCard',
+      '<b>🌐 실시간 접속자에게 보이는 정보</b>' +
+      '<div class="slotNote">같은 게임을 켜 둔 사람끼리 <b>닉네임 · 현재 지역 · 좌표 · 탑승 중인 탈것 · 대표 몬스터 · 배지 수 · 칭호</b>만 서로 보입니다. 접속이 끊기면 서버에서 바로 삭제되고, 이메일·비밀번호·전화번호 같은 계정 정보는 받지 않습니다.</div>' +
+      '<div class="slotNote">접속자 목록에서는 닉네임만 보이고, 닉네임을 누르면 그 사람이 지금 있는 지역이 표시됩니다. 위치는 대략적인 지역 단위이며, 같은 지역일 때만 칸 거리를 함께 보여 줍니다.</div>'));
+    body.appendChild(el('div', 'infoCard',
+      '<b>📴 인터넷 · 오프라인</b>' +
+      '<div class="slotNote">혼자 하는 모험·전투·포획은 인터넷 없이도 이어집니다. 접속자 목록 · 채팅 · 친구 대전 · 파티는 인터넷이 필요하고, 끊기면 화면 위에 재연결 안내가 뜹니다. 다시 연결되면 자동으로 재접속합니다.</div>' +
+      '<div class="slotNote">홈 화면에 추가하면 앱처럼 열리지만, 게임 전체를 오프라인에서 실행하는 기능(서비스 워커 캐시)은 넣지 않았습니다. 항상 최신 버전을 받아 실행합니다.</div>'));
+    body.appendChild(el('div', 'infoCard',
+      '<b>💬 카카오톡 인앱에서 열 때</b>' +
+      '<div class="slotNote">카카오톡 안의 브라우저는 하단 바·캐시 때문에 화면이 다르게 보이거나 버튼이 작게 느껴질 수 있습니다. 이번 버전에서 실제 보이는 영역에 맞춰 자동 조정하고 버튼 크기를 키웠지만, 가장 안정적인 플레이는 <b>Safari(아이폰) · Chrome(안드로이드)</b>에서 여는 것입니다.</div>' +
+      '<div class="slotNote">오른쪽 위 메뉴(⋯) → 「Safari로 열기」/「다른 브라우저로 열기」를 고르면 됩니다. 예전 화면이 남아 보이면 카카오톡 브라우저를 새로고침해 주세요.</div>'));
+    const back = el('button', 'menuBtn', '← 설정으로');
+    back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
+    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); openSettings(); });
     body.appendChild(back);
   }
 
@@ -37908,7 +38224,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
             '<button class="tbtn code" id="btnTitleSettings">⚙ 설정 · 소리 · 조작</button>' +
           '</div>' +
           summ +
-          '<div class="ver">v' + APP_VERSION + ' · STEP 19 전체 퀘스트 전수 검사<br>메인 스토리 · 서브 · 전설 · 일일 · 숨은 의뢰</div>' +
+          '<div class="ver">v' + APP_VERSION + ' · STEP 20 모바일 상용화</div>' +
         '</div>' +
       '</div>';
     const hero = t.querySelector('.titleHero');
@@ -39433,24 +39749,69 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   }
 
   /* ---------------- 포인터 컨트롤 ---------------- */
-  function bindControls() {
-    document.querySelectorAll('[data-key]').forEach(btn => {
-      const key = btn.dataset.key;
-      const down = (ev) => {
-        ev.preventDefault();
-        btn.classList.add('press');
-        press(key);
-      };
-      const up = (ev) => {
-        btn.classList.remove('press');
-        release(key);
-      };
-      btn.addEventListener('pointerdown', down);
-      btn.addEventListener('pointerup', up);
-      btn.addEventListener('pointercancel', up);
-      btn.addEventListener('pointerleave', up);
-      btn.addEventListener('contextmenu', e => e.preventDefault());
+  /* ============================================================
+     v22.17 STEP 20 : 조작 버튼 터치 바인딩 통일
+     - iOS Safari · 카톡 인앱(WKWebView)에서 pointer 이벤트가 끊기거나
+       중복 발생하는 경우를 모두 받아 낸다.
+     - 버튼 하나는 한 번만 눌린다(포인터/터치 중복 실행 차단).
+     - pointerleave 로 손을 떼지 않는다: 살짝 밀었다고 입력이 끊기면
+       "버튼이 잘 안 눌린다"로 느껴지기 때문. 대신 전역 up/cancel 로 푼다.
+     ============================================================ */
+  function bindPadButton(btn, key) {
+    if (!btn || btn.__maPad) return;
+    btn.__maPad = true;
+    let downAt = 0;
+    const markDown = function (ev) {
+      if (ev && ev.type === 'touchstart' && Date.now() - (btn.__lastPointer || 0) < 800) return false;
+      if (ev && ev.type === 'pointerdown') btn.__lastPointer = Date.now();
+      downAt = Date.now();
+      window.__MA_PAD_LAST = downAt;
+      if (ev && ev.cancelable) { try { ev.preventDefault(); } catch (e) {} }
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      btn.classList.add('press');
+      press(key);
+      return true;
+    };
+    const markUp = function () {
+      downAt = 0;
+      window.__MA_PAD_LAST = 0;
+      btn.classList.remove('press');
+      release(key);
+    };
+    if (window.PointerEvent) {
+      btn.addEventListener('pointerdown', function (ev) {
+        if (ev.pointerType === 'mouse' && ev.button > 0) return;
+        markDown(ev);
+      });
+      btn.addEventListener('pointerup', markUp);
+      btn.addEventListener('pointercancel', markUp);
+      btn.addEventListener('lostpointercapture', markUp);
+    }
+    /* 터치 폴백 — 포인터 이벤트가 없는/끊긴 인앱 WebKit 대비 (중복은 위 가드가 막는다) */
+    btn.addEventListener('touchstart', markDown, { passive: false });
+    btn.addEventListener('touchend', function (ev) { if (Date.now() - (btn.__lastPointer || 0) > 800) markUp(); }, { passive: true });
+    btn.addEventListener('touchcancel', function (ev) { if (Date.now() - (btn.__lastPointer || 0) > 800) markUp(); }, { passive: true });
+    btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    /* 손가락을 놓친 채(popup·전화 수신 등) 입력이 남으면 스스로 푼다 */
+    btn.addEventListener('pointerdown', function () {
+      setTimeout(function () {
+        if (downAt && Date.now() - downAt > 6000) { markUp(); try { Stick.end(); } catch (e) {} }
+      }, 6100);
     });
+  }
+  /* 화면 어디서 손을 떼도 조작 버튼 눌림 표시가 남지 않게 */
+  function releaseAllPads() {
+    document.querySelectorAll('#controls .press').forEach(function (b) { b.classList.remove('press'); });
+    heldDir = null;
+    try { Stick.end(); } catch (e) {}
+  }
+  window.addEventListener('blur', releaseAllPads);
+  window.addEventListener('pagehide', releaseAllPads);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) releaseAllPads(); });
+  window.__MA_PAD_RELEASE_ALL = releaseAllPads;
+
+  function bindControls() {
+    document.querySelectorAll('[data-key]').forEach(btn => bindPadButton(btn, btn.dataset.key));
     // 대화창 탭 = A
     $('dialog').addEventListener('pointerdown', (ev) => {
       ev.preventDefault();
@@ -39548,6 +39909,56 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   function syncViewportVar() {
     try { document.documentElement.style.setProperty('--vvh', viewportH() + 'px'); } catch (e) {}
   }
+
+  /* ============================================================
+     v22.17 STEP 20 : 화면 맞춤 (카톡 인앱 · 노치 · 폴더블 · 가로)
+     - 100vh 는 카톡 인앱 하단 바·iOS 주소창 때문에 실제 보이는 높이와 다르다.
+     - visualViewport 의 실제 크기를 --app-vh 에 넣고, 그래도 콘솔이 넘치면
+       통째로 축소해 어떤 기기에서도 조작부가 잘리지 않게 한다.
+     - PC(넓은 화면)에서는 축소가 일어나지 않는다.
+     ============================================================ */
+  let fitPending = 0;
+  function fitAppNow() {
+    const con = $('console');
+    if (!con) return;
+    try {
+      con.style.transform = '';
+      const vv = window.visualViewport;
+      const vw = Math.round((vv && vv.width) || window.innerWidth || 0);
+      const vh = Math.round((vv && vv.height) || window.innerHeight || 0);
+      if (vh > 0) document.documentElement.style.setProperty('--app-vh', vh + 'px');
+      if (vw <= 0 || vh <= 0) return;
+      const cs = window.getComputedStyle(document.body);
+      const padT = parseFloat(cs.paddingTop) || 0, padB = parseFloat(cs.paddingBottom) || 0;
+      const padL = parseFloat(cs.paddingLeft) || 0, padR = parseFloat(cs.paddingRight) || 0;
+      const availH = vh - padT - padB;
+      const availW = vw - padL - padR;
+      const r = con.getBoundingClientRect();
+      const needH = Math.max(r.height, con.scrollHeight || 0);
+      const needW = Math.max(r.width, con.scrollWidth || 0);
+      if (!needH || !needW || availH <= 0 || availW <= 0) return;
+      let s = 1;
+      if (needH > availH + 1) s = Math.min(s, availH / needH);
+      if (needW > availW + 1) s = Math.min(s, availW / needW);
+      s = Math.max(0.55, Math.min(1, s));
+      if (s < 0.995) {
+        const q = Math.round(s * 1000) / 1000;
+        con.style.transform = 'scale(' + q + ')';
+        document.body.classList.add('ma-fit');
+        document.body.setAttribute('data-ma-fit', String(q));
+      } else {
+        document.body.classList.remove('ma-fit');
+        document.body.removeAttribute('data-ma-fit');
+      }
+    } catch (e) { try { dbgErr('fitApp', e); } catch (e2) {} }
+  }
+  function fitApp() {
+    if (fitPending) { try { cancelAnimationFrame(fitPending); } catch (e) {} }
+    try {
+      fitPending = requestAnimationFrame(function () { fitPending = 0; fitAppNow(); });
+    } catch (e) { fitAppNow(); }
+  }
+  window.__MA_FIT = function () { fitAppNow(); return document.body.getAttribute('data-ma-fit'); };
   function isPortraitPhone() {
     const w = window.innerWidth || 390;
     const h = window.innerHeight || 660;
@@ -39678,6 +40089,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     $('ui').style.fontSize = fs.toFixed(2) + 'px';
     /* v19 : 세로 화면이면 배틀·시트 레이아웃을 다시 잡는다 */
     try { markScreenFit(); } catch (e) {}
+    /* v22.17 : 레이아웃이 바뀔 때마다 화면 맞춤을 다시 계산 */
+    try { fitApp(); } catch (e) {}
     /* v16 : 캔버스 HP 게이지 크기 갱신 */
     if (Game.mode === 'battle') { try { syncBattleHud(); } catch (e) {} }
   }
@@ -39703,6 +40116,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         introIdleTimer = 0;
       }
       updateWorld(dt);
+      /* v22.17 : 육지에 닿으면 어떤 이동 경로였든 나룻배에서 자동 하차 */
+      try { rideSettle(); } catch (eRS) {}
       try { Weather.update(); } catch (e) {}
       try { fishTick(dt); updateFishBtn(); } catch (e) {}
       try { Life.tick(dt); } catch (e) {}
@@ -42000,7 +42415,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '22.16';
+  const APP_VERSION = '22.17';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -42043,17 +42458,93 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     } catch (e) { try { location.reload(); } catch (e2) {} }
   }
 
+  /* ============================================================
+     v22.17 STEP 20 : 기기 환경 · 저장 공간 · 네트워크 상태
+     ============================================================ */
+  function maIsIOS() {
+    try {
+      return /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
+    } catch (e) { return false; }
+  }
+  function maIsKakao() {
+    try { return /KAKAOTALK/i.test(navigator.userAgent); } catch (e) { return false; }
+  }
+  function maIsStandalone() {
+    try { return !!(navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)); } catch (e) { return false; }
+  }
+  function maStorageOk() {
+    try {
+      const k = '__ma_probe_v2217';
+      window.localStorage.setItem(k, '1');
+      window.localStorage.removeItem(k);
+      return true;
+    } catch (e) { return false; }
+  }
+  window.__MA_ENV = function () {
+    return {
+      ios: maIsIOS(), kakao: maIsKakao(), standalone: maIsStandalone(),
+      storage: maStorageOk(), version: APP_VERSION,
+      vw: window.innerWidth || 0, vh: window.innerHeight || 0,
+      vv: window.visualViewport ? { w: Math.round(window.visualViewport.width), h: Math.round(window.visualViewport.height), top: Math.round(window.visualViewport.offsetTop) } : null,
+      fit: document.body.getAttribute('data-ma-fit') || '1'
+    };
+  };
+  let storageWarned = false;
+  function storageBar(msg) {
+    const b = $('storageBar');
+    if (!b) return;
+    b.textContent = msg || ('이 브라우저에서 자동 저장을 쓸 수 없어요 · 설정 › 세이브 코드 복사로 백업해 주세요');
+    b.classList.add('show');
+  }
+  function storageCheck() {
+    if (maStorageOk()) return true;
+    storageBar();
+    return false;
+  }
+  window.__MA_STORAGE_OK = maStorageOk;
+
+  function netBar(msg, warn) {
+    const b = $('netBar');
+    if (!b) return;
+    if (!msg) { b.classList.remove('show', 'warn'); b.textContent = ''; return; }
+    b.textContent = msg;
+    b.classList.toggle('warn', !!warn);
+    b.classList.add('show');
+  }
+  function netHooks() {
+    window.addEventListener('offline', function () {
+      netBar('📴 인터넷이 끊겼어요 · 혼자 플레이는 계속돼요 (접속자·대전·채팅은 재연결 후)', true);
+      try { toast('인터넷 연결이 끊겼어요 · 저장은 기기에 계속됩니다'); } catch (e) {}
+    });
+    window.addEventListener('online', function () {
+      netBar('🔄 다시 연결됐어요', false);
+      setTimeout(function () { netBar(''); }, 2600);
+      try { if (window.__MA_MULTI && window.__MA_MULTI.push) window.__MA_MULTI.push(); } catch (e) {}
+      try { toast('인터넷에 다시 연결됐어요'); } catch (e) {}
+    });
+    try {
+      if (navigator.onLine === false) netBar('📴 오프라인 상태예요 · 혼자 플레이는 계속돼요', true);
+    } catch (e) {}
+  }
+
   function init() {
     syncViewportVar();
+    try { netHooks(); } catch (eN) {}
+    try { storageCheck(); } catch (eS) {}
     layoutUI();
-    window.addEventListener('resize', () => { syncViewportVar(); layoutUI(); });
-    window.addEventListener('orientationchange', () => setTimeout(() => { syncViewportVar(); layoutUI(); }, 200));
+    window.addEventListener('resize', () => { syncViewportVar(); layoutUI(); fitApp(); });
+    window.addEventListener('orientationchange', () => setTimeout(() => { syncViewportVar(); layoutUI(); fitApp(); }, 200));
+    window.addEventListener('orientationchange', () => setTimeout(fitApp, 700));
+    window.addEventListener('pageshow', () => { syncViewportVar(); fitApp(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) fitApp(); });
     try {
       if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', () => { syncViewportVar(); markScreenFit(); });
-        window.visualViewport.addEventListener('scroll', syncViewportVar);
+        window.visualViewport.addEventListener('resize', () => { syncViewportVar(); markScreenFit(); fitApp(); });
+        window.visualViewport.addEventListener('scroll', () => { syncViewportVar(); fitApp(); });
       }
     } catch (e) {}
+    fitApp();
     bindControls();
     bindKeyboard();
     bindBattleTips();   /* v22.2 : HP 패널 탭 → 상태 툴팁 */
@@ -51140,6 +51631,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     bySid: {},
     lastRebuild: 0,
     talkedSid: '',
+    /* v22.17 : 접속자 목록에서 위치를 펼쳐 본 사람 */
+    focusSid: '',
     /* v20 : 배틀 신청 */
     sentInvite: null,
     incomingInvite: null,
@@ -52069,56 +52562,100 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     return '⚫ 오프라인 모드 · 접속자 정보를 불러오지 못했어요';
   }
 
-  function popHtml() {
-    var groups = {}, order = [];
+  /* ============================================================
+     v22.17 STEP 20 : 실시간 접속자 — 닉네임만, 누르면 지금 있는 지역
+     - 목록은 닉네임 하나씩만 보여 준다. 지역·배지·대표 몬스터는
+       닉네임을 눌렀을 때 아래 한 칸에만 나온다.
+     ============================================================ */
+  function liveRoster(now) {
+    var rows = [];
     for (var k in Live.players) {
       if (!Object.prototype.hasOwnProperty.call(Live.players, k)) continue;
       if (isPvpRoomKey(k)) continue;
       var p = Live.players[k] || {};
-      var a = (typeof p.area === 'string' && p.area) ? p.area : '지역 정보 없음';
-      if (a.length > 40) a = a.slice(0, 40);
-      if (!groups[a]) { groups[a] = { n: 0, me: 0 }; order.push(a); }
-      groups[a].n++;
-      if (k === Live.sid) groups[a].me = 1;
+      var ts = typeof p.ts === 'number' ? p.ts : 0;
+      /* 오래된 기록(앱 강제 종료로 남은 유령 접속자)은 목록에서 뺀다 */
+      if (ts && now - ts > EXPIRE_MS) continue;
+      var me = (k === Live.sid);
+      var mapId = p.mapId ? String(p.mapId) : '';
+      var area = (typeof p.area === 'string' && p.area) ? p.area.slice(0, 40) : '';
+      var same = !!(mapId && Live.mapId && mapId === String(Live.mapId));
+      var dist = 0;
+      if (same && typeof p.x === 'number' && typeof p.y === 'number') {
+        dist = Math.round(Math.abs(p.x - Live.x) + Math.abs(p.y - Live.y));
+      }
+      rows.push({
+        sid: k, me: me, name: String(p.name || '모험가').slice(0, 10),
+        area: area, mapId: mapId, same: same, dist: dist,
+        ride: (p.ride === 'moto' || p.ride === 'bike' || p.ride === 'boat') ? p.ride : '',
+        title: p.title ? String(p.title).slice(0, 12) : '',
+        badges: typeof p.badges === 'number' ? p.badges : 0,
+        leadName: p.leadName ? String(p.leadName) : '',
+        ts: ts
+      });
     }
-    order.sort(function (x, y) {
-      return (groups[y].me - groups[x].me) || (groups[y].n - groups[x].n) || x.localeCompare(y);
+    rows.sort(function (a, b) {
+      if (a.me !== b.me) return a.me ? -1 : 1;
+      if (a.same !== b.same) return a.same ? -1 : 1;
+      if (a.same && b.same) return a.dist - b.dist;
+      return String(a.area || a.name).localeCompare(String(b.area || b.name));
     });
-    var lis = order.length ? order.map(function (a) {
-      var g = groups[a];
-      return '<li' + (g.me ? ' class="me"' : '') + '><span class="nm">' + esc(a) +
-        (g.me ? ' <i>(나)</i>' : '') + '</span><span class="n">' + g.n + '명</span></li>';
-    }).join('') : '<li class="none">지금 함께 접속 중인 모험가가 없어요</li>';
+    return rows;
+  }
+
+  function popHtml() {
+    var now = Date.now();
+    var rows = liveRoster(now);
 
     var head = Live.status === 'online'
-      ? '<div class="liveTot">🟢 현재 ' + Live.count + '명 접속 중</div>'
+      ? '<div class="liveTot">🟢 현재 ' + Live.count + "명 접속 중</div>"
       : (Live.status === 'loading'
         ? '<div class="liveTot">⚪ 접속자 확인 중…</div>'
         : (Live.status === 'reconnect'
-          ? '<div class="liveTot">⚫ 연결이 끊겼어요 · 다시 연결하는 중…</div>'
+          ? '<div class="liveTot">⚫ 연결 끊겼어요 · 다시 연결하는 중…</div>'
           : '<div class="liveTot">⚫ 오프라인 · 지금은 접속자 수를 볼 수 없어요</div>'));
 
-    var here = Live.mapId
-      ? '<div class="liveHere">같은 지역에 <b>' + (nearCount() + 1) + '</b>명 · ' + esc((Live.area || '').slice(0, 24)) + '</div>'
-      : '<div class="liveHere">필드에 들어가면 같은 지역 모험가가 보여요</div>';
+    /* 선택한 사람 — 목록 대신 그 사람의 현재 위치만 보여 준다 */
+    var sel = null;
+    for (var i = 0; i < rows.length; i++) if (rows[i].sid === Live.focusSid) { sel = rows[i]; break; }
 
-    var mates = (Live.list && Live.list.length)
-      ? '<div class="liveMates"><b>같은 지역 모험가</b>' + Live.list.map(function (av) {
-          return '<span class="mate"><i class="dot"></i>' + esc(av.name) +
-            (av.title ? ' 「' + esc(av.title) + '」' : '') +
-            (av.leadName ? ' · ' + esc(av.leadName) : '') + ' <em>★' + av.badges + '</em></span>';
-        }).join('') + '</div>'
-      : '';
+    if (sel) {
+      var where = sel.area ? sel.area : (sel.mapId ? '지역 이름 확인 중' : '아직 필드에 없어요');
+      var sub;
+      if (sel.me) sub = '내가 지금 있는 곳' + (sel.same && Live.mapId ? ' · ' + (sel.dist === 0 ? '현재 위치' : sel.dist + '칸 이동') : '');
+      else if (sel.same) sub = '지금 같은 지역에 있어요 · ' + (sel.dist <= 1 ? '바로 옆' : sel.dist + '칸 거리');
+      else if (!sel.mapId) sub = '타이틀 화면에 있어요 (필드 아님)';
+      else sub = '다른 지역에 있어요 · 만나려면 그 지역으로 이동';
+      var extra = [];
+      if (sel.ride === 'boat') extra.push('🚤 나룻배');
+      else if (sel.ride === 'moto') extra.push('🏍️ 오토바이');
+      else if (sel.ride === 'bike') extra.push('🚲 자전거');
+      if (sel.leadName) extra.push(sel.leadName);
+      if (sel.badges) extra.push('★' + sel.badges);
+      return '<div class="liveCard liveOne">' +
+        '<div class="ldTop"><button type="button" class="ldBack" data-act="back">‹ 목록</button>' +
+        '<b>' + esc(sel.name) + '</b>' + (sel.me ? '<em class="lrMe">나</em>' : '') + '</div>' +
+        '<div class="ldWhere">📍 ' + esc(where) + '</div>' +
+        '<div class="ldSub">' + esc(sub) + (extra.length ? ' · ' + esc(extra.join(' · ')) : '') + '</div>' +
+        '<div class="ldLine">' + esc(sel.title ? '「' + sel.title + '」' : '') + '</div>' +
+        (!sel.me && sel.same ? '<button type="button" class="ldAct" data-act="talk" data-sid="' + esc(sel.sid) + '">💬 말 걸기</button>' : '') +
+        '<button type="button" class="liveClose">닫기</button>' +
+        '</div>';
+    }
 
-    return '<div class="liveCard">' +
-      '<h3>실시간 접속자</h3>' +
+    var lis = rows.length ? rows.map(function (r) {
+      return '<button type="button" class="liveRow' + (r.me ? ' me' : '') + '" data-sid="' + esc(r.sid) + '" aria-label="' + esc(r.name) + (r.me ? ' (나)' : '') + ' 위치 보기">' +
+        '<i class="lrDot' + (r.same || r.me ? '' : ' off') + '"></i>' +
+        '<span class="lrName">' + esc(r.name) + '</span>' +
+        (r.me ? '<em class="lrMe">나</em>' : '') +
+        '<span class="lrGo">›</span></button>';
+    }).join('') : '<div class="liveHint">지금 함께 접속 중인 모험가가 없어요</div>';
+
+    return '<div class="liveCard liveListCard">' +
+      '<div class="liveHead"><h3>실시간 접속자</h3></div>' +
       head +
-      here +
-      '<div class="liveVisits">누적 방문 ' + (Live.visits === null ? '–' : Live.visits) + '회</div>' +
-      '<ul>' + lis + '</ul>' +
-      mates +
-      '<div class="nickRow"><input id="liveNick" type="text" maxlength="10" value="' + esc(Live.name) + '" aria-label="내 이름표">' +
-      '<button type="button" class="nickSave">이름표 저장</button></div>' +
+      '<div class="liveHint">닉네임을 누르면 지금 있는 지역이 보여요</div>' +
+      '<div class="liveList">' + lis + '</div>' +
       '<button type="button" class="liveClose">닫기</button>' +
       '</div>';
   }
@@ -52173,6 +52710,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   function closePop() {
     if (!popEl) popEl = document.getElementById('livePop');
     if (popEl) popEl.classList.remove('show');
+    Live.focusSid = '';
   }
 
   /* 타이틀 화면이 다시 그려져도 접속자 줄이 남도록 */
@@ -52257,6 +52795,33 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     if (popEl) {
       popEl.addEventListener('click', function (e) {
         var el = e.target;
+        /* v22.17 : 닉네임 줄 → 그 사람의 현재 지역 펼치기 */
+        var rowEl = null, p2 = el;
+        while (p2 && p2 !== popEl) {
+          if (p2.className && String(p2.className).indexOf('liveRow') >= 0) { rowEl = p2; break; }
+          p2 = p2.parentNode;
+        }
+        if (rowEl) {
+          var sidSel = rowEl.getAttribute('data-sid') || '';
+          Live.focusSid = (Live.focusSid === sidSel) ? '' : sidSel;
+          popEl.setAttribute('data-t', '');
+          render();
+          try { var LKs = MLink(); if (LKs && LKs.sound) LKs.sound.blip(); } catch (e0) {}
+          return;
+        }
+        var act = el && el.getAttribute && el.getAttribute('data-act');
+        if (act === 'back' || act === 'close-detail') {
+          Live.focusSid = '';
+          popEl.setAttribute('data-t', '');
+          render();
+          return;
+        }
+        if (act === 'talk') {
+          var sidTalk = el.getAttribute('data-sid') || Live.focusSid;
+          closePop();
+          try { openTalk(sidTalk); } catch (eT) {}
+          return;
+        }
         if (el && el.className && String(el.className).indexOf('nickSave') >= 0) {
           var inp = document.getElementById('liveNick');
           var v = inp ? String(inp.value || '').replace(/[\r\n\t]/g, ' ').trim().slice(0, 10) : '';
