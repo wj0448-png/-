@@ -14891,7 +14891,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     /* v22.9 STEP 14 : 탐험 데이터 — 월드 이벤트·비밀 장소·던전·특별 출현 기록 (없으면 기본값) */
     explore: null,
     /* v22.12 STEP 15 : 길안내 UI 설정 (없으면 기본값 = 필드 시야 최대 확보) */
-    navUI: { size: 's', path: 1, op: 0.42, marker: 1, autoMin: 'move', dir: 'both', min: 0 }
+    navUI: { size: 's', path: 1, op: 0.5, marker: 1, autoMin: 'move', dir: 'both', min: 0 }
   };
   Game.name = nickLoad();
   function hasBadge(id) { return Game.badges.indexOf(id) >= 0; }
@@ -30415,7 +30415,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
      · 확장 ↔ 최소화(아이콘+방향+진행) 전환, 터치로 복구
      · 설정(크기·경로·투명도·마커·자동 최소화·방향 표기)은 MAV16 세이브에 저장
      ============================================================ */
-  const NAVUI_DEF = { size: 's', path: 1, op: 0.42, marker: 1, autoMin: 'move', dir: 'both', min: 0 };
+  const NAVUI_DEF = { size: 's', path: 1, op: 0.5, marker: 1, autoMin: 'move', dir: 'both', min: 0 };
   const NavUI = { autoStartAt: 0, expandUntil: 0, notice: '', noticeUntil: 0, prog: 0 };
   function navUi() {
     let u = Game.navUI;
@@ -30594,10 +30594,17 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     const P = rest.map(function (p) { return { x: p.x * TS + TS / 2 - cam.x, y: p.y * TS + TS / 2 - cam.y }; });
     g.save();
     g.lineCap = 'round'; g.lineJoin = 'round';
-    const a0 = Math.max(0.12, u.op);
-    g.globalAlpha = a0 * 0.55;
-    g.strokeStyle = '#6ff0d0';
-    g.lineWidth = 2.4 / sc;
+    const a0 = Math.max(0.15, u.op);
+    /* 옅은 바깥 광 + 또렷한 중심선 — 얇지만 물 위에서도 보이게 */
+    g.globalAlpha = a0 * 0.22;
+    g.strokeStyle = '#b9ffe8';
+    g.lineWidth = 7 / sc;
+    g.beginPath(); g.moveTo(P[0].x, P[0].y);
+    for (let i = 1; i < P.length; i++) g.lineTo(P[i].x, P[i].y);
+    g.stroke();
+    g.globalAlpha = a0 * 0.85;
+    g.strokeStyle = '#8dfbe0';
+    g.lineWidth = 2.8 / sc;
     g.beginPath(); g.moveTo(P[0].x, P[0].y);
     for (let i = 1; i < P.length; i++) g.lineTo(P[i].x, P[i].y);
     g.stroke();
@@ -32006,7 +32013,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     };
     navCard.appendChild(seg('크기', [{ v: 's', t: '작게' }, { v: 'm', t: '보통' }, { v: 'l', t: '크게' }], nu.size, function (v) { navUi().size = v; }));
     navCard.appendChild(seg('경로 표시', [{ v: 1, t: '표시' }, { v: 0, t: '숨김' }], nu.path, function (v) { navUi().path = v ? 1 : 0; }));
-    navCard.appendChild(seg('경로 투명도', [{ v: 0.3, t: '연하게' }, { v: 0.42, t: '보통' }, { v: 0.6, t: '진하게' }], (Math.abs(nu.op - 0.3) < 0.06 ? 0.3 : (Math.abs(nu.op - 0.6) < 0.06 ? 0.6 : 0.42)), function (v) { navUi().op = v; }));
+    navCard.appendChild(seg('경로 투명도', [{ v: 0.32, t: '연하게' }, { v: 0.5, t: '보통' }, { v: 0.7, t: '진하게' }], (Math.abs(nu.op - 0.32) < 0.06 ? 0.32 : (Math.abs(nu.op - 0.7) < 0.06 ? 0.7 : 0.5)), function (v) { navUi().op = v; }));
     navCard.appendChild(seg('목적지 마커', [{ v: 1, t: '표시' }, { v: 0, t: '숨김' }], nu.marker, function (v) { navUi().marker = v ? 1 : 0; }));
     navCard.appendChild(seg('자동 최소화', [{ v: 'off', t: '안 함' }, { v: 'move', t: '이동 중' }, { v: 'always', t: '항상' }], nu.autoMin, function (v) { navUi().autoMin = v; navUi().min = (v === 'always') ? 1 : 0; }));
     navCard.appendChild(seg('방향 표기', [{ v: 'arrow', t: '화살표' }, { v: 'ko', t: '한글' }, { v: 'both', t: '둘 다' }], nu.dir, function (v) { navUi().dir = v; }));
