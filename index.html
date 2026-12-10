@@ -1518,6 +1518,7 @@ body.battle-fit #battleCmds.moves .cmd{font-size:.74em;}
 .qtyMax:active{transform:translateY(.08em);}
 .qtyMax:disabled{opacity:.38;box-shadow:none;cursor:default;}
 .qtyHint{font-size:.9em;color:#7a7054;}
+.qtyWarn{display:inline-block;margin-top:.25em;font-size:.92em;color:#c0392b;}
 
 /* v20 : 닉네임 입력 */
 .nickRow2{display:flex;align-items:center;gap:.34em;margin:.2em 0 .45em;}
@@ -15314,7 +15315,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   const SAVE_KEY = 'monster_adventure_starlight_v1';
   /* v22.0 : 세이브 형식 버전 — 구버전(MAV16 포함)은 migrateSave 가 기본값을 채워 올린다 */
   const SAVE_VERSION = 22;
-  const SAVE_BUILD = '22.13';
+  const SAVE_BUILD = '22.14';
   /* v13 : 파티 정원 — 기본 6마리, 최상급 가방을 사면 8마리 */
   const PARTY_CAP_BASE = 6;
   function partyCap() { return (Game.bag && Game.bag.headbag > 0) ? 8 : PARTY_CAP_BASE; }
@@ -15588,6 +15589,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       if (!silent) { toast('저장했어요!'); say('', ['모험을 저장했다.'], null, { plain: true }); }
       return true;
     } catch (e) {
+      dbgErr('saveGame', e);
       if (!silent) toast('저장할 수 없어요');
       return false;
     }
@@ -22462,9 +22464,12 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     Sound.ballThrow();
     // 1) 포물선으로 날아가며 회전
     Battle.ball = { design, mode: 'throw', t: 0, angle: 0, open: 0 };
+    /* v22.14 : 애니메이션 도중 배틀이 끝나 Battle.ball 이 null 이 되어도
+       (뒤로가기·강제 종료·자동 복구) 예외로 멈추지 않도록 지역 참조를 쓴다. */
+    const ball = Battle.ball;
     let trailT = 0;
     await bTween(620, pr => {
-      Battle.ball.t = pr; Battle.ball.angle = pr * Math.PI * 4;
+      ball.t = pr; ball.angle = pr * Math.PI * 4;
       /* v17 : 던진 궤적을 따라 별가루 */
       if (pr - trailT > 0.10) {
         trailT = pr;
@@ -22479,32 +22484,32 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       }
     });
     // 2) 열리며 흡수
-    Battle.ball.mode = 'open';
+    ball.mode = 'open';
     Sound.ballOpen();
-    await bTween(240, pr => { Battle.ball.open = pr; Battle.ball.t = 1; });
-    Battle.ball.mode = 'absorb';
+    await bTween(240, pr => { ball.open = pr; ball.t = 1; });
+    ball.mode = 'absorb';
     Sound.ballAbsorb();
-    await bTween(430, pr => { Battle.enemyAbsorb = pr; Battle.ball.open = 1 - pr * 0.9; });
+    await bTween(430, pr => { Battle.enemyAbsorb = pr; ball.open = 1 - pr * 0.9; });
     Battle.enemyHidden = true;
     Battle.enemyAbsorb = 0;
-    Battle.ball.open = 0;
+    ball.open = 0;
     // 3) 땅으로 떨어져 튕김
-    Battle.ball.mode = 'drop';
-    await bTween(300, pr => { Battle.ball.dropT = pr; });
+    ball.mode = 'drop';
+    await bTween(300, pr => { ball.dropT = pr; });
     // 4) 흔들림
-    Battle.ball.mode = 'shake';
+    ball.mode = 'shake';
     const success = chance(p);
     const shakes = success ? 3 : (chance(0.55) ? 1 : 2);
     for (let i = 0; i < shakes; i++) {
       await bSleep(240);
       Sound.ballShake();
-      await bTween(360, pr => { Battle.ball.wiggle = Math.sin(pr * Math.PI * 3) * (1 - pr * 0.35); });
+      await bTween(360, pr => { ball.wiggle = Math.sin(pr * Math.PI * 3) * (1 - pr * 0.35); });
       spawnBallSparkle();
     }
-    Battle.ball.wiggle = 0;
+    ball.wiggle = 0;
     await bSleep(240);
     if (success) {
-      Battle.ball.mode = 'caught';
+      ball.mode = 'caught';
       Battle.enemyHidden = true;
       Sound.catchOk();
       Music.fanfare('catch');
@@ -22600,8 +22605,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     }
     // 5) 실패 — 볼이 터지고 몬스터가 나온다
     Sound.ballFail();
-    Battle.ball.mode = 'burst';
-    await bTween(280, pr => { Battle.ball.open = pr; Battle.flash = Math.max(Battle.flash, (1 - pr) * 0.5); });
+    ball.mode = 'burst';
+    await bTween(280, pr => { ball.open = pr; Battle.flash = Math.max(Battle.flash, (1 - pr) * 0.5); });
     spawnBallSparkle();
     Battle.ball = null;
     Battle.enemyHidden = false;
@@ -34435,6 +34440,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     if (prev) prev.remove();
     const maxQty = shopMaxQty(itemId);
     let qty = Math.max(1, Math.min(qty0 || 1, maxQty || 1));
+    let bigOk = false;                     /* v22.14 : 10만 C 이상은 한 번 더 확인 */
     const wrap = el('div', '');
     wrap.id = 'shopConfirm';
     wrap.innerHTML =
@@ -34481,7 +34487,11 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       });
       maxBtn.disabled = !canBuy || qty >= maxQty;
       okBtn.disabled = !canBuy;
-      okBtn.textContent = canBuy ? '구매 · ' + (it.price * qty) + ' C' : '코인 부족';
+      const big = (it.price * qty) >= 100000;
+      okBtn.textContent = canBuy
+        ? ((big && bigOk ? '정말 구매 · ' : '구매 · ') + (it.price * qty).toLocaleString('ko-KR') + ' C')
+        : '코인 부족';
+      if (big) calcEl.innerHTML += '<br><b class="qtyWarn">' + (bigOk ? '한 번 더 누르면 결제됩니다' : '10만 C가 넘는 결제예요 · 한 번 더 눌러 확인해 주세요') + '</b>';
     }
     quantBtns.forEach(b => {
       b.addEventListener('click', (ev) => {
@@ -34490,6 +34500,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         const next = Math.max(1, Math.min(maxQty || 1, qty + d));
         if (next === qty) { Sound.cancel(); return; }
         qty = next;
+        bigOk = false;                  /* 수량을 바꾸면 확인 단계 초기화 */
         Sound.blip();
         paint();
       });
@@ -34498,6 +34509,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       ev.preventDefault(); ev.stopPropagation();
       if (maxQty < 1) { Sound.cancel(); return; }
       qty = maxQty;
+      bigOk = false;                    /* 수량을 바꾸면 확인 단계 초기화 */
       Sound.blip();
       paint();
     });
@@ -34515,6 +34527,14 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     okBtn.addEventListener('click', (ev) => {
       ev.preventDefault(); ev.stopPropagation();
       if (okBtn.disabled) return;
+      /* v22.14 : 10만 C 이상 결제는 두 번 눌러야 진행 (실수로 큰 지출 방지) */
+      if ((it.price * qty) >= 100000 && !bigOk) {
+        bigOk = true;
+        Sound.blip();
+        paint();
+        try { toast('10만 C가 넘어요 · 한 번 더 누르면 결제됩니다'); } catch (e) { }
+        return;
+      }
       wrap.remove();
       buyItem(itemId, qty);
     });
@@ -34939,7 +34959,12 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       hostOffer: null, guestOffer: null,
       hostOk: false, guestOk: false
     };
-    try { db.ref(tradeKey(code)).set(room); } catch (e) { return false; }
+    try {
+      const tref = db.ref(tradeKey(code));
+      tref.set(room);
+      /* v22.14 : 방장이 창을 닫거나 끊기면 방을 지운다 (유령 방 방지) */
+      tref.onDisconnect().remove();
+    } catch (e) { return false; }
     const r = friendInviteRef('tradeInvite');
     if (r) { try { r.set({ target: String(targetSid), code: code, at: Date.now(), name: pvpMyName() }); } catch (e) {} }
     tradeOpen(code, 'host');
@@ -34981,10 +35006,31 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     renderTradePanel();
     if (wasOpen && !silent) friendToast('아이템 교환을 닫았어요');
   }
+  /* v22.14 : 상대가 보낸 교환 패킷 검증 — 없는 아이템 · 비정상 수량 · 퀘스트 아이템은 무효 */
+  function tradeOfferValid(o) {
+    if (!o || typeof o !== 'object') return null;
+    const id = String(o.item || '');
+    if (!ITEMS[id] || ITEMS[id].quest) return null;
+    const q = Math.floor(Number(o.qty) || 0);
+    if (!(q > 0) || q > 9999) return null;
+    return { item: id, qty: q };
+  }
+  function tradeAbortNotice(v) {
+    const k = 'abort_' + String(v.abortedAt || 0) + '_' + String(v.abortReason || '');
+    if (Trade.abortKey === k) return;
+    Trade.abortKey = k;
+    const nm = (v.abortItem && ITEMS[v.abortItem]) ? ITEMS[v.abortItem].name : '아이템';
+    if (v.abortReason === 'cap') friendToast(nm + '을(를) 받을 자리가 부족해 교환이 취소됐어요 · 아무것도 오가지 않았어요');
+    else friendToast('교환이 취소됐어요 · 아무것도 오가지 않았어요');
+    try { tradeClose(true); } catch (e) { }
+  }
   function tradeOnRoom(snap) {
     const v = snap.val();
     if (!v) { Trade.room = null; if (Trade.code) { Trade.code = ''; renderTradePanel(); } return; }
+    v.hostOffer = tradeOfferValid(v.hostOffer);
+    v.guestOffer = tradeOfferValid(v.guestOffer);
     Trade.room = v;
+    if (v.status === 'aborted') { tradeAbortNotice(v); return; }
     if (v.status === 'done') tradeApply(v);
     renderTradePanel();
   }
@@ -35002,35 +35048,111 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   }
   function tradeConfirm() {
     if (!Trade.ref || !Trade.room) return;
+    /* v22.14 : 받을 자리 확인이 먼저 — 받는 쪽이 자리 부족으로 손해 보는 일을 막는다 */
+    const recv0 = tradeTheirs();
+    if (recv0 && recv0.item && recv0.qty > 0 && isBallId(recv0.item)) {
+      const roomLeft0 = bagRoomOf(recv0.item);
+      if (roomLeft0 < recv0.qty) {
+        friendToast((ITEMS[recv0.item] ? ITEMS[recv0.item].name : '볼') + '을(를) 받을 자리가 ' + roomLeft0 + '개뿐이에요 · ' +
+          recv0.qty + '개를 받을 수 없어 확정할 수 없어요');
+        Sound.cancel();
+        return;
+      }
+    }
     const offer = tradeMine();
     if (!offer || !offer.qty) { friendToast('먼저 줄 아이템을 골라 주세요'); Sound.cancel(); return; }
     if ((Game.bag[offer.item] || 0) < offer.qty) { friendToast('가지고 있는 수량보다 많이 올렸어요'); Sound.cancel(); return; }
+    /* v22.14 : 받는 쪽(나)의 볼 보관 자리를 미리 확인 — 자리가 없으면 확정하지 않는다.
+       (확정 뒤 초과분이 버려져 보낸 쪽만 손해 보는 일을 막는다) */
+    const recv = tradeTheirs();
+    if (recv && recv.item && recv.qty > 0 && isBallId(recv.item)) {
+      const roomLeft = bagRoomOf(recv.item);
+      if (roomLeft < recv.qty) {
+        friendToast((ITEMS[recv.item] ? ITEMS[recv.item].name : '볼') + '을(를) 받을 자리가 ' + roomLeft + '개뿐이에요 · ' +
+          recv.qty + '개를 받을 수 없어 확정할 수 없어요');
+        Sound.cancel();
+        return;
+      }
+    }
     const patch = Trade.role === 'host' ? { hostOk: true } : { guestOk: true };
     try { Trade.ref.update(patch); } catch (e) {}
     Sound.ok();
   }
-  function tradeApply(room) {
-    if (!room || !room.settledAt) return;
-    const key = 'ma_trade_' + Trade.code + '_' + room.settledAt;
-    try { if (window.localStorage.getItem(key)) return; } catch (e) {}
+  /* v22.14 : 교환 정산 — 2단계(준비 → 지급)
+     - 받는 사람은 자리(볼 999)를 확인하고 settle/<역할> 에 '준비됨'을 남긴다.
+     - 주는 사람은 상대의 '준비됨'을 확인한 뒤에만 내 아이템을 뺀다.
+     - 어느 쪽이든 준비가 안 되면 방을 'aborted' 로 바꾸고 아무것도 오가지 않는다.
+       → 받는 쪽이 볼 999로 가득 차 초과분이 버려지면서 보낸 쪽만 손해 보는 일이 없다. */
+  function tradeAbort(reason, item) {
+    const patch = { status: 'aborted', abortedAt: Date.now(), abortReason: reason, abortItem: item || '' };
+    try { if (Trade.ref) Trade.ref.update(patch); } catch (e) { }
+    const nm = (item && ITEMS[item]) ? ITEMS[item].name : '아이템';
+    if (reason === 'cap') friendToast(nm + '을(를) 받을 자리가 부족해 교환을 취소했어요 · 아무것도 오가지 않았어요');
+    else if (reason === 'qty') friendToast('교환 실패 · 내 아이템 수량이 부족해 취소했어요');
+    else friendToast('상대의 확인을 받지 못해 교환을 취소했어요 · 아무것도 오가지 않았어요');
+  }
+  function tradeApply(room, tries) {
+    if (!room || !room.settledAt || room.abortedAt) return;
+    if (Trade.room && Trade.room.abortedAt) { tradeAbortNotice(Trade.room); return; }
+    const code = String(room.code || Trade.code || '');
+    const key = 'ma_trade_' + code + '_' + room.settledAt;
+    try { if (window.localStorage.getItem(key)) return; } catch (e) { }
     const mine = Trade.role === 'host' ? room.hostOffer : room.guestOffer;
     const theirs = Trade.role === 'host' ? room.guestOffer : room.hostOffer;
-    if (mine && mine.item && mine.qty > 0) {
-      if ((Game.bag[mine.item] || 0) < mine.qty) {
-        friendToast('교환 실패 · 내 아이템 수량이 부족합니다');
-        try { window.localStorage.setItem(key, '1'); } catch (e) {}
+    const giveN = (mine && mine.item && mine.qty > 0) ? Math.floor(mine.qty) : 0;
+    const getN = (theirs && theirs.item && theirs.qty > 0) ? Math.floor(theirs.qty) : 0;
+    if (!giveN && !getN) return;
+    const foe = Trade.role === 'host' ? 'guest' : 'host';
+    const settle = (room.settle && typeof room.settle === 'object') ? room.settle : {};
+
+    /* 1) 내가 받는 것이 있으면 — 자리 확인 후 '준비됨' 기록 */
+    if (getN) {
+      if (bagRoomOf(theirs.item) < getN) {
+        try { window.localStorage.setItem(key, '2'); } catch (e) { }
+        tradeAbort('cap', theirs.item);
         return;
       }
-      Game.bag[mine.item] -= mine.qty;
-      if (Game.bag[mine.item] <= 0) delete Game.bag[mine.item];
+      if (!settle[Trade.role]) {
+        try { Trade.ref.update({ ['settle/' + Trade.role]: Date.now() }); } catch (e) { }
+        return;      /* 방이 갱신되면 tradeOnRoom → tradeApply 로 다시 들어온다 */
+      }
     }
+    /* 2) 내가 주는 것이 있으면 — 상대가 '받을 준비됨'을 남겼는지 확인 */
+    if (giveN) {
+      if (!settle[foe]) {
+        const n = (tries || 0) + 1;
+        if (n <= 14) {
+          setTimeout(function () { try { tradeApply(Trade.room || room, n); } catch (eT) { } }, 300);
+          return;
+        }
+        try { window.localStorage.setItem(key, '2'); } catch (e) { }
+        tradeAbort('noack', mine.item);
+        return;
+      }
+      if ((Game.bag[mine.item] || 0) < giveN) {
+        try { window.localStorage.setItem(key, '2'); } catch (e) { }
+        tradeAbort('qty', mine.item);
+        return;
+      }
+    }
+    /* 3) 지급 — 중복 지급 방지를 위해 먼저 기록 */
+    try { window.localStorage.setItem(key, '1'); } catch (e) { }
     let tradeCapNote = '';
-    if (theirs && theirs.item && theirs.qty > 0) {
-      /* v22.13 : 교환으로 받는 볼도 999개 한도 */
-      const trR = bagGrant(theirs.item, theirs.qty);
-      tradeCapNote = bagGrantNote(theirs.item, trR);
+    try {
+      if (giveN) {
+        Game.bag[mine.item] = (Game.bag[mine.item] || 0) - giveN;
+        if (Game.bag[mine.item] <= 0) delete Game.bag[mine.item];
+      }
+      if (getN) {
+        /* v22.13 : 교환으로 받는 볼도 999개 한도 (위에서 자리 확인 완료) */
+        const trR = bagGrant(theirs.item, getN);
+        tradeCapNote = bagGrantNote(theirs.item, trR);
+      }
+    } catch (eA) {
+      dbgErr('tradeApply', eA);
+      friendToast('교환 처리 중 문제가 생겼어요 · 잠시 뒤 다시 시도해 주세요');
+      return;
     }
-    try { window.localStorage.setItem(key, '1'); } catch (e) {}
     saveGame(true);
     updateHud();
     Sound.ok();
@@ -35137,7 +35259,11 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       guest: null, online: { A: true },
       quest: quest, progress: {}
     };
-    try { db.ref(partyKey(code)).set(room); } catch (e) { return false; }
+    try {
+      const pref = db.ref(partyKey(code));
+      pref.set(room);
+      pref.onDisconnect().remove();
+    } catch (e) { return false; }
     const r = friendInviteRef('partyInvite');
     if (r) { try { r.set({ target: String(targetSid), code: code, quest: quest, at: Date.now(), name: pvpMyName() }); } catch (e) {} }
     partyOpen(code, 'host');
@@ -36313,6 +36439,14 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     }, 700);
     Pvp.timeoutTimer = setInterval(function () {
       if (!Pvp.battleOn) return;
+      /* v22.14 : 네트워크가 끊긴 채 배틀이 멈춰 있지 않도록 감시 */
+      const LV = window.__MA_LIVE;
+      if (LV && LV.online === false) {
+        if (!Pvp.offlineAt) Pvp.offlineAt = Date.now();
+        else if (Date.now() - Pvp.offlineAt > 20000) { pvpEndBy('offline'); return; }
+      } else {
+        Pvp.offlineAt = 0;
+      }
       if (Pvp.myActTurn === Pvp.turn && Date.now() - Pvp.actionAt > PVP_TURN_MS) {
         pvpEndBy('timeout');
       }
@@ -36324,19 +36458,30 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     if (Pvp.leftTimer) { clearTimeout(Pvp.leftTimer); Pvp.leftTimer = null; }
   }
 
+  /* v22.14 : 상대가 보낸 턴 패킷 검증 — 형식이 깨졌으면 판정하지 않고 기다린다 */
+  function pvpActValid(a, turn) {
+    if (!a || typeof a !== 'object') return null;
+    if (Math.floor(Number(a.turn)) !== Math.floor(turn)) return null;
+    const type = String(a.type || '');
+    if (type !== 'move' && type !== 'switch' && type !== 'forfeit') return null;
+    let idx = Math.floor(Number(a.idx));
+    if (!isFinite(idx)) idx = -1;
+    if (idx < -1 || idx > 5) idx = -1;
+    return { turn: Math.floor(turn), type: type, idx: idx, at: Number(a.at) || 0 };
+  }
   function pvpTryResolve() {
     if (!Pvp.battleOn || Battle.over) return;
     const room = Pvp.room;
     if (!room || !room.actions) return;
-    const a = room.actions.A, b = room.actions.B;
+    const a = pvpActValid(room.actions.A, Pvp.turn);
+    const b = pvpActValid(room.actions.B, Pvp.turn);
     if (!a || !b) return;
-    if (a.turn !== Pvp.turn || b.turn !== Pvp.turn) return;
     if (Pvp.resolved >= Pvp.turn) return;
     Pvp.resolved = Pvp.turn;
     const seed = pvpSeed(Pvp.code, Pvp.turn);
     let res;
     try { res = pvpResolve(Pvp.st, a, b, seed); }
-    catch (e) { pvpEndBy('error'); return; }
+    catch (e) { dbgErr('pvpResolve', e); pvpEndBy('error'); return; }
     pvpPlayTurn(res);
   }
 
@@ -36428,6 +36573,9 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     if (reason === 'timeout') {
       await sayBattle('상대가 30초 동안 응답하지 않았어요.');
       await sayBattle('대전을 종료합니다.');
+    } else if (reason === 'offline') {
+      await sayBattle('인터넷 연결이 끊겨 대전을 종료합니다.');
+      await sayBattle('연결이 돌아오면 다시 도전해 주세요.');
     } else if (reason === 'left' || reason === 'closed') {
       await sayBattle('상대가 방을 떠났어요. 대전을 종료합니다.');
     } else {
@@ -36746,7 +36894,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
             '<button class="tbtn code" id="btnTitleSettings">⚙ 설정 · 소리 · 조작</button>' +
           '</div>' +
           summ +
-          '<div class="ver">v' + APP_VERSION + ' · 종합 진단 · 몬스터볼 999<br>수중 10형태 · ' + SPECIES_IDS.length + '종 · 길안내 UI</div>' +
+          '<div class="ver">v' + APP_VERSION + ' · STEP 17 안정화 · 몬스터볼 999<br>수중 10형태 · ' + SPECIES_IDS.length + '종 · 길안내 UI</div>' +
         '</div>' +
       '</div>';
     const hero = t.querySelector('.titleHero');
@@ -39442,7 +39590,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   function v5startInviteWatch() {
     if (V5Inv.timer) return;
     V5Inv.timer = setInterval(function () {
-      try { if (window.__MONSTER_ADV && window.__MONSTER_ADV.Game && window.__MONSTER_ADV.Game.started) v5scanInvites(); } catch (e) {}
+      try { if (MA_API && MA_API.Game && MA_API.Game.started) v5scanInvites(); } catch (e) {}
     }, 1100);
   }
 
@@ -40818,7 +40966,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '22.13';
+  const APP_VERSION = '22.14';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -40915,6 +41063,20 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     if (window.console && console.error) console.error('[MONSTER ADVENTURE]', e.message);
     window.__MONSTER_ADV_ERRORS.push(String(e.message) + ' @' + (e.filename || '') + ':' + (e.lineno || 0));
   });
+  /* ============================================================
+     v22.14 STEP 17 : 조용히 사라지던 오류를 한곳에 남긴다
+     - catch(e){} 로 삼켜져 원인 추적이 안 되던 핵심 경로(교환·대전·저장)에만 사용
+     - 게임 진행은 예전과 똑같이 계속된다 (사용자 화면에는 영향 없음)
+     ============================================================ */
+  function dbgErr(tag, e) {
+    try {
+      const arr = window.__MONSTER_ADV_ERRORS || (window.__MONSTER_ADV_ERRORS = []);
+      if (arr.length < 80) arr.push(String(tag) + ': ' + ((e && e.message) ? e.message : String(e)));
+    } catch (e1) { }
+    try {
+      if (window.__MA_DEV === true && window.console && console.warn) console.warn('[MA:' + tag + ']', e);
+    } catch (e2) { }
+  }
   window.addEventListener('unhandledrejection', function (e) {
     const r = e && e.reason;
     window.__MONSTER_ADV_ERRORS.push('unhandledrejection: ' + (r && r.message ? r.message : String(r)));
@@ -49020,8 +49182,76 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   window.__MA_S14_SHARED = function () { try { Explore.openShared(); } catch (e) { } };
 
 
-  // 개발/검증용 상태 노출 (게임 플레이에는 영향 없음)
-  window.__MONSTER_ADV = {
+  /* ============================================================
+     v22.14 STEP 17 : 멀티(실시간 접속) 연동용 최소 인터페이스
+     - 게임 본체와 Firebase 모듈은 서로 다른 <script> 라서 클로저를 공유하지 못한다.
+     - 게임 내부를 통째로 내주던 window.__MONSTER_ADV 대신, 읽기용 상태와
+       소수 콜백만 __MA_LINK 로 내보낸다. (전체 디버그 훅은 개발 모드 전용)
+     ============================================================ */
+  function liveState() {
+    var st = {
+      area: '', starter: '', mapId: '', x: 0, y: 0, dir: 'down',
+      gender: 'm', badges: 0, leadMon: '', leadName: '', mode: 'title', inField: false,
+      ride: '', party: [], title: ''
+    };
+    try {
+      st.mode = Game.mode || 'title';
+      st.gender = Game.gender === 'f' ? 'f' : 'm';
+      st.badges = (Game.badges && Game.badges.length) || 0;
+      st.inField = st.mode === 'field' && !!Game.started;
+      var m = MAPS[Game.map];
+      if (m && m.name) st.area = String(m.name);
+      var party = Game.party || [];
+      var lead = null;
+      for (var i = 0; i < party.length; i++) {
+        if (party[i] && party[i].id && party[i].hp > 0) { lead = party[i]; break; }
+      }
+      if (!lead && party[0] && party[0].id) lead = party[0];
+      if (lead) {
+        st.leadMon = String(lead.id);
+        st.starter = st.leadMon;
+        var sp = SPECIES[lead.id];
+        if (sp) st.leadName = String(sp.name || '');
+      }
+      var plist = [];
+      for (var pi = 0; pi < party.length && plist.length < 6; pi++) {
+        var pm = party[pi];
+        if (pm && pm.id) plist.push({ id: String(pm.id), level: pm.level || 5 });
+      }
+      st.ride = String(Game.ride || '');
+      st.party = plist;
+      try { st.title = Game.title ? String(titleName(Game.title) || '').slice(0, 12) : ''; } catch (eT) { }
+      if (st.inField) {
+        st.mapId = String(Game.map || '');
+        st.x = Math.round(player.x * 100) / 100;
+        st.y = Math.round(player.y * 100) / 100;
+        st.dir = player.dir || 'down';
+      }
+    } catch (e) { }
+    return st;
+  }
+  window.__MA_LINK = {
+    APP_VERSION: APP_VERSION,
+    state: liveState,
+    pos: function () {
+      return {
+        x: player.x, y: player.y, dir: player.dir,
+        mapId: String(Game.map || ''), mode: Game.mode || 'title', started: !!Game.started
+      };
+    },
+    nick: function () { return String(Game.name || ''); },
+    sprite: function (id) { try { return monsterSprite(id); } catch (e) { return null; } },
+    sound: Sound,
+    setNick: function (v, save) { try { nickApply(v, { save: !!save }); } catch (e) { } },
+    pvpInviteTimeout: function (c) { try { pvpInviteTimeout(c); } catch (e) { } },
+    pvpInviteResult: function (c, ok) { try { pvpInviteResult(c, ok); } catch (e) { } },
+    pvpJoinFromInvite: function (c) { try { pvpJoinFromInvite(c); } catch (e) { } },
+    pvpChooseMode: function (sid) { try { pvpChooseMode(sid); } catch (e) { } },
+    startPracticeBattle: function (sid) { try { startPracticeBattle(sid); } catch (e) { } }
+  };
+
+  // 개발/검증용 상태 (게임 플레이에는 영향 없음) — v22.14 : 개발 모드에서만 window 에 노출
+  const MA_API = {
     Game, player, Battle, MAPS, AREA_DEFS, GYMS, ELITE, CHAMPION, SPECIES, MOVES, TYPES, ITEMS,
     Portal, PORTALS, PORTAL_LIST, portalOpenUI, portalCloseUI, portalGo, portalLockReasons, portalRenderList, portalRenderConfirm,
     makeMonster, startWildBattle, startTrainerBattle, startLegendBattle, startEliteChain,
@@ -49137,6 +49367,42 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     S14_POOL: function () { try { return Explore.pool().map(function (e) { return e.id; }); } catch (e) { return ['ERR:' + e.message]; } },
   };
 
+  /* ============================================================
+     v22.14 STEP 17 : 전체 디버그 훅은 '개발 모드'에서만 노출한다.
+     - ?dev=1 · ?debug=1 · localStorage ma_dev=1 · window.__MA_DEV === true
+     - 일반 플레이(라이브 주소)에서는 window.__MONSTER_ADV 가 없다.
+       (게임 내부·멀티 모듈은 __MA_LINK 만 사용하므로 영향 없음)
+     ============================================================ */
+  function devHooksOn() {
+    try {
+      if (window.__MA_DEV === true) return true;
+      if (/[?&](dev|debug)=1(&|#|$)/.test(String((window.location && window.location.search) || ''))) return true;
+      if (window.localStorage && window.localStorage.getItem('ma_dev') === '1') return true;
+    } catch (eD) { }
+    return false;
+  }
+  if (devHooksOn()) window.__MONSTER_ADV = MA_API;
+
+  /* v22.14 : 방(대전·교환·파티·협동) 하트비트 — 15초마다 살아 있음을 남겨
+     비정상 종료로 남은 유령 방을 서버 쪽 정리 로직이 구분할 수 있게 한다. */
+  function roomBeat() {
+    try {
+      var L = window.__MA_LIVE;
+      if (!L || !L.db || !L.online) return;
+      var codes = [], seen = {};
+      try { if (Pvp.code) codes.push(String(Pvp.code)); } catch (e1) { }
+      try { if (Trade.code) codes.push(String(Trade.code)); } catch (e2) { }
+      try { if (PartyQ.code) codes.push(String(PartyQ.code)); } catch (e3) { }
+      try { if (typeof Group !== 'undefined' && Group.code) codes.push(String(Group.code)); } catch (e4) { }
+      codes.forEach(function (c) {
+        if (!c || seen[c]) return;
+        seen[c] = 1;
+        try { L.db.ref('presence/room' + c + '/hb/' + L.sid).set(Date.now()); } catch (e5) { }
+      });
+    } catch (e) { }
+  }
+  try { setInterval(roomBeat, 15000); } catch (eRB) { }
+
   init();
 })();
 
@@ -49213,7 +49479,10 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     chat: { mapId: '', ref: null, list: [], unread: 0, open: false, lastSend: 0, lastPrune: 0 },
     /* v21 : 교환·파티 신청 */
     ask: null,
-    askedCodes: {}
+    askedCodes: {},
+    /* v22.14 : 유령 방 정리 상태 */
+    roomCleanAt: 0,
+    roomCleaned: 0
   };
   window.__MA_LIVE = Live;
 
@@ -49233,7 +49502,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   }
   function nickNow() {
     var gn = '';
-    try { var MA0 = window.__MONSTER_ADV; if (MA0 && MA0.Game && MA0.Game.name) gn = String(MA0.Game.name); } catch (e) {}
+    try { var LK0 = MLink(); if (LK0 && LK0.nick) gn = String(LK0.nick() || ''); } catch (e) {}
     var n = gn || load('ma_nick_v1');
     if (!n || !String(n).replace(/\s+/g, '')) {
       n = '모험가' + (100 + Math.floor(Math.random() * 900));
@@ -49256,52 +49525,28 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   }
   Live.fcode = fcodeNow();
 
+  /* v22.14 STEP 17 : 게임 본체는 __MA_LINK 로만 읽는다.
+     (전체 디버그 훅이 숨겨진 배포 빌드에서도 멀티 기능이 그대로 동작하도록) */
+  function MLink() {
+    try { return window.__MA_LINK || null; } catch (e) { return null; }
+  }
+
   /* ---------- 게임 상태 읽기 (게임 내부에 의존하지 않도록 방어적으로) ---------- */
   function gameState() {
-    var st = {
+    var st = null;
+    try { var LK = MLink(); if (LK && LK.state) st = LK.state(); } catch (e) { st = null; }
+    if (!st || typeof st !== 'object') st = {};
+    var def = {
       area: '', starter: '', mapId: '', x: 0, y: 0, dir: 'down',
       gender: 'm', badges: 0, leadMon: '', leadName: '', mode: 'title', inField: false,
       ride: '', party: [], title: ''
     };
-    try {
-      var MA = window.__MONSTER_ADV;
-      if (MA && MA.Game) {
-        st.mode = MA.Game.mode || 'title';
-        st.gender = MA.Game.gender === 'f' ? 'f' : 'm';
-        st.badges = (MA.Game.badges && MA.Game.badges.length) || 0;
-        st.inField = st.mode === 'field' && !!MA.Game.started;
-        var m = MA.MAPS && MA.MAPS[MA.Game.map];
-        if (m && m.name) st.area = String(m.name);
-        var party = MA.Game.party || [];
-        var lead = null;
-        for (var i = 0; i < party.length; i++) {
-          if (party[i] && party[i].id && party[i].hp > 0) { lead = party[i]; break; }
-        }
-        if (!lead && party[0] && party[0].id) lead = party[0];
-        if (lead) {
-          st.leadMon = String(lead.id);
-          st.starter = st.leadMon;
-          var sp = MA.SPECIES && MA.SPECIES[lead.id];
-          if (sp) st.leadName = String(sp.name || '');
-        }
-        var plist = [];
-        for (var pi = 0; pi < party.length && plist.length < 6; pi++) {
-          var pm = party[pi];
-          if (pm && pm.id) plist.push({ id: String(pm.id), level: pm.level || 5 });
-        }
-        st.ride = String(MA.Game.ride || '');
-        st.party = plist;
-        try { st.title = MA.titleName && MA.Game.title ? String(MA.titleName(MA.Game.title) || '').slice(0, 12) : ''; } catch (eT) {}
-        if (st.inField) {
-          st.mapId = String(MA.Game.map || '');
-          if (MA.player) {
-            st.x = Math.round(MA.player.x * 100) / 100;
-            st.y = Math.round(MA.player.y * 100) / 100;
-            st.dir = MA.player.dir || 'down';
-          }
-        }
-      }
-    } catch (e) {}
+    for (var dk in def) {
+      if (!Object.prototype.hasOwnProperty.call(def, dk)) continue;
+      if (st[dk] === undefined || st[dk] === null) st[dk] = def[dk];
+    }
+    if (!Array.isArray(st.party)) st.party = [];
+    if (typeof st.area !== 'string') st.area = String(st.area || '');
     if (!st.area) {
       var chip = document.querySelector('#hud .loc');
       if (chip && chip.textContent) st.area = chip.textContent.replace(/\s+/g, ' ').trim();
@@ -49313,9 +49558,9 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   }
   function gameMode() {
     try {
-      var MA = window.__MONSTER_ADV;
-      if (MA && MA.Game && MA.Game.mode) return MA.Game.mode;
-    } catch (e) {}
+      var LK = MLink();
+      if (LK && LK.pos) { var p = LK.pos(); if (p && p.mode) return p.mode; }
+    } catch (e) { }
     return 'title';
   }
 
@@ -49353,6 +49598,59 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     /* room… = 대전·파티 방, guild… = 길드, fx… = 친구 코드 색인, chat = 지역 채팅 */
     return k.indexOf('room') === 0 || k.indexOf('guild') === 0 || k.indexOf('fx') === 0 || k === 'chat';
   }
+
+  /* ============================================================
+     v22.14 STEP 17 : 오래된·유령 방 노드 자동 정리 (TTL)
+     - 대전 · 교환 · 파티 · 협동 방은 presence/roomXXXX 에 만들어지고,
+       비정상 종료(앱 강제 종료·네트워크 끊김)로 남으면 코드가 열거되고
+       새 방과 섞인다.
+     - 각 방은 참가자가 15초마다 hb/<sid> 하트비트를 남긴다(게임 본체 roomBeat).
+       마지막 흔적이 GHOST_MS 보다 오래된 방만 지운다 → 진행 중인 방은 지우지 않는다.
+     - 길드(kind: 'guild') 방은 영구 데이터이므로 절대 지우지 않는다.
+     ============================================================ */
+  var ROOM_GHOST_MS = 6 * 60 * 1000;   /* 6분 넘게 아무 흔적도 없는 방 = 유령 */
+  function roomLastSeen(r) {
+    var t = 0, keys = ['createdAt', 'startedAt', 'joinedAt', 'ts', 'doneAt', 'settledAt'];
+    for (var i = 0; i < keys.length; i++) {
+      var v = Number(r && r[keys[i]]);
+      if (isFinite(v) && v > t) t = v;
+    }
+    var hb = (r && r.hb) || null;
+    if (hb && typeof hb === 'object') {
+      for (var k in hb) {
+        if (!Object.prototype.hasOwnProperty.call(hb, k)) continue;
+        var hv = Number(hb[k]);
+        if (isFinite(hv) && hv > t) t = hv;
+      }
+    }
+    return t;
+  }
+  function cleanRooms(now) {
+    if (!Live.db || !Live.online || !Live.players) return 0;
+    var t = now || Date.now(), gone = 0, keys = Object.keys(Live.players || {});
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (k.indexOf('room') !== 0) continue;
+      var r = Live.players[k];
+      if (!r || typeof r !== 'object') continue;
+      if (r.kind === 'guild') continue;       /* 길드는 영구 데이터 */
+      var last = roomLastSeen(r);
+      if (!last) continue;                    /* 시각 정보가 없으면 건드리지 않는다 */
+      var age = t - last;
+      /* 아직 접속 중인 참가자가 있거나 하트비트가 살아 있으면 그대로 둔다 */
+      if (age < ROOM_GHOST_MS) continue;
+      try {
+        Live.db.ref('presence/' + k).remove().then(null, function () { });
+        gone++;
+        delete Live.players[k];
+      } catch (e) { }
+    }
+    Live.roomCleanAt = t;
+    if (gone) Live.roomCleaned = (Live.roomCleaned || 0) + gone;
+    return gone;
+  }
+  Live.cleanRooms = function (now) { return cleanRooms(now); };
+  window.__MA_ROOM_TTL = { ghostMs: ROOM_GHOST_MS };
 
   /* ---------- 접속자 추적 ---------- */
   function pushMine() {
@@ -49488,6 +49786,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         var p = Live.players[k] || {};
         if (!p.mapId || String(p.mapId) !== myMap) continue;
         if (typeof p.x !== 'number' || typeof p.y !== 'number') continue;
+        /* v22.14 : 비정상 좌표(Infinity·NaN·과대값)는 버린다 */
+        if (!isFinite(p.x) || !isFinite(p.y) || Math.abs(p.x) > 9999 || Math.abs(p.y) > 9999) continue;
         var ts = typeof p.ts === 'number' ? p.ts : 0;
         if (!ts || now - ts > EXPIRE_MS) continue;
         seen[k] = 1;
@@ -49518,12 +49818,14 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
           }
         }
         /* v21 : 채팅 — presence 에 실린 최근 메시지를 받아 채팅창·말풍선에 */
-        if (p.msgs) {
+        if (p.msgs && typeof p.msgs === 'object') {
           if (!av.seenMsgs) av.seenMsgs = {};
-          Object.keys(p.msgs).forEach(function (mid) {
+          var mkeys = Object.keys(p.msgs).slice(0, 12);   /* v22.14 : 한 사람이 보낼 수 있는 양 제한 */
+          mkeys.forEach(function (mid) {
             var cm = p.msgs[mid] || {};
-            if (!cm || typeof cm.at !== 'number' || !cm.t) return;
-            if (now - cm.at > 15000) return;
+            if (!cm || typeof cm.at !== 'number' || !isFinite(cm.at) || !cm.t) return;
+            if (typeof cm.t !== 'string' && typeof cm.t !== 'number') return;
+            if (now - cm.at > 15000 || cm.at > now + 60000) return;
             if (av.seenMsgs[mid]) return;
             av.seenMsgs[mid] = 1;
             chatPush({ key: k + ':' + mid, sid: k, name: av.name, t: String(cm.t).slice(0, 80), at: cm.at });
@@ -49548,15 +49850,18 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   function tick(dt) {
     var now = Date.now();
     try {
-      var MA = window.__MONSTER_ADV;
-      if (MA && MA.player) { Live.x = MA.player.x; Live.y = MA.player.y; }
+      var LKt = MLink();
+      if (LKt && LKt.pos) { var ppt = LKt.pos(); Live.x = ppt.x; Live.y = ppt.y; }
     } catch (e) {}
     if (!Live.lastRebuild || now - Live.lastRebuild > 200) { rebuild(now); scanInvites(now); scanAsks(now); }
     /* v21 : 채팅방을 현재 지역에 맞춘다 */
     var midNow = '';
     try {
-      var MAc = window.__MONSTER_ADV;
-      if (MAc && MAc.Game && MAc.Game.mode === 'field' && MAc.Game.started) midNow = String(MAc.Game.map || '');
+      var LKc = MLink();
+      if (LKc && LKc.pos) {
+        var pc = LKc.pos();
+        if (pc && pc.mode === 'field' && pc.started) midNow = String(pc.mapId || '');
+      }
     } catch (e) {}
     if (Live.chatBound === undefined || Live.chatBound !== midNow) {
       Live.chatBound = midNow;
@@ -49623,13 +49928,13 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     if (mine) {
       if (now - mine.at > 30000) {
         Live.sentInvite = null;
-        try { if (window.__MONSTER_ADV && window.__MONSTER_ADV.pvpInviteTimeout) window.__MONSTER_ADV.pvpInviteTimeout(mine.code); } catch (e) {}
+        try { var LKi = MLink(); if (LKi && LKi.pvpInviteTimeout) LKi.pvpInviteTimeout(mine.code); } catch (e) {}
       } else {
         var tp = Live.players[mine.target] || {};
         var ans = tp.inviteAnswer;
         if (ans && String(ans.code) === mine.code) {
           Live.sentInvite = null;
-          try { if (window.__MONSTER_ADV && window.__MONSTER_ADV.pvpInviteResult) window.__MONSTER_ADV.pvpInviteResult(mine.code, !!ans.accept); } catch (e) {}
+          try { var LKr = MLink(); if (LKr && LKr.pvpInviteResult) LKr.pvpInviteResult(mine.code, !!ans.accept); } catch (e) {}
         }
       }
     }
@@ -49660,7 +49965,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       el.className = ''; el.innerHTML = '';
       if (a === 'accept') {
         sendAnswer(inv2.code, true);
-        try { if (window.__MONSTER_ADV && window.__MONSTER_ADV.pvpJoinFromInvite) window.__MONSTER_ADV.pvpJoinFromInvite(inv2.code); } catch (e) {}
+        try { var LKj = MLink(); if (LKj && LKj.pvpJoinFromInvite) LKj.pvpJoinFromInvite(inv2.code); } catch (e) {}
       } else {
         sendAnswer(inv2.code, false);
         showToast('배틀 신청을 거절했어요');
@@ -49741,13 +50046,14 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     /* 대표 몬스터 아이콘 */
     try {
       var ico = wrap.querySelector('.talkIco');
-      var MA = window.__MONSTER_ADV;
-      if (ico && av.leadMon && MA && MA.monsterSprite) {
+      var LKs = MLink();
+      var spr = (LKs && LKs.sprite) ? LKs.sprite(av.leadMon) : null;
+      if (ico && av.leadMon && spr) {
         var cv = document.createElement('canvas');
         cv.width = 40; cv.height = 40;
         var g = cv.getContext('2d');
         g.imageSmoothingEnabled = false;
-        g.drawImage(MA.monsterSprite(av.leadMon), 0, 0, 40, 40);
+        g.drawImage(spr, 0, 0, 40, 40);
         ico.appendChild(cv);
       }
     } catch (e) {}
@@ -49760,17 +50066,17 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         var sid2 = Live.talkedSid;
         closeTalk();
         try {
-          if (act === 'battle' && window.__MONSTER_ADV && window.__MONSTER_ADV.pvpChooseMode) window.__MONSTER_ADV.pvpChooseMode(sid2);
+          if (act === 'battle') { var LKb = MLink(); if (LKb && LKb.pvpChooseMode) LKb.pvpChooseMode(sid2); }
           else if (act === 'chat') chatOpen();
           else if (act === 'trade' && window.__MA_FRIEND) window.__MA_FRIEND.trade.invite(sid2);
           else if (act === 'party' && window.__MA_FRIEND) window.__MA_FRIEND.party.choose(sid2);
-          else if (act === 'practice' && window.__MONSTER_ADV && window.__MONSTER_ADV.startPracticeBattle) window.__MONSTER_ADV.startPracticeBattle(sid2);
+          else if (act === 'practice') { var LKp = MLink(); if (LKp && LKp.startPracticeBattle) LKp.startPracticeBattle(sid2); }
         } catch (e) {}
         return;
       }
       if (el && el.className && String(el.className).indexOf('liveClose') >= 0) {
         closeTalk();
-        try { if (window.__MONSTER_ADV && window.__MONSTER_ADV.Sound) window.__MONSTER_ADV.Sound.cancel(); } catch (e) {}
+        try { var LKx = MLink(); if (LKx && LKx.sound) LKx.sound.cancel(); } catch (e) {}
         return;
       }
       if (el && el.getAttribute && el.getAttribute('data-t')) {
@@ -49778,7 +50084,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       }
     };
     wrap.addEventListener('click', wrap._maTalkClick);
-    try { if (window.__MONSTER_ADV && window.__MONSTER_ADV.Sound) window.__MONSTER_ADV.Sound.ok(); } catch (e) {}
+    try { var LKy = MLink(); if (LKy && LKy.sound) LKy.sound.ok(); } catch (e) {}
     return true;
   }
 
@@ -49926,6 +50232,12 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
 
   function chatPush(msg) {
     if (!msg || !msg.t) return;
+    /* v22.14 : 수신 채팅 검증 — 길이·시각·종류 */
+    if (typeof msg.t !== 'string' && typeof msg.t !== 'number') return;
+    msg.t = String(msg.t).replace(/[\r\n\t]+/g, ' ').slice(0, 80);
+    if (!msg.t) return;
+    if (typeof msg.at !== 'number' || !isFinite(msg.at)) msg.at = chatNow();
+    if (msg.name != null) msg.name = String(msg.name).slice(0, 12);
     var ch = Live.chat;
     for (var i = 0; i < ch.list.length; i++) {
       var m0 = ch.list[i];
@@ -49985,7 +50297,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     if (!els) return;
     var ch = Live.chat;
     var show = !!(Live.online && Live.mapId);
-    try { show = show && window.__MONSTER_ADV && window.__MONSTER_ADV.Game.mode === 'field'; } catch (e) {}
+    try { var LKm = MLink(); show = show && !!LKm && LKm.pos && LKm.pos().mode === 'field'; } catch (e) { show = show && false; }
     els.btn.className = show ? 'show' : '';
     var u = els.btn.querySelector('.unread');
     if (u) {
@@ -50003,7 +50315,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     renderChat();
     updateChatBtn();
     try { els.panel.querySelector('.chatInput').focus(); } catch (e) {}
-    try { if (window.__MONSTER_ADV && window.__MONSTER_ADV.Sound) window.__MONSTER_ADV.Sound.blip(); } catch (e) {}
+    try { var LKz = MLink(); if (LKz && LKz.sound) LKz.sound.blip(); } catch (e) {}
   }
 
   function chatClose() {
@@ -50280,7 +50592,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
           var inp = document.getElementById('liveNick');
           var v = inp ? String(inp.value || '').replace(/[\r\n\t]/g, ' ').trim().slice(0, 10) : '';
           if (v) {
-            try { if (window.__MONSTER_ADV && window.__MONSTER_ADV.setNick) window.__MONSTER_ADV.setNick(v, true); } catch (e) {}
+            try { var LKn = MLink(); if (LKn && LKn.setNick) LKn.setNick(v, true); } catch (e) {}
             Live.name = v;
             store('ma_nick_v1', v);
             pushMine();
@@ -50309,6 +50621,10 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       if (now - Live.lastSentAt >= MOVE_MS) pushMine();
     } else if (now - Live.lastSentAt >= BEAT_MS) {
       pushMine();
+    }
+    /* v22.14 : 유령 방 정리 — 접속 직후 1회, 이후 5분마다 */
+    if (!Live.roomCleanAt || now - Live.roomCleanAt > 5 * 60 * 1000) {
+      try { cleanRooms(now); } catch (eC) { }
     }
   }
 
