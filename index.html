@@ -34030,8 +34030,10 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       ));
       row.addEventListener('click', (ev) => {
         ev.preventDefault();
+        if (row.dataset.used === '1') return;     /* v22.14 : 연속 입력 중복 소모 방지 */
         if (m.hp >= m.maxhp) { toast('HP가 이미 가득해요'); return; }
         if ((Game.bag[itemId] || 0) <= 0) { toast('도구가 없어요'); return; }
+        row.dataset.used = '1';
         Game.bag[itemId]--;
         if (Game.bag[itemId] <= 0) delete Game.bag[itemId];
         const before = m.hp;
@@ -34524,9 +34526,10 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     });
     okBtn.type = 'button';
     okBtn.id = 'shopConfirmOk';
+    let okDone = false;                    /* v22.14 : 연속 입력에도 한 번만 결제 */
     okBtn.addEventListener('click', (ev) => {
       ev.preventDefault(); ev.stopPropagation();
-      if (okBtn.disabled) return;
+      if (okBtn.disabled || okDone) return;
       /* v22.14 : 10만 C 이상 결제는 두 번 눌러야 진행 (실수로 큰 지출 방지) */
       if ((it.price * qty) >= 100000 && !bigOk) {
         bigOk = true;
@@ -34535,6 +34538,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         try { toast('10만 C가 넘어요 · 한 번 더 누르면 결제됩니다'); } catch (e) { }
         return;
       }
+      okDone = true;
       wrap.remove();
       buyItem(itemId, qty);
     });
