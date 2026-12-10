@@ -4812,9 +4812,9 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
 
   /* ---------------- 도구 ---------------- */
   const ITEMS = {
-    monsterball: { name: '몬스터볼',   price: 200, ball: 1,   desc: '야생 몬스터를 담는 기본 볼. HP가 낮을수록 잘 들어간다.', icon: 'monsterball' },
-    superball:   { name: '슈퍼볼',     price: 600, ball: 1.8, desc: '성능이 좋은 볼. 잡힐 확률이 훨씬 높다.', icon: 'superball' },
-    hyperball:   { name: '하이퍼볼',   price: 1200, ball: 3.0, desc: '최고급 볼. 거의 대부분의 몬스터를 담아낸다.', icon: 'hyperball' },
+    monsterball: { name: '몬스터볼',   price: 200, ball: 1,   ballCat: 'basic', ballGrade: '기본', shopTier: 1, desc: '야생 몬스터를 담는 기본 볼. HP가 낮을수록 잘 들어간다.', icon: 'monsterball' },
+    superball:   { name: '슈퍼볼',     price: 600, ball: 1.8, ballCat: 'basic', ballGrade: '고급', shopTier: 1, desc: '성능이 좋은 볼. 잡힐 확률이 훨씬 높다.', icon: 'superball' },
+    hyperball:   { name: '하이퍼볼',   price: 1200, ball: 3.0, ballCat: 'basic', ballGrade: '희귀', shopTier: 1, desc: '최고급 볼. 거의 대부분의 몬스터를 담아낸다.', icon: 'hyperball' },
     potion:      { name: '상처약',     price: 300, heal: 30,  desc: '몬스터의 HP를 30 회복한다.', icon: 'potion' },
     superpotion: { name: '큰 상처약',  price: 700, heal: 70,  desc: '몬스터의 HP를 70 회복한다.', icon: 'superpotion' },
     /* ---------- v21.2 : 기술 PP 회복·최대 PP 증가 물약 ---------- */
@@ -4825,7 +4825,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     traitgem:    { name: '특성의 결정', price: 2200, traitChange: true, icon: 'traitgem', desc: '몬스터의 개체 특성을 원하는 것으로 바꾼다. (상태창 › 특성 변경)' },
     treat:       { name: '맛있는 간식', price: 380, feed: true, icon: 'treat', desc: '냄새만 맡아도 꼬리가 흔들리는 간식. 친밀도를 크게 올린다. (상태창 › 간식 주기)' },
     /* v11 : 상점에서 팔지 않는 볼 — 오직 어려운 의뢰의 보상으로만 얻는다 */
-    masterball:  { name: '마스터볼',   price: 0,   ball: 9, sure: true, desc: '어떤 등급의 몬스터든 반드시 담아내는 전설의 볼. 상점에서는 팔지 않는다.', icon: 'masterball' },
+    masterball:  { name: '마스터볼',   price: 0,   ball: 9, sure: true, ballCat: 'basic', ballGrade: '전설', shopTier: 0, desc: '어떤 등급의 몬스터든 반드시 담아내는 전설의 볼. 상점에서는 팔지 않는다.', icon: 'masterball' },
     headbag:     { name: '최상급 가방', price: 9000, keyitem: true, desc: '파티에 몬스터를 8마리까지 데리고 다닐 수 있는 큰 가방. 사면 바로 효과가 적용된다.' },
     bicycle:     { name: '자전거', price: 3000, keyitem: true, ride: 'bike', desc: '타고 다니면 지상 이동이 약 1.8배 빨라진다. 가방이나 메뉴 › 탈것에서 타고 내린다.' },
     boat:        { name: '나룻배', price: 5200, keyitem: true, ride: 'boat', desc: '물가에서 A 로 띄우면 강·바다를 직접 건넌다. 땅에 오르면 자동으로 내린다.' },
@@ -4847,10 +4847,84 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     stone_normal:   { name: '보통의 돌', price: 3600, stone: 'normal',   desc: '평범하지만 든든한 돌. 노말 속성 최종 진화에 쓴다.' },
     stone_dragon:   { name: '용의 돌',   price: 3600, stone: 'dragon',   desc: '용의 비늘이 박힌 돌. 드래곤 속성 최종 진화에 쓴다.' }
   };
+
+  /* ============================================================
+     v22.15 STEP 18 : 몬스터볼 30종 (기존 4 + 신규 26)
+     - 기존 4종(monsterball·superball·hyperball·masterball)의 ID·이름·성능은 그대로 둔다.
+     - 신규 볼은 상대 속성 · 지역 환경 · 전투 상황 · 희귀도에 따라 배율이 달라진다.
+     - 모든 볼은 bagGrant() 를 거치고 종류별 999개 한도를 함께 쓴다.
+     ============================================================ */
+  Object.assign(ITEMS, {
+    /* ---------- B. 속성 특화 (10) ---------- */
+    fireball:    { name: '파이어볼',     price: 800, ball: 1, icon: 'fireball',    ballCat: 'type', ballGrade: '고급', shopTier: 2, typeMatch: ['fire'], typeMul: 2.0,
+                   desc: '불꽃의 열기를 담은 볼. 불 속성 상대에게 2.0배.', hint: '중반 상점(배지 3) · 불꽃마을 쪽 상점' },
+    aquaball:    { name: '아쿠아볼',     price: 800, ball: 1, icon: 'aquaball',    ballCat: 'type', ballGrade: '고급', shopTier: 2, typeMatch: ['water'], typeMul: 2.0,
+                   desc: '물의 흐름을 머금은 볼. 물 속성 상대에게 2.0배.', hint: '중반 상점(배지 3) · 물결마을 쪽 상점' },
+    leafball:    { name: '리프볼',       price: 800, ball: 1, icon: 'leafball',    ballCat: 'type', ballGrade: '고급', shopTier: 2, typeMatch: ['grass'], typeMul: 2.0,
+                   desc: '푸른 잎사귀가 새겨진 볼. 풀 속성 상대에게 2.0배.', hint: '중반 상점(배지 3)' },
+    thunderball: { name: '썬더볼',       price: 800, ball: 1, icon: 'thunderball', ballCat: 'type', ballGrade: '고급', shopTier: 2, typeMatch: ['electric'], typeMul: 2.0,
+                   desc: '정전기가 감도는 볼. 전기 속성 상대에게 2.0배.', hint: '중반 상점(배지 3)' },
+    frostball:   { name: '프로스트볼',   price: 900, ball: 1, icon: 'frostball',   ballCat: 'type', ballGrade: '희귀', shopTier: 3, typeMatch: ['ice'], typeMul: 2.0,
+                   desc: '서리 결정이 박힌 볼. 얼음 속성 상대에게 2.0배.', hint: '후반 상점(배지 6) · 설원 쪽 상점' },
+    earthball:   { name: '어스볼',       price: 900, ball: 1, icon: 'earthball',   ballCat: 'type', ballGrade: '희귀', shopTier: 3, typeMatch: ['rock', 'magma'], typeMul: 2.0,
+                   desc: '굳은 흙과 바위의 기운이 담긴 볼. 바위·마그마 속성에게 2.0배.', hint: '후반 상점(배지 6)' },
+    windball:    { name: '윈드볼',       price: 900, ball: 1, icon: 'windball',    ballCat: 'type', ballGrade: '희귀', shopTier: 3, typeMatch: ['wind'], typeMul: 2.0,
+                   desc: '소용돌이 바람이 감싼 볼. 바람 속성 상대에게 2.0배.', hint: '후반 상점(배지 6) · 바람고개 쪽 상점' },
+    shadowball:  { name: '섀도우볼',     price: 900, ball: 1, icon: 'shadowball',  ballCat: 'type', ballGrade: '희귀', shopTier: 3, typeMatch: ['dark', 'psychic'], typeMul: 2.0,
+                   desc: '그림자와 염동력이 스민 볼. 어둠·에스파다 속성에게 2.0배.', hint: '후반 상점(배지 6)' },
+    dragonball:  { name: '드래곤볼',     price: 1000, ball: 1, icon: 'dragonball',  ballCat: 'type', ballGrade: '희귀', shopTier: 3, typeMatch: ['dragon'], typeMul: 2.0,
+                   desc: '용의 비늘 무늬가 새겨진 볼. 드래곤 속성 상대에게 2.0배.', hint: '후반 상점(배지 6) · 용의 성소 쪽 상점' },
+    fairyball:   { name: '페어리볼',     price: 1000, ball: 1, icon: 'fairyball',   ballCat: 'type', ballGrade: '희귀', shopTier: 3, typeMatch: ['light'], typeMul: 2.0,
+                   desc: '반짝이는 별가루가 담긴 볼. 빛 속성 상대에게 2.0배. (이 세계의 페어리 계열 = 빛)', hint: '후반 상점(배지 6)' },
+    /* ---------- C. 환경 특화 (5) — 몬스터 속성이 아니라 지금 서 있는 지역/지형 기준 ---------- */
+    deepseaball: { name: '딥씨볼',       price: 1000, ball: 1, icon: 'deepseaball', ballCat: 'env', ballGrade: '희귀', shopTier: 3, envMatch: ['water'], envMul: 2.0,
+                   desc: '심해의 물빛을 담은 볼. 바다·호수·수중 지역에서 2.0배.', hint: '후반 상점(배지 6) · 심해신전 쪽 상점' },
+    forestball:  { name: '포레스트볼',   price: 900, ball: 1, icon: 'forestball',  ballCat: 'env', ballGrade: '고급', shopTier: 2, envMatch: ['forest'], envMul: 2.0,
+                   desc: '이끼와 나무 냄새가 나는 볼. 숲·정글 지역에서 2.0배.', hint: '중반 상점(배지 3) · 자애의숲 쪽 상점' },
+    volcanoball: { name: '볼케이노볼',   price: 900, ball: 1, icon: 'volcanoball', ballCat: 'env', ballGrade: '고급', shopTier: 2, envMatch: ['volcano'], envMul: 2.0,
+                   desc: '식지 않은 용암석을 깎아 만든 볼. 화산·용암 지역에서 2.0배.', hint: '중반 상점(배지 3) · 화산 지대 상점' },
+    skyball:     { name: '스카이볼',     price: 1000, ball: 1, icon: 'skyball',     ballCat: 'env', ballGrade: '희귀', shopTier: 3, envMatch: ['sky'], envMul: 2.0,
+                   desc: '구름을 담은 가벼운 볼. 하늘·고지대 지역에서 2.0배.', hint: '후반 상점(배지 6) · 구름 항구 쪽 상점' },
+    snowball:    { name: '스노우볼',     price: 900, ball: 1, icon: 'snowball',    ballCat: 'env', ballGrade: '고급', shopTier: 2, envMatch: ['snow'], envMul: 2.0,
+                   desc: '눈 결정이 언 볼. 눈·얼음 지역에서 2.0배.', hint: '중반 상점(배지 3) · 설원 쪽 상점' },
+    /* ---------- D. 상황 특화 (7) ---------- */
+    quickball:   { name: '퀵볼',         price: 1200, ball: 1, icon: 'quickball',   ballCat: 'cond', ballGrade: '희귀', shopTier: 3, cond: 'quick',
+                   desc: '던지면 빠를수록 좋은 볼. 전투 첫 턴에 3.0배, 이후 1.0배.', hint: '후반 상점(배지 6)' },
+    timerball:   { name: '타이머볼',     price: 1300, ball: 1, icon: 'timerball',   ballCat: 'cond', ballGrade: '희귀', shopTier: 3, cond: 'timer',
+                   desc: '오래 싸울수록 차오르는 볼. 1턴 1.0배 → 9턴 이후 3.0배.', hint: '후반 상점(배지 6)' },
+    recoverball: { name: '리커버볼',     price: 1400, ball: 1, icon: 'recoverball', ballCat: 'cond', ballGrade: '희귀', shopTier: 3, cond: 'lowhp',
+                   desc: '지친 상대를 감싸는 볼. HP가 낮을수록 최대 2.5배.', hint: '후반 상점(배지 6)' },
+    darkball:    { name: '다크볼',       price: 1300, ball: 1, icon: 'darkball',    ballCat: 'cond', ballGrade: '희귀', shopTier: 3, cond: 'dark',
+                   desc: '어둠 속에서 빛나는 볼. 밤이나 어두운 지역에서 2.5배.', hint: '후반 상점(배지 6)' },
+    sleepball:   { name: '슬립볼',       price: 1500, ball: 1, icon: 'sleepball',   ballCat: 'cond', ballGrade: '희귀', shopTier: 0, cond: 'sleep',
+                   desc: '잠든 상대에게 스르르. 수면 상태인 상대에게 2.5배.', hint: '특별 획득 — 일일·주간 의뢰 · 희귀 던전 보상' },
+    stunball:    { name: '스턴볼',       price: 1400, ball: 1, icon: 'stunball',    ballCat: 'cond', ballGrade: '희귀', shopTier: 0, cond: 'para',
+                   desc: '굳은 상대를 흔들어 깨우는 볼. 마비 상태인 상대에게 2.0배.', hint: '특별 획득 — 일일·주간 의뢰 · 고대 수호자 시련' },
+    friendball:  { name: '프렌드볼',     price: 1200, ball: 1, icon: 'friendball',  ballCat: 'cond', ballGrade: '희귀', shopTier: 0, cond: 'friend',
+                   desc: '포획하면 마음이 먼저 열리는 볼. 배율은 1.0배지만 잡은 몬스터와 친밀도가 크게 오른다.', hint: '특별 획득 — 생활 보상 · 숨은 의뢰' },
+    /* ---------- E. 희귀 · 전설 특화 (4) ---------- */
+    luckyball:   { name: '럭키볼',       price: 5200, ball: 1.2, icon: 'luckyball', ballCat: 'rare', ballGrade: '전설', shopTier: 3, rareKind: 'lucky',
+                   desc: '네잎클로버가 박힌 행운의 볼. 기본 1.2배, 희귀 개체에게는 2.0배.', hint: '후반 상점(배지 6) — 가장 비싼 상점 볼' },
+    legendball:  { name: '레전드볼',     price: 0, ball: 1, icon: 'legendball',     ballCat: 'rare', ballGrade: '전설', shopTier: 0, rareKind: 'legend',
+                   desc: '전설의 이름이 새겨진 볼. 전설 몬스터에게 2.5배, 일반 상대에게 1.0배.', hint: '무한탑 교환소 · 전설의 별 시즌 의뢰' },
+    aetherball:  { name: '에테르볼',     price: 0, ball: 1, icon: 'aetherball',     ballCat: 'rare', ballGrade: '신화', shopTier: 0, rareKind: 'aether',
+                   desc: '에테르 결정으로 빚은 볼. 희귀·영롱·환상 개체에게 2.5배.', hint: '고대 수호자 첫 격파 · 희귀 난이도 던전 첫 클리어' },
+    starlightball:{ name: '스타라이트볼', price: 0, ball: 1, icon: 'starlightball', ballCat: 'rare', ballGrade: '신화', shopTier: 0, rareKind: 'star',
+                   desc: '별빛을 가둔 볼. 별빛 계열 전설과 희귀 개체에게 3.0배. (확정 포획은 아니다)', hint: '메인 스토리 최종 보상 · 천공의 별자리 시즌 의뢰' }
+  });
   const ITEM_ORDER = ['monsterball', 'superball', 'hyperball', 'potion', 'superpotion', 'ppaid', 'ppaidmax', 'ppup', 'treat', 'traitgem', 'headbag', 'bicycle', 'boat', 'masterball', 'crystalpiece',
     'stone_fire', 'stone_water', 'stone_electric', 'stone_grass', 'stone_rock', 'stone_wind', 'stone_ice', 'stone_steel',
-    'stone_light', 'stone_dark', 'stone_magma', 'stone_psychic', 'stone_bug', 'stone_normal', 'stone_dragon'];
-  const BALL_ORDER = ['monsterball', 'superball', 'hyperball', 'masterball'];
+    'stone_light', 'stone_dark', 'stone_magma', 'stone_psychic', 'stone_bug', 'stone_normal', 'stone_dragon',
+    'fireball', 'aquaball', 'leafball', 'thunderball', 'frostball', 'earthball', 'windball', 'shadowball', 'dragonball', 'fairyball',
+    'deepseaball', 'forestball', 'volcanoball', 'skyball', 'snowball',
+    'quickball', 'timerball', 'recoverball', 'darkball', 'sleepball', 'stunball', 'friendball',
+    'luckyball', 'legendball', 'aetherball', 'starlightball'];
+  /* v22.15 STEP 18 : 몬스터볼 30종 — 기본 · 속성 · 환경 · 상황 · 희귀/전설 순서 */
+  const BALL_ORDER = ['monsterball', 'superball', 'hyperball', 'masterball',
+    'fireball', 'aquaball', 'leafball', 'thunderball', 'frostball', 'earthball', 'windball', 'shadowball', 'dragonball', 'fairyball',
+    'deepseaball', 'forestball', 'volcanoball', 'skyball', 'snowball',
+    'quickball', 'timerball', 'recoverball', 'darkball', 'sleepball', 'stunball', 'friendball',
+    'luckyball', 'legendball', 'aetherball', 'starlightball'];
   // 이전 세이브(캡슐) 호환
   const BAG_MIGRATE = { capsule: 'monsterball', greatcapsule: 'superball', hypercapsule: 'hyperball' };
   function migrateBag(raw) {
@@ -4955,7 +5029,11 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     const have = bagHave(id);
     const room = Math.max(0, max - have);
     const added = Math.min(want, room);
-    if (added > 0) Game.bag[id] = have + added;
+    if (added > 0) {
+      Game.bag[id] = have + added;
+      /* v22.15 : 볼을 처음 손에 넣으면 몬스터볼 도감에 기록 */
+      try { ballNoteOwned(id); } catch (eB) {}
+    }
     return { added: added, room: room, full: room <= 0, capped: added < want, max: max };
   }
   function bagGrantNote(id, r) {
@@ -4987,6 +5065,305 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       else if (v > BALL_MAX) { Game.bag[id] = BALL_MAX; changed = true; }
     });
     return changed;
+  }
+
+  /* ============================================================
+     v22.15 STEP 18 : 전략형 포획 시스템
+     - 볼 분류(기본/속성/환경/상황/희귀·전설)와 조건 배율
+     - 최종 확률은 기존 catchRateOf() 공식을 그대로 쓰고 0.04~0.95 로 자른다
+     - 여러 조건이 겹쳐도 배율 상한(BALL_MULT_CAP)과 확률 상한(95%)을 넘지 않는다
+     ============================================================ */
+  const BALL_CATS = [
+    { key: 'all',   name: '전체',       icon: '🎯', desc: '모든 몬스터볼' },
+    { key: 'basic', name: '기본',       icon: '⚪', desc: '조건 없이 쓰는 범용 볼' },
+    { key: 'type',  name: '속성',       icon: '🔥', desc: '상대 속성이 맞으면 2.0배' },
+    { key: 'env',   name: '환경',       icon: '🌍', desc: '지금 지역의 지형이 맞으면 2.0배' },
+    { key: 'cond',  name: '상황',       icon: '⏱️', desc: '턴·시간·상태·체력에 따라 달라지는 볼' },
+    { key: 'rare',  name: '희귀·전설',  icon: '🌟', desc: '희귀 개체·전설을 노리는 특수 볼' }
+  ];
+  const BALL_MULT_CAP = 4.0;
+  const BALL_GRADE_CLASS = { '기본': 'gray', '고급': '', '희귀': 'purple', '전설': 'gold', '신화': 'gold' };
+  function ballCatOf(id) { const it = ITEMS[id]; return (it && it.ballCat) || 'basic'; }
+  function ballCatName(key) { for (var i = 0; i < BALL_CATS.length; i++) if (BALL_CATS[i].key === key) return BALL_CATS[i].name; return '기본'; }
+  function ballGradeHtml(id, extra) {
+    const it = ITEMS[id] || {};
+    const g = it.ballGrade || '기본';
+    return '<span class="slBadge ' + (BALL_GRADE_CLASS[g] || 'gray') + (extra ? ' ' + extra : '') + '">' + g + '</span>';
+  }
+
+  /* ---------- 지역 환경 태그 (몬스터 속성이 아니라 실제 지형 기준) ---------- */
+  const BALL_ENV_RULES = {
+    water:   { name: '바다·물',    themes: ['water'],                     re: /바다|호수|물빛|항구|심해|해류|물가|강가/ },
+    forest:  { name: '숲·정글',    themes: ['spring', 'grass'],           re: /숲|정글|밀림|수풀/ },
+    volcano: { name: '화산·용암',  themes: ['magma', 'fire'],             re: /화산|용암|불꽃|잿빛/ },
+    sky:     { name: '하늘·고지대', themes: ['sky', 'wind'],               re: /하늘|구름|천공|부유|산맥|고개|바람|별재/ },
+    snow:    { name: '눈·얼음',    themes: ['ice'],                       re: /눈|설|얼음|서리|겨울/ }
+  };
+  function ballAreaInfo(areaId) {
+    const id = areaId || (typeof Game !== 'undefined' ? Game.map : '');
+    var def = null, name = '';
+    try { def = (MAPS[id] && MAPS[id].def) || AREA_BY_ID[id] || null; } catch (e) { def = null; }
+    try { name = (MAPS[id] && MAPS[id].name) || (def && def.name) || ''; } catch (e2) { name = ''; }
+    return { id: id, theme: String((def && def.theme) || ''), name: String(name || '') };
+  }
+  function ballEnvTags(areaId) {
+    const info = ballAreaInfo(areaId);
+    const out = [];
+    Object.keys(BALL_ENV_RULES).forEach(function (k) {
+      const r = BALL_ENV_RULES[k];
+      if (r.themes.indexOf(info.theme) >= 0 || r.re.test(info.name)) out.push(k);
+    });
+    return out;
+  }
+  /* ---------- 전투 상황 ---------- */
+  function ballStatusKey(mon) {
+    const st = mon && mon.status;
+    if (!st) return '';
+    if (typeof st === 'string') return st;
+    return st.key || st.id || '';
+  }
+  const BALL_STATUS_NAME = { burn: '화상', poison: '독', para: '마비', sleep: '수면', freeze: '얼음' };
+  function ballStarTarget(enemy, types) {
+    /* 별빛 계열 = ① 희귀 개체 ② 빛·드래곤·에스파다 전설 ③ 이름에 별/성운/은하 계열 */
+    if (!enemy) return false;
+    if (enemy.var && enemy.var !== 'normal') return true;
+    const sp = SPECIES[enemy.id] || {};
+    if (!sp.legend) return false;
+    const t = types || monTypes(enemy);
+    if (t.indexOf('light') >= 0 || t.indexOf('dragon') >= 0 || t.indexOf('psychic') >= 0) return true;
+    return /별|성운|스텔라|루미|은하|아스트라/.test(sp.name || '');
+  }
+  function ballCtx(enemy) {
+    const e = enemy || (function () { try { return (Battle && Battle.active && Battle.enemyTeam) ? activeEnemy() : null; } catch (x) { return null; } })();
+    const types = e ? monTypes(e) : [];
+    const area = ballAreaInfo();
+    const theme = area.theme;
+    const envTags = ballEnvTags(area.id);
+    let night = false;
+    try { night = DayPhase.isNight(); } catch (eN) { night = false; }
+    const darkArea = ['night', 'dark', 'cave', 'ruin'].indexOf(theme) >= 0;
+    const hpRatio = (e && e.maxhp > 0) ? clamp(e.hp / e.maxhp, 0, 1) : 1;
+    let turnNo = 0;
+    try { turnNo = Math.max(0, Battle.turnCount | 0); } catch (eT) { turnNo = 0; }
+    const sp = e ? (SPECIES[e.id] || {}) : {};
+    return {
+      enemy: e, types: types,
+      areaId: area.id, areaName: area.name, theme: theme, envTags: envTags,
+      envName: envTags.length ? (BALL_ENV_RULES[envTags[0]] || {}).name || '' : '',
+      night: night, dark: night || darkArea,
+      hpRatio: hpRatio, turnNo: turnNo,
+      status: e ? ballStatusKey(e) : '',
+      legend: !!sp.legend,
+      rareVar: !!(e && e.var && e.var !== 'normal'),
+      starFamily: ballStarTarget(e, types)
+    };
+  }
+  /* ---------- 볼별 최종 배율 ---------- */
+  function ballCatchInfo(ballId, enemy) {
+    const it = ITEMS[ballId] || {};
+    const ctx = ballCtx(enemy);
+    const out = { id: ballId, mult: 1, reasons: [], sure: !!it.sure, cat: it.ballCat || 'basic', ctx: ctx };
+    if (out.sure) { out.reasons.push('어떤 상대든 확정'); return out; }
+    let m = (typeof it.ball === 'number' && it.ball > 0) ? it.ball : 1;
+    /* 속성 특화 — 복합 속성 중 하나라도 맞으면 적용 */
+    if (it.typeMatch && it.typeMatch.length) {
+      const hit = it.typeMatch.filter(function (t) { return ctx.types.indexOf(t) >= 0; });
+      if (hit.length) {
+        m *= (it.typeMul || 2.0);
+        out.reasons.push((TYPES[hit[0]] ? TYPES[hit[0]].name : hit[0]) + ' 속성');
+      }
+    }
+    /* 환경 특화 — 지금 지역의 지형 */
+    if (it.envMatch && it.envMatch.length) {
+      const hit = it.envMatch.filter(function (t) { return ctx.envTags.indexOf(t) >= 0; });
+      if (hit.length) {
+        m *= (it.envMul || 2.0);
+        out.reasons.push((BALL_ENV_RULES[hit[0]] || {}).name || '지형 일치');
+      }
+    }
+    /* 상황 특화 */
+    if (it.cond === 'quick') {
+      if (ctx.turnNo <= 1) { m *= 3.0; out.reasons.push('첫 턴'); }
+    } else if (it.cond === 'timer') {
+      const tm = 1 + Math.min(2, Math.max(0, ctx.turnNo - 1) * 0.25);
+      m *= tm;
+      if (tm > 1.01) out.reasons.push(ctx.turnNo + '턴 누적');
+    } else if (it.cond === 'lowhp') {
+      const rm = 1 + Math.min(1.5, (1 - ctx.hpRatio) * 1.5);
+      m *= rm;
+      if (rm > 1.05) out.reasons.push('HP ' + Math.round(ctx.hpRatio * 100) + '%');
+    } else if (it.cond === 'dark') {
+      if (ctx.dark) { m *= 2.5; out.reasons.push(ctx.night ? '밤' : '어두운 지역'); }
+    } else if (it.cond === 'sleep') {
+      if (ctx.status === 'sleep') { m *= 2.5; out.reasons.push('수면'); }
+    } else if (it.cond === 'para') {
+      if (ctx.status === 'para') { m *= 2.0; out.reasons.push('마비'); }
+    }
+    /* 희귀 · 전설 특화 */
+    if (it.rareKind === 'lucky') {
+      if (ctx.rareVar) { m *= 2.0; out.reasons.push('희귀 개체'); }
+    } else if (it.rareKind === 'legend') {
+      if (ctx.legend) { m *= 2.5; out.reasons.push('전설'); }
+    } else if (it.rareKind === 'aether') {
+      if (ctx.rareVar) { m *= 2.5; out.reasons.push('희귀 개체'); }
+    } else if (it.rareKind === 'star') {
+      if (ctx.starFamily) { m *= 3.0; out.reasons.push(ctx.rareVar ? '희귀 개체' : '별빛 계열'); }
+    }
+    out.mult = Math.min(BALL_MULT_CAP, Math.max(0.5, m));
+    return out;
+  }
+  function ballChance(ballId, enemy) {
+    const info = ballCatchInfo(ballId, enemy);
+    const e = info.ctx.enemy;
+    if (!e) return 0;
+    if (info.sure) return 1;
+    return catchRateOf(e, info.mult);
+  }
+  function ballCtxShort(ctx) {
+    if (!ctx || !ctx.enemy) return '';
+    const t = (ctx.types || []).map(function (k) { return TYPES[k] ? TYPES[k].name : k; }).join('·');
+    const parts = [t, 'HP ' + Math.round(ctx.hpRatio * 100) + '%'];
+    if (ctx.turnNo > 0) parts.push(ctx.turnNo + '턴');
+    if (ctx.night) parts.push('밤');
+    if (ctx.envName) parts.push(ctx.envName);
+    if (ctx.status) parts.push(BALL_STATUS_NAME[ctx.status] || ctx.status);
+    if (ctx.legend) parts.push('전설');
+    else if (ctx.rareVar) parts.push('희귀');
+    return parts.join(' · ');
+  }
+  /* ---------- 추천 볼 ---------- */
+  function ballRecommend(enemy) {
+    const e = enemy || (function () { try { return (Battle && Battle.active && Battle.enemyTeam) ? activeEnemy() : null; } catch (x) { return null; } })();
+    if (!e) return null;
+    let best = null;
+    BALL_ORDER.forEach(function (id) {
+      if (!isBallId(id) || bagHave(id) <= 0) return;
+      const it = ITEMS[id];
+      if (it.sure) return;                       /* 마스터볼은 아껴 두도록 추천에서 뺀다 */
+      const p = ballChance(id, e);
+      const value = (it.price || 0) + (it.ballGrade === '신화' ? 9000 : (it.ballGrade === '전설' ? 6000 : 0));
+      if (!best || p > best.p + 0.02 || (Math.abs(p - best.p) <= 0.02 && value < best.value)) {
+        best = { id: id, p: p, value: value };
+      }
+    });
+    if (!best) return null;
+    const info = ballCatchInfo(best.id, e);
+    return { id: best.id, p: best.p, mult: info.mult, reasons: info.reasons, ctx: info.ctx };
+  }
+
+  /* ---------- 몬스터볼 수집 도감 · 포획 기록 (MAV16 세이브에 저장) ---------- */
+  function ballDexState() {
+    if (!Game.ballDex || typeof Game.ballDex !== 'object' || Array.isArray(Game.ballDex)) Game.ballDex = {};
+    const b = Game.ballDex;
+    if (!b.owned || typeof b.owned !== 'object') b.owned = {};
+    if (!b.firstAt || typeof b.firstAt !== 'object') b.firstAt = {};
+    if (!b.used || typeof b.used !== 'object') b.used = {};
+    if (!b.catchBy || typeof b.catchBy !== 'object') b.catchBy = {};
+    if (!b.firstBall || typeof b.firstBall !== 'object') b.firstBall = {};
+    if (!b.catchCount || typeof b.catchCount !== 'object') b.catchCount = {};
+    if (!b.rareBy || typeof b.rareBy !== 'object') b.rareBy = {};
+    if (!b.legendBy || typeof b.legendBy !== 'object') b.legendBy = {};
+    if (!b.rare || typeof b.rare !== 'object') b.rare = {};
+    if (!b.legend || typeof b.legend !== 'object') b.legend = {};
+    if (typeof b.total !== 'number' || !isFinite(b.total)) b.total = 0;
+    return b;
+  }
+  function ballNoteOwned(id) {
+    if (!isBallId(id) || !ITEMS[id]) return;
+    const b = ballDexState();
+    if (!b.owned[id]) { b.owned[id] = true; if (!b.firstAt[id]) b.firstAt[id] = Date.now(); }
+  }
+  /* 던진 횟수 — 성공·실패와 무관하게 기록 */
+  function ballNoteThrow(id) {
+    if (!isBallId(id) || !ITEMS[id]) return;
+    const b = ballDexState();
+    b.used[id] = (b.used[id] | 0) + 1;
+    if (!b.owned[id]) { b.owned[id] = true; if (!b.firstAt[id]) b.firstAt[id] = Date.now(); }
+  }
+  function ballNoteCatch(ballId, mon) {
+    if (!mon || !isBallId(ballId)) return;
+    const b = ballDexState();
+    const sid = mon.id;
+    if (!b.catchBy[sid] || typeof b.catchBy[sid] !== 'object') b.catchBy[sid] = {};
+    b.catchBy[sid][ballId] = (b.catchBy[sid][ballId] | 0) + 1;
+    if (!b.firstBall[sid]) b.firstBall[sid] = ballId;
+    b.catchCount[sid] = (b.catchCount[sid] | 0) + 1;
+    b.owned[ballId] = true;
+    if (!b.firstAt[ballId]) b.firstAt[ballId] = Date.now();
+    b.total = (b.total | 0) + 1;
+    if (mon.var && mon.var !== 'normal') {
+      b.rare[ballId] = (b.rare[ballId] | 0) + 1;
+      b.rareBy[sid] = (b.rareBy[sid] | 0) + 1;
+    }
+    if (SPECIES[sid] && SPECIES[sid].legend) {
+      b.legend[ballId] = (b.legend[ballId] | 0) + 1;
+      b.legendBy[sid] = (b.legendBy[sid] | 0) + 1;
+    }
+  }
+  function ballOwnedKinds() {
+    const b = ballDexState();
+    return BALL_ORDER.filter(function (id) { return b.owned[id] || bagHave(id) > 0; }).length;
+  }
+  function ballSellPrice(id) {
+    const it = ITEMS[id];
+    if (!it || !(it.price > 0)) return 0;
+    return Math.max(1, Math.floor(it.price * 0.4));
+  }
+  function sellBall(id, qty) {
+    const n = Math.min(bagHave(id), Math.max(1, Math.floor(qty || 1)));
+    const price = ballSellPrice(id);
+    if (n <= 0 || price <= 0) { toast('판매할 수 없는 볼이에요'); Sound.cancel(); return false; }
+    Game.bag[id] = bagHave(id) - n;
+    if (Game.bag[id] <= 0) delete Game.bag[id];
+    Game.coins += price * n;
+    Sound.ok();
+    toast(ITEMS[id].name + ' ' + n + '개를 팔았어요 · +' + (price * n) + ' C');
+    updateHud();
+    try { saveGame(true); } catch (e) {}
+    return true;
+  }
+
+  /* ---------- 볼별 포획 연출 색 ---------- */
+  const BALL_FX_STYLE = {
+    basic: { colors: ['#fff6c8', '#ffe27a', '#ffffff'], shape: 'star' },
+    type:  { colors: ['#ffd75e', '#ff9b3d', '#fff0c0'], shape: 'circle' },
+    env:   { colors: ['#8fe8ff', '#5fc8ff', '#e8fbff'], shape: 'circle' },
+    cond:  { colors: ['#c8b0ff', '#ffe14a', '#ffffff'], shape: 'star' },
+    rare:  { colors: ['#ffe27a', '#c8a0ff', '#ffffff'], shape: 'star' }
+  };
+  function ballFxStyle(id) {
+    const it = ITEMS[id] || {};
+    const base = BALL_FX_STYLE[it.ballCat] || BALL_FX_STYLE.basic;
+    const art = (typeof BALL_DESIGN !== 'undefined' && BALL_DESIGN[id]) ? BALL_DESIGN[id] : null;
+    const out = { colors: base.colors.slice(), shape: base.shape };
+    if (it.cond === 'sleep') out.colors = ['#d8ccff', '#9f8fff', '#ffffff'];
+    if (it.cond === 'para') out.colors = ['#fff36a', '#ffe14a', '#ffffff'];
+    if (it.cond === 'dark') out.colors = ['#a98bff', '#5d4c80', '#2a2340'];
+    if (it.cond === 'quick') out.colors = ['#bfe4ff', '#6fd0ff', '#ffffff'];
+    if (it.envMatch && it.envMatch[0] === 'volcano') out.colors = ['#ffb347', '#ff5a1f', '#ffe0a0'];
+    if (it.envMatch && it.envMatch[0] === 'snow') out.colors = ['#ffffff', '#cfeaff', '#8fb0c8'];
+    if (it.envMatch && it.envMatch[0] === 'forest') out.colors = ['#c8f0a0', '#6ac060', '#eaffd8'];
+    if (it.rareKind === 'star') out.colors = ['#ffffff', '#8fc4ff', '#ffe27a', '#c8a0ff'];
+    if (art && art.glow) out.colors.push(art.glow);
+    return out;
+  }
+  function ballCatchFx(ballId, y) {
+    try {
+      const st = ballFxStyle(ballId);
+      const cy = (typeof y === 'number') ? y : 120;
+      for (let i = 0; i < 22; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 30 + Math.random() * 130;
+        Battle.fx.push({
+          x: 372 + (Math.random() - 0.5) * 10, y: cy + (Math.random() - 0.5) * 10,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 30,
+          life: 0.5 + Math.random() * 0.5, max: 1.0,
+          r: 1.6 + Math.random() * 2.2,
+          color: st.colors[i % st.colors.length],
+          shape: st.shape
+        });
+      }
+    } catch (e) {}
   }
 
   /* ---------------- 야생 조우 테이블 ---------------- */
@@ -9242,11 +9619,162 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   };
   function ballDesign(id) { return BALL_DESIGN[id] || BALL_DESIGN.monsterball; }
 
+  /* ============================================================
+     v22.15 STEP 18 : 몬스터볼 30종 아이콘
+     - 기존 4종은 v22.14 픽셀아트를 그대로 쓴다
+     - 신규 볼은 팔레트 + 분류 문양(각인·지형선·눈금·광륜) + 중심 글리프로 구분한다
+     ============================================================ */
+  const BALL_ART = {
+    fireball:    { top: '#e2684f', topDark: '#a33f2c', band: '#2b1d1a', mark: '#ffd76a', glow: '#ff8a3a', glyph: 'flame',  motif: 'type' },
+    aquaball:    { top: '#3f8fd6', topDark: '#23639c', band: '#14283a', mark: '#bfeaff', glow: '#5fc8ff', glyph: 'drop',   motif: 'type' },
+    leafball:    { top: '#5faa52', topDark: '#376f2e', band: '#1b2a18', mark: '#d8ffa8', glow: '#8be06a', glyph: 'leaf',   motif: 'type' },
+    thunderball: { top: '#e8c53a', topDark: '#a8871a', band: '#2a2410', mark: '#fff6c0', glow: '#ffe14a', glyph: 'bolt',   motif: 'type' },
+    frostball:   { top: '#7fd0e8', topDark: '#3d8fae', band: '#1b2c36', mark: '#e8fbff', glow: '#bfeaff', glyph: 'flake',  motif: 'type' },
+    earthball:   { top: '#a3814f', topDark: '#6b5230', band: '#241c12', mark: '#e8d3a8', glow: '#c9a15e', glyph: 'rock',   motif: 'type' },
+    windball:    { top: '#5fd0c4', topDark: '#2a7d75', band: '#142a28', mark: '#d8fff8', glow: '#8ff0e4', glyph: 'wind',   motif: 'type' },
+    shadowball:  { top: '#5d4c80', topDark: '#332848', band: '#161022', mark: '#d8c8ff', glow: '#a98bff', glyph: 'moon',   motif: 'type' },
+    dragonball:  { top: '#7d52c9', topDark: '#4d3185', band: '#1d1230', mark: '#ffe27a', glow: '#b98bff', glyph: 'fang',   motif: 'type' },
+    fairyball:   { top: '#f0a0d0', topDark: '#b05c92', band: '#331b2a', mark: '#fff0fb', glow: '#ffb8e8', glyph: 'star',   motif: 'type' },
+    deepseaball: { top: '#1f5f8f', topDark: '#123b5c', band: '#0a1a28', mark: '#8fe8ff', glow: '#3fa8e0', glyph: 'wave',   motif: 'env' },
+    forestball:  { top: '#3f8a44', topDark: '#22532a', band: '#12200f', mark: '#c8f0a0', glow: '#6ac060', glyph: 'tree',   motif: 'env' },
+    volcanoball: { top: '#c9482a', topDark: '#7f2a16', band: '#20100a', mark: '#ffd08a', glow: '#ff7a2a', glyph: 'volcano', motif: 'env' },
+    skyball:     { top: '#7fb8e8', topDark: '#3f78a8', band: '#1a2a3a', mark: '#ffffff', glow: '#bfe4ff', glyph: 'cloud',  motif: 'env' },
+    snowball:    { top: '#cfe8f2', topDark: '#8fb0c0', band: '#2a333a', mark: '#ffffff', glow: '#d8f4ff', glyph: 'snowcap', motif: 'env' },
+    quickball:   { top: '#3f9fd6', topDark: '#24618f', band: '#0f2230', mark: '#ffe14a', glow: '#6fd0ff', glyph: 'clock',  motif: 'cond' },
+    timerball:   { top: '#c9a24f', topDark: '#8a6a26', band: '#20180c', mark: '#fff0b0', glow: '#ffd75e', glyph: 'gear',   motif: 'cond' },
+    recoverball: { top: '#e87a9a', topDark: '#a8446a', band: '#2a121c', mark: '#ffe0ea', glow: '#ff9ab8', glyph: 'heart',  motif: 'cond' },
+    darkball:    { top: '#3f3a52', topDark: '#232030', band: '#0d0b14', mark: '#a98bff', glow: '#6f5ac0', glyph: 'eye',    motif: 'cond' },
+    sleepball:   { top: '#8f7fd8', topDark: '#5a4a9a', band: '#1a1428', mark: '#e8e0ff', glow: '#b0a0ff', glyph: 'zzz',    motif: 'cond' },
+    stunball:    { top: '#e8d43a', topDark: '#9a8814', band: '#241f08', mark: '#fffbd0', glow: '#ffe95a', glyph: 'spark',  motif: 'cond' },
+    friendball:  { top: '#e87fa0', topDark: '#a8446a', band: '#2a1220', mark: '#fff0f6', glow: '#ffb0c8', glyph: 'smile',  motif: 'cond' },
+    luckyball:   { top: '#4fa85a', topDark: '#2a6a30', band: '#101a10', mark: '#ffe27a', glow: '#7fe08a', glyph: 'clover', motif: 'rare' },
+    legendball:  { top: '#d8b23a', topDark: '#8f6f14', band: '#1f1808', mark: '#ffffff', glow: '#ffe27a', glyph: 'crown',  motif: 'rare' },
+    aetherball:  { top: '#a86fd8', topDark: '#63389a', band: '#1b1028', mark: '#e8ffff', glow: '#c8a0ff', glyph: 'diamond', motif: 'rare' },
+    starlightball:{ top: '#2f3f8f', topDark: '#1a2468', band: '#0a0e28', mark: '#ffffff', glow: '#8fc4ff', glyph: 'galaxy', motif: 'rare' }
+  };
+  const BALL_GLYPHS = {
+    flame:   ['...#...', '...#...', '..###..', '.#####.', '.#####.', '.#.#.#.', '...#...'],
+    drop:    ['...#...', '..###..', '..###..', '.#####.', '.#####.', '.#####.', '..###..'],
+    leaf:    ['.....#.', '....##.', '...###.', '..###..', '.###...', '.##....', '.#.....'],
+    bolt:    ['..####.', '..###..', '.####..', '...##..', '..##...', '..#....', '.......'],
+    flake:   ['...#...', '.#.#.#.', '..###..', '.#####.', '..###..', '.#.#.#.', '...#...'],
+    rock:    ['.......', '..##...', '.####..', '.#####.', '.#####.', '..###..', '.......'],
+    wind:    ['.......', '.#####.', '.......', '..#####', '.......', '.#####.', '.......'],
+    moon:    ['..###..', '.##....', '.##....', '.##....', '.##....', '.##....', '..###..'],
+    eye:     ['.......', '.#####.', '##...##', '#..#..#', '##...##', '.#####.', '.......'],
+    fang:    ['.......', '.#####.', '.##.##.', '.##.##.', '..#.#..', '...#...', '.......'],
+    star:    ['...#...', '...#...', '.#####.', '..###..', '.#####.', '.#.#.#.', '.......'],
+    wave:    ['.......', '.#####.', '#.....#', '.......', '.#####.', '#.....#', '.......'],
+    tree:    ['...#...', '..###..', '.#####.', '..###..', '...#...', '..###..', '...#...'],
+    volcano: ['.......', '..#.#..', '.#####.', '##.#.##', '.#####.', '.......', '.......'],
+    cloud:   ['.......', '..##...', '.#####.', '#######', '.......', '.#####.', '.......'],
+    snowcap: ['...#...', '..###..', '..#.#..', '.#####.', '##.#.##', '.#####.', '.......'],
+    clock:   ['..###..', '.#...#.', '#..#..#', '#.###.#', '#.....#', '.#...#.', '..###..'],
+    gear:    ['.#.#.#.', '.#####.', '##...##', '#.....#', '##...##', '.#####.', '.#.#.#.'],
+    heart:   ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...', '.......'],
+    zzz:     ['..####.', '....#..', '...#...', '..#....', '.####..', '.......', '.......'],
+    spark:   ['..###..', '..##...', '.###...', '..#....', '.#.....', '.......', '.......'],
+    smile:   ['.......', '.#...#.', '.#...#.', '#.....#', '#.###.#', '.#...#.', '..###..'],
+    clover:  ['.##.##.', '#######', '.###.#.', '#######', '.##.##.', '.......', '.......'],
+    crown:   ['#.#.#.#', '#######', '#######', '.#####.', '.#####.', '.......', '.......'],
+    diamond: ['...#...', '..###..', '.#####.', '#######', '.#####.', '..###..', '...#...'],
+    galaxy:  ['...#...', '.#.#.#.', '..###..', '#######', '..###..', '.#.#.#.', '...#...']
+  };
+  Object.keys(BALL_ART).forEach(function (k) {
+    if (!BALL_DESIGN[k]) BALL_DESIGN[k] = { top: BALL_ART[k].top, topDark: BALL_ART[k].topDark, band: BALL_ART[k].band, mark: BALL_ART[k].mark, shine: 'rgba(255,255,255,.8)' };
+  });
+  /* 32x32 — 구체 음영 + 분류 문양 + 중심 글리프 */
+  function ballArtCanvasRaw(id) {
+    const P = 32, c = mkCanvas(P, P), g = c.getContext('2d');
+    const A = BALL_ART[id] || BALL_ART.fireball;
+    const CX = 16, CY = 16, R = 12.4;
+    const put = function (x, y, col) {
+      if (x < 0 || y < 0 || x >= P || y >= P) return;
+      g.fillStyle = col; g.fillRect(x, y, 1, 1);
+    };
+    for (let y = 0; y < P; y++) {
+      for (let x = 0; x < P; x++) {
+        const dx = x + 0.5 - CX, dy = y + 0.5 - CY;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d > R + 1.55) continue;
+        if (d > R) { put(x, y, '#141a1f'); continue; }
+        const t = d / R;
+        if (dy < -1.5) put(x, y, t > 0.88 ? A.topDark : (t > 0.6 ? A.top : mixc(A.top, '#ffffff', 0.34)));
+        else if (dy > 1.7) put(x, y, t > 0.88 ? '#b9b3a2' : (t > 0.6 ? '#e4decd' : '#ffffff'));
+        else put(x, y, A.band);
+      }
+    }
+    if (A.motif === 'type') {
+      for (let i = 0; i < 4; i++) { put(9 + i, 8 + i, A.topDark); put(22 - i, 8 + i, A.topDark); }
+    } else if (A.motif === 'env') {
+      for (let x = 7; x <= 24; x++) {
+        const yy = 7 + Math.round(Math.sin(x * 0.8) * 1.2);
+        put(x, yy, A.topDark);
+        put(x, yy + 1, mixc(A.top, '#ffffff', 0.5));
+      }
+    } else if (A.motif === 'cond') {
+      for (let i = 0; i < 6; i++) put(8 + i * 3, 16, A.mark);
+    }
+    put(9, 7, '#ffffff'); put(10, 6, '#ffffff'); put(11, 6, 'rgba(255,255,255,.82)');
+    put(9, 8, 'rgba(255,255,255,.82)'); put(10, 7, 'rgba(255,255,255,.66)');
+    for (let y = 9; y < 23; y++) {
+      for (let x = 9; x < 23; x++) {
+        const dx = x + 0.5 - CX, dy = y + 0.5 - CY;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d > 5.6) continue;
+        if (d > 4.8) put(x, y, '#141a1f');
+        else if (d > 4.0) put(x, y, '#ffffff');
+        else put(x, y, '#1a1620');
+      }
+    }
+    const rows = BALL_GLYPHS[A.glyph];
+    if (rows) {
+      const x0 = 13, y0 = 13;
+      for (let ry = 0; ry < rows.length; ry++) {
+        const row = rows[ry];
+        for (let rx = 0; rx < row.length; rx++) {
+          if (row.charAt(rx) !== '#') continue;
+          put(x0 + rx, y0 + ry, A.mark);
+        }
+      }
+    }
+    if (A.motif === 'rare') {
+      for (let a = 0; a < 360; a += 6) {
+        const rad = a * Math.PI / 180;
+        put(Math.round(CX + Math.cos(rad) * (R + 2.1) - 0.5), Math.round(CY + Math.sin(rad) * (R + 2.1) - 0.5), A.glow || '#ffe27a');
+      }
+    }
+    return c;
+  }
+  /* UI 용 — px 크기로 그린 캔버스 (미획득은 실루엣) */
+  function ballIconCanvas(id, px, silhouette) {
+    const size = Math.max(16, Math.round(px || 36));
+    const c = mkCanvas(size, size), g = c.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    const src = pixelBallCanvas(id);
+    if (silhouette) {
+      g.drawImage(src, 0, 0, size, size);
+      g.globalCompositeOperation = 'source-in';
+      g.fillStyle = '#39405c';
+      g.fillRect(0, 0, size, size);
+      g.globalCompositeOperation = 'source-over';
+    } else {
+      g.drawImage(src, 0, 0, size, size);
+    }
+    return c;
+  }
+
+
   /* v10 : 도트 픽셀아트 몬스터볼 (굵은 검정 외곽선 + 2~3단 명암 + 광택) */
   const pixelBallCache = {};
   function pixelBallCanvas(designId) {
     const id = (typeof BALL_DESIGN !== 'undefined' && BALL_DESIGN[designId]) ? designId : 'monsterball';
     if (pixelBallCache[id]) return pixelBallCache[id];
+    /* v22.15 : 신규 볼은 문양까지 그린 32x32 아트를 쓴다 (기존 4종은 아래 24x24 그대로) */
+    if (typeof BALL_ART !== 'undefined' && BALL_ART[id]) {
+      pixelBallCache[id] = ballArtCanvasRaw(id);
+      return pixelBallCache[id];
+    }
     const P = 24, c = mkCanvas(P, P), g = c.getContext('2d');
     const D = BALL_DESIGN[id];
     const put = (x, y, col) => { g.fillStyle = col; g.fillRect(x, y, 1, 1); };
@@ -15315,7 +15843,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   const SAVE_KEY = 'monster_adventure_starlight_v1';
   /* v22.0 : 세이브 형식 버전 — 구버전(MAV16 포함)은 migrateSave 가 기본값을 채워 올린다 */
   const SAVE_VERSION = 22;
-  const SAVE_BUILD = '22.14';
+  const SAVE_BUILD = '22.15';
   /* v13 : 파티 정원 — 기본 6마리, 최상급 가방을 사면 8마리 */
   const PARTY_CAP_BASE = 6;
   function partyCap() { return (Game.bag && Game.bag.headbag > 0) ? 8 : PARTY_CAP_BASE; }
@@ -15574,6 +16102,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         explore: Game.explore || null,
         /* v22.12 STEP 15 : 길안내 UI 설정 */
         navUI: (function () { try { return navUi(); } catch (e) { return Game.navUI || null; } })(),
+        /* v22.15 STEP 18 : 몬스터볼 수집 도감 · 포획 기록 */
+        ballDex: Game.ballDex || null,
         savedAt: Date.now()
       };
       /* 이전 세이브에만 있는 필드(앞으로 추가될 항목 포함)는 지우지 않고 그대로 보존 */
@@ -15654,6 +16184,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     if (out.explore === undefined) out.explore = null;
     /* v22.12 STEP 15 : 길안내 UI 설정 — 없거나 깨졌으면 기본값 */
     if (!out.navUI || typeof out.navUI !== 'object' || Array.isArray(out.navUI)) out.navUI = null;
+    /* v22.15 STEP 18 : 볼 도감 — 구세이브·MAV16 은 null 로 두고 로드 시 기본값을 채운다 */
+    if (!out.ballDex || typeof out.ballDex !== 'object' || Array.isArray(out.ballDex)) out.ballDex = null;
     return out;
   }
   function loadGame() {
@@ -15711,6 +16243,12 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     /* v22.12 : 길안내 UI 설정 복원 (구세이브는 기본값) */
     Game.navUI = (d.navUI && typeof d.navUI === 'object' && !Array.isArray(d.navUI)) ? d.navUI : null;
     try { navUi(); } catch (eNU) { }
+    /* v22.15 : 볼 도감 복원 (구세이브는 기본값) + 지금 가방에 있는 볼은 획득으로 기록 */
+    Game.ballDex = (d.ballDex && typeof d.ballDex === 'object' && !Array.isArray(d.ballDex)) ? d.ballDex : null;
+    try {
+      ballDexState();
+      Object.keys(Game.bag || {}).forEach(function (bid) { if (isBallId(bid) && (Game.bag[bid] | 0) > 0) ballNoteOwned(bid); });
+    } catch (eBD) {}
     /* v22.2 : 세이브에 담긴 소리·연출 설정을 이 기기에도 적용 */
     if (Game.audio) { try { AudioPref.fromSave(Game.audio); } catch (e) {} }
     Game.controlMode = (d.controlMode === 'stick') ? 'stick' : 'dpad';
@@ -21219,6 +21757,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   }
   /* v18 : 한 턴의 시작 — 행동 잠금을 걸고 턴 번호를 올린다 */
   function beginActionTurn(tag) {
+    /* v22.15 : 플레이어 행동 1회 = 1턴 (퀵볼 3.0배 · 타이머볼 누적 배율) */
+    Battle.turnCount = (Battle.turnCount | 0) + 1;
     Battle.actionLock = true;
     Battle.busy = true;
     Battle.actionSeq = (Battle.actionSeq || 0) + 1;
@@ -21461,6 +22001,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     Battle.tower = cfg.tower || null;
     Battle.guardian = cfg.guardian || null;
     Battle.towerTurns = 0;
+    Battle.turnCount = 0;            /* v22.15 : 퀵볼·타이머볼 판정용 턴 수 */
     Battle.enemyTeam = cfg.enemyTeam;
     if (cfg.tower && cfg.tower.mods) {
       const tm = cfg.tower.mods;
@@ -22226,6 +22767,11 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     renderCommands(items, 'moves');
   }
 
+  /* ============================================================
+     v22.15 STEP 18 : 전투 중 포획 메뉴
+     - 상단에 지금 상대에게 가장 잘 맞는 볼과 이유를 보여 준다
+     - 카테고리(기본·속성·환경·상황·희귀/전설)로 나눠 고른다
+     ============================================================ */
   function showBagMenu() {
     if (Battle.phase !== 'command' || Battle.actionLock) return;
     Battle.menuGuardUntil = tNow + 150;
@@ -22233,15 +22779,35 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     const items = [];
     const noCatch = (Battle.kind === 'trainer' || Battle.kind === 'gym' || Battle.kind === 'elite' ||
       Battle.kind === 'tower' || Battle.kind === 'guardian');
+    const canCatch = !noCatch && !Battle.friend && Battle.enemyTeam && Battle.enemyTeam.length > 0;
+    if (canCatch) {
+      let rec = null;
+      try { rec = ballRecommend(activeEnemy()); } catch (eR) { rec = null; }
+      if (rec) {
+        items.push({
+          label: '★ 추천 ' + ITEMS[rec.id].name + ' ×' + bagHave(rec.id),
+          sub: ' ' + (rec.mult > 1.01 ? rec.mult.toFixed(1) + '배' : '기본') + ' · 약 ' + Math.round(rec.p * 100) + '% · ' + ballCtxShort(rec.ctx),
+          cls: 'ball hot',
+          title: '추천 이유 — ' + ballCtxShort(rec.ctx) + (rec.reasons.length ? ' / ' + rec.reasons.join(' · ') : ''),
+          onClick: () => useItemInBattle(rec.id)
+        });
+      }
+      const kinds = BALL_ORDER.filter(function (id) { return bagHave(id) > 0; }).length;
+      items.push({
+        label: '🎯 포획 볼',
+        sub: ' ' + kinds + '종 보유 · 카테고리로 고르기',
+        cls: 'ball',
+        onClick: () => showBallMenu('all')
+      });
+    }
     ITEM_ORDER.forEach(id => {
       if ((Game.bag[id] || 0) <= 0) return;
       const it = ITEMS[id];
-      if (noCatch && it.ball) return;   // v7 : 트레이너 배틀에서는 볼 사용 불가
-      if (it.keyitem || it.stone || it.quest || it.traitChange || it.feed) return;   // v21.2 : 탈것·진화의 돌·의뢰 아이템 / v22.0-p2 : 특성·간식은 배틀 가방에서 쓰지 않는다
+      if (it.ball) return;                                   /* 볼은 위 포획 메뉴에서 */
+      if (it.keyitem || it.stone || it.quest || it.traitChange || it.feed) return;
       items.push({
         label: it.name + ' ×' + Game.bag[id],
         cls: 'normal',
-        /* v21.2 : PP 물약은 기술을 고르는 화면을 한 단계 더 거친다 */
         onClick: () => (it.ppRestore || it.ppFull || it.ppUp) ? showBattlePPMenu(id) : useItemInBattle(id)
       });
     });
@@ -22250,7 +22816,59 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     renderCommands(items);
   }
 
-  function showPartyMenu(forced) {
+  function showBallMenu(cat) {
+    if (Battle.actionLock) return;
+    Battle.menuGuardUntil = tNow + 150;
+    Battle.phase = 'bag';
+    const items = [];
+    const e = (Battle.enemyTeam && Battle.enemyTeam.length) ? activeEnemy() : null;
+    let rec = null;
+    try { rec = ballRecommend(e); } catch (eR) { rec = null; }
+    if (cat === 'all') {
+      BALL_CATS.filter(function (c) { return c.key !== 'all'; }).forEach(function (c) {
+        const list = BALL_ORDER.filter(function (id) { return ballCatOf(id) === c.key; });
+        const have = list.filter(function (id) { return bagHave(id) > 0; }).length;
+        const isBest = !!(rec && ballCatOf(rec.id) === c.key);
+        items.push({
+          label: c.icon + ' ' + c.name + (isBest ? ' ★' : ''),
+          sub: ' ' + have + '/' + list.length + '종' + (isBest ? ' · 추천' : ''),
+          cls: 'ball' + (isBest ? ' hot' : ''),
+          onClick: () => showBallMenu(c.key)
+        });
+      });
+      if (rec) {
+        items.push({
+          label: '★ ' + ITEMS[rec.id].name + ' ×' + bagHave(rec.id) + ' 바로 쓰기',
+          sub: ' 약 ' + Math.round(rec.p * 100) + '% · ' + ballCtxShort(rec.ctx),
+          cls: 'ball hot',
+          onClick: () => useItemInBattle(rec.id)
+        });
+      }
+    } else {
+      BALL_ORDER.filter(function (id) { return ballCatOf(id) === cat; }).forEach(function (id) {
+        const it = ITEMS[id];
+        const n = bagHave(id);
+        const info = ballCatchInfo(id, e);
+        const p = (info.sure || !e) ? (info.sure ? 1 : 0) : catchRateOf(e, info.mult);
+        const best = !!(rec && rec.id === id);
+        const dotCol = (typeof BALL_ART !== 'undefined' && BALL_ART[id]) ? BALL_ART[id].top : (BALL_DESIGN[id] ? BALL_DESIGN[id].top : '#a9a07a');
+        items.push({
+          label: '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #141a1f;background:' + dotCol + ';margin-right:4px;vertical-align:-1px"></span>' +
+            (best ? '★ ' : '') + it.name + ' <b>×' + n + '</b>',
+          sub: ' ' + (info.sure ? '확정 포획' : info.mult.toFixed(1) + '배 · ' + (n > 0 ? Math.round(p * 100) + '%' : '없음') + (it.price > 0 ? ' · ' + it.price + 'C' : '')) + (info.reasons.length ? ' · ' + info.reasons.join('·') : ''),
+          cls: 'ball' + (best ? ' hot' : ''),
+          disabled: n <= 0,
+          title: it.desc + ' · ' + ballEffectText(id) + (n > 0 ? '' : ' (보유 0개)'),
+          onClick: () => useItemInBattle(id)
+        });
+      });
+      items.push({ label: '← 카테고리', cls: 'back small', onClick: () => showBallMenu('all') });
+    }
+    items.push({ label: '뒤로', cls: 'back small', onClick: showBagMenu });
+    renderCommands(items, 'bag');
+  }
+
+    function showPartyMenu(forced) {
     /* v18 : 기절로 인한 강제 교체는 그 턴이 끝난 것이므로 잠금을 풀고 연다 */
     /* v22.0-p2 : 기절 직후에는 busy 가 남아 있어 교체 버튼이 먹히지 않던 문제 수정 */
     if (forced) { Battle.actionLock = false; Battle.busy = false; Battle.cmdPending = null; Battle.menuGuardUntil = tNow + 150; }
@@ -22457,10 +23075,15 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       await sayBattle('친구 대전에서는 볼을 쓸 수 없다!');
       return false;
     }
-    const p = ITEMS[ballId].sure ? 1 : catchRateOf(e, ITEMS[ballId].ball);   // v11 : 마스터볼은 무조건 포획
+    /* v22.15 : 볼별 조건 배율(속성·환경·상황·희귀도)을 적용한 최종 확률.
+       마스터볼만 확정이고, 나머지는 기존 공식 그대로 0.04~0.95 로 잘린다. */
+    const bCatch = (function () { try { return ballCatchInfo(ballId, e); } catch (x) { return { mult: ITEMS[ballId].ball, sure: !!ITEMS[ballId].sure, reasons: [] }; } })();
+    const p = bCatch.sure ? 1 : catchRateOf(e, bCatch.mult);
     /* v13 : 파티가 가득 차도 포획은 가능 — 새 몬스터는 센터 보관함으로 보낸다 */
     const design = ITEMS[ballId].icon;
-    await sayBattle(J(ITEMS[ballId].name, '을', '를') + ' 던졌다!');
+    try { ballNoteThrow(ballId); } catch (eTh) {}
+    await sayBattle(J(ITEMS[ballId].name, '을', '를') + ' 던졌다!' +
+      (bCatch.sure ? '' : (bCatch.mult > 1.01 ? ' (' + bCatch.reasons.join(' · ') + ' → ×' + bCatch.mult.toFixed(1) + ')' : '')));
     Sound.ballThrow();
     // 1) 포물선으로 날아가며 회전
     Battle.ball = { design, mode: 'throw', t: 0, angle: 0, open: 0 };
@@ -22512,6 +23135,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       ball.mode = 'caught';
       Battle.enemyHidden = true;
       Sound.catchOk();
+      /* v22.15 : 볼 종류별 성공 연출 */
+      try { ballCatchFx(ballId); } catch (eFx) {}
       Music.fanfare('catch');
       catchStarBurst();
       /* v22.7 : 전설 포획 — 금빛 룬이 크게 번진다 */
@@ -22521,6 +23146,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       }
       const isNewDex = !Game.dex.caught[e.id];   /* v22.2 : 도감 신규인지 먼저 기억 */
       markCaught(e.id);
+      /* v22.15 : 어떤 볼로 잡았는지 · 누적 포획 · 희귀/전설 포획 기록 */
+      try { ballNoteCatch(ballId, e); } catch (eB18) {}
       /* v22.0-p4 : 포획·희귀·전설 기록 (일일/주간 의뢰·업적) */
       try {
         questEvent('catch', 1);
@@ -22582,6 +23209,13 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         await sayBattle(J(monName(e), '은', '는') + ' 지금 바로 진화할 것 같다!');
       }
       await sayBattle(J(monName(e), '이', '가') + ' 파티에 들어왔다.');
+      /* v22.15 : 프렌드볼 — 잡은 순간부터 친밀도가 크게 오른다 */
+      if (ITEMS[ballId] && ITEMS[ballId].cond === 'friend') {
+        try {
+          const got = addFriend(e, 14);
+          await sayBattle('프렌드볼의 온기가 남았다 — ' + monName(e) + '와(과) 한층 가까워졌다! (친밀도 ' + ((e.friend | 0)) + '/' + FRIEND_MAX + ')');
+        } catch (eFr) {}
+      }
       /* v22.2 : 포획 요약 카드 + 도감 신규 등록 축하 */
       try {
         try { clearCommands(); } catch (eC) {}
@@ -22608,6 +23242,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     ball.mode = 'burst';
     await bTween(280, pr => { ball.open = pr; Battle.flash = Math.max(Battle.flash, (1 - pr) * 0.5); });
     spawnBallSparkle();
+    try { ballCatchFx(ballId, 132); } catch (eFx2) {}
     Battle.ball = null;
     Battle.enemyHidden = false;
     await sayBattle('아쉽다! ' + J(monName(e), '이', '가') + ' 빠져나왔다!');
@@ -27961,9 +28596,16 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       const tr = Battle.trainer || {};
       const g = GUARDIANS.filter(function (x) { return x.id === tr.id; })[0] || null;
       const rew = tr.reward || 15000;
+      const firstGuardian = !guardianDefeated(tr.id);   /* v22.15 : 첫 격파 보상 판정 */
       Game.coins += rew;
       markTrainerDefeated(tr.id);
       if (g) Game.flags['guardian_' + g.key] = true;
+      /* v22.15 STEP 18 : 고대 수호자 첫 격파 — 에테르볼 1개 */
+      if (firstGuardian) {
+        const gbAe = bagGrant('aetherball', 1);
+        if (gbAe.added > 0) await sayBattle('첫 격파 보상 — 에테르볼을 받았다! (희귀 개체에게 2.5배)');
+        else await sayBattle('첫 격파 보상 — 에테르볼은 이미 최대 999개라 들어오지 않았다.');
+      }
       try { questEvent('boss', 1); questEvent('trainer', 1); } catch (e) {}
       const n = guardiansCleared();
       /* v22.0-p4 : 수호자를 이기면 성소 풀숲에 수호자의 환영이 나타나 볼로 맞이할 수 있다 */
@@ -29738,11 +30380,12 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     if (Game.towerCoins) stats.appendChild(el('span', 'chip', '✦ ' + Number(Game.towerCoins).toLocaleString('ko-KR')));
     /* v22.6 : 볼은 한 칩으로 합쳐 HUD 가 넘치지 않게 한다 (누르면 가방) */
     let ballTotal = 0;
-    const ballTip = BALL_ORDER.map(function (id) {
+    const _bOwn = BALL_ORDER.map(function (id) {
       const n = (Game.bag && Game.bag[id]) || 0;
       ballTotal += n;
-      return ITEMS[id].name + ' ' + n + ' / ' + BALL_MAX;
-    }).join(' · ');
+      return n > 0 ? (ITEMS[id].name + ' ' + n) : null;
+    }).filter(Boolean);
+    const ballTip = (_bOwn.join(' · ') || '보유한 볼 없음') + ' · 볼 도감 ' + ballOwnedKinds() + ' / ' + BALL_ORDER.length + '종';
     const bchipBall = el('span', 'chip ball' + (ballTotal > 0 ? '' : ' zero'));
     bchipBall.title = ballTip + ' · 눌러서 가방 열기';
     bchipBall.setAttribute('role', 'button');
@@ -30137,6 +30780,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     add('🚀 빠른 이동', () => openWarpList());
     add('🏍 탈것', () => openRideMenu());
     add('🎖 배지 케이스', () => openBadges());
+    add('🎯 몬스터볼 도감', () => openBallDex(), 'hot');
     add('🧪 상성표', () => openTypeChart());
     add('🤝 길드', () => openGuildPanel());
     add('📈 전적·승률', () => openRecordPanel());
@@ -33840,6 +34484,8 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   let BagQuery = '';
   let bagQueryTimer = 0;
   const BAG_CATS = [['heal', '회복', '💊'], ['ball', '포획', '🎯'], ['stone', '진화', '💎'], ['skill', '기술', '📘'], ['etc', '기타', '📦']];
+  /* v22.15 STEP 18 : 포획 탭 안의 볼 카테고리 필터 */
+  let BagBallCat = 'all';
   function bagCatOf(it) {
     if (!it) return 'etc';
     if (it.ball) return 'ball';
@@ -33888,6 +34534,27 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     });
     body.appendChild(tabs);
 
+    /* v22.15 : 포획 탭 — 카테고리 필터 · 몬스터볼 도감 바로가기 */
+    if (key === 'ball') {
+      const cats = el('div', 'slTabs');
+      BALL_CATS.forEach(function (c) {
+        const list = (c.key === 'all') ? BALL_ORDER : BALL_ORDER.filter(function (id) { return ballCatOf(id) === c.key; });
+        const have = list.filter(function (id) { return bagHave(id) > 0; }).length;
+        const b = el('button', 'slTab' + (BagBallCat === c.key ? ' on' : ''),
+          c.icon + ' ' + c.name + '<span class="n">' + have + '</span>');
+        b.type = 'button';
+        b.addEventListener('click', function (ev) { ev.preventDefault(); Sound.blip(); BagBallCat = c.key; openBag('ball', BagQuery); });
+        cats.appendChild(b);
+      });
+      body.appendChild(cats);
+      const dexBtn = el('button', 'miniBtn hot', '📔 몬스터볼 도감 · ' + ballOwnedKinds() + ' / ' + BALL_ORDER.length + '종');
+      dexBtn.type = 'button';
+      dexBtn.style.width = '100%';
+      dexBtn.style.margin = '.15em 0 .5em';
+      dexBtn.addEventListener('click', function (ev) { ev.preventDefault(); Sound.ok(); openBallDex(); });
+      body.appendChild(dexBtn);
+    }
+
     const search = el('div', 'slSearch');
     search.innerHTML = '<span class="ic">🔍</span>';
     const inp = document.createElement('input');
@@ -33910,10 +34577,14 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     }
     body.appendChild(search);
 
-    const shown = ITEM_ORDER.filter(function (id) {
+    /* v22.15 : 포획 탭은 볼 순서(BALL_ORDER) · 카테고리 필터를 쓴다 */
+    const ballFilterOn = (key === 'ball' && BagBallCat && BagBallCat !== 'all');
+    const pool = (key === 'ball') ? BALL_ORDER.concat(ITEM_ORDER.filter(function (id) { return !isBallId(id); })) : ITEM_ORDER;
+    const shown = pool.filter(function (id) {
       if ((Game.bag[id] || 0) <= 0) return false;
       const it = ITEMS[id];
       if (!it || bagCatOf(it) !== key) return false;
+      if (ballFilterOn && ballCatOf(id) !== BagBallCat) return false;
       if (!query) return true;
       return (it.name + ' ' + (it.desc || '')).toLowerCase().indexOf(query) >= 0;
     });
@@ -33925,6 +34596,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     shown.forEach(function (id) {
       const it = ITEMS[id];
       const count = Game.bag[id] || 0;
+      const isBallRow = !!it.ball;
       const usable = !it.ball && (it.stone || it.heal || it.ppRestore || it.ppFull || it.ppUp || it.ride);
       const card = el('div', 'shopCard');
       card.setAttribute('data-nav', '');
@@ -33934,15 +34606,20 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       ico.appendChild(ic);
       card.appendChild(ico);
       card.appendChild(el('div', 'main',
-        '<div class="nm">' + it.name + ' <span class="slBadge gray">' + (it.ball ? (count + ' / ' + BALL_MAX) : ('×' + count)) + '</span></div>' +
-        '<div class="sub">' + (it.desc || '') + (it.ball ? ' <span style="opacity:.75">· 최대 ' + BALL_MAX + '개</span>' : '') + '</div>'));
+        isBallRow
+          ? ('<div class="nm">' + it.name + ' ' + ballGradeHtml(id) + ' <span class="slBadge gray">' + count + ' / ' + BALL_MAX + '</span></div>' +
+             '<div class="sub">' + ballCatName(ballCatOf(id)) + ' · ' + (it.desc || '') + ' <span style="opacity:.75">· 최대 ' + BALL_MAX + '개</span></div>')
+          : ('<div class="nm">' + it.name + ' <span class="slBadge gray">×' + count + '</span></div>' +
+             '<div class="sub">' + (it.desc || '') + '</div>')));
       const right = el('div', 'buy');
-      const useB = el('button', 'miniBtn' + (usable ? ' hot' : ''), usable ? (it.stone ? '사용' : (it.ride ? '타기' : '사용')) : '전투 전용');
+      const useB = el('button', 'miniBtn' + ((usable || isBallRow) ? ' hot' : ''),
+        usable ? (it.stone ? '사용' : (it.ride ? '타기' : '사용')) : (isBallRow ? '상세' : '전투 전용'));
       useB.type = 'button';
       useB.setAttribute('data-nonav', '');
-      if (!usable) { useB.disabled = true; useB.style.opacity = '.6'; }
+      if (!usable && !isBallRow) { useB.disabled = true; useB.style.opacity = '.6'; }
       useB.addEventListener('click', function (ev) {
         ev.preventDefault(); ev.stopPropagation();
+        if (isBallRow) { Sound.blip(); openBallDetail(id); return; }
         if (!usable) { toast(it.name + '은(는) 전투 중에 써요'); Sound.cancel(); return; }
         Sound.blip(); useBagItem(id);
       });
@@ -33951,6 +34628,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       card.addEventListener('click', function (ev) {
         ev.preventDefault();
         Sound.blip();
+        if (isBallRow) { openBallDetail(id); return; }
         say('', ['<b>' + it.name + '</b> ×' + count, (it.desc || '') + (usable ? '<br><span style="opacity:.75">아래 사용 버튼으로 바로 쓸 수 있어요.</span>' : '')], null, { plain: true });
       });
       body.appendChild(card);
@@ -33965,6 +34643,130 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     if (BagQuery) {
       try { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
     }
+  }
+
+
+  const BALL_WHEN_TEXT = {
+    flame: '상대가 불 속성일 때', drop: '상대가 물 속성일 때', leaf: '상대가 풀 속성일 때', bolt: '상대가 전기 속성일 때',
+    flake: '상대가 얼음 속성일 때', rock: '상대가 바위·마그마 속성일 때', wind: '상대가 바람 속성일 때',
+    moon: '상대가 어둠·에스파다 속성일 때', fang: '상대가 드래곤 속성일 때', star: '상대가 빛 속성일 때',
+    wave: '바다·호수·수중 지역에서', tree: '숲·정글 지역에서', volcano: '화산·용암 지역에서',
+    cloud: '하늘·고지대 지역에서', snowcap: '눈·얼음 지역에서',
+    clock: '전투가 시작된 첫 턴에', gear: '전투가 길어질수록 (9턴 이후 최대)',
+    heart: '상대의 HP가 낮아졌을 때', eye: '밤이거나 어두운 지역일 때',
+    zzz: '상대가 수면 상태일 때', spark: '상대가 마비 상태일 때', smile: '친밀도를 함께 키우고 싶을 때',
+    clover: '희귀 개체를 노릴 때', crown: '전설과 마주했을 때', diamond: '희귀·영롱·환상 개체를 노릴 때',
+    galaxy: '별빛 계열 전설·희귀 개체를 노릴 때'
+  };
+  function ballEffectText(id) {
+    const it = ITEMS[id] || {};
+    if (it.sure) return '어떤 몬스터든 반드시 담아낸다 (포획 확정 · 포획 불가 보스 제외)';
+    const parts = [];
+    if (it.ballCat === 'basic') parts.push('조건 없이 ×' + Number(it.ball || 1).toFixed(1));
+    if (it.typeMatch) parts.push(it.typeMatch.map(function (t) { return TYPES[t] ? TYPES[t].name : t; }).join('·') + ' 속성 ×' + Number(it.typeMul || 2).toFixed(1));
+    if (it.envMatch) parts.push(it.envMatch.map(function (t) { return (BALL_ENV_RULES[t] || {}).name || t; }).join('·') + ' 지역 ×' + Number(it.envMul || 2).toFixed(1));
+    if (it.cond === 'quick') parts.push('첫 턴 ×3.0 · 이후 ×1.0');
+    else if (it.cond === 'timer') parts.push('1턴 ×1.0 → 9턴 이후 ×3.0');
+    else if (it.cond === 'lowhp') parts.push('HP가 낮을수록 ×1.0~2.5');
+    else if (it.cond === 'dark') parts.push('밤·어두운 지역 ×2.5');
+    else if (it.cond === 'sleep') parts.push('수면 ×2.5');
+    else if (it.cond === 'para') parts.push('마비 ×2.0');
+    else if (it.cond === 'friend') parts.push('기본 ×1.0 · 포획 후 친밀도 +14');
+    if (it.rareKind === 'lucky') parts.push('기본 ×1.2 · 희귀 개체 ×2.0');
+    if (it.rareKind === 'legend') parts.push('전설 ×2.5 · 그 외 ×1.0');
+    if (it.rareKind === 'aether') parts.push('희귀·영롱·환상 개체 ×2.5');
+    if (it.rareKind === 'star') parts.push('별빛 계열 전설·희귀 ×3.0');
+    return parts.join(' · ') || '기본 ×1.0';
+  }
+  function ballTableRow(k, v) {
+    return '<div class="kv"><span>' + k + '</span><b>' + v + '</b></div>';
+  }
+  function openBallDetail(id) {
+    const it = ITEMS[id];
+    if (!it) return;
+    hideSheets();
+    const st = ballDexState();
+    const have = bagHave(id);
+    const { body } = openSheet(it.name);
+    const top = el('div', 'infoCard');
+    top.style.textAlign = 'center';
+    const ico = el('div', '');
+    ico.style.display = 'flex'; ico.style.justifyContent = 'center';
+    ico.appendChild(ballIconCanvas(id, 96, false));
+    top.appendChild(ico);
+    top.insertAdjacentHTML('beforeend',
+      '<div style="text-align:center;font-size:1.15em;font-weight:700;margin-top:.1em">' + it.name + '</div>' +
+      '<div style="text-align:center;margin-top:.15em">' + ballGradeHtml(id, 'lg') + ' <span class="slBadge gray">' + ballCatName(ballCatOf(id)) + '</span> ' +
+      '<span class="slBadge ' + (have > 0 ? 'gold' : 'gray') + '">' + have + ' / ' + BALL_MAX + '</span></div>' +
+      '<div style="text-align:center;font-size:.78em;color:#5b6488;margin-top:.25em">' + (it.desc || '') + '</div>');
+    body.appendChild(top);
+
+    const info = el('div', 'infoCard');
+    const tier = (it.shopTier | 0);
+    const buyable = (it.price > 0);
+    info.innerHTML = '<b>포획 효과</b>' +
+      ballTableRow('분류', ballCatName(ballCatOf(id)) + ' 특화') +
+      ballTableRow('등급', it.ballGrade || '기본') +
+      ballTableRow('효과', ballEffectText(id)) +
+      ballTableRow('사용 조건', (BALL_WHEN_TEXT[it.icon] || (it.typeMatch ? '상대 속성이 맞을 때' : (it.envMatch ? '지역 지형이 맞을 때' : '조건 없음 (야생·전설 전투에서 사용)')))) +
+      ballTableRow('추천 상황', it.ballCat === 'rare' ? '희귀 개체·전설을 노릴 때 (일반 상대에게는 배율이 낮아요)' :
+        (it.ballCat === 'env' ? '해당 지형의 지역에서 사냥할 때' :
+        (it.ballCat === 'cond' ? '조건이 갖춰진 턴·상태에서' : (it.ballCat === 'type' ? '상대 속성이 맞을 때 가성비가 가장 좋아요' : '언제나 무난하게')))) +
+      ballTableRow('최종 확률 상한', '95% (마스터볼만 확정)') +
+      ballTableRow('판매가', buyable ? ('🪙 ' + ballSellPrice(id) + ' C / 개 (상점가의 40%)') : '판매 불가') +
+      ballTableRow('구매 가능', buyable ? (tier === 1 ? '기본 상점 (처음부터)' : (tier === 2 ? '중반 상점 — ' + shopTierNeedText(2) : '후반 상점 — ' + shopTierNeedText(3)) + ' · ' + Number(it.price).toLocaleString('ko-KR') + ' C') : '상점에서 팔지 않아요 (특별 획득 전용)') +
+      ballTableRow('획득 경로', it.hint || '—');
+    body.appendChild(info);
+
+    const rec = el('div', 'infoCard');
+    rec.innerHTML = '<b>📔 수집 기록</b>' +
+      ballTableRow('획득', (st.owned[id] || have > 0) ? ('획득 완료 · ' + (st.firstAt[id] ? dexFirstDate(st.firstAt[id]) : '기록 없음')) : '아직 없음') +
+      ballTableRow('던진 횟수', (st.used[id] | 0) + '회') +
+      ballTableRow('이 볼로 잡은 수', (function () {
+        let n = 0;
+        Object.keys(st.catchBy || {}).forEach(function (sid) { n += ((st.catchBy[sid] || {})[id] | 0); });
+        return n + '마리';
+      })()) +
+      ballTableRow('희귀·전설 포획', '희귀 ' + (st.rare[id] | 0) + ' · 전설 ' + (st.legend[id] | 0));
+    body.appendChild(rec);
+
+    if (buyable && have > 0) {
+      const sellCard = el('div', 'infoCard');
+      sellCard.innerHTML = '<b>판매</b><div class="slotNote">상점가의 40%로 되팔 수 있어요. 판매하면 되돌릴 수 없습니다.</div>';
+      const row = el('div', 'menuGrid');
+      const sp = ballSellPrice(id);
+      const b1 = el('button', 'menuBtn', '1개 · 🪙 ' + sp);
+      const bAll = el('button', 'menuBtn', '전부 ' + have + '개 · 🪙 ' + (sp * have));
+      b1.type = 'button'; bAll.type = 'button';
+      let armed1 = false, armedAll = false;
+      b1.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        if (!armed1) { armed1 = true; b1.textContent = '정말 판매 (1개)'; Sound.blip(); return; }
+        if (sellBall(id, 1)) openBallDetail(id);
+      });
+      bAll.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        if (!armedAll) { armedAll = true; bAll.textContent = '정말 판매 (전부)'; Sound.blip(); return; }
+        if (sellBall(id, have)) openBallDetail(id);
+      });
+      row.appendChild(b1); row.appendChild(bAll);
+      sellCard.appendChild(row);
+      body.appendChild(sellCard);
+    }
+
+    const g2 = el('div', 'menuGrid');
+    const dexB = el('button', 'menuBtn', '📔 볼 도감');
+    dexB.type = 'button';
+    dexB.addEventListener('click', function (ev) { ev.preventDefault(); Sound.blip(); openBallDex(); });
+    g2.appendChild(dexB);
+    body.appendChild(g2);
+
+    const back = el('button', 'menuBtn', '← 가방');
+    back.type = 'button';
+    back.style.width = '100%';
+    back.style.marginTop = '.3em';
+    back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openBag('ball'); });
+    body.appendChild(back);
   }
 
   /* v13 : 진화의 돌 사용 — 같은 속성의 최종 진화 직전 몬스터에게 쓴다 */
@@ -34218,6 +35020,13 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     });
     mkTab('special', '특별', SPECIAL_IDS.filter(function (id) { return Game.dex.caught[id]; }).length);
     body.appendChild(tabs);
+    /* v22.15 : 몬스터볼 수집 도감 바로가기 */
+    const bdRow = el('div', 'menuGrid');
+    const bdB = el('button', 'menuBtn hot', '📔 몬스터볼 도감 · ' + ballOwnedKinds() + ' / ' + BALL_ORDER.length + '종');
+    bdB.type = 'button';
+    bdB.addEventListener('click', function (ev) { ev.preventDefault(); Sound.ok(); openBallDex(); });
+    bdRow.appendChild(bdB);
+    body.appendChild(bdRow);
 
     const search = el('div', 'slSearch');
     search.innerHTML = '<span class="ic">🔍</span>';
@@ -34278,6 +35087,87 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       body.appendChild(card);
     });
     if (DexQuery) { try { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {} }
+  }
+
+  /* ============================================================
+     v22.15 STEP 18 : 몬스터볼 수집 도감 (30종)
+     - 획득한 볼은 아이콘·획득일·사용 횟수, 미획득은 실루엣 + 획득 힌트
+     ============================================================ */
+  let BallDexCat = 'all';
+  function openBallDex() {
+    hideSheets();
+    const st = ballDexState();
+    const total = BALL_ORDER.length;
+    const owned = BALL_ORDER.filter(function (id) { return st.owned[id] || bagHave(id) > 0; }).length;
+    const pct = total ? Math.round(owned / total * 100) : 0;
+    let rareSum = 0, legendSum = 0;
+    BALL_ORDER.forEach(function (id) { rareSum += (st.rare[id] | 0); legendSum += (st.legend[id] | 0); });
+    const { body } = openSheet('몬스터볼 도감');
+    const head = el('div', 'infoCard');
+    head.innerHTML =
+      '<div class="dexHead"><b>볼 수집 완성률</b><span class="dexPct">' + pct + '%</span></div>' +
+      '<div class="slProgress"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="slStatRow"><span>획득 <b>' + owned + '</b>/' + total + '</span><span>누적 포획 <b>' + (st.total | 0) + '</b></span>' +
+      '<span>희귀 <b>' + rareSum + '</b></span><span>전설 <b>' + legendSum + '</b></span></div>' +
+      '<div class="slotNote">기본 4 · 속성 10 · 환경 5 · 상황 7 · 희귀·전설 4 = <b>' + total + '종</b>. 미획득 볼은 실루엣과 함께 획득 힌트를 보여 줍니다.</div>';
+    body.appendChild(head);
+
+    const cats = el('div', 'slTabs');
+    BALL_CATS.forEach(function (c) {
+      const list = (c.key === 'all') ? BALL_ORDER : BALL_ORDER.filter(function (id) { return ballCatOf(id) === c.key; });
+      const have = list.filter(function (id) { return st.owned[id] || bagHave(id) > 0; }).length;
+      const b = el('button', 'slTab' + (BallDexCat === c.key ? ' on' : ''), c.icon + ' ' + c.name + '<span class="n">' + have + '/' + list.length + '</span>');
+      b.type = 'button';
+      b.addEventListener('click', function (ev) { ev.preventDefault(); BallDexCat = c.key; Sound.blip(); openBallDex(); });
+      cats.appendChild(b);
+    });
+    body.appendChild(cats);
+
+    const shown = BALL_ORDER.filter(function (id) { return BallDexCat === 'all' || ballCatOf(id) === BallDexCat; });
+    shown.forEach(function (id) {
+      const it = ITEMS[id];
+      const have = !!(st.owned[id] || bagHave(id) > 0);
+      const card = el('div', 'dexCard' + (have ? ' caught' : ' dim'));
+      const ico = el('div', 'ico');
+      ico.appendChild(ballIconCanvas(id, 46, !have));
+      card.appendChild(ico);
+      const sub = have
+        ? (ballCatName(ballCatOf(id)) + ' · 던짐 ' + (st.used[id] | 0) + '회 · 보유 ' + bagHave(id) + ' / ' + BALL_MAX)
+        : ('🔒 ' + (it.hint || '획득 경로 미확인'));
+      card.appendChild(el('div', 'main',
+        '<div class="no">' + ballCatName(ballCatOf(id)) + ' 특화 · ' + (it.ballGrade || '기본') + '</div>' +
+        '<div class="nm">' + (have ? it.name : '???') + ' ' + (have ? ballGradeHtml(id) : '') + '</div>' +
+        '<div class="sub">' + sub + '</div>'));
+      const right = el('div', 'right');
+      right.innerHTML = '<span class="slBadge ' + (have ? 'gold' : 'gray') + '">' + (have ? '획득' : '미획득') + '</span>' +
+        '<span class="slBadge ' + ((st.rare[id] | 0) > 0 ? 'purple' : 'gray') + '">희귀 ' + (st.rare[id] | 0) + '</span>' +
+        '<span class="slBadge ' + ((st.legend[id] | 0) > 0 ? 'gold' : 'gray') + '">전설 ' + (st.legend[id] | 0) + '</span>';
+      card.appendChild(right);
+      card.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        Sound.blip();
+        if (have) openBallDetail(id);
+        else say('', ['<b>아직 얻지 못한 볼</b>', it.hint || '획득 경로를 찾는 중이에요.'], null, { plain: true });
+      });
+      body.appendChild(card);
+    });
+
+    const g2 = el('div', 'menuGrid');
+    const monDex = el('button', 'menuBtn', '📕 몬스터 도감');
+    monDex.type = 'button';
+    monDex.addEventListener('click', function (ev) { ev.preventDefault(); Sound.blip(); openDex(); });
+    const bagB = el('button', 'menuBtn', '🎒 가방');
+    bagB.type = 'button';
+    bagB.addEventListener('click', function (ev) { ev.preventDefault(); Sound.blip(); openBag('ball'); });
+    g2.appendChild(monDex); g2.appendChild(bagB);
+    body.appendChild(g2);
+
+    const back = el('button', 'menuBtn', '← 메뉴');
+    back.type = 'button';
+    back.style.width = '100%';
+    back.style.marginTop = '.3em';
+    back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); openMenu(); });
+    body.appendChild(back);
   }
 
   function openDexDetail(id) {
@@ -34347,6 +35237,21 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       body.appendChild(wc);
     }
     try { body.appendChild(s10DexInfoCard(id)); } catch (e) {}
+    /* v22.15 STEP 18 : 포획 기록 — 어떤 볼로 잡았는지 · 누적 · 희귀/전설 */
+    try {
+      const stB = ballDexState();
+      const by = stB.catchBy[id] || {};
+      const ballIds = Object.keys(by).sort(function (a, b) { return (by[b] | 0) - (by[a] | 0); });
+      const recC = el('div', 'infoCard');
+      recC.innerHTML = '<b>🎯 포획 기록</b>' +
+        statLine('누적 포획', (stB.catchCount[id] | 0) + '마리') +
+        statLine('최초 포획', (Game.dex.firstCaught && Game.dex.firstCaught[id]) ? dexFirstDate(Game.dex.firstCaught[id]) : '아직 없음') +
+        statLine('최초로 쓴 볼', stB.firstBall[id] ? (ITEMS[stB.firstBall[id]] ? ITEMS[stB.firstBall[id]].name : stB.firstBall[id]) : '기록 없음') +
+        statLine('잡은 볼', ballIds.length ? ballIds.map(function (b) { return (ITEMS[b] ? ITEMS[b].name : b) + ' ×' + (by[b] | 0); }).join(' · ') : '기록 없음') +
+        statLine('희귀 개체 포획', (stB.rareBy[id] | 0) + '회') +
+        statLine('전설 포획', (stB.legendBy[id] | 0) + '회');
+      body.appendChild(recC);
+    } catch (eBR) {}
     const st = el('div', 'infoCard',
       statLine('HP', sp.base.hp) + statLine('공격', sp.base.atk) + statLine('방어', sp.base.def) + statLine('스피드', sp.base.spd) +
       statLine('등급', rarityOf(id).name + ' · ' + (RARITY_ORDER.indexOf(rarityKeyOf(id)) + 1) + '/6 (야생 출현 가중치 ' + rarityOf(id).weight.toFixed(2) + ')') +
@@ -34373,13 +35278,27 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
   }
 
   /* ---------------- 상점 ---------------- */
-  function openShop() {
-    hideSheets();
-    const { body } = openSheet('별빛 상점 · 🪙 ' + Game.coins + ' C');
-    body.appendChild(el('div', 'infoCard',
-      '<b>🛒 별빛 상점</b><div class="slotNote">아이템을 누르면 수량을 골라 살 수 있어요. 구매 전에 확인 창에서 한 번 더 확인합니다.</div>' +
-      '<div class="slStatRow"><span>보유 코인 <b>' + Game.coins + ' C</b></span><span>판매 품목 <b>' + ITEM_ORDER.filter(function (id) { return ITEMS[id] && ITEMS[id].price > 0; }).length + '</b></span></div>'));
-    ITEM_ORDER.forEach(id => {
+  /* ============================================================
+     v22.15 STEP 18 : 상점 — 진행도별 3단
+     · 기본 상점 : 몬스터볼 · 슈퍼볼 (+ 회복·도구·진화의 돌)
+     · 중반 상점 : 하이퍼볼 · 속성/환경 일부        (배지 3개 또는 제2장)
+     · 후반 상점 : 속성/환경 전체 · 상황 일부       (배지 6개 또는 제3장)
+     · 마스터볼·레전드볼·에테르볼·스타라이트볼은 상점에서 팔지 않는다 (특별 획득 전용)
+     ============================================================ */
+  function shopTierUnlocked(t) {
+    if (t <= 1) return true;
+    const ch = (Game.story && (Game.story.chapter | 0)) || 1;
+    if (t === 2) return Game.badges.length >= 3 || ch >= 2;
+    if (t === 3) return Game.badges.length >= 6 || ch >= 3;
+    return false;
+  }
+  function shopTierNeedText(t) {
+    if (t === 2) return '배지 3개 또는 제2장';
+    if (t === 3) return '배지 6개 또는 제3장';
+    return '';
+  }
+  function shopCardsFor(body, list, locked) {
+    list.forEach(function (id) {
       const it = ITEMS[id];
       if (!it || !(it.price > 0)) return;
       const owned = Game.bag[id] || 0;
@@ -34393,17 +35312,19 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       card.appendChild(ico);
       const ballFull = isBallId(id) && bagRoomOf(id) <= 0;
       card.appendChild(el('div', 'main',
-        '<div class="nm">' + it.name + (owned ? ' <span class="slBadge gray">보유 ' + owned + (isBallId(id) ? ' / ' + BALL_MAX : '') + '</span>' : '') + '</div>' +
-        '<div class="sub">' + (it.desc || '') + '</div>'));
+        '<div class="nm">' + it.name + (it.ballCat ? ' ' + ballGradeHtml(id) : '') +
+        (owned ? ' <span class="slBadge gray">보유 ' + owned + (isBallId(id) ? ' / ' + BALL_MAX : '') + '</span>' : '') + '</div>' +
+        '<div class="sub">' + (it.desc || '') + (locked ? ' <span style="color:#a33219">🔒 ' + shopTierNeedText(it.shopTier) + ' 해금</span>' : '') + '</div>'));
       const right = el('div', 'buy');
       right.appendChild(el('div', 'price', '🪙 ' + it.price + ' C'));
-      const buy = el('button', 'miniBtn' + (afford && !ballFull ? ' hot' : ''), ballFull ? '한도 999' : (afford ? '구매' : '코인 부족'));
+      const buy = el('button', 'miniBtn' + (afford && !ballFull && !locked ? ' hot' : ''), locked ? '🔒 잠김' : (ballFull ? '한도 999' : (afford ? '구매' : '코인 부족')));
       buy.type = 'button';
       buy.setAttribute('data-nonav', '');
-      buy.disabled = !afford || ballFull;
+      buy.disabled = !afford || ballFull || locked;
       if (ballFull) buy.title = it.name + '은(는) 최대 ' + BALL_MAX + '개까지 보유할 수 있어요';
       buy.addEventListener('click', function (ev) {
         ev.preventDefault(); ev.stopPropagation();
+        if (locked) { toast(it.name + '은(는) ' + shopTierNeedText(it.shopTier) + ' 부터 살 수 있어요'); Sound.cancel(); return; }
         if (Game.coins < it.price) { toast('코인이 부족해요'); Sound.cancel(); return; }
         Sound.blip();
         shopConfirm(id);
@@ -34412,20 +35333,59 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       card.appendChild(right);
       card.addEventListener('click', function (ev) {
         ev.preventDefault();
+        if (locked) { toast(it.name + '은(는) ' + shopTierNeedText(it.shopTier) + ' 부터 살 수 있어요'); Sound.cancel(); return; }
         if (isBallId(id) && bagRoomOf(id) <= 0) { toast(it.name + '은(는) 이미 최대 ' + BALL_MAX + '개예요'); Sound.cancel(); return; }
         if (Game.coins < it.price) { toast('코인이 부족해요'); Sound.cancel(); return; }
         Sound.blip();
         shopConfirm(id);
       });
+      if (locked) card.style.opacity = '.62';
       body.appendChild(card);
     });
+  }
+  function openShop() {
+    hideSheets();
+    const { body } = openSheet('별빛 상점 · 🪙 ' + Game.coins + ' C');
+    const ballPool = BALL_ORDER.filter(function (id) { return (ITEMS[id].shopTier | 0) > 0 && ITEMS[id].price > 0; });
+    body.appendChild(el('div', 'infoCard',
+      '<b>🛒 별빛 상점</b><div class="slotNote">볼은 진행도에 따라 세 단계로 열립니다. 아이템을 누르면 수량을 골라 살 수 있고, 구매 전에 한 번 더 확인합니다.</div>' +
+      '<div class="slStatRow"><span>보유 코인 <b>' + Game.coins + ' C</b></span><span>볼 <b>' + ballPool.length + '종</b></span><span>배지 <b>' + Game.badges.length + '/8</b></span></div>'));
+    /* 볼 도감 바로가기 */
+    const dexRow = el('div', 'menuGrid');
+    const dexB = el('button', 'menuBtn', '📔 몬스터볼 도감 · ' + ballOwnedKinds() + ' / ' + BALL_ORDER.length + '종');
+    dexB.type = 'button';
+    dexB.addEventListener('click', function (ev) { ev.preventDefault(); Sound.blip(); openBallDex(); });
+    dexRow.appendChild(dexB);
+    body.appendChild(dexRow);
+
+    [[1, '기본 상점', '처음부터 열려 있어요'], [2, '중반 상점', shopTierNeedText(2) + ' 해금'], [3, '후반 상점', shopTierNeedText(3) + ' 해금']].forEach(function (t) {
+      const tier = t[0];
+      const open = shopTierUnlocked(tier);
+      const list = ballPool.filter(function (id) { return (ITEMS[id].shopTier | 0) === tier; });
+      if (tier === 1) {
+        /* 기존 회복·도구·진화의 돌도 기본 상점에 그대로 둔다 */
+        ITEM_ORDER.forEach(function (id) {
+          const it = ITEMS[id];
+          if (!it || !(it.price > 0) || isBallId(id)) return;
+          if (list.indexOf(id) < 0) list.push(id);
+        });
+      }
+      if (!list.length) return;
+      const head = el('div', 'menuSectionTitle', (open ? '' : '🔒 ') + t[1] + ' · ' + t[2]);
+      body.appendChild(head);
+      shopCardsFor(body, list, !open);
+    });
+
+    const noSell = el('div', 'infoCard',
+      '<b>상점에서 팔지 않는 볼</b><div class="slotNote">마스터볼 · 레전드볼 · 에테르볼 · 스타라이트볼은 무제한 구매가 없습니다. 퀘스트·보스·무한탑 교환소·고대 수호자·희귀 던전·시즌 보상으로만 얻을 수 있어요.</div>');
+    body.appendChild(noSell);
+
     const back = el('button', 'menuBtn', '← 나가기');
     back.type = 'button'; back.style.width = '100%'; back.style.marginTop = '.3em';
-    back.addEventListener('click', (ev) => { ev.preventDefault(); Sound.cancel(); hideSheets(); });
+    back.addEventListener('click', function (ev) { ev.preventDefault(); Sound.cancel(); hideSheets(); });
     body.appendChild(back);
   }
-
-  /* ---------------- v10 : 상점 구매 확인 — v20 : 수량(− / +) 선택 ---------------- */
+    /* ---------------- v10 : 상점 구매 확인 — v20 : 수량(− / +) 선택 ---------------- */
   function shopMaxQty(itemId) {
     const it = ITEMS[itemId];
     if (!it || !(it.price > 0)) return 0;
@@ -36898,7 +37858,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
             '<button class="tbtn code" id="btnTitleSettings">⚙ 설정 · 소리 · 조작</button>' +
           '</div>' +
           summ +
-          '<div class="ver">v' + APP_VERSION + ' · STEP 17 안정화 · 몬스터볼 999<br>수중 10형태 · ' + SPECIES_IDS.length + '종 · 길안내 UI</div>' +
+          '<div class="ver">v' + APP_VERSION + ' · STEP 18 몬스터볼 30종 · 전략형 포획<br>속성·환경·상황 특화 · 볼 수집 도감</div>' +
         '</div>' +
       '</div>';
     const hero = t.querySelector('.titleHero');
@@ -39000,6 +39960,9 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
 
   const TOWER_SHOP = [
     { id: 'masterball', cost: 180, note: '어떤 몬스터든 반드시 담아내는 볼' },
+    /* v22.15 STEP 18 : 볼 도감 상위 볼 획득 경로 — 무한탑 교환소 */
+    { id: 'legendball', cost: 260, note: '전설에게 2.5배 — 전설 사냥 전용 볼' },
+    { id: 'aetherball', cost: 200, note: '희귀·영롱·환상 개체에게 2.5배' },
     { id: 'hyperball', cost: 30, note: '전설·최상위 포획용 볼' },
     { id: 'ppup', cost: 45, note: '기술의 최대 PP를 영구히 +1' },
     { id: 'ppaidmax', cost: 35, note: '기술의 PP를 최대까지 회복' },
@@ -39052,7 +40015,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
      ============================================================ */
   const DQ_DEFS = {
     d_kill: { name: '몬스터 처치', type: 'kill', goal: 8, desc: '몬스터 8마리 쓰러뜨리기', reward: { coins: 1200, items: { ppaid: 2 } } },
-    d_catch: { name: '포획의 손길', type: 'catch', goal: 3, desc: '몬스터 3마리 포획하기', reward: { coins: 1000, towerCoins: 3 } },
+    d_catch: { name: '포획의 손길', type: 'catch', goal: 3, desc: '몬스터 3마리 포획하기', reward: { coins: 1000, towerCoins: 3, items: { sleepball: 1 } } },
     d_visit: { name: '발길 닿는 곳', type: 'visit', goal: 3, desc: '서로 다른 지역 3곳 방문하기', reward: { coins: 900, items: { superpotion: 2 } } },
     d_trainer: { name: '트레이너 격파', type: 'trainer', goal: 2, desc: 'NPC 트레이너 2명 이기기', reward: { coins: 1500, items: { ppaidmax: 1 } } },
     d_level: { name: '함께 성장', type: 'level', goal: 3, desc: '파티 몬스터 레벨 합계 3 올리기', reward: { coins: 800, items: { ppup: 1 } } },
@@ -39064,9 +40027,9 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     w_tower10: { name: '무한탑 10층', type: 'tower', goal: 10, desc: '무한탑 10층 이상 돌파하기', reward: { coins: 5000, towerCoins: 10, items: { masterball: 1 } } },
     w_rare3: { name: '희귀 개체 3', type: 'rare', goal: 3, desc: '희귀 개체 3마리 포획하기', reward: { coins: 4000, items: { hyperball: 5 } } },
     w_legend1: { name: '전설과 조우', type: 'legend', goal: 1, desc: '전설의 몬스터 1마리 포획하기', reward: { coins: 6000, towerCoins: 15 } },
-    w_boss2: { name: '강적 격파', type: 'boss', goal: 2, desc: '체육관 관장·고대 수호자 2명 이기기', reward: { coins: 5000, items: { ppup: 2 } } },
+    w_boss2: { name: '강적 격파', type: 'boss', goal: 2, desc: '체육관 관장·고대 수호자 2명 이기기', reward: { coins: 5000, items: { ppup: 2, stunball: 1 } } },
     w_pvp1: { name: '우정의 승부', type: 'pvp', goal: 1, desc: '친구 대전 1회 치르기', reward: { coins: 3000, towerCoins: 5 } },
-    w_catch15: { name: '포획 주간', type: 'catch', goal: 15, desc: '몬스터 15마리 포획하기', reward: { coins: 4000, items: { superball: 10 } } },
+    w_catch15: { name: '포획 주간', type: 'catch', goal: 15, desc: '몬스터 15마리 포획하기', reward: { coins: 4000, items: { superball: 10, friendball: 1 } } },
     w_evolve3: { name: '성장 주간', type: 'evolve', goal: 3, desc: '몬스터 3마리 진화시키기', reward: { coins: 4500, items: { ppup: 1, treat: 2 } } }
   };
   function p4DayKey(d) {
@@ -40970,7 +41933,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '22.14';
+  const APP_VERSION = '22.15';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -41437,7 +42400,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       where: '신비의 땅 · 수호 성소', nav: 'grd_sky',
       cond: function () { return guardiansCleared() >= 4; },
       prog: function () { return '수호자의 인장 ' + guardiansCleared() + ' / 4'; },
-      reward: { coins: 10000, items: { masterball: 1, ppup: 1 } },
+      reward: { coins: 10000, items: { masterball: 1, ppup: 1, aetherball: 1 } },
       onDone: function () {
         return [
           ['bars', true],
@@ -41480,7 +42443,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       goal: '최종 성소의 제단에서 태초성황과 마주하기',
       where: '신비의 땅 · 최종 성소', nav: 'grd_final',
       cond: function () { return stFlag('finalDown'); },
-      reward: { coins: 20000, items: { masterball: 1, stone_dragon: 1 } },
+      reward: { coins: 20000, items: { masterball: 1, stone_dragon: 1, starlightball: 1 } },
       onDone: function () { return stEndingOps(); }
     }
   ];
@@ -43303,7 +44266,7 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
       feature: ['gureumtokki', 'byeolnalgae', 'cheonryong'],
       quests: [
         { id: 'sq_tower', name: '하늘의 탑', metric: 'tower', goal: 10, desc: '무한탑 10층 이상 돌파', reward: { coins: 4800, towerCoins: 12 } },
-        { id: 'sq_legend', name: '전설의 별', metric: 'legend', goal: 1, desc: '전설의 몬스터 1마리 포획', reward: { coins: 6000, items: { masterball: 1 } } },
+        { id: 'sq_legend', name: '전설의 별', metric: 'legend', goal: 1, desc: '전설의 몬스터 1마리 포획', reward: { coins: 6000, items: { masterball: 1, starlightball: 1 } } },
         { id: 'sq_catch', name: '별을 모아', metric: 'catch', goal: 10, desc: '축제 기간 몬스터 10마리 포획', reward: { coins: 4200, items: { hyperball: 3 } } }
       ]
     }
@@ -48663,6 +49626,12 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
         rew.coin = Math.round(rew.coin * 1.0);
       }
       const got = grant(rew);
+      /* v22.15 STEP 18 : 전설 난이도 던전 첫 클리어 — 에테르볼 1개 (평생 1회) */
+      if (first && p.df.id === 'legend' && !s.st.dgAether) {
+        s.st.dgAether = 1;
+        const gaAe = bagGrant('aetherball', 1);
+        if (gaAe.added > 0) got.push('에테르볼 ×1');
+      }
       run.cleared = 1;
       s.run = null;
       try { questEvent('boss', 1); questEvent('explore', 1); } catch (e) { }
@@ -49366,6 +50335,10 @@ body.big-screen #starter,body.big-screen #gender{justify-content:center;padding-
     Explore, S14D,
     /* v22.13 STEP 16 : 검증용 — 몬스터볼 999개 한도 */
     BALL_MAX, isBallId, itemMaxOf, bagHave, bagRoomOf, bagGrant, bagGrantMap, bagClampAll, shopMaxQty, bag: { grant: bagGrant, map: bagGrantMap, clamp: bagClampAll, room: bagRoomOf },
+    /* v22.15 STEP 18 : 검증용 — 몬스터볼 30종 · 전략형 포획 */
+    BALL_ORDER, BALL_CATS, BALL_ART, BALL_GLYPHS, BALL_MULT_CAP, ballCatOf, ballCatName, ballEnvTags, ballCtx, ballCatchInfo,
+    ballChance, ballRecommend, ballDexState, ballNoteCatch, ballNoteOwned, ballNoteThrow, ballSellPrice, sellBall, ballIconCanvas, ballAreaInfo,
+    ballPixel: pixelBallCanvas, openBallDetail, openBallDex, showBagMenu, showBallMenu, shopTierUnlocked, shopTierNeedText, ballEffectText,
     /* v22.12 STEP 15 : 검증용 — 수중 한정 특별 출현이 실제 후보에 드는지 확인 */
     S14_PICK: function () { try { return Explore.pick(); } catch (e) { return null; } },
     S14_POOL: function () { try { return Explore.pool().map(function (e) { return e.id; }); } catch (e) { return ['ERR:' + e.message]; } },
