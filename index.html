@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="몬스터 어드벤처">
 <meta name="format-detection" content="telephone=no">
-<meta name="ma-version" content="22.17">
+<meta name="ma-version" content="22.21">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>몬스터 어드벤처 - 별빛 섬의 수호자</title>
@@ -3383,6 +3383,125 @@ body.title-tight #title .liverow{ margin-top:.5em; }
 .expBarOuter::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
   background:repeating-linear-gradient(90deg,rgba(120,96,40,.24) 0 1px,rgba(0,0,0,0) 1px 6px);}
 @media (prefers-reduced-motion: reduce){#dialog::after{display:none;}}
+
+/* ============================================================
+   v22.21 : 단순·직관화 — 「지금 할 일」 1줄 · 퀘스트 3분류 · 메뉴 2단
+   ============================================================ */
+/* ── 필드 목표 「지금 할 일」 1줄 (스토리 트래커 자리) ── */
+#storyTracker{
+  left:.42em;top:3.2em;z-index:3;display:none;max-width:min(84%,22em);
+  font-size:.8em;line-height:1.2;pointer-events:auto;
+}
+#storyTracker.show{display:block;}
+#storyTracker .stLine{
+  display:flex;align-items:center;gap:.3em;
+  background:linear-gradient(180deg,rgba(255,252,236,.97),rgba(246,233,190,.97));
+  border:1.6px solid #b98a2a;border-radius:999px;
+  padding:.16em .26em .16em .5em;color:#3a2a04;
+  box-shadow:0 .16em 0 rgba(60,44,10,.26), inset 0 1px 0 #fff;
+}
+#storyTracker .stTag{flex:0 0 auto;font-size:.84em;font-weight:900;color:#8a6404;white-space:nowrap;}
+#storyTracker .stGoal{
+  flex:1 1 auto;min-width:0;font-size:1.02em;font-weight:800;color:#2b2205;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#storyTracker .stProg{flex:0 0 auto;font-style:normal;font-size:.82em;color:#6b4d10;white-space:nowrap;}
+#storyTracker .stNav{
+  flex:0 0 auto;font:inherit;font-size:.94em;line-height:1;font-weight:900;
+  border:1.4px solid #123d2c;background:#e6fbef;color:#0a5c3c;border-radius:999px;
+  min-width:2em;min-height:1.9em;padding:0 .3em;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+#storyTracker .stHide{
+  flex:0 0 auto;font:inherit;font-size:1em;line-height:1;font-weight:900;color:#6b4d10;
+  background:rgba(255,255,255,.62);border:1px solid #b98a2a;border-radius:999px;
+  width:1.8em;height:1.8em;padding:0;cursor:pointer;
+}
+@media (max-width:420px){ #storyTracker{font-size:.74em;max-width:88%;} }
+
+/* ── 온보딩 안내도 같은 자리·같은 1줄 모양 ── */
+#onbCard{
+  left:.42em;top:3.2em;bottom:auto;max-width:min(84%,22em);
+  display:none;padding:0;background:none;border:0;box-shadow:none;
+  font-size:.8em;line-height:1.2;align-items:stretch;
+}
+#onbCard.show{display:block;}
+#onbCard .onbLine{
+  display:flex;align-items:center;gap:.3em;
+  background:linear-gradient(180deg,rgba(234,244,255,.97),rgba(206,224,255,.97));
+  border:1.6px solid #2a4a86;border-radius:999px;
+  padding:.16em .26em .16em .5em;color:#0f2450;
+  box-shadow:0 .16em 0 rgba(20,32,80,.24), inset 0 1px 0 #fff;
+}
+#onbCard .onbTag{flex:0 0 auto;font-size:.84em;font-weight:900;color:#2a4a86;white-space:nowrap;}
+#onbCard .onbGoal{
+  flex:1 1 auto;min-width:0;font-size:1.02em;font-weight:800;color:#0f2450;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#onbCard .onbCnt{flex:0 0 auto;font-style:normal;font-size:.8em;color:#3f5e9c;white-space:nowrap;}
+#onbCard .onbNav{
+  flex:0 0 auto;font:inherit;font-size:.94em;line-height:1;font-weight:900;
+  border:1.4px solid #123d2c;background:#e6fbef;color:#0a5c3c;border-radius:999px;
+  min-width:2em;min-height:1.9em;padding:0 .3em;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+#onbCard .onbX{
+  flex:0 0 auto;font:inherit;font-size:1em;line-height:1;font-weight:900;color:#2a4a86;
+  background:rgba(255,255,255,.7);border:1px solid #2a4a86;border-radius:999px;
+  width:1.8em;height:1.8em;padding:0;margin:0;cursor:pointer;
+}
+@media (max-width:420px){ #onbCard{font-size:.74em;max-width:88%;} }
+
+/* ── 퀘스트 3분류 카드 ── */
+#sheet .qkSummary{
+  display:flex;gap:.3em;font-size:.74em;font-weight:800;color:#4a5680;
+  margin:.1em 0 .3em;
+}
+#sheet .qkSummary span{
+  flex:1 1 0;text-align:center;background:#fff;border:1px solid #c9d1e6;border-radius:999px;
+  padding:.24em .2em;
+}
+#sheet .qkSummary b{color:#2a49b4;}
+.qkCard{
+  background:#fff;border:1.6px solid rgba(30,46,104,.16);border-radius:12px;
+  padding:.42em .5em;margin:.3em 0;box-shadow:0 .1em 0 rgba(20,32,80,.08);
+}
+.qkCard .qkHead{display:flex;align-items:center;gap:.3em;flex-wrap:wrap;}
+.qkCard .qkHead b{font-size:.9em;color:#121b3d;line-height:1.25;}
+.qkCard .qkKind{
+  flex:0 0 auto;font-size:.6em;font-weight:900;color:#fff;border-radius:.35em;
+  padding:.12em .38em;letter-spacing:.02em;
+}
+.qkCard .qkHead .slBadge{font-size:.6em;padding:.04em .38em;margin-left:auto;}
+.qkCard .qkGoal{font-size:.79em;font-weight:700;color:#1b2a66;line-height:1.35;margin-top:.2em;}
+.qkCard .qkMeta{font-size:.72em;color:#5b6488;line-height:1.35;margin-top:.1em;}
+.qkCard .qkBtns{display:flex;flex-wrap:wrap;gap:.26em;margin-top:.34em;}
+.qkCard .qkBtns .qkB{
+  flex:1 1 45%;min-width:0;width:auto;margin:0;font-size:.76em;font-weight:800;
+  padding:.34em .3em;min-height:32px;border-radius:8px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.qkCard .qkBtns .qkB.hot{background:linear-gradient(180deg,#fff1bf,#f3cf72);border-color:#a8801f;color:#4a3204;}
+
+#sheet .qkReset{font-size:.72em;font-weight:700;color:#6b4d10;background:#fff7dd;
+  border:1px solid #e0c07a;border-radius:8px;padding:.22em .5em;margin:.1em 0 .34em;}
+/* ── 메뉴 2단 (핵심 / 더보기) ── */
+.menuMoreBtn{
+  display:flex;align-items:center;justify-content:center;gap:.4em;width:100%;
+  font:inherit;font-size:.84em;font-weight:800;color:#33406f;
+  background:linear-gradient(180deg,#ffffff,#e9eefb);border:1.5px dashed #8b98bd;
+  border-radius:12px;padding:.55em .4em;min-height:42px;margin-top:.15em;cursor:pointer;
+}
+.menuMoreBtn:active{transform:translateY(1px);}
+.menuMoreBtn .ar{font-size:.9em;color:#5b6488;}
+.menuFoot{display:flex;gap:.3em;margin-top:.4em;}
+.menuFoot .menuBtn{flex:1 1 0;font-size:.8em;padding:.42em .3em;}
+
+/* ── 전투 중 필드용 플로팅 버튼은 숨긴다 (전투 버튼 가림 방지) ── */
+#battleUI.show ~ #lifeBtn,#battleUI.show ~ #lifePrompt{display:none !important;}
+/* 필드 왼쪽 아래 버튼 자리 — 서로 겹치지 않게 한 줄로 */
+#portalBtn{left:9.75em;}
+@media (max-width:430px){ #portalBtn{left:9.35em;} }
 </style>
 </head>
 <body>
@@ -16242,7 +16361,7 @@ body.title-tight #title .liverow{ margin-top:.5em; }
   const SAVE_KEY_BACKUP = 'monster_adventure_starlight_backup';
   /* v22.0 : 세이브 형식 버전 — 구버전(MAV16 포함)은 migrateSave 가 기본값을 채워 올린다 */
   const SAVE_VERSION = 22;
-  const SAVE_BUILD = '22.20';
+  const SAVE_BUILD = '22.21';
   /* v13 : 파티 정원 — 기본 6마리, 최상급 가방을 사면 8마리 */
   const PARTY_CAP_BASE = 6;
   function partyCap() { return (Game.bag && Game.bag.headbag > 0) ? 8 : PARTY_CAP_BASE; }
@@ -32651,24 +32770,18 @@ body.title-tight #title .liverow{ margin-top:.5em; }
   /* ---------------- 메뉴 ---------------- */
   function openMenu() {
     const { body } = openSheet('메뉴');
-    const info = el('div', 'infoCard',
+    /* ── 프로필 한 줄 ── */
+    body.appendChild(el('div', 'infoCard',
       '<div class="menuProfileLine">' +
         '<span class="mpAva">🧑‍🚀</span>' +
         '<span class="mpTxt"><b>트레이너 ' + escHud(Game.name || '우진') + '</b>' +
         (titleEquippedName() ? ' <span class="slBadge gold">「' + escHud(titleEquippedName()) + '」</span>' : '') +
-        '<i>배지 ' + Game.badges.length + '/8 · 도감 ' + Object.keys(Game.dex.caught).length + '/' + SPECIES_IDS.length + ' · ' + fmtTime(Game.playtime) + '</i></span>' +
-        '<span class="mpCoin">🪙 ' + Game.coins + ' C</span>' +
-      '</div>' +
-      '<div class="slStatRow" style="margin-top:.3em">' +
-        '<span>트레이너 <b>' + (function () { const s = trainerStats(); return s.done + '/' + s.total; })() + '</b></span>' +
-        '<span>무한탑 <b>' + ((Game.towerBest || 0) > 0 ? Game.towerBest + '층' : '미도전') + '</b></span>' +
-        '<span>칭호 <b>' + (titleEquippedName() ? escHud(titleEquippedName()) : '없음') + '</b></span>' +
-      '</div>'
-    );
-    body.appendChild(info);
+        '<i>배지 ' + Game.badges.length + '/8 · 도감 ' + Object.keys(Game.dex.caught).length + '/' + SPECIES_IDS.length + '</i></span>' +
+        '<span class="mpCoin">🪙 ' + Number(Game.coins || 0).toLocaleString('ko-KR') + ' C</span>' +
+      '</div>'));
 
-    /* ── 주요 메뉴 7종 (브리프 지정) ── */
-    body.appendChild(el('div', 'menuSectionTitle', '주요 메뉴'));
+    /* ── 핵심 메뉴 8종 — 당장 플레이에 필요한 것만 크게 ── */
+    body.appendChild(el('div', 'menuSectionTitle', '플레이'));
     const quick = el('div', 'menuQuick');
     const qadd = function (icon, label, sub, fn, cls) {
       const b = el('button', 'quickBtn' + (cls ? ' ' + cls : ''),
@@ -32677,73 +32790,101 @@ body.title-tight #title .liverow{ margin-top:.5em; }
       b.addEventListener('click', function (ev) { ev.preventDefault(); Sound.ok(); fn(); });
       quick.appendChild(b);
     };
+    const doingN = (function () {
+      try {
+        return v5QuestItems().filter(function (x) { return qkCat(x.status) === 'doing'; }).length;
+      } catch (e) { return 0; }
+    })();
     qadd('🐾', '몬스터', '파티 · 보관함', function () { openParty({ reorder: false }); });
+    qadd('🎒', '가방', '아이템 · 볼', function () { openBag(); });
     qadd('📕', '도감', Object.keys(Game.dex.caught).length + '/' + SPECIES_IDS.length, function () { openDex(); });
-    qadd('🎒', '가방', '아이템', function () { openBag(); });
-    qadd('📜', '퀘스트', '진행 중', function () { openQuests(); });
+    qadd('📜', '퀘스트', doingN ? ('진행중 ' + doingN) : '시작전 · 진행중', function () { openQuests(doingN ? 'doing' : 'todo'); });
     qadd('🗺️', '지도', '월드맵 · 길찾기', function () { openWorldMap(); });
+    qadd('⚔️', '스킬 세팅', '기술 바꾸기', function () { openSkillSetting(); });
     qadd('🌐', '멀티플레이', '친구 · 파티', function () { openMultiHub(); }, 'hot');
-    qadd('🏕️', '캠프·생활', '낚시 · 채집 · 요리', function () { Life.openLifeHub(); }, 'hot');
-    qadd('⚙️', '설정', '소리 · 조작', function () { openSettings(); });
+    qadd('⚙️', '저장·설정', '소리 · 조작 · 코드', function () { openSettings(); });
     body.appendChild(quick);
-    /* v22.18 STEP 21 : 초보자 가이드 · 공지사항 · 플레이 기록 */
-    const s21row = el('div', 'menuGrid');
-    const s21add = function (label, fn) {
-      const b = el('button', 'menuBtn', label);
-      b.type = 'button';
-      b.addEventListener('click', function (ev) { ev.preventDefault(); Sound.ok(); fn(); });
-      s21row.appendChild(b);
-    };
-    s21add('📖 초보자 가이드', function () { openGuideBook(''); });
-    s21add('📢 공지사항', function () { openNotices(); });
-    s21add('📊 플레이 기록', function () { openPlayRecord(); });
-    s21add('🕹 조작 방법', function () { openHowTo(); });
-    body.appendChild(s21row);
 
-    /* ── 모험 ── */
-    body.appendChild(el('div', 'menuSectionTitle', '모험'));
-    const grid = el('div', 'menuGrid');
-    const add = (label, fn, cls) => {
-      const b = el('button', 'menuBtn' + (cls ? ' ' + cls : ''), label);
-      b.type = 'button';
-      b.addEventListener('click', (ev) => { ev.preventDefault(); Sound.ok(); fn(); });
-      grid.appendChild(b);
+    /* ── 더보기 : 한 번 눌러 펼치는 확장·부가 콘텐츠 ── */
+    const moreBox = el('div', 'menuMore');
+    const moreBtn = el('button', 'menuMoreBtn', '⋯ 더보기 <span class="ar">모험 · 생활 · 기록 · 안내</span> <span class="ar">▾</span>');
+    moreBtn.type = 'button';
+    moreBox.appendChild(moreBtn);
+    body.appendChild(moreBox);
+    let moreOpen = false;
+    const buildMore = function () {
+      if (moreOpen) return;
+      moreOpen = true;
+      Sound.blip();
+      moreBtn.innerHTML = '⋯ 더보기 <span class="ar">접기</span> <span class="ar">▴</span>';
+      const addGrid = function (title) {
+        moreBox.appendChild(el('div', 'menuSectionTitle', title));
+        const g = el('div', 'menuGrid');
+        moreBox.appendChild(g);
+        return g;
+      };
+      const add = function (grid) {
+        return function (label, fn) {
+          const b = el('button', 'menuBtn', label);
+          b.type = 'button';
+          b.addEventListener('click', function (ev) { ev.preventDefault(); Sound.ok(); fn(); });
+          grid.appendChild(b);
+        };
+      };
+      let g = addGrid('모험');
+      add(g)('📖 스토리', function () { if (window.__MA_STORY_OPEN) window.__MA_STORY_OPEN('main'); });
+      add(g)('🗼 무한탑', function () { openTower(); });
+      add(g)('🌟 시즌', function () { openS10Season(); });
+      add(g)('🏆 보스 재도전', function () { openS10BossHub(); });
+      add(g)('🧭 숨은 조각', function () { exploreSheet(); });
+      add(g)('🗺️ 탐험 기록', function () { Explore.openRecord(); });
+      add(g)('🌍 공동 이벤트', function () { Explore.openShared(); });
+      add(g)('🚀 빠른 이동', function () { openWarpList(); });
+      add(g)('🏍 탈것', function () { openRideMenu(); });
+
+      g = addGrid('생활 · 수집');
+      add(g)('🏕️ 캠프·생활', function () { Life.openLifeHub(); });
+      add(g)('🎯 몬스터볼 도감', function () { openBallDex(); });
+      add(g)('🎖 배지 케이스', function () { openBadges(); });
+      add(g)('🏅 업적·칭호', function () { openAchievements(); });
+      add(g)('🆔 프로필', function () { openS10Profile(); });
+
+      moreBox.appendChild(el('div', 'menuSectionTitle', '함께 · 기록'));
+      g = el('div', 'menuGrid menuLiveGrid');
+      moreBox.appendChild(g);
+      add(g)('🤝 길드', function () { openGuildPanel(); });
+      add(g)('🎮 친구 대전', function () { openPvpLobby(); });
+      add(g)('📈 전적·승률', function () { openRecordPanel(); });
+      add(g)('📊 랭킹', function () { openS10Ranking(); });
+      add(g)('📊 플레이 기록', function () { openPlayRecord(); });
+
+      g = addGrid('안내');
+      add(g)('📖 초보자 가이드', function () { openGuideBook(''); });
+      add(g)('📢 공지사항', function () { openNotices(); });
+      add(g)('🕹 조작 방법', function () { openHowTo(); });
+      add(g)('🧪 상성표', function () { openTypeChart(); });
+      add(g)('ℹ 이용 안내', function () { openInfoSheet(); });
+      add(g)('💾 지금 저장', function () { hideSheets(); setTimeout(function () { saveGame(false); }, 60); });
+
+      const foot = el('div', 'menuFoot');
+      const home = el('button', 'menuBtn', '🏠 타이틀로');
+      home.type = 'button';
+      home.addEventListener('click', function (ev) { ev.preventDefault(); confirmTitle(); });
+      foot.appendChild(home);
+      moreBox.appendChild(foot);
+      try { Nav.refreshSoon(); } catch (e) {}
     };
-    add('⚔ 스킬 세팅', () => openSkillSetting(), 'hot');
-    add('📖 스토리', () => { if (window.__MA_STORY_OPEN) window.__MA_STORY_OPEN('main'); }, 'hot');
-    add('🗼 무한탑', () => openTower());
-    add('🌟 시즌', () => openS10Season(), 'hot');
-    add('🏅 업적·칭호', () => openAchievements());
-    add('🆔 프로필', () => openS10Profile());
-    add('🏆 재도전 보스', () => openS10BossHub());
-    add('📊 랭킹', () => openS10Ranking());
-    add('🧭 숨은 조각', () => exploreSheet());
-    add('🗺️ 탐험 기록', () => Explore.openRecord(), 'hot');
-    add('🌍 공동 이벤트', () => Explore.openShared());
-    add('🚀 빠른 이동', () => openWarpList());
-    add('🏍 탈것', () => openRideMenu());
-    add('🎖 배지 케이스', () => openBadges());
-    add('🎯 몬스터볼 도감', () => openBallDex(), 'hot');
-    add('🧪 상성표', () => openTypeChart());
-    add('ℹ 이용 안내', () => openInfoSheet());
-    add('🤝 길드', () => openGuildPanel());
-    add('📈 전적·승률', () => openRecordPanel());
-    add('🎮 친구 대전', () => openPvpLobby());
-    add('💾 저장하기', () => {
-      hideSheets();
-      setTimeout(() => saveGame(false), 60);
+    moreBtn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      if (!moreOpen) { buildMore(); return; }
+      moreOpen = false;
+      Sound.cancel();
+      moreBtn.innerHTML = '⋯ 더보기 <span class="ar">모험 · 생활 · 기록 · 안내</span> <span class="ar">▾</span>';
+      Array.prototype.slice.call(moreBox.querySelectorAll('.menuSectionTitle,.menuGrid,.menuFoot')).forEach(function (n) { n.parentNode.removeChild(n); });
+      try { Nav.refreshSoon(); } catch (e) {}
     });
-    body.appendChild(grid);
 
-    const back = el('button', 'menuBtn', '🏠 타이틀로 돌아가기');
-    back.type = 'button';
-    back.style.marginTop = '.5em';
-    back.style.width = '100%';
-    back.addEventListener('click', (ev) => { ev.preventDefault(); confirmTitle(); });
-    body.appendChild(back);
-
-    const notes = el('div', 'emptyNote', 'A = 확인 / 상호작용 · B = 취소 · MENU = 메뉴');
-    body.appendChild(notes);
+    body.appendChild(el('div', 'emptyNote', '자동 저장됩니다 · A = 확인 / 상호작용 · B = 취소 · MENU = 메뉴'));
   }
 
   /* ============================================================
@@ -34900,7 +35041,7 @@ body.title-tight #title .liverow{ margin-top:.5em; }
     /* v22.17 STEP 20 : 모바일 · 화면 · 저장 안내 */
     const mob = el('div', 'infoCard',
       '<b>📱 모바일 · 화면</b>' +
-      '<div class="slotNote">버전 <b>v' + APP_VERSION + ' · STEP 25 스킬 습득 개선</b> · ' +
+      '<div class="slotNote">버전 <b>v' + APP_VERSION + ' · STEP 26 단순·직관화</b> · ' +
       (maIsKakao() ? '카카오톡 인앱' : (maIsStandalone() ? '홈 화면 앱' : '브라우저')) + ' · 화면 맞춤 <b>' +
       (document.body.getAttribute('data-ma-fit') || '1') + '</b>' +
       '<br>카카오톡 안에서는 하단 바 때문에 화면이 잘려 보일 수 있어, 실제로 보이는 영역에 맞춰 자동으로 줄입니다.</div>');
@@ -36112,40 +36253,194 @@ body.title-tight #title .liverow{ margin-top:.5em; }
     } catch (e) {}
     if (!any) body.appendChild(el('div', 'emptyNote', '아직 완료한 의뢰가 없어요.'));
   }
+  /* ============================================================
+     v22.21 : 퀘스트 3분류 — 시작전 · 진행중 · 완료
+     ─ 흩어져 있던 탭(메인·서브·일일·주간·전설·조건부·다시보기)을 3개로 통합
+     ─ 카드마다 작은 종류 배지 + 📍 길안내 + 📖 누구를 찾아가나 유지
+     ─ 퀘스트 정의·보상·수령 로직은 그대로 쓰고 노출 방식만 정리한다
+     ============================================================ */
+  const QK_KIND = {
+    '메인 의뢰': ['메인', '#2d4fbe'],
+    '메인·서브 의뢰': ['서브', '#4f8a3f'],
+    '전설 의뢰': ['전설', '#7a52c9'],
+    '조건부 전설': ['조건부', '#a05cc4'],
+    '일일 의뢰 (오늘)': ['일일', '#b07a10'],
+    '주간 의뢰 (이번 주)': ['주간', '#a05a1e'],
+    '숨은 의뢰': ['숨은', '#2f6fb0'],
+    '파티 전용 (2인)': ['파티', '#c23f74']
+  };
+  const QK_TABS = [['todo', '🕐 시작전'], ['doing', '▶ 진행중'], ['done', '✅ 완료']];
+  function qkCat(status) {
+    const v = String(status || '');
+    if (/완료|클리어/.test(v)) return 'done';
+    if (/진행 중|보고 가능|조우 가능|보상 수령 가능/.test(v)) return 'doing';
+    return 'todo';
+  }
+  function qkProgText(it) {
+    const id = String((it && it.id) || '');
+    try {
+      if (id.indexOf('daily:') === 0 || id.indexOf('weekly:') === 0) {
+        const key = id.slice(id.indexOf(':') + 1);
+        const store = id.indexOf('daily:') === 0 ? Game.daily : Game.weekly;
+        return p4BoardProgressText(store, key);
+      }
+      if (id.indexOf('main:') === 0) return questProgressText(id.slice(5));
+      if (id.indexOf('side:') === 0) {
+        const q = SIDE_QUEST_LIST.filter(function (x) { return 'side:' + x.id === id; })[0];
+        return q ? sideQuestProgress(q) : '';
+      }
+      if (id.indexOf('legend:') === 0) {
+        const q = LEGEND_QUESTS.filter(function (x) { return 'legend:' + x.id === id; })[0];
+        return q ? legendQuestProgress(q) : '';
+      }
+      if (id.indexOf('mission:') === 0) {
+        const m = LEGEND_MISSIONS.filter(function (x) { return 'mission:' + x.id === id; })[0];
+        return m ? (m.prog() + ' / ' + m.goal + ' ' + m.unit) : '';
+      }
+    } catch (e) {}
+    return '';
+  }
+  /* 카드 안 동작 버튼 — 종류별 수령·조우·제단 열기 (기존 함수 그대로) */
+  function qkActionBtn(it) {
+    const id = String((it && it.id) || '');
+    try {
+      if (id.indexOf('daily:') === 0 || id.indexOf('weekly:') === 0) {
+        const which = id.indexOf('daily:') === 0 ? 'daily' : 'weekly';
+        const key = id.slice(which.length + 1);
+        const store = which === 'daily' ? Game.daily : Game.weekly;
+        const def = (which === 'daily' ? DQ_DEFS : WQ_DEFS)[key];
+        if (store && def && !(store.claimed && store.claimed[key]) && p4BoardProg(store, key) >= def.goal) {
+          const b = el('button', 'qkB hot', '🎁 보상 받기');
+          b.type = 'button';
+          b.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            if (p4BoardClaim(store, key)) openQuests('doing');
+          });
+          return b;
+        }
+        return null;
+      }
+      if (id.indexOf('mission:') === 0) {
+        const m = LEGEND_MISSIONS.filter(function (x) { return 'mission:' + x.id === id; })[0];
+        if (m && m.cond() && !legendMissionCaught(m)) {
+          const b = el('button', 'qkB hot', '🌟 조우하기');
+          b.type = 'button';
+          b.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            hideSheets();
+            setTimeout(function () { summonLegendMission(m); }, 120);
+          });
+          return b;
+        }
+        return null;
+      }
+      if (id.indexOf('duo:') === 0) {
+        const k = id.slice(4);
+        const b = el('button', 'qkB hot', '⚔️ 제단 열기');
+        b.type = 'button';
+        b.addEventListener('click', function (ev) { ev.preventDefault(); openDuoSheet(k); });
+        return b;
+      }
+    } catch (e) {}
+    return null;
+  }
+  function qkCard(it) {
+    const kind = QK_KIND[it.group] || ['의뢰', '#5b6488'];
+    const cat = qkCat(it.status);
+    const stateCls = cat === 'done' ? 'green' : (cat === 'doing' ? 'gold' : 'gray');
+    const card = el('div', 'qkCard');
+    card.setAttribute('data-qid', it.id || '');
+    card.appendChild(el('div', 'qkHead',
+      '<span class="qkKind" style="background:' + kind[1] + '">' + kind[0] + '</span>' +
+      '<b>' + escHud(it.title) + '</b>' +
+      '<span class="slBadge ' + stateCls + '">' + escHud(it.status) + '</span>'));
+    card.appendChild(el('div', 'qkGoal', '▸ ' + escHud(it.goal || it.summary || '')));
+    let prog = qkProgText(it);
+    if (prog && (prog === it.status || /^시작 전$|^완료$/.test(prog))) prog = '';
+    card.appendChild(el('div', 'qkMeta',
+      '🙋 ' + escHud(it.giver || '—') + ' · 📍 ' + escHud(v5areaName(it.areaId)) +
+      (prog && cat !== 'done' ? ' · <b>' + escHud(prog) + '</b>' : '')));
+    if (cat !== 'done' && it.reward) card.appendChild(el('div', 'qkMeta', '🎁 ' + escHud(it.reward)));
+    const row = el('div', 'qkBtns');
+    const act = qkActionBtn(it);
+    if (act) row.appendChild(act);
+    try {
+      const lk = questLockInfo(it.navTo);
+      if (it.navTo && cat !== 'done' && !lk) {
+        const nb = el('button', 'qkB', '📍 길안내');
+        nb.type = 'button';
+        nb.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          hideSheets();
+          if (Game.mode !== 'field') { toast('필드로 나가면 길안내를 시작할 수 있어요 · ' + v5areaName(it.navTo)); Sound.cancel(); return; }
+          try { startNav(it.navTo); toast('📍 ' + v5areaName(it.navTo) + ' 까지 길안내를 켰어요'); } catch (e) {}
+          Sound.ok();
+        });
+        row.appendChild(nb);
+      } else if (lk) {
+        row.appendChild(el('span', 'qkMeta', '🔒 ' + escHud(lk[1] || lk[0])));
+      }
+    } catch (e) {}
+    try {
+      const mb = el('button', 'qkB', '📖 누구를 찾아가나');
+      mb.type = 'button';
+      mb.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        Sound.blip();
+        openQuestDetail(v5QuestById(it.id));
+      });
+      row.appendChild(mb);
+    } catch (e) {}
+    if (row.children.length) card.appendChild(row);
+    return card;
+  }
   function openQuests(tab) {
     hideSheets();
     const { body } = openSheet('의뢰');
-    const key = (tab === 'legend' || tab === 'daily' || tab === 'mission' || tab === 'review' ||
-      tab === 'main' || tab === 'sub' || tab === 'weekly' || tab === 'done') ? tab : 'main';
-    const changed = ensureQuestBoards();
-    const primary = [['main', '메인', '📖'], ['sub', '서브', '🧩'], ['daily', '일일', '📅'], ['weekly', '주간', '🗓️'], ['done', '완료', '✅']];
+    const items = v5QuestItems();
+    const groups = { todo: [], doing: [], done: [] };
+    items.forEach(function (it) { groups[qkCat(it.status)].push(it); });
+    const alias = { main: 'doing', sub: 'doing', daily: 'doing', weekly: 'doing', legend: 'doing', mission: 'doing', review: 'done', '': 'doing' };
+    const explicit = (tab === 'todo' || tab === 'doing' || tab === 'done');
+    let key = explicit ? tab : (alias[tab] || 'doing');
+    if (!explicit && !groups[key].length) key = groups.doing.length ? 'doing' : (groups.todo.length ? 'todo' : 'done');
+
     const bar = el('div', 'slTabs');
-    primary.forEach(function (t) {
-      const b = el('button', 'slTab' + (key === t[0] ? ' on' : ''), t[2] + ' ' + t[1]);
+    QK_TABS.forEach(function (t) {
+      const b = el('button', 'slTab' + (key === t[0] ? ' on' : ''), t[1] + '<span class="n">' + groups[t[0]].length + '</span>');
       b.type = 'button';
       b.addEventListener('click', function (ev) { ev.preventDefault(); Sound.blip(); openQuests(t[0]); });
       bar.appendChild(b);
     });
     body.appendChild(bar);
-    const more = el('div', 'slTabs');
-    [['legend', '전설 의뢰'], ['mission', '조건부 전설'], ['review', '다시보기']].forEach(function (t) {
-      const b = el('button', 'slTab' + (key === t[0] ? ' on' : ''), t[1]);
-      b.type = 'button';
-      b.addEventListener('click', function (ev) { ev.preventDefault(); Sound.blip(); openQuests(t[0]); });
-      more.appendChild(b);
-    });
-    body.appendChild(more);
+    /* v22.21 : 일일·주간 갱신 시각은 3분류에서도 한 줄로 유지한다 */
+    try {
+      const hasBoard = groups.todo.concat(groups.doing).some(function (x) { return /일일|주간/.test(x.group); });
+      if (hasBoard) body.appendChild(el('div', 'qkReset', '⏳ 갱신 · 일일 ' + s10HMS(s10NextDayReset()) + ' · 주간 ' + s10HMS(s10NextWeekReset())));
+    } catch (e) {}
 
-    if (changed && key === 'daily') body.appendChild(el('div', 'emptyNote', '새 일일·주간 의뢰가 갱신되었습니다.'));
+    const list = groups[key];
+    if (!list.length) {
+      body.appendChild(el('div', 'emptyNote', key === 'todo'
+        ? '지금 시작할 수 있는 의뢰가 없어요. 마을 사람에게 말을 걸면 새 의뢰가 열립니다.'
+        : (key === 'doing' ? '진행 중인 의뢰가 없어요. 시작전 탭에서 하나 골라 보세요.' : '아직 완료한 의뢰가 없어요.')));
+    } else {
+      list.forEach(function (it) { body.appendChild(qkCard(it)); });
+    }
+    body.appendChild(el('div', 'emptyNote',
+      '의뢰는 마을·숲에서 만나는 사람에게서 시작됩니다.' +
+      (key === 'done' ? ' 완료한 의뢰의 대화는 📖 누구를 찾아가나에서 다시 볼 수 있어요.' : '')));
 
-    if (key === 'review') { openQuestReview(); return; }
-    if (key === 'daily') s11Board(body, 'daily');
-    else if (key === 'weekly') s11Board(body, 'weekly');
-    else if (key === 'legend') p4RenderLegendQuests(body);
-    else if (key === 'mission') p4RenderLegendMissions(body);
-    else if (key === 'sub') s11SideQuestCards(body);
-    else if (key === 'done') s11DoneQuests(body);
-    else p4RenderMainSub(body);
+    const foot = el('div', 'menuFoot');
+    const rev = el('button', 'menuBtn', '📖 다시보기');
+    rev.type = 'button';
+    rev.addEventListener('click', function (ev) { ev.preventDefault(); Sound.blip(); openQuestReview(); });
+    foot.appendChild(rev);
+    const guide = el('button', 'menuBtn', '📘 초보자 가이드');
+    guide.type = 'button';
+    guide.addEventListener('click', function (ev) { ev.preventDefault(); Sound.blip(); openGuideBook('quest'); });
+    foot.appendChild(guide);
+    body.appendChild(foot);
 
     const back = el('button', 'menuBtn', '← 메뉴');
     back.type = 'button';
@@ -40029,7 +40324,7 @@ body.title-tight #title .liverow{ margin-top:.5em; }
             '<button class="tbtn code" id="btnFriend">🤝 친구 대전 · 방 코드 대전</button>' +
           '</div>' +
           summ +
-          '<div class="ver">v' + APP_VERSION + ' · <span class="rcTag">STEP 25 스킬 습득 개선</span></div>' +
+          '<div class="ver">v' + APP_VERSION + ' · <span class="rcTag">STEP 26 단순·직관화</span></div>' +
         '</div>' +
       '</div>';
     const hero = t.querySelector('.titleHero');
@@ -44251,7 +44546,7 @@ body.title-tight #title .liverow{ margin-top:.5em; }
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '22.20';
+  const APP_VERSION = '22.21';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -46145,72 +46440,107 @@ body.title-tight #title .liverow{ margin-top:.5em; }
     }
     return box;
   }
+  /* v22.21 : 목표 한 줄 문구 (긴 goal 을 그대로 쓰지 않고 쉬운 한 줄로) */
+  const ST_BRIEF = {
+    c1_1: '루나 박사에게 말 걸기',
+    c1_2: '이상 현상 3곳 조사하기',
+    c1_3: '배지 8개 모으고 사천왕 넘기',
+    c2_1: '여명항 등대지기 순임 만나기',
+    c2_2: '설원의 봉인 조사하기',
+    c2_3: '정글의 봉인 조사하기',
+    c2_4: '화산의 봉인 조사하기',
+    c2_5: '천공의 봉인 조사하기',
+    c2_6: '고대 수호자 4명 이기기',
+    c3_1: '별빛 파편 4개 모으기',
+    c3_2: '최종 성소 문 열기',
+    c3_3: '태초성황과 마주하기'
+  };
+  function maGoalTop() {
+    try {
+      const hud = document.getElementById('hud');
+      return ((hud ? hud.offsetHeight : 26) + 6) + 'px';
+    } catch (e) { return '3.2em'; }
+  }
   function stTrackerRefresh() {
     try {
       try { stSyncNpcs(); } catch (e) {}
       const box = stTracker();
       if (!box) return;
       const s = ST();
-      const show = !!(Game.started && Game.mode === 'field' && !Battle.active && s.tracker && !stPlaying());
+      let show = !!(Game.started && Game.mode === 'field' && !Battle.active && s.tracker && !stPlaying());
+      try { if (onbActive()) show = false; } catch (e) {}          /* 가이드 줄과 겹치지 않게 */
+      try { if (isDialogOpen() || sheetOpen()) show = false; } catch (e) {}
+      try { if (Game.nav && Game.nav.to) show = false; } catch (e) {}  /* 길안내 알약과 중복 방지 */
       box.classList.toggle('show', show);
-      if (show) {
-        try {
-          const hud = document.getElementById('hud');
-          const lb = document.getElementById('liveBadge');
-          let top = (hud ? hud.offsetHeight : 26) + 3;
-          if (lb && lb.classList.contains('show')) top += lb.offsetHeight + 2;
-          box.style.top = Math.round(top) + 'px';
-        } catch (e) {}
-      }
       if (!show) return;
+      try { box.style.top = maGoalTop(); } catch (e) {}
       const step = stCur();
-      let ch = stChapter();
-      let chDef = ST_CHAPTERS[ch - 1] || ST_CHAPTERS[0];
-      let head, goal, where, prog = '';
+      let text = '', nav = '', prog = '';
       if (s.end) {
-        head = '자유 탐험';
-        goal = '별이 돌아온 뒤의 모험 — 전설 · 숨은 의뢰 · 무한탑';
-        where = '전설 기록 ' + stLegendCount() + ' / 10 · 숨은 의뢰 ' + stHqDoneCount() + ' / 6';
+        text = '자유 탐험 · 전설 · 숨은 의뢰';
       } else if (!step) {
-        head = '자유 탐험';
-        goal = '모든 장을 마쳤습니다';
-        where = '';
+        text = '자유 탐험';
       } else {
-        head = '제' + step.ch + '장 · ' + (ST_CHAPTERS[step.ch - 1] || chDef).title;
-        goal = step.goal;
-        where = '📍 ' + step.where + (step.npcName ? ' · ' + step.npcName : '');
-        prog = (typeof step.prog === 'function') ? step.prog() : '';
+        text = ST_BRIEF[step.id] || step.goal;
+        nav = step.nav || '';
+        try { prog = (typeof step.prog === 'function') ? String(step.prog() || '') : ''; } catch (eProg) { prog = ''; }
+        if (prog.length > 18) prog = prog.slice(0, 17) + '…';
       }
       box.innerHTML = '';
-      const top = document.createElement('div');
-      top.className = 'stTop';
-      const b = document.createElement('b');
-      b.textContent = head;
-      top.appendChild(b);
+      const line = document.createElement('div');
+      line.className = 'stLine';
+      const tag = document.createElement('span');
+      tag.className = 'stTag';
+      tag.textContent = '🎯 지금 할 일';
+      line.appendChild(tag);
+      const g = document.createElement('b');
+      g.className = 'stGoal';
+      g.textContent = text;
+      g.title = '눌러서 스토리 · 전체 목표 보기';
+      line.appendChild(g);
+      if (prog) {
+        const p = document.createElement('i');
+        p.className = 'stProg';
+        p.textContent = prog;
+        line.appendChild(p);
+      }
+      if (nav) {
+        let locked = null;
+        try { locked = questLockInfo(nav); } catch (eLk) {}
+        if (!locked) {
+          const nb = document.createElement('button');
+          nb.type = 'button';
+          nb.className = 'stNav';
+          nb.textContent = '📍';
+          nb.setAttribute('aria-label', '길안내 · ' + (((typeof AREA_BY_ID !== 'undefined' && AREA_BY_ID[nav]) || {}).name || ''));
+          nb.addEventListener('click', function (ev) {
+            ev.preventDefault(); ev.stopPropagation();
+            hideSheets();
+            if (Game.mode !== 'field') { toast('필드로 나가면 길안내를 시작할 수 있어요'); Sound.cancel(); return; }
+            try { startNav(nav); toast('📍 ' + (((typeof AREA_BY_ID !== 'undefined' && AREA_BY_ID[nav]) || {}).name || '') + ' 까지 길안내를 켰어요'); } catch (eN) {}
+            Sound.ok();
+            stTrackerRefresh();
+          });
+          line.appendChild(nb);
+        }
+      }
       const hide = document.createElement('button');
       hide.type = 'button';
       hide.className = 'stHide';
-      hide.textContent = '–';
-      hide.title = '목표 표시 잠시 숨기기 (스토리에서 다시 켤 수 있어요)';
+      hide.textContent = '×';
+      hide.title = '목표 줄 숨기기 (스토리에서 다시 켤 수 있어요)';
+      hide.setAttribute('aria-label', '목표 줄 숨기기');
       hide.addEventListener('click', function (ev) {
-        ev.preventDefault();
-        ev.stopPropagation();
+        ev.preventDefault(); ev.stopPropagation();
         ST().tracker = false;
         saveGame(true);
         stTrackerRefresh();
       });
-      top.appendChild(hide);
-      box.appendChild(top);
-      const g = document.createElement('div');
-      g.className = 'stGoal';
-      g.textContent = '▸ ' + goal;
-      box.appendChild(g);
-      const meta = document.createElement('div');
-      meta.className = 'stMeta';
-      meta.textContent = where + (prog ? (where ? ' · ' : '') + prog : '');
-      box.appendChild(meta);
+      line.appendChild(hide);
+      box.appendChild(line);
       box.onclick = function (ev) {
-        if (ev && ev.target && ev.target.className === 'stHide') return;
+        const c = (ev && ev.target && ev.target.className) || '';
+        if (c === 'stHide' || c === 'stNav') return;
         ev.preventDefault();
         stOpen('main');
       };
@@ -52892,8 +53222,8 @@ body.title-tight #title .liverow{ margin-top:.5em; }
   /* ---------- 21-2. 신규 유저 온보딩 ---------- */
   var ONB_STEPS = [
     { id: 'world', ico: '🌏', t: '별빛 섬에 오신 걸 환영해요',
-      d: '별빛 섬은 마을과 길, 숲과 바다로 이어진 모험의 무대예요. 풀숲에서 야생 몬스터를 만나 몬스터볼로 잡아 친구로 만들고, 체육관 배지를 모아 사천왕과 챔피언에 도전합니다.',
-      tip: '이 안내는 처음 시작할 때만 나와요. 이미 플레이하던 세이브에는 나오지 않습니다.' },
+      d: '풀숲에서 몬스터를 잡아 친구로 만들고, 배지 8개를 모아 사천왕과 챔피언에 도전하는 모험이에요.',
+      tip: '처음 시작할 때만 나오는 안내예요.' },
     { id: 'move', ico: '🕹️', t: '먼저 걸어 보세요', goal: '3칸 이동하기', cnt: 'move', need: 3,
       d: '왼쪽 아래 방향키(▲▼◀▶) 또는 조이스틱을 끌어 이동해요. PC 에서는 키보드 방향키도 됩니다.',
       tip: '⇄ 버튼으로 방향키와 조이스틱을 바꿀 수 있어요.' },
@@ -53004,18 +53334,37 @@ body.title-tight #title .liverow{ margin-top:.5em; }
       try { if (sheetOpen()) show = false; } catch (e) { }
       try { if (typeof Battle !== 'undefined' && Battle && Battle.active) show = false; } catch (e) { }
       try { if ($('sheet') && $('sheet').classList.contains('show')) show = false; } catch (e) { }
+      /* v22.21 : 길안내 중에는 길안내 알약이 방향을 알려 주므로 목표 줄을 겹치지 않게 숨긴다 */
+      try { if (Game.nav && Game.nav.to) show = false; } catch (e) { }
     }
     c.classList.toggle('show', !!show);
     if (!show) { c.innerHTML = ''; return; }
     var st = cur.s;
     var prog = (st.cnt && st.need) ? ' · ' + Math.min(st.need, cur.o.cnt[st.cnt] | 0) + '/' + st.need : '';
     c.setAttribute('data-onb', st.id);
-    c.innerHTML = '<span class="onbIco">' + st.ico + '</span>' +
-      '<span class="onbTxt"><b>' + escHud(st.t) + '</b><i>가이드 ' + (cur.o.step + 1) + '/' + ONB_STEPS.length + prog + '</i></span>' +
-      '<button class="onbX" type="button" aria-label="가이드 안내 끄기">×</button>';
+    /* v22.21 : 3줄 카드 → 「지금 할 일」 1줄 (길안내 포함) */
+    var onbNav = (st.id === 'npc' || st.id === 'quest') ? 'starlight' : '';
+    try { c.style.top = maGoalTop(); } catch (e) {}
+    c.innerHTML = '<span class="onbLine">' +
+      '<span class="onbTag">' + st.ico + ' 가이드</span>' +
+      '<b class="onbGoal">' + escHud(st.goal || st.t) + '</b>' +
+      '<i class="onbCnt">' + (cur.o.step + 1) + '/' + ONB_STEPS.length + prog + '</i>' +
+      (onbNav ? '<button class="onbNav" type="button" aria-label="길안내">📍</button>' : '') +
+      '<button class="onbX" type="button" aria-label="가이드 안내 끄기">×</button></span>';
     c.onclick = function (ev) {
-      if (ev && ev.target && ev.target.className === 'onbX') {
-        ev.preventDefault(); ev.stopPropagation(); onbOff(); return;
+      var tg = ev && ev.target;
+      var cls = (tg && tg.className) || '';
+      if (cls === 'onbX') { ev.preventDefault(); ev.stopPropagation(); onbOff(); return; }
+      if (cls === 'onbNav') {
+        ev.preventDefault(); ev.stopPropagation();
+        try {
+          hideSheets();
+          if (Game.mode !== 'field') { toast('필드로 나가면 길안내를 시작할 수 있어요'); }
+          else { startNav(onbNav); toast('📍 ' + ((AREA_BY_ID[onbNav] || {}).name || '') + ' 까지 길안내를 켰어요'); }
+        } catch (eN) {}
+        Sound.ok();
+        onbRender();
+        return;
       }
       ev.preventDefault();
       onbDetail(false);
@@ -55271,7 +55620,7 @@ body.title-tight #title .liverow{ margin-top:.5em; }
         if (!s.classList.contains('show')) return;
         var head = s.querySelector('.sheetHead > span');
         if (!head || head.textContent.replace(/\s+/g, '') !== '메뉴') return;
-        var grid = s.querySelector('.menuGrid');
+        var grid = s.querySelector('.menuLiveGrid') || s.querySelector('.menuGrid');
         if (!grid || grid.querySelector('.menuLiveBtn')) return;
         var b = document.createElement('button');
         b.type = 'button';
