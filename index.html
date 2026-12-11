@@ -36396,7 +36396,7 @@ body.title-tight #title .liverow{ margin-top:.5em; }
   }
   function openQuests(tab) {
     hideSheets();
-    const { body } = openSheet('의뢰');
+    const { body } = openSheet('퀘스트');
     const items = v5QuestItems();
     const groups = { todo: [], doing: [], done: [] };
     items.forEach(function (it) { groups[qkCat(it.status)].push(it); });
@@ -36415,7 +36415,7 @@ body.title-tight #title .liverow{ margin-top:.5em; }
     body.appendChild(bar);
     /* v22.21 : 일일·주간 갱신 시각은 3분류에서도 한 줄로 유지한다 */
     try {
-      const hasBoard = groups.todo.concat(groups.doing).some(function (x) { return /일일|주간/.test(x.group); });
+      const hasBoard = key !== 'done' && groups.todo.concat(groups.doing).some(function (x) { return /일일|주간/.test(x.group); });
       if (hasBoard) body.appendChild(el('div', 'qkReset', '⏳ 갱신 · 일일 ' + s10HMS(s10NextDayReset()) + ' · 주간 ' + s10HMS(s10NextWeekReset())));
     } catch (e) {}
 
