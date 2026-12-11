@@ -16026,6 +16026,16 @@ body.title-tight #title .liverow{ margin-top:.5em; }
   const FIELD_ZOOM = 2;   // 야외·실내 공통 확대 배율 (캐릭터가 크고 또렷하게)
   let fade = { alpha: 0, dir: 0, after: null };
   let viewW = W, viewH = H;
+  /* v22.19 : 프레임이 무거우면 바이옴 입자·장식 밀도를 스스로 낮춘다 (60fps 목표 유지) */
+  let GFX_LITE = false, GFX_WIN_T = 0, GFX_WIN_N = 0;
+  function gfxProbe(dt) {
+    if (GFX_LITE || !(dt > 0)) return;
+    GFX_WIN_T += dt; GFX_WIN_N++;
+    if (GFX_WIN_T < 1.3) return;
+    const f = GFX_WIN_N / GFX_WIN_T;
+    GFX_WIN_T = 0; GFX_WIN_N = 0;
+    if (f < 50) GFX_LITE = true;   /* 1.3초 평균이 50fps 아래면 입자·장식을 줄인다 */
+  }
   /* v22.3 : 스토리 연출용 카메라 — 배율과 초점을 잠시 바꾼다 (평소엔 FIELD_ZOOM) */
   let fieldZoom = FIELD_ZOOM;
   let fieldFocus = null;
@@ -21564,138 +21574,226 @@ body.title-tight #title .liverow{ margin-top:.5em; }
   /* ============================================================
      22-A. 지면 재질 — 바이옴마다 타일 위에 얹는 결
      ============================================================ */
+  /* v22.19 : 지면 재질을 맵 단위 오프스크린 캔버스에 한 번만 굽고,
+     매 프레임에는 drawImage 한 번 + 물가의 움직이는 결만 다시 그린다. */
+  const _matCache = {}, _matOrder = [];
+  function sceneryTileSkip(t) {
+    return t === '~' || t === 'X' || t === 'W' || t === 'V' || t === 'c' || t === 't' || t === 'b' ||
+      t === 'B' || t === 'v' || t === 'k' || t === 'p' || t === 'l' || t === 'm' || t === 'D' || t === 'w';
+  }
+  function paintBiomeLand(g, b, m, x, y, dx, dy) {
+    const hh = bh2(x, y, 11);
+    if (b === 'snow') {
+      g.fillStyle = 'rgba(232,246,255,.19)'; g.fillRect(dx, dy, TS, TS);
+      if (hh % 3 === 0) {
+        g.fillStyle = 'rgba(255,255,255,.55)';
+        g.fillRect(dx + 1 + (hh >> 3) % 10, dy + 3 + (hh >> 6) % 10, 4, 1);
+      }
+      if (hh % 5 === 0) {
+        g.fillStyle = 'rgba(176,214,238,.42)';
+        g.fillRect(dx + 1 + (hh >> 5) % 9, dy + 11 + (hh >> 9) % 3, 5, 1);
+      }
+      if (hh % 17 === 0) {
+        g.fillStyle = 'rgba(255,255,255,.95)';
+        g.fillRect(dx + 3 + (hh >> 2) % 10, dy + 4 + (hh >> 4) % 8, 1, 1);
+        g.fillStyle = 'rgba(200,240,255,.8)';
+        g.fillRect(dx + 2, dy + 5 + (hh >> 4) % 8, 1, 1);
+      }
+    } else if (b === 'volcano') {
+      g.fillStyle = 'rgba(52,18,10,.11)'; g.fillRect(dx, dy, TS, TS);
+      if (hh % 3 === 0) {
+        g.fillStyle = 'rgba(28,22,18,.38)';
+        g.fillRect(dx + 2 + (hh >> 3) % 10, dy + 3 + (hh >> 5) % 9, 2, 2);
+      }
+      if (hh % 9 === 0) {
+        const cx = dx + 3 + (hh >> 4) % 9, cy = dy + 4 + (hh >> 8) % 8;
+        g.fillStyle = 'rgba(255,116,38,.80)';
+        g.fillRect(cx, cy, 1, 3); g.fillRect(cx + 1, cy + 2, 1, 1); g.fillRect(cx - 1, cy + 1, 1, 1);
+        g.fillStyle = 'rgba(255,222,150,.95)'; g.fillRect(cx, cy, 1, 1);
+      }
+      if (hh % 23 === 0) {
+        g.fillStyle = 'rgba(96,70,62,.55)';
+        g.fillRect(dx + 4 + (hh >> 3) % 8, dy + 6 + (hh >> 6) % 6, 3, 1);
+      }
+    } else if (b === 'jungle') {
+      g.fillStyle = 'rgba(16,64,26,.10)'; g.fillRect(dx, dy, TS, TS);
+      if (hh % 3 === 0) {
+        g.fillStyle = 'rgba(28,96,40,.34)';
+        g.fillRect(dx + 2 + (hh >> 3) % 8, dy + 8 + (hh >> 6) % 4, 3, 2);
+        g.fillStyle = 'rgba(96,168,74,.30)';
+        g.fillRect(dx + 3 + (hh >> 3) % 8, dy + 8 + (hh >> 6) % 4, 1, 1);
+      }
+      if (hh % 5 === 0) {
+        g.fillStyle = 'rgba(124,98,48,.45)';
+        g.fillRect(dx + 1 + (hh >> 4) % 11, dy + 2 + (hh >> 7) % 11, 2, 1);
+        g.fillStyle = 'rgba(80,62,30,.35)';
+        g.fillRect(dx + 2 + (hh >> 4) % 11, dy + 3 + (hh >> 7) % 11, 1, 1);
+      }
+      if (hh % 23 === 0) {
+        const lx = dx + 3 + (hh >> 3) % 8, ly = dy + 4 + (hh >> 6) % 7;
+        g.fillStyle = 'rgba(24,88,38,.72)';
+        g.fillRect(lx, ly, 4, 2); g.fillRect(lx + 1, ly - 1, 2, 1);
+        g.fillStyle = 'rgba(58,132,56,.55)'; g.fillRect(lx + 1, ly, 2, 1);
+      }
+      if (tileAt(m, x, y - 1) === 'T' && hh % 3 !== 1) {
+        g.fillStyle = 'rgba(34,88,40,.70)';
+        g.fillRect(dx + 2 + (hh >> 5) % 12, dy, 1, 3 + (hh >> 7) % 3);
+        g.fillStyle = 'rgba(90,170,80,.55)';
+        g.fillRect(dx + 2 + (hh >> 5) % 12, dy, 1, 1);
+      }
+    } else if (b === 'sky') {
+      g.fillStyle = 'rgba(214,236,255,.12)'; g.fillRect(dx, dy, TS, TS);
+      if (hh % 4 === 0) {
+        const cx = dx + 2 + (hh >> 3) % 9, cy = dy + 4 + (hh >> 6) % 8;
+        const hgt = 1 + (hh >> 9) % 2;
+        g.fillStyle = 'rgba(255,255,255,.62)';
+        g.fillRect(cx, cy, 4, hgt); g.fillRect(cx + 1, cy - 1, 2, 1);
+        g.fillStyle = 'rgba(176,208,240,.38)';
+        g.fillRect(cx + 1, cy + hgt, 3, 1);
+      }
+      if (hh % 11 === 0) {
+        g.fillStyle = 'rgba(255,255,255,.85)';
+        g.fillRect(dx + 4 + (hh >> 3) % 8, dy + 3 + (hh >> 5) % 9, 1, 1);
+      }
+    } else if (b === 'sea') {
+      const isW = (qx, qy) => tileAt(m, qx, qy) === '~';
+      let near = 9;
+      for (let k = 1; k <= 2; k++) {
+        if (isW(x + k, y) || isW(x - k, y) || isW(x, y + k) || isW(x, y - k)) { near = k; break; }
+      }
+      if (near > 2) return;
+      g.fillStyle = 'rgba(238,224,180,.58)'; g.fillRect(dx, dy, TS, TS);
+      g.fillStyle = 'rgba(220,204,158,.55)';
+      g.fillRect(dx + 1 + (hh >> 3) % 11, dy + 3 + (hh >> 6) % 9, 2, 1);
+      g.fillStyle = 'rgba(255,246,214,.55)';
+      g.fillRect(dx + 2 + (hh >> 4) % 9, dy + 9 + (hh >> 7) % 4, 3, 1);
+      if (hh % 41 === 0) {
+        g.fillStyle = 'rgba(250,238,206,.95)';
+        g.fillRect(dx + 4 + (hh >> 3) % 7, dy + 5 + (hh >> 6) % 6, 2, 2);
+      }
+    } else if (b === 'abyss') {
+      g.fillStyle = 'rgba(4,22,58,.30)'; g.fillRect(dx, dy, TS, TS);
+      if (hh % 7 === 0) {
+        g.fillStyle = 'rgba(96,232,255,.30)';
+        g.fillRect(dx + 3 + (hh >> 3) % 9, dy + 5 + (hh >> 6) % 7, 1, 1);
+        g.fillStyle = 'rgba(180,250,255,.55)';
+        g.fillRect(dx + 3 + (hh >> 3) % 9, dy + 5 + (hh >> 6) % 7, 1, 1);
+      }
+      if (hh % 13 === 0) {
+        g.fillStyle = 'rgba(60,180,210,.18)';
+        g.fillRect(dx + 2 + (hh >> 4) % 8, dy + 2 + (hh >> 7) % 8, 4, 1);
+      }
+    } else if (b === 'cave') {
+      g.fillStyle = 'rgba(10,10,26,.15)'; g.fillRect(dx, dy, TS, TS);
+      if (hh % 4 === 0) {
+        g.fillStyle = 'rgba(150,144,120,.30)';
+        g.fillRect(dx + 2 + (hh >> 3) % 10, dy + 3 + (hh >> 6) % 9, 1, 1);
+        g.fillRect(dx + 4 + (hh >> 5) % 8, dy + 5 + (hh >> 8) % 7, 1, 1);
+      }
+      if (hh % 13 === 0) {
+        const px2 = dx + 3 + (hh >> 3) % 7, py2 = dy + 6 + (hh >> 6) % 5;
+        g.fillStyle = 'rgba(18,40,56,.55)';
+        g.fillRect(px2, py2, 4, 2); g.fillRect(px2 + 1, py2 - 1, 2, 1);
+        g.fillStyle = 'rgba(180,220,240,.45)';
+        g.fillRect(px2 + 1, py2, 2, 1);
+      }
+      if (tileAt(m, x, y) === 'C' && hh % 2 === 0) {
+        g.fillStyle = 'rgba(70,120,80,.28)';
+        g.fillRect(dx + 1, dy + 12, 4, 1);
+      }
+    } else {
+      g.fillStyle = 'rgba(18,34,82,.10)'; g.fillRect(dx, dy, TS, TS);
+      if (hh % 4 === 0) {
+        g.fillStyle = 'rgba(180,236,255,.45)';
+        g.fillRect(dx + 2 + (hh >> 3) % 11, dy + 4 + (hh >> 6) % 8, 1, 2);
+      }
+      if (hh % 27 === 0) {
+        const sx = dx + 4 + (hh >> 3) % 8, sy = dy + 5 + (hh >> 6) % 7;
+        g.fillStyle = 'rgba(255,244,178,.95)'; g.fillRect(sx, sy, 1, 3); g.fillRect(sx - 1, sy + 1, 3, 1);
+        g.fillStyle = 'rgba(255,255,240,.95)'; g.fillRect(sx, sy + 1, 1, 1);
+      }
+    }
+  }
+  function paintBiomeWater(g, b, m, x, y, dx, dy) {
+    const hh = bh2(x, y, 11);
+    if (b === 'snow') {
+      if (hh % 5 === 0) {
+        g.fillStyle = 'rgba(255,255,255,.55)';
+        g.fillRect(dx + 3 + hh % 8, dy + 5, 4, 1);
+        g.fillStyle = 'rgba(150,206,236,.55)';
+        g.fillRect(dx + 2 + hh % 8, dy + 6, 5, 1);
+      }
+      if (hh % 9 === 0) {
+        g.fillStyle = 'rgba(206,238,255,.75)';
+        g.fillRect(dx + 4 + (hh >> 4) % 7, dy + 3 + (hh >> 7) % 8, 1, 3);
+        g.fillRect(dx + 5 + (hh >> 4) % 7, dy + 5 + (hh >> 7) % 8, 2, 1);
+      }
+    } else if (b === 'volcano') {
+      g.fillStyle = 'rgba(255,120,40,.10)'; g.fillRect(dx, dy, TS, TS);
+    } else if (b === 'sky') {
+      g.fillStyle = 'rgba(226,242,255,.35)'; g.fillRect(dx, dy, TS, TS);
+      const wv = Math.sin(tNow / 900 + x * 0.7 + y * 1.1) * 2;
+      g.fillStyle = 'rgba(255,255,255,.55)';
+      g.fillRect(dx + 2 + (hh % 8) + Math.round(wv), dy + 6 + (hh >> 4) % 5, 5, 1);
+    } else if (b === 'abyss') {
+      g.fillStyle = 'rgba(4,20,58,.20)'; g.fillRect(dx, dy, TS, TS);
+      if (hh % 4 === 0) {
+        const ph = (tNow / 2400 + (hh % 100) / 100) % 1;
+        g.fillStyle = 'rgba(150,246,255,' + (0.16 * Math.sin(ph * Math.PI)).toFixed(2) + ')';
+        g.fillRect(dx + (hh >> 3) % 13, dy + 12 - ph * 10, 1, 3);
+      }
+    } else if (b === 'cave') {
+      g.fillStyle = 'rgba(8,26,44,.26)'; g.fillRect(dx, dy, TS, TS);
+    } else if (b === 'jungle') {
+      g.fillStyle = 'rgba(16,78,52,.16)'; g.fillRect(dx, dy, TS, TS);
+    } else if (b === 'starlight') {
+      if (hh % 9 === 0) {
+        const tw = 0.35 + 0.55 * Math.abs(Math.sin(tNow / 1100 + hh));
+        g.fillStyle = 'rgba(255,250,214,' + tw.toFixed(2) + ')';
+        g.fillRect(dx + 2 + (hh >> 3) % 11, dy + 2 + (hh >> 6) % 11, 1, 1);
+      }
+    }
+  }
+  function biomeMatOf(m, b) {
+    const key = m.id + '|' + b + '|' + String(m.theme || '');
+    const hit = _matCache[key];
+    if (hit) return hit;
+    const cv = mkCanvas(Math.max(16, m.w * TS), Math.max(16, m.h * TS));
+    const cg = cv.getContext('2d');
+    cg.imageSmoothingEnabled = false;
+    for (let y = 0; y < m.h; y++) {
+      for (let x = 0; x < m.w; x++) {
+        const t = tileAt(m, x, y);
+        if (sceneryTileSkip(t)) continue;
+        paintBiomeLand(cg, b, m, x, y, x * TS, y * TS);
+      }
+    }
+    _matCache[key] = cv;
+    _matOrder.push(key);
+    while (_matOrder.length > 4) { delete _matCache[_matOrder.shift()]; }
+    return cv;
+  }
   function drawBiomeGround(g, m) {
     if (!m || m.indoor) return;
     const b = biomeCacheOf(m);
+    /* 1) 구운 지면 재질 한 장 */
+    const cv = biomeMatOf(m, b);
+    g.drawImage(cv, -Math.round(cam.x), -Math.round(cam.y));
+    /* 2) 물가의 움직이는 결만 매 프레임 */
     const x0 = Math.floor(cam.x / TS) - 1, x1 = Math.ceil((cam.x + viewW) / TS) + 1;
     const y0 = Math.floor(cam.y / TS) - 1, y1 = Math.ceil((cam.y + viewH) / TS) + 1;
     const isW = (x, y) => tileAt(m, x, y) === '~';
     for (let y = y0; y <= y1; y++) {
       for (let x = x0; x <= x1; x++) {
         const t = tileAt(m, x, y);
-        if (t === 'X' || t === 'W' || t === 'V' || t === 'c' || t === 't' || t === 'b' || t === 'B' ||
-            t === 'v' || t === 'k' || t === 'p' || t === 'l' || t === 'm' || t === 'D' || t === 'w') continue;
+        if (t === 'X') continue;
         const dx = Math.round(x * TS - cam.x), dy = Math.round(y * TS - cam.y);
-        const hh = bh2(x, y, 11);
-        if (b === 'snow') {
-          if (t === '~') {
-            /* 얼어붙은 수면 : 결빙 균열 + 눈 턱 */
-            if (hh % 5 === 0) {
-              g.fillStyle = 'rgba(255,255,255,.55)';
-              g.fillRect(dx + 3 + hh % 8, dy + 5, 4, 1);
-              g.fillStyle = 'rgba(150,206,236,.55)';
-              g.fillRect(dx + 2 + hh % 8, dy + 6, 5, 1);
-            }
-            if (hh % 9 === 0) {
-              g.fillStyle = 'rgba(206,238,255,.75)';
-              g.fillRect(dx + 4 + (hh >> 4) % 7, dy + 3 + (hh >> 7) % 8, 1, 3);
-              g.fillRect(dx + 5 + (hh >> 4) % 7, dy + 5 + (hh >> 7) % 8, 2, 1);
-            }
-            continue;
-          }
-          g.fillStyle = 'rgba(232,246,255,.19)'; g.fillRect(dx, dy, TS, TS);
-          if (hh % 3 === 0) {
-            g.fillStyle = 'rgba(255,255,255,.55)';
-            g.fillRect(dx + 1 + (hh >> 3) % 10, dy + 3 + (hh >> 6) % 10, 4, 1);
-          }
-          if (hh % 5 === 0) {
-            g.fillStyle = 'rgba(176,214,238,.42)';
-            g.fillRect(dx + 1 + (hh >> 5) % 9, dy + 11 + (hh >> 9) % 3, 5, 1);
-          }
-          if (hh % 17 === 0) {
-            g.fillStyle = 'rgba(255,255,255,.95)';
-            g.fillRect(dx + 3 + (hh >> 2) % 10, dy + 4 + (hh >> 4) % 8, 1, 1);
-            g.fillStyle = 'rgba(200,240,255,.8)';
-            g.fillRect(dx + 2, dy + 5 + (hh >> 4) % 8, 1, 1);
-          }
-        } else if (b === 'volcano') {
-          if (t === '~') {
-            /* 뜨거운 물 : 김이 오르는 자리 */
-            g.fillStyle = 'rgba(255,120,40,.10)'; g.fillRect(dx, dy, TS, TS);
-            continue;
-          }
-          g.fillStyle = 'rgba(52,18,10,.11)'; g.fillRect(dx, dy, TS, TS);
-          if (hh % 3 === 0) {
-            g.fillStyle = 'rgba(28,22,18,.38)';
-            g.fillRect(dx + 2 + (hh >> 3) % 10, dy + 3 + (hh >> 5) % 9, 2, 2);
-          }
-          if (hh % 9 === 0) {
-            const cx = dx + 3 + (hh >> 4) % 9, cy = dy + 4 + (hh >> 8) % 8;
-            g.fillStyle = 'rgba(255,116,38,.80)';
-            g.fillRect(cx, cy, 1, 3); g.fillRect(cx + 1, cy + 2, 1, 1); g.fillRect(cx - 1, cy + 1, 1, 1);
-            g.fillStyle = 'rgba(255,222,150,.95)'; g.fillRect(cx, cy, 1, 1);
-          }
-          if (hh % 23 === 0) {
-            g.fillStyle = 'rgba(96,70,62,.55)';
-            g.fillRect(dx + 4 + (hh >> 3) % 8, dy + 6 + (hh >> 6) % 6, 3, 1);
-          }
-        } else if (b === 'jungle') {
-          if (t === '~') {
-            g.fillStyle = 'rgba(16,78,52,.16)'; g.fillRect(dx, dy, TS, TS);
-            continue;
-          }
-          g.fillStyle = 'rgba(16,64,26,.10)'; g.fillRect(dx, dy, TS, TS);
-          if (hh % 3 === 0) {
-            g.fillStyle = 'rgba(28,96,40,.34)';
-            g.fillRect(dx + 2 + (hh >> 3) % 8, dy + 8 + (hh >> 6) % 4, 3, 2);
-            g.fillStyle = 'rgba(96,168,74,.30)';
-            g.fillRect(dx + 3 + (hh >> 3) % 8, dy + 8 + (hh >> 6) % 4, 1, 1);
-          }
-          if (hh % 5 === 0) {
-            g.fillStyle = 'rgba(124,98,48,.45)';
-            g.fillRect(dx + 1 + (hh >> 4) % 11, dy + 2 + (hh >> 7) % 11, 2, 1);
-            g.fillStyle = 'rgba(80,62,30,.35)';
-            g.fillRect(dx + 2 + (hh >> 4) % 11, dy + 3 + (hh >> 7) % 11, 1, 1);
-          }
-          if (hh % 23 === 0) {
-            /* 떨어진 큰 잎 */
-            const lx = dx + 3 + (hh >> 3) % 8, ly = dy + 4 + (hh >> 6) % 7;
-            g.fillStyle = 'rgba(24,88,38,.72)';
-            g.fillRect(lx, ly, 4, 2); g.fillRect(lx + 1, ly - 1, 2, 1);
-            g.fillStyle = 'rgba(58,132,56,.55)'; g.fillRect(lx + 1, ly, 2, 1);
-          }
-          if (t === '.' && tileAt(m, x, y - 1) === 'T' && hh % 3 !== 1) {
-            /* 나무 밑에서 늘어진 덩굴 */
-            g.fillStyle = 'rgba(34,88,40,.70)';
-            g.fillRect(dx + 2 + (hh >> 5) % 12, dy, 1, 3 + (hh >> 7) % 3);
-            g.fillStyle = 'rgba(90,170,80,.55)';
-            g.fillRect(dx + 2 + (hh >> 5) % 12, dy, 1, 1);
-          }
-        } else if (b === 'sky') {
-          if (t === '~') {
-            g.fillStyle = 'rgba(226,242,255,.35)'; g.fillRect(dx, dy, TS, TS);
-            const wv = Math.sin(tNow / 900 + x * 0.7 + y * 1.1) * 2;
-            g.fillStyle = 'rgba(255,255,255,.55)';
-            g.fillRect(dx + 2 + (hh % 8) + Math.round(wv), dy + 6 + (hh >> 4) % 5, 5, 1);
-            continue;
-          }
-          g.fillStyle = 'rgba(214,236,255,.12)'; g.fillRect(dx, dy, TS, TS);
-          if (hh % 4 === 0) {
-            const cx = dx + 2 + (hh >> 3) % 9, cy = dy + 4 + (hh >> 6) % 8;
-            const hgt = 1 + (hh >> 9) % 2;
-            g.fillStyle = 'rgba(255,255,255,.62)';
-            g.fillRect(cx, cy, 4, hgt); g.fillRect(cx + 1, cy - 1, 2, 1);
-            g.fillStyle = 'rgba(176,208,240,.38)';
-            g.fillRect(cx + 1, cy + hgt, 3, 1);
-          }
-          if (hh % 11 === 0) {
-            g.fillStyle = 'rgba(255,255,255,.85)';
-            g.fillRect(dx + 4 + (hh >> 3) % 8, dy + 3 + (hh >> 5) % 9, 1, 1);
-          }
-        } else if (b === 'sea') {
-          if (t === '~') continue;
-          /* 물가에서 2칸 안쪽은 모래 — 경사로 젖은 결 */
-          let near = 9;
-          for (let k = 1; k <= 2; k++) {
-            if (isW(x + k, y) || isW(x - k, y) || isW(x, y + k) || isW(x, y - k)) { near = k; break; }
-          }
-          if (near > 2) continue;
-          g.fillStyle = 'rgba(238,224,180,.58)'; g.fillRect(dx, dy, TS, TS);
-          g.fillStyle = 'rgba(220,204,158,.55)';
-          g.fillRect(dx + 1 + (hh >> 3) % 11, dy + 3 + (hh >> 6) % 9, 2, 1);
-          g.fillStyle = 'rgba(255,246,214,.55)';
-          g.fillRect(dx + 2 + (hh >> 4) % 9, dy + 9 + (hh >> 7) % 4, 3, 1);
-          if (near === 1) {
+        if (t === '~') { paintBiomeWater(g, b, m, x, y, dx, dy); continue; }
+        if (b === 'sea' && !sceneryTileSkip(t)) {
+          let wet = false;
+          if (isW(x, y + 1) || isW(x, y - 1) || isW(x - 1, y) || isW(x + 1, y)) wet = true;
+          if (wet) {
+            const hh = bh2(x, y, 11);
             g.fillStyle = 'rgba(150,132,96,.35)'; g.fillRect(dx, dy + 13, TS, 3);
             const wv = 0.4 + 0.3 * Math.sin(tNow / 520 + x * 0.9 + y * 0.6);
             g.fillStyle = 'rgba(246,254,255,' + wv.toFixed(2) + ')';
@@ -21703,83 +21801,12 @@ body.title-tight #title .liverow{ margin-top:.5em; }
             if (isW(x, y - 1)) g.fillRect(dx + 1, dy + 1, 12, 1);
             if (isW(x - 1, y)) g.fillRect(dx + 1, dy + 3, 1, 10);
             if (isW(x + 1, y)) g.fillRect(dx + 14, dy + 2, 1, 10);
-          }
-          if (hh % 41 === 0) {
-            g.fillStyle = 'rgba(250,238,206,.95)';
-            g.fillRect(dx + 4 + (hh >> 3) % 7, dy + 5 + (hh >> 6) % 6, 2, 2);
-          }
-        } else if (b === 'abyss') {
-          if (t === '~') {
-            g.fillStyle = 'rgba(4,20,58,.20)'; g.fillRect(dx, dy, TS, TS);
-            if (hh % 4 === 0) {
-              const ph = (tNow / 2400 + (hh % 100) / 100) % 1;
-              g.fillStyle = 'rgba(150,246,255,' + (0.16 * Math.sin(ph * Math.PI)).toFixed(2) + ')';
-              g.fillRect(dx + (hh >> 3) % 13, dy + 12 - ph * 10, 1, 3);
-            }
-            continue;
-          }
-          g.fillStyle = 'rgba(4,22,58,.30)'; g.fillRect(dx, dy, TS, TS);
-          const pu = 0.45 + 0.55 * Math.sin(tNow / 700 + (hh % 10));
-          if (hh % 7 === 0) {
-            g.fillStyle = 'rgba(96,232,255,' + (0.30 * pu).toFixed(2) + ')';
-            g.fillRect(dx + 3 + (hh >> 3) % 9, dy + 5 + (hh >> 6) % 7, 1, 1);
-            g.fillStyle = 'rgba(180,250,255,' + (0.55 * pu).toFixed(2) + ')';
-            g.fillRect(dx + 3 + (hh >> 3) % 9, dy + 5 + (hh >> 6) % 7, 1, 1);
-          }
-          if (hh % 13 === 0) {
-            g.fillStyle = 'rgba(60,180,210,.18)';
-            g.fillRect(dx + 2 + (hh >> 4) % 8, dy + 2 + (hh >> 7) % 8, 4, 1);
-          }
-        } else if (b === 'cave') {
-          if (t === '~') {
-            g.fillStyle = 'rgba(8,26,44,.26)'; g.fillRect(dx, dy, TS, TS);
-            continue;
-          }
-          g.fillStyle = 'rgba(10,10,26,.15)'; g.fillRect(dx, dy, TS, TS);
-          if (hh % 4 === 0) {
-            g.fillStyle = 'rgba(150,144,120,.30)';
-            g.fillRect(dx + 2 + (hh >> 3) % 10, dy + 3 + (hh >> 6) % 9, 1, 1);
-            g.fillRect(dx + 4 + (hh >> 5) % 8, dy + 5 + (hh >> 8) % 7, 1, 1);
-          }
-          if (hh % 13 === 0) {
-            /* 물웅덩이 — 어두운 물 + 한 줄 반사 */
-            const px2 = dx + 3 + (hh >> 3) % 7, py2 = dy + 6 + (hh >> 6) % 5;
-            g.fillStyle = 'rgba(18,40,56,.55)';
-            g.fillRect(px2, py2, 4, 2); g.fillRect(px2 + 1, py2 - 1, 2, 1);
-            g.fillStyle = 'rgba(180,220,240,.45)';
-            g.fillRect(px2 + 1, py2, 2, 1);
-          }
-          if (t === 'C' && hh % 2 === 0) {
-            g.fillStyle = 'rgba(70,120,80,.28)';
-            g.fillRect(dx + 1, dy + 12, 4, 1);
-          }
-        } else {
-          /* starlight : 별빛이 스민 들판 */
-          if (t === '~') {
-            if (hh % 9 === 0) {
-              const tw = 0.35 + 0.55 * Math.abs(Math.sin(tNow / 1100 + hh));
-              g.fillStyle = 'rgba(255,250,214,' + tw.toFixed(2) + ')';
-              g.fillRect(dx + 2 + (hh >> 3) % 11, dy + 2 + (hh >> 6) % 11, 1, 1);
-            }
-            continue;
-          }
-          g.fillStyle = 'rgba(18,34,82,.10)'; g.fillRect(dx, dy, TS, TS);
-          if (hh % 4 === 0) {
-            const gw = 0.30 + 0.35 * Math.abs(Math.sin(tNow / 1300 + (hh % 9)));
-            g.fillStyle = 'rgba(180,236,255,' + gw.toFixed(2) + ')';
-            g.fillRect(dx + 2 + (hh >> 3) % 11, dy + 4 + (hh >> 6) % 8, 1, 2);
-          }
-          if (hh % 27 === 0) {
-            /* 별꽃 — 작은 십자 */
-            const sx = dx + 4 + (hh >> 3) % 8, sy = dy + 5 + (hh >> 6) % 7;
-            g.fillStyle = 'rgba(255,244,178,.95)'; g.fillRect(sx, sy, 1, 3); g.fillRect(sx - 1, sy + 1, 3, 1);
-            g.fillStyle = 'rgba(255,255,240,.95)'; g.fillRect(sx, sy + 1, 1, 1);
+            if (hh % 7 === 0) { g.fillStyle = 'rgba(180,160,116,.4)'; g.fillRect(dx + 6, dy + 14, 3, 1); }
           }
         }
       }
     }
   }
-
   /* ============================================================
      22-B. 바이옴 장식물 — 걷는 칸이 아닌 풀밭에만, Y정렬로
      ============================================================ */
@@ -21926,10 +21953,10 @@ body.title-tight #title .liverow{ margin-top:.5em; }
       const pulse = 0.5 + 0.5 * Math.sin(tNow / 520 + v * 1.7 + dx * 0.07);
       g.save();
       g.globalCompositeOperation = 'lighter';
-      const grd = g.createRadialGradient(dx + 8, dy + 3, 1, dx + 8, dy + 3, 12 + pulse * 4);
-      grd.addColorStop(0, rgbaC(gl, 0.22 * (0.6 + 0.4 * pulse)));
-      grd.addColorStop(1, rgbaC(gl, 0));
-      g.fillStyle = grd; g.fillRect(dx - 8, dy - 16, 32, 32);
+      g.globalAlpha = 0.35 + 0.35 * pulse;
+      const spr = glowSprite(gl);
+      g.drawImage(spr, dx - 16, dy - 21, 48, 48);
+      g.globalAlpha = 1;
       g.restore();
     }
   }
@@ -21959,7 +21986,7 @@ body.title-tight #title .liverow{ margin-top:.5em; }
       for (let x = Math.max(0, x0); x <= Math.min(m.w - 1, x1) && made < 10; x++) {
         if (tileAt(m, x, y) !== '.') continue;
         const hh = bh2(x, y, 77);
-        const cut = b === 'jungle' ? 8 : 6;
+        const cut = GFX_LITE ? 3 : (b === 'jungle' ? 8 : 6);
         if (hh % 100 >= cut) continue;
         if (biomeTileBusy(m, x, y)) continue;
         /* 장식물이 붙어 자라 한 덩어리로 보이지 않게 한 칸 띄운다 */
@@ -21990,12 +22017,44 @@ body.title-tight #title .liverow{ margin-top:.5em; }
     _ambSpr[key] = c;
     return c;
   }
+  /* v22.19 : 매 프레임 그라데이션을 만들지 않도록 발광·안개를 캐시한다 */
+  const _glowSprCache = {};
+  function glowSprite(col) {
+    if (_glowSprCache[col]) return _glowSprCache[col];
+    const c = mkCanvas(48, 48), gg = c.getContext('2d');
+    const gr = gg.createRadialGradient(24, 24, 1, 24, 24, 23);
+    gr.addColorStop(0, rgbaC(col, 0.55));
+    gr.addColorStop(0.5, rgbaC(col, 0.20));
+    gr.addColorStop(1, rgbaC(col, 0));
+    gg.fillStyle = gr; gg.fillRect(0, 0, 48, 48);
+    _glowSprCache[col] = c;
+    return c;
+  }
+  const _hazeCache = {};
+  function hazeGrads(g, B, b, VW, VH) {
+    const key = b + '|' + Math.round(VW) + 'x' + Math.round(VH);
+    if (_hazeCache[key]) return _hazeCache[key];
+    const top = g.createLinearGradient(0, 0, 0, VH * 0.4);
+    top.addColorStop(0, B.haze + (b === 'volcano' || b === 'abyss' ? '0.16' : '0.09') + ')');
+    top.addColorStop(1, B.haze + '0)');
+    const bot = g.createLinearGradient(0, VH * 0.72, 0, VH);
+    bot.addColorStop(0, B.haze + '0)');
+    bot.addColorStop(1, B.haze + (b === 'abyss' ? '0.26' : '0.13') + ')');
+    let vg = null;
+    if (b === 'abyss' || b === 'cave' || b === 'volcano') {
+      vg = g.createRadialGradient(VW / 2, VH / 2, VW * 0.28, VW / 2, VH / 2, VW * 0.72);
+      vg.addColorStop(0, 'rgba(0,0,0,0)');
+      vg.addColorStop(1, b === 'volcano' ? 'rgba(40,10,4,.22)' : 'rgba(2,6,18,.30)');
+    }
+    _hazeCache[key] = { top: top, bot: bot, vg: vg };
+    return _hazeCache[key];
+  }
   function drawBiomeAmbience(g, m) {
     if (!m || m.indoor) return;
     const b = biomeCacheOf(m);
     const B = BIOME_INFO[b] || BIOME_INFO.starlight;
     const t = tNow;
-    const lite = (typeof AudioPref !== 'undefined' && !AudioPref.motion);
+    const lite = GFX_LITE || (typeof AudioPref !== 'undefined' && !AudioPref.motion);
     const n = Math.max(6, Math.round(B.n * (lite ? 0.45 : 1)));
     const VW = viewW, VH = viewH;
     if (b === 'snow') {
@@ -22143,21 +22202,11 @@ body.title-tight #title .liverow{ margin-top:.5em; }
         g.fillRect(x, y, 2, 2);
       }
     }
-    /* 바이옴 공기색 · 가장자리 안개 */
-    const top = g.createLinearGradient(0, 0, 0, VH * 0.4);
-    top.addColorStop(0, B.haze + (b === 'volcano' || b === 'abyss' ? '0.16' : '0.09') + ')');
-    top.addColorStop(1, B.haze + '0)');
-    g.fillStyle = top; g.fillRect(0, 0, VW, VH * 0.4);
-    const bot = g.createLinearGradient(0, VH * 0.72, 0, VH);
-    bot.addColorStop(0, B.haze + '0)');
-    bot.addColorStop(1, B.haze + (b === 'abyss' ? '0.26' : '0.13') + ')');
-    g.fillStyle = bot; g.fillRect(0, VH * 0.72, VW, VH * 0.28);
-    if (b === 'abyss' || b === 'cave' || b === 'volcano') {
-      const vg = g.createRadialGradient(VW / 2, VH / 2, VW * 0.28, VW / 2, VH / 2, VW * 0.72);
-      vg.addColorStop(0, 'rgba(0,0,0,0)');
-      vg.addColorStop(1, b === 'volcano' ? 'rgba(40,10,4,.22)' : 'rgba(2,6,18,.30)');
-      g.fillStyle = vg; g.fillRect(0, 0, VW, VH);
-    }
+    /* 바이옴 공기색 · 가장자리 안개 (그라데이션은 한 번만 만들어 재사용) */
+    const HG = hazeGrads(g, B, b, VW, VH);
+    g.fillStyle = HG.top; g.fillRect(0, 0, VW, VH * 0.4);
+    g.fillStyle = HG.bot; g.fillRect(0, VH * 0.72, VW, VH * 0.28);
+    if (HG.vg) { g.fillStyle = HG.vg; g.fillRect(0, 0, VW, VH); }
   }
 
   /* ============================================================
@@ -41421,6 +41470,7 @@ body.title-tight #title .liverow{ margin-top:.5em; }
     const dt = Math.min(0.05, (now - lastFrame) / 1000);
     lastFrame = now;
     tNow = now;
+    try { gfxProbe(dt); } catch (eGP) { }
     /* v22.2 : 시간대가 바뀌면 HUD 의 때 표시도 갱신 */
     try {
       const pk = DayPhase.key();
@@ -52136,6 +52186,7 @@ body.title-tight #title .liverow{ margin-top:.5em; }
     ControlPref, Stick, saveCodeMake, saveCodeRead, saveCodeApply, b64encUtf8, b64decUtf8, hashStr, SAVE_CODE_HEAD,
     settleFieldState, safeStart, hasWalkNeighbour, openSaveImport,
     APP_VERSION, checkVersion, verNewer, battleRecover, battleWatchdog,
+    gfxLite: function () { return GFX_LITE; },
     FIELD_TRAINERS, VILLAGE_CONCEPT, isTrainerDefeated, markTrainerDefeated, trainerStats, challengeTrainer,
     RARITY, RARITY_ORDER, RARITY_ALIAS, rarityOf, rarityKeyOf, rarityBadge, specialBadge, rarityCounts, isSpecial, SPECIAL_IDS,
     monTypes, effAtk, effDef, effSpd, typeNameList, bestTypeAgainst, effectiveMoveType, formSpriteFor, buildForm, doTransform, doReflect, autoAwaken, doMirrorMove, startSpecialBattle, startSpecialEncounter, specialCandidatesFor,
