@@ -46473,6 +46473,8 @@ body.title-tight #title .liverow{ margin-top:.5em; }
       try { if (Game.nav && Game.nav.to) show = false; } catch (e) {}  /* 길안내 알약과 중복 방지 */
       box.classList.toggle('show', show);
       if (!show) return;
+      /* v22.21 : 가이드 줄과 목표 줄은 같은 자리 — 둘이 겹쳐 보이지 않게 한쪽만 남긴다 */
+      try { const oc = document.getElementById('onbCard'); if (oc) oc.classList.remove('show'); } catch (eOc) {}
       try { box.style.top = maGoalTop(); } catch (e) {}
       const step = stCur();
       let text = '', nav = '', prog = '';
