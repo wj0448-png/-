@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="몬스터 어드벤처">
 <meta name="format-detection" content="telephone=no">
-<meta name="ma-version" content="22.21">
+<meta name="ma-version" content="22.22">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>몬스터 어드벤처 - 별빛 섬의 수호자</title>
@@ -93,6 +93,9 @@ body{
   overflow:hidden;
 }
 #ui .layer{pointer-events:auto;}
+/* v22.22 : 화면에 떠 있지 않은 알림 레이어(토스트·지역 배너)는 투명해도 탭을 가로채지 않는다
+   ( #ui .layer 규칙이 #toast 의 pointer-events:none 을 덮어써 보이지 않는 토스트가 버튼을 막던 문제 ) */
+#ui .layer#toast,#ui .layer#areaBanner{pointer-events:none;}
 #hud{z-index:2;}
 #battleUI{z-index:6;}
 #starter{z-index:9;}
@@ -16361,7 +16364,7 @@ body.title-tight #title .liverow{ margin-top:.5em; }
   const SAVE_KEY_BACKUP = 'monster_adventure_starlight_backup';
   /* v22.0 : 세이브 형식 버전 — 구버전(MAV16 포함)은 migrateSave 가 기본값을 채워 올린다 */
   const SAVE_VERSION = 22;
-  const SAVE_BUILD = '22.21';
+  const SAVE_BUILD = '22.22';
   /* v13 : 파티 정원 — 기본 6마리, 최상급 가방을 사면 8마리 */
   const PARTY_CAP_BASE = 6;
   function partyCap() { return (Game.bag && Game.bag.headbag > 0) ? 8 : PARTY_CAP_BASE; }
@@ -44340,13 +44343,15 @@ body.title-tight #title .liverow{ margin-top:.5em; }
       window.__MA_STORY.ST_HQ.forEach(function (q) {
         const s = hs[q.id] || {};
         if (!s.found) return;
+        /* v22.22 : 편지를 챙긴 뒤에는 목표지가 전달할 사람이 있는 곳이므로 📍 표시도 길안내와 같은 지역을 쓴다 */
+        const hqNav = (q.deliverNpc && s.got) ? (function () { let t = ''; Object.keys(MAPS).forEach(function (mk) { (MAPS[mk].npcs || []).forEach(function (nk) { if (nk.name === q.deliverNpc) t = mk; }); }); return t || (q.prop ? q.prop.area : 'starlight'); })() : (q.prop ? q.prop.area : (q.findAt || 'starlight'));
         out.push({
           id: 'hidden:' + q.id, group: '숨은 의뢰', title: q.title, giver: q.giver,
-          areaId: q.prop ? q.prop.area : (q.findAt || 'starlight'), who: '숨은 의뢰',
+          areaId: hqNav, who: '숨은 의뢰',
           summary: q.goal + (q.deliverNpc && s.got && !s.done ? ' → ' + q.deliverNpc + '에게 전달' : ''),
           goal: q.goal, reward: (function () { const r = q.reward || {}, p = []; if (r.coins) p.push('코인 ' + r.coins); if (r.items) Object.keys(r.items).forEach(function (k) { p.push((ITEMS[k] ? ITEMS[k].name : k) + ' x' + r.items[k]); }); return p.join(' · ') || '보상 없음'; })(),
           status: s.done ? '완료' : '진행 중', lines: q.hint || [],
-          navTo: (q.deliverNpc && s.got) ? (function () { let t = ''; Object.keys(MAPS).forEach(function (mk) { (MAPS[mk].npcs || []).forEach(function (nk) { if (nk.name === q.deliverNpc) t = mk; }); }); return t || (q.prop ? q.prop.area : 'starlight'); })() : (q.prop ? q.prop.area : (q.findAt || 'starlight'))
+          navTo: hqNav
         });
       });
     })();
@@ -44469,7 +44474,8 @@ body.title-tight #title .liverow{ margin-top:.5em; }
       '<b>무엇을 해야 하는지 한눈에</b>' +
       '<div class="slotNote">모든 의뢰를 의뢰인·위치·쉬운 요약과 함께 모았습니다. 카드를 누르면 그 NPC가 했던 대화를 원문으로 다시 읽고, 바로 길안내를 켤 수 있어요.</div>'));
     const items = v5QuestItems();
-    const order = ['메인 의뢰', '메인·서브 의뢰', '전설 의뢰', '일일 의뢰 (오늘)', '주간 의뢰 (이번 주)', '조건부 전설', '파티 전용 (2인)'];
+    /* v22.22 : 발견한 숨은 의뢰도 다시보기 목록에서 빠지지 않게 한다 (3분류 목록과 같은 순서) */
+    const order = ['메인 의뢰', '메인·서브 의뢰', '전설 의뢰', '일일 의뢰 (오늘)', '주간 의뢰 (이번 주)', '숨은 의뢰', '조건부 전설', '파티 전용 (2인)'];
     order.forEach(function (g) {
       const list = items.filter(function (x) { return x.group === g; });
       if (!list.length) return;
@@ -44546,7 +44552,7 @@ body.title-tight #title .liverow{ margin-top:.5em; }
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '22.21';
+  const APP_VERSION = '22.22';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -53608,7 +53614,14 @@ body.title-tight #title .liverow{ margin-top:.5em; }
     hideSheets();
     var { body } = openSheet('📢 공지사항');
     body.appendChild(el('div', 'infoCard',
-      '<b>v' + APP_VERSION + ' · STEP 25 스킬 습득 개선</b>' +
+      '<b>v' + APP_VERSION + ' · 퀘스트 3분류 전수 점검</b>' +
+      '<div class="slotNote">· 퀘스트 창의 <b>시작전 · 진행중 · 완료</b> 세 탭에서 등록된 의뢰를 실제로 끝까지 클리어해 확인했습니다' +
+      '<br>· 보상을 받은 직후 <b>보이지 않는 알림이 탭 터치를 가로채던 문제</b>를 고쳤습니다' +
+      '<br>· 편지를 챙긴 숨은 의뢰 카드의 <b>목표 지역 표시</b>를 전달할 곳으로 바로잡음' +
+      '<br>· <b>다시보기</b> 목록에 숨은 의뢰도 함께 나오게 정리' +
+      '<br>· 의뢰 내용·보상·저장 형식(MAV16)은 그대로입니다.</div>'));
+    body.appendChild(el('div', 'infoCard',
+      '<b>v22.20 · STEP 25 스킬 습득 개선</b>' +
       '<div class="slotNote">· <b>전투 참여·미출전 파티원·트리플 아레나</b> 모두 레벨업하면 그 레벨의 기술을 배웁니다' +
       '<br>· 한 번에 여러 레벨이 올라도 <b>중간 레벨 기술을 낮은 레벨부터</b> 차례로 확인' +
       '<br>· <b>진화 후</b>에도 기존 기술을 그대로 두고 새 형태의 기술 습득 기회 제공' +
