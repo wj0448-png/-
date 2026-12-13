@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="몬스터 어드벤처">
 <meta name="format-detection" content="telephone=no">
-<meta name="ma-version" content="22.22">
+<meta name="ma-version" content="22.23">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>몬스터 어드벤처 - 별빛 섬의 수호자</title>
@@ -2562,6 +2562,19 @@ body.title-tight #title .liverow{font-size:.56em;margin-top:.3em;}
 .cmd.mv .mvEff.down{background:#fff0ea;color:#a13a1e;border-color:#f0b7a3;}
 .cmd.mv.nopp{background:linear-gradient(180deg,#f4f5f8,#e6e8ef);}
 .cmd.mv.nopp .mvPP{color:#c43a1c;}
+/* v22.23 : 전투 버튼 터치 영역 — 폰에서 손가락으로 눌러도 빗나가지 않게 최소 44px 확보
+   (전투 화면 맞춤 모드에서 명령 버튼이 21px 까지 줄어 탭이 자주 빗나가던 문제) */
+#battleCmds .cmd{min-height:44px;}
+#battleCmds.moves .cmd.mv{min-height:46px;}
+body.battle-fit #battleCmds .cmd{min-height:44px;}
+body.battle-fit #battleCmds.moves .cmd.mv{min-height:46px;}
+@media (max-width:400px){
+  #battleCmds.moves .cmd.mv{min-height:46px;}
+}
+@media (min-width:900px){
+  #battleCmds .cmd{min-height:46px;}
+  #battleCmds.moves .cmd.mv{min-height:52px;}
+}
 body.big-screen #screenWrap{background:linear-gradient(180deg,#131d47 0%,#0b1330 100%);}
 
 .hpPanel{padding-left:.8em;padding-right:.62em;}
@@ -16364,7 +16377,7 @@ body.title-tight #title .liverow{ margin-top:.5em; }
   const SAVE_KEY_BACKUP = 'monster_adventure_starlight_backup';
   /* v22.0 : 세이브 형식 버전 — 구버전(MAV16 포함)은 migrateSave 가 기본값을 채워 올린다 */
   const SAVE_VERSION = 22;
-  const SAVE_BUILD = '22.22';
+  const SAVE_BUILD = '22.23';
   /* v13 : 파티 정원 — 기본 6마리, 최상급 가방을 사면 8마리 */
   const PARTY_CAP_BASE = 6;
   function partyCap() { return (Game.bag && Game.bag.headbag > 0) ? 8 : PARTY_CAP_BASE; }
@@ -23674,6 +23687,7 @@ body.title-tight #title .liverow{ margin-top:.5em; }
     try { battleTransition(cfg.kind); } catch (e) {}
     Battle.enterFx = { t: 0, kind: cfg.kind, var: (cfg.enemyTeam && cfg.enemyTeam[0] && cfg.enemyTeam[0].var) || 'normal' };
     Battle.summary = null;
+    Battle.partyForced = false;   /* v22.23 : 강제 교체 메뉴 상태 초기화 */
     try { hideBattleTip(); } catch (e) {}
     Battle.friend = !!cfg.friend;
     Battle.practice = !!cfg.practice;
@@ -24153,6 +24167,8 @@ body.title-tight #title .liverow{ margin-top:.5em; }
       b.className = 'cmd ' + (it.cls || '');
       b.innerHTML = it.label + (it.sub ? '<span class="pp">' + it.sub + '</span>' : '');
       b.disabled = !!it.disabled;
+      /* v22.23 : 원래 눌리지 않는 버튼(기절·PP 없음)을 기억해 두었다가 그대로 되돌린다 */
+      b.dataset.d = it.disabled ? '1' : '0';
       if (it.disabled) b.classList.add('off');
       if (it.title) b.title = it.title;
       if (it.aria) b.setAttribute('aria-label', it.aria);
@@ -24179,7 +24195,19 @@ body.title-tight #title .liverow{ margin-top:.5em; }
           const all = el.querySelectorAll('button');
           for (let i = 0; i < all.length; i++) all[i].disabled = true;
         } catch (e) {}
-        setTimeout(() => { try { delete b.dataset.used; } catch (e) { b.dataset.used = ''; } }, 700);
+        /* v22.23 : 누른 버튼의 행동이 아무 일도 하지 않고 끝나면(예: 기절한 몬스터 행)
+           메뉴 전체가 잠긴 채로 남아 '공격이 영영 안 눌리는' 상태가 되던 문제를 되돌린다.
+           같은 메뉴가 그대로 떠 있을 때만, 원래 눌리지 않던 버튼은 그대로 둔 채 다시 살린다. */
+        setTimeout(() => {
+          try {
+            if (gen !== Battle.menuGen || !el.isConnected || !el.contains(b)) return;
+            const all2 = el.querySelectorAll('button');
+            for (let i = 0; i < all2.length; i++) {
+              all2[i].disabled = all2[i].dataset.d === '1';
+              try { delete all2[i].dataset.used; } catch (e2) { all2[i].dataset.used = ''; }
+            }
+          } catch (e) { }
+        }, 700);
         battlePulse();
         Sound.blip();
         try { it.onClick(); } catch (err) { console.error(err); battleRecover('command'); }
@@ -24265,6 +24293,15 @@ body.title-tight #title .liverow{ margin-top:.5em; }
     } else if (Battle.phase === 'moves' && !hasBtn) {
       Battle.emptyT = (Battle.emptyT || 0) + dt;
       if (Battle.emptyT > 0.5) { Battle.emptyT = 0; showMoveMenu(); }
+    } else if (Battle.phase === 'party') {
+      /* v22.23 : 교체 메뉴의 버튼이 모두 잠겨 아무것도 고를 수 없으면 메뉴를 다시 그린다 */
+      const pickable = !!(cmds && Array.from(cmds.querySelectorAll('button')).some(bb => !bb.disabled));
+      if (!pickable) {
+        Battle.emptyT = (Battle.emptyT || 0) + dt;
+        if (Battle.emptyT > 0.8) { Battle.emptyT = 0; try { showPartyMenu(!!Battle.partyForced); } catch (e) { } }
+      } else {
+        Battle.emptyT = 0;
+      }
     } else {
       Battle.emptyT = 0;
     }
@@ -24283,7 +24320,11 @@ body.title-tight #title .liverow{ margin-top:.5em; }
   }
   /* v16.1 : '싸운다' — 명령 버튼이 떠 있으면 어떤 상태에서도 기술 메뉴로 들어간다 */
   function cmdFight() {
-    if (!commandPhaseFix()) return;
+    if (!commandPhaseFix()) {
+      /* v22.23 : 드물게 잠금이 남아 있어 눌러도 아무 일이 없으면 스스로 풀고 기술 메뉴를 연다 */
+      if ((Battle.actionLock || Battle.phase === 'busy') && tNow - (Battle.lastPulse || 0) > 1200) battleRecover('싸운다 잠금');
+      return;
+    }
     showMoveMenu();
   }
 
@@ -24451,9 +24492,39 @@ body.title-tight #title .liverow{ margin-top:.5em; }
         onClick: () => { if (Battle.phase !== 'moves') return; doMirrorMove(); }
       });
     }
+    /* v22.23 : 모든 기술의 PP가 떨어졌어도 '공격 버튼이 전부 잠기는' 상태는 만들지 않는다 */
+    const anyUsable = (p.moves || []).some(mv => mv.pp > 0);
+    if (!anyUsable) {
+      items.unshift({
+        label: '<span class="mvType" style="background:#8790b4" title="노말 속성" aria-label="노말 속성">◆</span>' +
+          '<span class="mvName">발버둥</span><span class="mvEff">필사</span>' +
+          '<span class="mvMeta">노말 · 위력 35 · 반동</span>' +
+          '<span class="mvDesc">' + STRUGGLE_BASE.desc + '</span><span class="mvPP">PP ∞</span>',
+        sub: '', cls: 'normal mv',
+        title: '발버둥 — PP가 모두 떨어졌을 때 쓸 수 있는 마지막 공격',
+        onClick: () => { if (Battle.phase !== 'moves') return; doStruggle(); }
+      });
+    }
     items.push({ label: '← 뒤로', sub: '', cls: 'back small', onClick: showCommandMenu });
     Battle.phase = 'moves';
     renderCommands(items, 'moves');
+  }
+
+  /* v22.23 : 발버둥 한 턴 — 기술 대신 노말 공격 + 반동 */
+  async function doStruggle() {
+    if (Battle.phase !== 'moves' || Battle.actionLock) return;
+    if (tNow - (Battle.lastActAt || 0) < 220) return;
+    Battle.lastActAt = tNow;
+    Battle.actionLock = true;
+    const turn = beginActionTurn('player struggle');
+    Battle.phase = 'busy';
+    clearCommands();
+    battleMsgEl.style.display = 'block';
+    Battle.turnHalt = false;
+    await sayBattle(J(monName(activePlayer()), '은', '는') + ' 쓸 기술이 없어 몸부림친다!');
+    const enemyAction = await foeChooseAction();
+    await resolveTurn({ type: 'move', move: { id: '__struggle', pp: 1, maxpp: 1 }, base: STRUGGLE_BASE }, enemyAction, turn);
+    if (turnLive(turn) && Battle.phase === 'busy') showCommandMenu(turn);
   }
 
   /* ============================================================
@@ -24565,14 +24636,22 @@ body.title-tight #title .liverow{ margin-top:.5em; }
     if (!forced && Battle.phase !== 'command' && Battle.phase !== 'bag') return;
     if (forced) Battle.phase = 'party';
     else Battle.phase = 'party';
+    /* v22.23 : 감시 장치가 교체 메뉴를 다시 그릴 수 있게 강제 교체인지 남겨 둔다 */
+    Battle.partyForced = !!forced;
     const items = battleRoster().map((m, i) => {
+      const fainted = m.hp <= 0;
+      const here = (i === Battle.playerIdx);
       return {
         label: monName(m) + ' Lv.' + m.level,
-        sub: ' HP ' + Math.max(0, Math.ceil(m.hp)) + '/' + m.maxhp + (i === Battle.playerIdx ? ' · 참전중' : ''),
+        sub: ' HP ' + Math.max(0, Math.ceil(m.hp)) + '/' + m.maxhp + (here ? (fainted ? ' · 기절' : ' · 참전중') : ''),
         cls: 'back',
+        /* v22.23 : 기절한 몬스터는 고를 수 없다 — 예전에는 눌러도 아무 일이 없는데
+           메뉴의 모든 버튼이 잠긴 채로 남아 전투가 영영 멈췄다 (강제 교체 포함) */
+        disabled: fainted,
+        title: fainted ? '기절한 몬스터는 내보낼 수 없어요 · 다른 몬스터를 고르세요' : '',
         onClick: () => {
-          if (i === Battle.playerIdx) { if (forced) return; showCommandMenu(); return; }
-          if (m.hp <= 0) return;
+          if (fainted) { try { sayBattle('기절한 몬스터는 내보낼 수 없다!'); } catch (e) { } showPartyMenu(!!Battle.partyForced); return; }
+          if (here) { showCommandMenu(); return; }
           switchTo(i, forced);
         }
       };
@@ -24582,7 +24661,8 @@ body.title-tight #title .liverow{ margin-top:.5em; }
   }
 
   async function switchTo(idx, forced) {
-    if (!forced && tNow - (Battle.lastActAt || 0) < 220) return;
+    /* v22.23 : 너무 빠른 연타로 교체가 삼켜지면 교체 메뉴를 다시 그려 잠금이 남지 않게 한다 */
+    if (!forced && tNow - (Battle.lastActAt || 0) < 220) { showPartyMenu(false); return; }
     Battle.lastActAt = tNow;
     /* v16.1 : 교체로 앞 턴은 끝난다 — 새 턴 번호를 받아 이전 턴의 잔여 행동을 무효화 */
     /* v18 : 강제 교체가 아니면 교체도 한 턴을 쓰는 행동이므로 잠근다 */
@@ -24949,7 +25029,14 @@ body.title-tight #title .liverow{ margin-top:.5em; }
   }
 
   /* ---------------- 턴 처리 ---------------- */
-  function movePriority(mv) { return MOVES[mv.id].priority || 0; }
+  function movePriority(mv) { return (MOVES[mv.id] ? MOVES[mv.id].priority : (mv.base && mv.base.priority)) || 0; }
+
+  /* v22.23 : 발버둥 — 모든 기술의 PP가 떨어졌을 때의 마지막 공격.
+     MOVES 표(112종)에는 넣지 않고 이 전투 전용 정의만 쓴다. */
+  const STRUGGLE_BASE = {
+    name: '발버둥', type: 'normal', power: 35, acc: 100, kind: 'attack', struggle: true,
+    desc: 'PP가 모두 떨어져 몸부림친다. 반동으로 자신도 최대 HP의 12%를 잃는다.'
+  };
 
   function enemyChooseAction() {
     const e = activeEnemy();
@@ -25113,7 +25200,7 @@ body.title-tight #title .liverow{ margin-top:.5em; }
     if (!mv || mv.pp <= 0) return;
     if (side === 'enemy') mv.pp--;
 
-    const base = MOVES[mv.id];
+    const base = MOVES[mv.id] || action.base;
     if (!base) return;
     const mStage = masteryStageOf(actor, mv.id);
     const wildPrefix = (side === 'enemy' && Battle.kind === 'wild') ? '야생 ' : '';
@@ -25306,6 +25393,18 @@ body.title-tight #title .liverow{ margin-top:.5em; }
     if (defender.hp <= 0) {
       Battle.turnHalt = true;
       await handleFaint(defSide);
+    }
+    /* v22.23 : 발버둥 반동 — 공격한 자신도 최대 HP의 12%를 잃는다 */
+    if (base.struggle && dmg > 0 && actor.hp > 0 && !Battle.over) {
+      const rec = Math.max(1, Math.floor(actor.maxhp * 0.12));
+      actor.hp = Math.max(0, actor.hp - rec);
+      spawnDmgPopup(side, rec, { kind: 'dmg', label: '반동' });
+      syncBattleHud();
+      await sayBattle(J(monName(actor), '은', '는') + ' 반동으로 ' + rec + '의 피해를 입었다!');
+      if (actor.hp <= 0) {
+        Battle.turnHalt = true;
+        await handleFaint(side);
+      }
     }
   }
 
@@ -42284,8 +42383,7 @@ body.title-tight #title .liverow{ margin-top:.5em; }
     const dt = Math.min(0.05, (now - lastFrame) / 1000);
     lastFrame = now;
     tNow = now;
-    try { gfxProbe(dt); } catch (eGP) { }
-    /* v22.2 : 시간대가 바뀌면 HUD 의 때 표시도 갱신 */
+    try { gfxProbe(dt); } catch (eGP) { }    /* v22.2 : 시간대가 바뀌면 HUD 의 때 표시도 갱신 */
     try {
       const pk = DayPhase.key();
       if (pk !== lastPhaseKey) {
@@ -42293,7 +42391,7 @@ body.title-tight #title .liverow{ margin-top:.5em; }
         if (Game.started && Game.mode === 'field' && !sheetOpen()) updateHud();
       }
     } catch (e) {}
-    update(dt);
+    try { update(dt); } catch (eUpd) { loopErr('update', eUpd); }
     /* v22.12 : 걷는 동안 남은 칸수가 갱신되도록 길안내 바를 가끔 다시 그린다 */
     try {
       if (Game.mode === 'field' && (Game.nav || AutoMove.on) && now - (NavUI.lastPaint || 0) > 220) {
@@ -42303,10 +42401,26 @@ body.title-tight #title .liverow{ margin-top:.5em; }
     try { if (window.__MA_STORY_TICK) window.__MA_STORY_TICK(dt); } catch (e) {}
     try { if (window.__MA_S14_TICK) window.__MA_S14_TICK(dt); } catch (e) {}
     try { if (window.__MA_S21_TICK) window.__MA_S21_TICK(); } catch (e) {}
-    render();
+    try { render(); } catch (eRen) { loopErr('render', eRen); }
     requestAnimationFrame(loop);
   }
   let lastPhaseKey = null;
+
+  /* v22.23 : 한 프레임의 예외로 게임 루프(그리기·입력 처리)가 통째로 멈춰
+     모든 버튼이 안 눌리는 상태가 되지 않도록, 예외를 기록만 하고 다음 프레임을 계속한다. */
+  const LOOP_ERR_TAGS = {};
+  function loopErr(tag, e) {
+    try {
+      const arr = window.__MONSTER_ADV_ERRORS || (window.__MONSTER_ADV_ERRORS = []);
+      const msg = String(tag) + ': ' + ((e && e.message) ? e.message : String(e));
+      if (arr.length < 80) arr.push(msg);
+      const key = String(tag) + '|' + ((e && e.message) ? e.message : String(e));
+      const n = (LOOP_ERR_TAGS[key] | 0) + 1;
+      LOOP_ERR_TAGS[key] = n;
+      if (n <= 2 && window.console && console.error) console.error('[MONSTER ADVENTURE ' + tag + ']', e);
+      if (window.__MA_DEV === true && window.console && console.warn) console.warn('[MA:loop]', tag, e);
+    } catch (e1) { }
+  }
 
   /* ============================================================
      v22.0-p4 : 별빛의 무한탑 · 고대 수호자의 시련 · 일일/주간 의뢰 · 업적/칭호 · 조건부 전설
@@ -44552,7 +44666,7 @@ body.title-tight #title .liverow{ margin-top:.5em; }
 
   /* ---------------- 시작 ---------------- */
   /* ---------------- v16 : 새 버전 알림 ---------------- */
-  const APP_VERSION = '22.22';
+  const APP_VERSION = '22.23';
   function verNum(v) {
     return String(v || '').split('.').map(n => parseInt(n, 10) || 0);
   }
@@ -53614,7 +53728,14 @@ body.title-tight #title .liverow{ margin-top:.5em; }
     hideSheets();
     var { body } = openSheet('📢 공지사항');
     body.appendChild(el('div', 'infoCard',
-      '<b>v' + APP_VERSION + ' · 퀘스트 3분류 전수 점검</b>' +
+      '<b>v' + APP_VERSION + ' · 전투 공격 버튼 먹통 수정</b>' +
+      '<div class="slotNote">· 몬스터가 기절해 <b>교체 화면</b>이 뜰 때 기절한 칸을 누르면 전투 버튼이 전부 잠긴 채로 멈추던 문제를 고쳤습니다' +
+      '<br>· 어떤 이유로 버튼이 안 먹혀도 <b>0.7초 뒤 스스로 풀리는</b> 안전장치 추가' +
+      '<br>· 기술 PP가 모두 떨어지면 <b>발버둥</b>으로 계속 싸울 수 있습니다' +
+      '<br>· 폰에서 전투 버튼을 <b>손가락으로 누르기 쉽게</b>(최소 44px) 키움' +
+      '<br>· 한 프레임 오류로 화면 전체가 얼지 않게 보강 · 몬스터·확률·저장 형식(MAV16)은 그대로입니다.</div>'));
+    body.appendChild(el('div', 'infoCard',
+      '<b>v22.22 · 퀘스트 3분류 전수 점검</b>' +
       '<div class="slotNote">· 퀘스트 창의 <b>시작전 · 진행중 · 완료</b> 세 탭에서 등록된 의뢰를 실제로 끝까지 클리어해 확인했습니다' +
       '<br>· 보상을 받은 직후 <b>보이지 않는 알림이 탭 터치를 가로채던 문제</b>를 고쳤습니다' +
       '<br>· 편지를 챙긴 숨은 의뢰 카드의 <b>목표 지역 표시</b>를 전달할 곳으로 바로잡음' +
